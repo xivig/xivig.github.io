@@ -24,7 +24,9 @@
 - **Configurable Form Builder & Custom Report Builder**: Added visual `form-builder.html` (palette, reordering, constraint inspector, accessible validation, HTML/JSON export) and `report-builder.html` (metrics, dimensions, ApexCharts visualization, CSV/JSON export).
 - **PWA, Multi-Language Localization (`en`/`es`/`fr`/`ar`) & Extension Registry**: Added installable `manifest.webmanifest`, HTTP offline shell worker `sw.js`, locale-aware RTL mirroring (`i18n.js`), and lifecycle plugin hooks (`extensions.js`).
 - **Elite UI Refinements & Standalone Hub Launcher**: Upgraded `notification.html` (`src/pages/account/notification.html`), single-page `ecommerce-product-detail.html` (`src/pages/ecommerce/ecommerce-product-detail.html`), `ui-cards.html` (`src/pages/ui-elements/ui-cards.html`), and `ui-cards-hover.html` (`src/pages/ui-elements/ui-cards-hover.html`), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
-- **WCAG 2.2 AA, Playwright E2E, Full 134-Page Inventory & CI/CD**: Automated full page inventory (`page-inventory.json`), `9` Playwright E2E acceptance specs (`npm run test:e2e`), `59` unit/architecture tests, `10`-width responsive matrix (`190` checks), full `134`-page browser sweep, and GitHub Actions PR/push verification (`.github/workflows/deploy.yml`).
+<!-- PAGE_INVENTORY:START -->
+- **Automated Quality, A11y & Inventory Matrix**: Verified `134/134` compiled HTML views across `19` domains (`page-inventory.json`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (`npm run test:e2e`), unit & license checks (`npm test`, `npm run audit:license`), and GitHub Actions CI/CD (`.github/workflows/deploy.yml`, `.github/workflows/security.yml`).
+<!-- PAGE_INVENTORY:END -->
 
 <details>
 <summary>Previous Release: v1.0.1 Summary</summary>
@@ -88,7 +90,7 @@ xivig.github.io/
 │       ├── standalone/         # generate.js (dist/ -> standalone-dashboards/)
 │       ├── e2e/                # Playwright acceptance E2E suite (`production-acceptance.spec.js`)
 │       ├── verify/             # check-links.js, browser-verify.js, page-inventory.js
-│       └── tests/              # Automated Node test suite (59 tests across *.test.js)
+│       └── tests/              # Automated Node test suite (60 tests across *.test.js)
 ├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
 ├── docs/                       # Canonical Documentation Portal (README + all 16 guides rendered)
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
@@ -162,15 +164,23 @@ npm run build
 npm run standalone:generate # or: npm run dashboards:generate
 ```
 
-Generated standalone directories:
-- `standalone-dashboards/01-general-dashboard/` — Executive overview, calendar, Kanban, tasks, inbox, compose & read mail (`68` pages)
-- `standalone-dashboards/02-ecommerce-dashboard/` — Commerce analytics, catalog CRUD, orders, cart, checkout & invoices (`80` pages)
-- `standalone-dashboards/03-blog-dashboard/` — Editorial CMS, Blog Studio, Quill editor & media uploader (`81` pages)
-- `standalone-dashboards/04-course-dashboard/` — LMS academy overview, course player, curriculum studio & video player (`84` pages)
-- `standalone-dashboards/05-projects-dashboard/` — Projects, milestones, Kanban, sprint tasks & team directory (`84` pages)
-- `standalone-dashboards/06-pipeline-dashboard/` — CI/CD deployments, live logs, build history, releases & metrics (`86` pages)
-- `standalone-dashboards/07-analytics-dashboard/` — Advanced analytics, system telemetry & ApexCharts/Chart.js/ECharts/Highcharts (`76` pages)
-- `standalone-dashboards/index.html` — Hub launcher for all 7 modules (mirrored to `dist/standalone-dashboards/`)
+Generated standalone inventory:
+
+<!-- STANDALONE_INVENTORY:START -->
+Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 compiled views**):
+
+| # | Application | Directory | Brand Title | Views | Scope Summary |
+| :-: | :--- | :--- | :--- | :-: | :--- |
+| 01 | **General Dashboard** | `standalone-dashboards/01-general-dashboard/` | `XIVIG General` | `68` | Executive overview, calendar, Kanban, tasks, inbox, chat, and file manager. |
+| 02 | **E-Commerce Dashboard** | `standalone-dashboards/02-ecommerce-dashboard/` | `XIVIG Commerce` | `80` | Store analytics, catalog CRUD, order fulfillment, cart, checkout, customer directory, and invoices. |
+| 03 | **Blog CMS Dashboard** | `standalone-dashboards/03-blog-dashboard/` | `XIVIG Blog CMS` | `81` | Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics. |
+| 04 | **Course LMS Dashboard** | `standalone-dashboards/04-course-dashboard/` | `XIVIG Academy` | `84` | Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing. |
+| 05 | **Projects Dashboard** | `standalone-dashboards/05-projects-dashboard/` | `XIVIG Projects` | `84` | Project milestones, Kanban boards, sprint tasks, file deliverables, team chat, and client billing. |
+| 06 | **Pipeline & Deployments** | `standalone-dashboards/06-pipeline-dashboard/` | `XIVIG Pipeline` | `86` | CI/CD deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry. |
+| 07 | **Analytics Dashboard** | `standalone-dashboards/07-analytics-dashboard/` | `XIVIG Analytics` | `76` | Segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports. |
+
+- `standalone-dashboards/index.html` — Elite Suite Launcher for all 7 modules (559 total compiled views, mirrored to `dist/standalone-dashboards/`).
+<!-- STANDALONE_INVENTORY:END -->
 
 ---
 
@@ -228,7 +238,7 @@ Generated standalone directories:
 
 ## 📄 License
 
-Distributed under the GNU General Public License v3.0 (`GPL-3.0-only`). See `LICENSE` for more information. Third-party dependencies retain their respective licenses.
+Distributed under the GNU General Public License v3.0 (`GPL-3.0-only`). See `LICENSE` for more information. Third-party dependencies retain their respective licenses (`npm run audit:license`; note that `@fancyapps/ui`, `apexcharts`, and `highcharts` are distributed under their respective upstream non-commercial/commercial license agreements).
 
 ---
 *Built with ❤️ by [XIVIG](https://github.com/xivig)*

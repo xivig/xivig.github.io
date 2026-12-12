@@ -163,12 +163,12 @@ export const initAdminSettings = async () => {
 
         let currentBranding = {};
         try {
-            currentBranding = JSON.parse(localStorage.getItem('xivig_branding')) || {};
+            currentBranding = JSON.parse(localStorage.getItem(getAppStorageKey('xivig_branding'))) || {};
         } catch {
             currentBranding = {};
         }
 
-        const rawLogo = localStorage.getItem('xivig_logo');
+        const rawLogo = localStorage.getItem(getAppStorageKey('xivig_logo'));
         const logoSrc = resolveCmsAsset(rawLogo, 'logo.png');
         const brandTitle = escapeHtml(String(currentBranding.title || 'XIVIG').slice(0, 40));
         const brandAccent = sanitizeHexColor(currentBranding.accent, '#4059E8');
@@ -416,7 +416,7 @@ export const initAdminSettings = async () => {
     });
 
     document.getElementById('clearGroupStatesBtn')?.addEventListener('click', () => {
-        localStorage.removeItem(NAV_STORAGE_KEYS.GROUPS);
+        localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.GROUPS));
         window.dispatchEvent(new Event('sidebarUpdated'));
         NotificationService.success('Groups Reset', 'Collapsed navigation states reverted to defaults.');
     });
@@ -424,7 +424,7 @@ export const initAdminSettings = async () => {
     // Branding Initial Population
     let savedBranding = {};
     try {
-        savedBranding = JSON.parse(localStorage.getItem('xivig_branding')) || {};
+        savedBranding = JSON.parse(localStorage.getItem(getAppStorageKey('xivig_branding'))) || {};
     } catch {
         savedBranding = {};
     }
@@ -432,7 +432,7 @@ export const initAdminSettings = async () => {
     const accentInput = document.getElementById('accent-color');
     const accentHex = document.getElementById('accent-color-hex');
     const previewLogo = document.getElementById('preview-logo');
-    const savedLogo = localStorage.getItem('xivig_logo');
+    const savedLogo = localStorage.getItem(getAppStorageKey('xivig_logo'));
 
     if (titleInput && typeof savedBranding.title === 'string') titleInput.value = savedBranding.title;
     if (accentInput && savedBranding.accent) {
@@ -481,7 +481,7 @@ export const initAdminSettings = async () => {
                 return;
             }
             if (previewLogo) previewLogo.src = safeDataUrl;
-            localStorage.setItem('xivig_logo', safeDataUrl);
+            localStorage.setItem(getAppStorageKey('xivig_logo'), safeDataUrl);
             renderLivePreview();
             window.dispatchEvent(new Event('brandingUpdated'));
             NotificationService.success('Logo Updated', 'Brand visual identity refreshed in local storage.');
@@ -721,7 +721,7 @@ export const initAdminSettings = async () => {
         e.preventDefault();
         const title = (document.getElementById('sidebar-title-input')?.value || 'XIVIG').trim().slice(0, 40);
         const accent = sanitizeHexColor(document.getElementById('accent-color')?.value, '#4059E8');
-        localStorage.setItem('xivig_branding', JSON.stringify({ title, accent }));
+        localStorage.setItem(getAppStorageKey('xivig_branding'), JSON.stringify({ title, accent }));
 
         window.xivigUnsavedChanges?.clearDirty('branding-form');
         window.dispatchEvent(new Event('brandingUpdated'));
@@ -733,7 +733,7 @@ export const initAdminSettings = async () => {
     document.getElementById('export-config')?.addEventListener('click', () => {
         let brandingObj = {};
         try {
-            brandingObj = JSON.parse(localStorage.getItem('xivig_branding')) || {};
+            brandingObj = JSON.parse(localStorage.getItem(getAppStorageKey('xivig_branding'))) || {};
         } catch {
             brandingObj = {};
         }
@@ -741,7 +741,7 @@ export const initAdminSettings = async () => {
             schemaVersion: 2,
             sidebar: sidebarData,
             branding: brandingObj,
-            logo: localStorage.getItem('xivig_logo'),
+            logo: localStorage.getItem(getAppStorageKey('xivig_logo')),
             shellPolicy: {
                 demoRole: getDemoRole(),
                 permissionPolicy: getPermissionPolicy(),
@@ -791,7 +791,7 @@ export const initAdminSettings = async () => {
                         title: String(config.branding.title || 'XIVIG').trim().slice(0, 40),
                         accent: sanitizeHexColor(config.branding.accent, '#4059E8'),
                     };
-                    localStorage.setItem('xivig_branding', JSON.stringify(safeBranding));
+                    localStorage.setItem(getAppStorageKey('xivig_branding'), JSON.stringify(safeBranding));
                     if (titleInput) titleInput.value = safeBranding.title;
                     if (accentInput) accentInput.value = safeBranding.accent;
                     if (accentHex) accentHex.value = safeBranding.accent;
@@ -805,7 +805,7 @@ export const initAdminSettings = async () => {
                         allowHash: false,
                     });
                     if (safeLogo) {
-                        localStorage.setItem('xivig_logo', safeLogo);
+                        localStorage.setItem(getAppStorageKey('xivig_logo'), safeLogo);
                         if (previewLogo) previewLogo.src = safeLogo;
                     }
                 }
@@ -849,14 +849,14 @@ export const initAdminSettings = async () => {
                     localStorage.removeItem(scopedCustomizedKey);
                     localStorage.removeItem(SIDEBAR_STORAGE_KEY);
                     localStorage.removeItem(LEGACY_SIDEBAR_STORAGE_KEY);
-                    localStorage.removeItem('xivig_branding');
-                    localStorage.removeItem('xivig_logo');
-                    localStorage.removeItem(NAV_STORAGE_KEYS.ROLE);
-                    localStorage.removeItem(NAV_STORAGE_KEYS.PERMISSION_POLICY);
-                    localStorage.removeItem(NAV_STORAGE_KEYS.GROUPS);
-                    localStorage.removeItem(NAV_STORAGE_KEYS.RECENT);
-                    localStorage.removeItem(NAV_STORAGE_KEYS.FAVORITES);
-                    localStorage.removeItem(NAV_STORAGE_KEYS.UNSAVED_GUARD);
+                    localStorage.removeItem(getAppStorageKey('xivig_branding'));
+                    localStorage.removeItem(getAppStorageKey('xivig_logo'));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.ROLE));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.PERMISSION_POLICY));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.GROUPS));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.RECENT));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.FAVORITES));
+                    localStorage.removeItem(getAppStorageKey(NAV_STORAGE_KEYS.UNSAVED_GUARD));
                     window.xivigUnsavedChanges?.clearAll();
                     window.location.reload();
                 }

@@ -914,6 +914,15 @@ function adaptHtmlForStandalone(rawHtml, spec, allowedPagesSet, fallbackMenuHtml
         const [pathname, queryPart = ''] = pathPart.split('?');
         const normalized = pathname.replace(/^\.\//, '');
 
+        if (
+            normalized.startsWith('standalone-dashboards')
+            || normalized.startsWith('documentation')
+            || normalized.startsWith('../')
+            || normalized.startsWith('/')
+        ) {
+            return `href=${quote}index.html${quote}`;
+        }
+
         if (!normalized.toLowerCase().endsWith('.html')) {
             return full;
         }
@@ -929,7 +938,7 @@ function adaptHtmlForStandalone(rawHtml, spec, allowedPagesSet, fallbackMenuHtml
     return html;
 }
 
-async function copyStaticAssets(distDir, targetDir) {
+async function copyStaticAssets(distDir, targetDir, spec) {
     for (const sub of ['assets', 'images']) {
         const srcSub = path.join(distDir, sub);
         const destSub = path.join(targetDir, sub);
@@ -937,12 +946,38 @@ async function copyStaticAssets(distDir, targetDir) {
             await fsp.cp(srcSub, destSub, { recursive: true, force: true });
         }
     }
-    for (const rootFile of ['manifest.webmanifest', 'sw.js']) {
-        const srcFile = path.join(distDir, rootFile);
-        const destFile = path.join(targetDir, rootFile);
-        if (fs.existsSync(srcFile)) {
-            await fsp.copyFile(srcFile, destFile);
-        }
+
+    const srcManifest = path.join(distDir, 'manifest.webmanifest');
+    if (fs.existsSync(srcManifest)) {
+        const parsed = JSON.parse(await fsp.readFile(srcManifest, 'utf8'));
+        const scopedManifest = {
+            ...parsed,
+            id: './',
+            start_url: './index.html',
+            scope: './',
+            name: `${spec.name} — XIVIG Standalone`,
+            short_name: spec.brandTitle,
+            description: spec.tagline,
+            theme_color: spec.accent || parsed.theme_color || '#4059E8',
+        };
+        await fsp.writeFile(
+            path.join(targetDir, 'manifest.webmanifest'),
+            JSON.stringify(scopedManifest, null, 2) + '\n',
+            'utf8'
+        );
+    }
+
+    const srcSw = path.join(distDir, 'sw.js');
+    if (fs.existsSync(srcSw)) {
+        const cachePrefix = `xivig-standalone-${spec.id}-shell-`;
+        const cacheName = `${cachePrefix}v1`;
+        let swCode = await fsp.readFile(srcSw, 'utf8');
+        swCode = swCode.replace(/const CACHE_NAME\s*=\s*['"][^'"]+['"];/, `const CACHE_NAME = '${cacheName}';`);
+        swCode = swCode.replace(
+            /\.filter\(\(key\)\s*=>\s*key\s*!==\s*CACHE_NAME\)/,
+            `.filter((key) => key.startsWith('${cachePrefix}') && key !== CACHE_NAME)`
+        );
+        await fsp.writeFile(path.join(targetDir, 'sw.js'), swCode, 'utf8');
     }
 }
 
@@ -1015,8 +1050,9 @@ async function writeStandaloneMetaFiles(targetDir, spec, pagesList) {
     ]);
 }
 
-function buildLauncherHtml(summaries) {
-    const totalPages = summaries.reduce((sum, s) => sum + Number(s.pagesCount || 0), 0);
+function buildLauncherHtml(manifest) {
+    const summaries = manifest?.modules || [];
+    const totalPages = Number(manifest?.totalCompiledViews ?? summaries.reduce((sum, s) => sum + Number(s.pagesCount || 0), 0));
     const cards = summaries.map((s, idx) => {
         const num = String(idx + 1).padStart(2, '0');
         const category = ['general', 'projects'].includes(s.id)
@@ -1671,7 +1707,40 @@ function buildLauncherHtml(summaries) {
 `;
 }
 
-export async function generateStandaloneDashboards({ distDir = defaultDistDir, outDir = defaultOutDir } = {}) {
+export function formatStandaloneReadmeSection(manifest) {
+    const rows = (manifest.modules || []).map((mod, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `| ${num} | **${mod.name}** | \`standalone-dashboards/${mod.folder}/\` | \`${mod.brandTitle}\` | \`${mod.pagesCount}\` | ${mod.tagline} |`;
+    });
+    return [
+        `Auto-generated from \`standalone-dashboards/manifest.json\` (**${manifest.totalModules} modules · ${manifest.totalCompiledViews} compiled views**):`,
+        '',
+        '| # | Application | Directory | Brand Title | Views | Scope Summary |',
+        '| :-: | :--- | :--- | :--- | :-: | :--- |',
+        ...rows,
+        '',
+        `- \`standalone-dashboards/index.html\` — Elite Suite Launcher for all ${manifest.totalModules} modules (${manifest.totalCompiledViews} total compiled views, mirrored to \`dist/standalone-dashboards/\`).`,
+    ].join('\n');
+}
+
+export async function syncReadmeStandaloneInventory(manifest, targetReadmePath = path.join(rootDir, 'README.md')) {
+    if (!fs.existsSync(targetReadmePath)) return false;
+    const raw = await fsp.readFile(targetReadmePath, 'utf8');
+    const startMarker = '<!-- STANDALONE_INVENTORY:START -->';
+    const endMarker = '<!-- STANDALONE_INVENTORY:END -->';
+    const startIdx = raw.indexOf(startMarker);
+    const endIdx = raw.indexOf(endMarker);
+    if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return false;
+
+    const generatedBlock = `${startMarker}\n${formatStandaloneReadmeSection(manifest)}\n${endMarker}`;
+    const next = raw.slice(0, startIdx) + generatedBlock + raw.slice(endIdx + endMarker.length);
+    if (next !== raw) {
+        await fsp.writeFile(targetReadmePath, next, 'utf8');
+    }
+    return true;
+}
+
+export async function generateStandaloneDashboards({ distDir = defaultDistDir, outDir = defaultOutDir, syncReadme = true } = {}) {
     if (!fs.existsSync(path.join(distDir, 'index.html'))) {
         throw new Error(`Compiled dist/ directory not found at "${distDir}". Run "npm run build" first.`);
     }
@@ -1690,7 +1759,7 @@ export async function generateStandaloneDashboards({ distDir = defaultDistDir, o
         const scopedSidebar = appendCommonSidebarGroup(spec.sidebar);
         const fallbackMenuHtml = renderFallbackSidebarHtml(scopedSidebar);
 
-        await copyStaticAssets(distDir, targetDir);
+        await copyStaticAssets(distDir, targetDir, spec);
         await writeScopedDataDir(distDir, targetDir, pageList);
 
         for (const pageName of pageList) {
@@ -1736,8 +1805,22 @@ export async function generateStandaloneDashboards({ distDir = defaultDistDir, o
         });
     }
 
+    const totalCompiledViews = summaries.reduce((sum, s) => sum + Number(s.pagesCount || 0), 0);
+    const manifest = {
+        version: '1.0.2',
+        generatedAt: new Date().toISOString(),
+        totalModules: summaries.length,
+        totalCompiledViews,
+        modules: summaries,
+    };
+
     await fsp.writeFile(path.join(outDir, '.nojekyll'), '', 'utf8');
-    await fsp.writeFile(path.join(outDir, 'index.html'), buildLauncherHtml(summaries), 'utf8');
+    await fsp.writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    await fsp.writeFile(path.join(outDir, 'index.html'), buildLauncherHtml(manifest), 'utf8');
+
+    if (syncReadme && path.resolve(outDir) === path.resolve(defaultOutDir)) {
+        await syncReadmeStandaloneInventory(manifest);
+    }
 
     return summaries;
 }

@@ -439,7 +439,7 @@ export async function initSidebar() {
     };
 
     const syncDropdownIcons = () => {
-        const selectedId = localStorage.getItem('xivig-menu-icon') || 'menu-icon-1';
+        const selectedId = localStorage.getItem(getAppStorageKey('xivig-menu-icon')) || 'menu-icon-1';
         const sidebarItems = document.querySelectorAll('.sidebar__item--has-dropdown, .sidebar__sub-item--has-dropdown');
         sidebarItems.forEach((item) => {
             item.classList.remove('icon-style-1', 'icon-style-2', 'icon-style-3');
@@ -610,7 +610,7 @@ export async function initSidebar() {
     // 0.1 BRANDING SYNC (Sanitized)
     const applyBranding = () => {
         try {
-            const rawBranding = localStorage.getItem('xivig_branding');
+            const rawBranding = localStorage.getItem(getAppStorageKey('xivig_branding'));
             if (rawBranding) {
                 const branding = JSON.parse(rawBranding);
                 const sidebarTitle = document.querySelector('.sidebar__title');
@@ -627,7 +627,7 @@ export async function initSidebar() {
             // Ignore corrupted branding entry
         }
 
-        const logo = localStorage.getItem('xivig_logo');
+        const logo = localStorage.getItem(getAppStorageKey('xivig_logo'));
         if (logo) {
             const safeLogo = resolveCmsAsset(logo, 'logo.png');
             const sidebarLogo = document.querySelector('.sidebar__logo');
@@ -694,19 +694,23 @@ export async function initSidebar() {
     });
 
     window.addEventListener('storage', (e) => {
-        if (e.key === SIDEBAR_STORAGE_KEY || e.key === NAV_STORAGE_KEYS.ROLE || e.key === NAV_STORAGE_KEYS.PERMISSION_POLICY) {
+        if (
+            e.key === getAppStorageKey(SIDEBAR_STORAGE_KEY)
+            || e.key === getAppStorageKey(NAV_STORAGE_KEYS.ROLE)
+            || e.key === getAppStorageKey(NAV_STORAGE_KEYS.PERMISSION_POLICY)
+        ) {
             renderSidebar(true);
-        } else if (e.key === NAV_STORAGE_KEYS.FAVORITES || e.key === NAV_STORAGE_KEYS.RECENT) {
+        } else if (e.key === getAppStorageKey(NAV_STORAGE_KEYS.FAVORITES) || e.key === getAppStorageKey(NAV_STORAGE_KEYS.RECENT)) {
             renderQuickLinks();
             syncFavoriteButton();
-        } else if (e.key === 'xivig_branding' || e.key === 'xivig_logo') {
+        } else if (e.key === getAppStorageKey('xivig_branding') || e.key === getAppStorageKey('xivig_logo')) {
             applyBranding();
         }
     });
 
     try {
         if (typeof BroadcastChannel !== 'undefined') {
-            const navCh = new BroadcastChannel(NAV_SYNC_CHANNEL);
+            const navCh = new BroadcastChannel(getAppStorageKey(NAV_SYNC_CHANNEL));
             navCh.addEventListener('message', (evt) => {
                 const reason = evt?.data?.reason;
                 if (reason === 'role' || reason === 'policy') {

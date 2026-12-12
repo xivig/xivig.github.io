@@ -463,9 +463,10 @@ export async function runFullBuild() {
         await optimizeImages();
         await flattenHtmlPages();
         await refineAndExport();
+        await generatePageInventory({ srcDir, distDir });
+        await copyStandaloneDashboards();
         await copyDocumentationSite();
         const telemetry = await generateManifestsAndSeo(Date.now() - startTime);
-        await copyStandaloneDashboards();
         const { htmlCount } = await runQualityGate();
 
         const duration = ((Date.now() - startTime) / 1000).toFixed(2);

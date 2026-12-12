@@ -41,7 +41,7 @@ function broadcastNavChange(reason = 'update') {
     window.dispatchEvent(new CustomEvent('xivig:nav-state-change', { detail: { reason } }));
     try {
         if (typeof BroadcastChannel !== 'undefined') {
-            const ch = new BroadcastChannel(NAV_SYNC_CHANNEL);
+            const ch = new BroadcastChannel(getAppStorageKey(NAV_SYNC_CHANNEL));
             ch.postMessage({ reason, at: Date.now() });
             ch.close();
         }
@@ -63,7 +63,7 @@ export function normalizeRoutePath(rawPath) {
 
 export function getDemoRole(storage) {
     const store = getStorage(storage);
-    const val = String(store?.getItem(NAV_STORAGE_KEYS.ROLE) || 'admin').toLowerCase();
+    const val = String(store?.getItem(getAppStorageKey(NAV_STORAGE_KEYS.ROLE)) || 'admin').toLowerCase();
     return DEMO_ROLES.includes(val) ? val : 'admin';
 }
 
@@ -71,14 +71,14 @@ export function setDemoRole(role, storage) {
     const store = getStorage(storage);
     const normalized = String(role || 'admin').toLowerCase();
     const safeRole = DEMO_ROLES.includes(normalized) ? normalized : 'admin';
-    store?.setItem(NAV_STORAGE_KEYS.ROLE, safeRole);
+    store?.setItem(getAppStorageKey(NAV_STORAGE_KEYS.ROLE), safeRole);
     broadcastNavChange('role');
     return safeRole;
 }
 
 export function getPermissionPolicy(storage) {
     const store = getStorage(storage);
-    const val = String(store?.getItem(NAV_STORAGE_KEYS.PERMISSION_POLICY) || 'hide').toLowerCase();
+    const val = String(store?.getItem(getAppStorageKey(NAV_STORAGE_KEYS.PERMISSION_POLICY)) || 'hide').toLowerCase();
     return PERMISSION_POLICIES.includes(val) ? val : 'hide';
 }
 
@@ -86,7 +86,7 @@ export function setPermissionPolicy(policy, storage) {
     const store = getStorage(storage);
     const normalized = String(policy || 'hide').toLowerCase();
     const safePolicy = PERMISSION_POLICIES.includes(normalized) ? normalized : 'hide';
-    store?.setItem(NAV_STORAGE_KEYS.PERMISSION_POLICY, safePolicy);
+    store?.setItem(getAppStorageKey(NAV_STORAGE_KEYS.PERMISSION_POLICY), safePolicy);
     broadcastNavChange('policy');
     return safePolicy;
 }

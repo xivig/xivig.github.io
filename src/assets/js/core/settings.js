@@ -1,5 +1,6 @@
 import { sanitizeHexColor } from './security.js';
 import { announce } from './accessibility.js';
+import { getAppStorageKey } from './navigation-state.js';
 import {
     STUDIO_STORAGE_KEY,
     LEGACY_STUDIO_STORAGE_KEY,
@@ -48,10 +49,14 @@ export function initSettings() {
         return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
     };
 
+    const scopedStudioKey = getAppStorageKey(STUDIO_STORAGE_KEY);
+    const scopedLegacyStudioKey = getAppStorageKey(LEGACY_STUDIO_STORAGE_KEY);
+    const scopedSyncChannel = getAppStorageKey(STUDIO_SYNC_CHANNEL);
+
     const loadConfig = () => {
         // 1. Versioned v3 envelope
         try {
-            const rawV3 = localStorage.getItem(STUDIO_STORAGE_KEY);
+            const rawV3 = localStorage.getItem(scopedStudioKey);
             if (rawV3) {
                 const validation = validateImportedStudioConfig(rawV3);
                 if (validation.valid) {
@@ -64,34 +69,34 @@ export function initSettings() {
 
         // 2. Migrate v2 flat object cleanly
         try {
-            const rawV2 = localStorage.getItem(LEGACY_STUDIO_STORAGE_KEY);
+            const rawV2 = localStorage.getItem(scopedLegacyStudioKey);
             if (rawV2) {
                 const parsedV2 = JSON.parse(rawV2);
                 const migrated = normalizeStudioSettings(parsedV2, DEFAULT_STUDIO_SETTINGS);
-                localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(createStudioEnvelope(migrated)));
+                localStorage.setItem(scopedStudioKey, JSON.stringify(createStudioEnvelope(migrated)));
                 return migrated;
             }
         } catch {
             // Fall through to legacy individual keys
         }
 
-        // 3. Migrate legacy flat keys
+        // 3. Migrate legacy flat keys (scoped per standalone app when XIVIG_APP_ID is active)
         return normalizeStudioSettings({
-            atmosphere: localStorage.getItem('xivig-global-theme'),
-            sidebarMode: localStorage.getItem('xivig-sidebar-mode'),
-            accentColor: localStorage.getItem('xivig-accent-color'),
-            accentName: localStorage.getItem('xivig-accent-name'),
-            radius: localStorage.getItem('xivig-radius-preset'),
-            surface: localStorage.getItem('xivig-surface-contrast'),
-            menuIcon: localStorage.getItem('xivig-menu-icon'),
-            typographyScale: localStorage.getItem('xivig-typography-scale'),
+            atmosphere: localStorage.getItem(getAppStorageKey('xivig-global-theme')),
+            sidebarMode: localStorage.getItem(getAppStorageKey('xivig-sidebar-mode')),
+            accentColor: localStorage.getItem(getAppStorageKey('xivig-accent-color')),
+            accentName: localStorage.getItem(getAppStorageKey('xivig-accent-name')),
+            radius: localStorage.getItem(getAppStorageKey('xivig-radius-preset')),
+            surface: localStorage.getItem(getAppStorageKey('xivig-surface-contrast')),
+            menuIcon: localStorage.getItem(getAppStorageKey('xivig-menu-icon')),
+            typographyScale: localStorage.getItem(getAppStorageKey('xivig-typography-scale')),
         }, DEFAULT_STUDIO_SETTINGS);
     };
 
     let config = loadConfig();
 
     const syncChannel = typeof BroadcastChannel !== 'undefined'
-        ? new BroadcastChannel(STUDIO_SYNC_CHANNEL)
+        ? new BroadcastChannel(scopedSyncChannel)
         : null;
 
     const atmosphereTiles = document.querySelectorAll('.atelier-atmosphere-tile');
@@ -147,16 +152,16 @@ export function initSettings() {
 
     const persistConfig = (broadcast = true) => {
         const envelope = createStudioEnvelope(config);
-        localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(envelope));
-        // Mirror keys for zero-FOUC bootstrap helpers
-        localStorage.setItem('xivig-global-theme', config.atmosphere);
-        localStorage.setItem('xivig-sidebar-mode', config.sidebarMode);
-        localStorage.setItem('xivig-accent-color', config.accentColor);
-        localStorage.setItem('xivig-accent-name', config.accentName);
-        localStorage.setItem('xivig-radius-preset', config.radius);
-        localStorage.setItem('xivig-surface-contrast', config.surface);
-        localStorage.setItem('xivig-menu-icon', config.menuIcon);
-        localStorage.setItem('xivig-typography-scale', config.typographyScale);
+        localStorage.setItem(scopedStudioKey, JSON.stringify(envelope));
+        // Mirror keys for zero-FOUC bootstrap helpers (scoped per standalone app)
+        localStorage.setItem(getAppStorageKey('xivig-global-theme'), config.atmosphere);
+        localStorage.setItem(getAppStorageKey('xivig-sidebar-mode'), config.sidebarMode);
+        localStorage.setItem(getAppStorageKey('xivig-accent-color'), config.accentColor);
+        localStorage.setItem(getAppStorageKey('xivig-accent-name'), config.accentName);
+        localStorage.setItem(getAppStorageKey('xivig-radius-preset'), config.radius);
+        localStorage.setItem(getAppStorageKey('xivig-surface-contrast'), config.surface);
+        localStorage.setItem(getAppStorageKey('xivig-menu-icon'), config.menuIcon);
+        localStorage.setItem(getAppStorageKey('xivig-typography-scale'), config.typographyScale);
         if (broadcast && syncChannel) {
             try {
                 syncChannel.postMessage(envelope);
@@ -551,8 +556,8 @@ export function initSettings() {
     // Reset All Preferences
     document.getElementById('reset-settings')?.addEventListener('click', () => {
         config = { ...DEFAULT_STUDIO_SETTINGS };
-        localStorage.removeItem(LEGACY_STUDIO_STORAGE_KEY);
-        localStorage.removeItem('xivig-sidebar-style');
+        localStorage.removeItem(scopedLegacyStudioKey);
+        localStorage.removeItem(getAppStorageKey('xivig-sidebar-style'));
         applyConfig(true, true, true);
     });
 
@@ -565,7 +570,7 @@ export function initSettings() {
     };
 
     window.addEventListener('storage', (event) => {
-        if (event.key === STUDIO_STORAGE_KEY && event.newValue) {
+        if (event.key === scopedStudioKey && event.newValue) {
             handleExternalSync(event.newValue);
         }
     });

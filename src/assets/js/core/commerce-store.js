@@ -8,6 +8,7 @@
 
 import { apiClient } from './api-client.js';
 import { sanitizeHexColor, sanitizeUrl } from './security.js';
+import { getAppStorageKey } from './navigation-state.js';
 
 export const COMMERCE_STORAGE_KEY = 'xivig_commerce_store_v1';
 export const COMMERCE_SYNC_CHANNEL = 'xivig-commerce-sync-v1';
@@ -436,7 +437,7 @@ function emitCommerceUpdate(reason = 'update') {
     window.dispatchEvent(new CustomEvent('xivig:commerce-change', { detail: { reason } }));
     try {
         if (typeof BroadcastChannel !== 'undefined') {
-            const ch = new BroadcastChannel(COMMERCE_SYNC_CHANNEL);
+            const ch = new BroadcastChannel(getAppStorageKey(COMMERCE_SYNC_CHANNEL));
             ch.postMessage({ reason, at: Date.now() });
             ch.close();
         }
@@ -447,8 +448,9 @@ function emitCommerceUpdate(reason = 'update') {
 
 export function loadCommerceState(storage) {
     const store = getStorage(storage);
+    const key = getAppStorageKey(COMMERCE_STORAGE_KEY);
     try {
-        const raw = store?.getItem(COMMERCE_STORAGE_KEY);
+        const raw = store?.getItem(key);
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object' && Array.isArray(parsed.products) && Array.isArray(parsed.orders)) {
@@ -466,7 +468,7 @@ export function loadCommerceState(storage) {
 export function saveCommerceState(state, storage, reason = 'update') {
     const store = getStorage(storage);
     try {
-        store?.setItem(COMMERCE_STORAGE_KEY, JSON.stringify(state));
+        store?.setItem(getAppStorageKey(COMMERCE_STORAGE_KEY), JSON.stringify(state));
         if (state?.cart?.items && store) {
             store.setItem('cart', JSON.stringify(state.cart.items));
         }

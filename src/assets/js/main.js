@@ -61,7 +61,7 @@ const App = {
         releaseInitialTransitionLock();
         scheduleIdle(() => {
             if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
             }
         });
         await conditionalMountPromise;

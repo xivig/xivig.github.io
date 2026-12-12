@@ -30,8 +30,8 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Dependency Security Audit
-        run: npm run audit:security
+      - name: Dependency Security & License Audit
+        run: npm run audit:security && npm run audit:license
 
       - name: Build Production Output from src/ (dist/)
         run: npm run build

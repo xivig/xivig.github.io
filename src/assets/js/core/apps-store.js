@@ -5,6 +5,7 @@
  */
 
 import { sanitizeUrl } from './security.js';
+import { getAppStorageKey } from './navigation-state.js';
 
 export const APPS_STORAGE_KEY = 'xivig_apps_modules_store_v1';
 export const APPS_SYNC_CHANNEL = 'xivig-apps-sync-v1';
@@ -32,7 +33,7 @@ function broadcastChange(domain = 'all') {
     window.dispatchEvent(new CustomEvent('xivig:apps-change', { detail: { domain } }));
     try {
         if (typeof BroadcastChannel !== 'undefined') {
-            const ch = new BroadcastChannel(APPS_SYNC_CHANNEL);
+            const ch = new BroadcastChannel(getAppStorageKey(APPS_SYNC_CHANNEL));
             ch.postMessage({ domain, at: Date.now() });
             ch.close();
         }
@@ -391,10 +392,11 @@ export function loadAppsState(storage) {
     const store = getStore(storage);
     const seed = createInitialAppsState();
     if (!store) return seed;
+    const key = getAppStorageKey(APPS_STORAGE_KEY);
     try {
-        const raw = store.getItem(APPS_STORAGE_KEY);
+        const raw = store.getItem(key);
         if (!raw) {
-            store.setItem(APPS_STORAGE_KEY, JSON.stringify(seed));
+            store.setItem(key, JSON.stringify(seed));
             return seed;
         }
         const parsed = JSON.parse(raw);
@@ -408,7 +410,7 @@ export function loadAppsState(storage) {
 export function saveAppsState(state, storage, domain = 'all') {
     const store = getStore(storage);
     if (store) {
-        store.setItem(APPS_STORAGE_KEY, JSON.stringify(state));
+        store.setItem(getAppStorageKey(APPS_STORAGE_KEY), JSON.stringify(state));
     }
     broadcastChange(domain);
 }

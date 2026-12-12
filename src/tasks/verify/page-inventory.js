@@ -19,6 +19,26 @@ function extractTitleAndLayout(rawHtml) {
     };
 }
 
+export function formatPageInventoryReadmeLine(payload) {
+    return `- **Automated Quality, A11y & Inventory Matrix**: Verified \`${payload.compiledPagesMatched}/${payload.totalSourcePages}\` compiled HTML views across \`${payload.domains.length}\` domains (\`page-inventory.json\`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (\`npm run test:e2e\`), unit & license checks (\`npm test\`, \`npm run audit:license\`), and GitHub Actions CI/CD (\`.github/workflows/deploy.yml\`, \`.github/workflows/security.yml\`).`;
+}
+
+export async function syncReadmePageInventory(payload, targetReadmePath = path.join(rootDir, 'README.md')) {
+    if (!fs.existsSync(targetReadmePath)) return false;
+    const raw = await fsp.readFile(targetReadmePath, 'utf8');
+    const startMarker = '<!-- PAGE_INVENTORY:START -->';
+    const endMarker = '<!-- PAGE_INVENTORY:END -->';
+    const startIdx = raw.indexOf(startMarker);
+    const endIdx = raw.indexOf(endMarker);
+    if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return false;
+    const generated = `${startMarker}\n${formatPageInventoryReadmeLine(payload)}\n${endMarker}`;
+    const next = raw.slice(0, startIdx) + generated + raw.slice(endIdx + endMarker.length);
+    if (next !== raw) {
+        await fsp.writeFile(targetReadmePath, next, 'utf8');
+    }
+    return true;
+}
+
 export async function generatePageInventory(options = {}) {
     const srcRoot = path.resolve(options.srcDir || path.join(rootDir, 'src'));
     const distRoot = path.resolve(options.distDir || path.join(rootDir, 'dist'));
@@ -57,6 +77,10 @@ export async function generatePageInventory(options = {}) {
     const distDataDir = path.join(distRoot, 'data');
     if (fs.existsSync(distDataDir)) {
         await fsp.writeFile(path.join(distDataDir, 'page-inventory.json'), JSON.stringify(payload, null, 2), 'utf8');
+    }
+
+    if (options.syncReadme !== false && srcRoot === path.resolve(path.join(rootDir, 'src'))) {
+        await syncReadmePageInventory(payload);
     }
 
     return payload;

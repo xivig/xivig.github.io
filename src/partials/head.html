@@ -23,26 +23,29 @@
         root.classList.add('xv-no-transitions');
         setTimeout(function() { root.classList.remove('xv-no-transitions'); }, 1500);
         try {
-            const rawV3 = localStorage.getItem('xivig_studio_config_v3');
+            var appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
+            var k = function(base) { return appScope ? base + '__' + appScope : base; };
+
+            const rawV3 = localStorage.getItem(k('xivig_studio_config_v3'));
             const parsedV3 = rawV3 ? JSON.parse(rawV3) : null;
-            const rawV2 = !parsedV3 ? localStorage.getItem('xivig_studio_config_v2') : null;
+            const rawV2 = !parsedV3 ? localStorage.getItem(k('xivig_studio_config_v2')) : null;
             const parsedV2 = rawV2 ? JSON.parse(rawV2) : null;
             const studio = (parsedV3 && parsedV3.settings) || parsedV2 || null;
 
-            const savedTheme = (studio && studio.atmosphere) || localStorage.getItem('xivig-global-theme') || 'light';
+            const savedTheme = (studio && studio.atmosphere) || localStorage.getItem(k('xivig-global-theme')) || 'light';
             const effectiveTheme = savedTheme === 'auto'
                 ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                 : savedTheme;
             root.setAttribute('data-bs-theme', effectiveTheme);
 
-            const sidebarMode = (studio && studio.sidebarMode) || localStorage.getItem('xivig-sidebar-mode') || 'auto';
+            const sidebarMode = (studio && studio.sidebarMode) || localStorage.getItem(k('xivig-sidebar-mode')) || 'auto';
             const effectiveSidebar = sidebarMode === 'auto' ? effectiveTheme : sidebarMode;
             root.setAttribute('data-sidebar', effectiveSidebar);
 
-            const radius = (studio && studio.radius) || localStorage.getItem('xivig-radius-preset') || 'balanced';
+            const radius = (studio && studio.radius) || localStorage.getItem(k('xivig-radius-preset')) || 'balanced';
             root.setAttribute('data-radius', radius);
 
-            const surface = (studio && studio.surface) || localStorage.getItem('xivig-surface-contrast') || 'subtle';
+            const surface = (studio && studio.surface) || localStorage.getItem(k('xivig-surface-contrast')) || 'subtle';
             root.setAttribute('data-surface', surface);
 
             const font = (studio && studio.fontFamily) || 'inter';
@@ -55,13 +58,12 @@
             const sidebarLayout = rawSidebarLayout === 'collapsed' ? 'icon-only' : rawSidebarLayout === 'wide' ? 'expanded' : rawSidebarLayout;
             root.setAttribute('data-sidebar-layout', sidebarLayout);
 
-            const appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
-            const collapsedKey = appScope ? 'xivig_sidebar_collapsed_v1__' + appScope : 'xivig_sidebar_collapsed_v1';
+            const collapsedKey = k('xivig_sidebar_collapsed_v1');
             if (window.innerWidth >= 1200 && sidebarLayout !== 'icon-only' && localStorage.getItem(collapsedKey) === 'true') {
                 root.classList.add('sidebar--collapsed');
             }
 
-            const menuIcon = (studio && studio.menuIcon) || localStorage.getItem('xivig-menu-icon') || 'menu-icon-1';
+            const menuIcon = (studio && studio.menuIcon) || localStorage.getItem(k('xivig-menu-icon')) || 'menu-icon-1';
             root.setAttribute('data-menu-icon', menuIcon);
 
             const sidebarPosition = (studio && studio.sidebarPosition) || 'fixed';
@@ -82,7 +84,7 @@
             const componentStyle = (studio && studio.componentStyle) || 'elevated';
             root.setAttribute('data-component-style', componentStyle);
 
-            const savedAccent = (studio && studio.accentColor) || localStorage.getItem('xivig-accent-color') || '#4059E8';
+            const savedAccent = (studio && studio.accentColor) || localStorage.getItem(k('xivig-accent-color')) || '#4059E8';
             if (savedAccent && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(savedAccent)) {
                 var hex = savedAccent.slice(1);
                 if (hex.length === 3) hex = hex.split('').map(function(x) { return x + x; }).join('');

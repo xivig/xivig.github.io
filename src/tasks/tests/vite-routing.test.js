@@ -186,10 +186,18 @@ test('Package configuration: GPL-3.0-only license, Node >=22 engine, Dependabot,
 
   assert.match(pkg.scripts.ci, /test:e2e/);
   assert.match(pkg.scripts.ci, /test:browser/);
+  assert.match(pkg.scripts.ci, /audit:license/);
 
   assert.ok(fs.existsSync(path.join(rootDir, '.github/dependabot.yml')));
   assert.ok(fs.existsSync(path.join(rootDir, '.github/workflows/security.yml')));
 
   assert.ok(!/MIT License/i.test(readmeMd), 'README.md must not conflict with GPL-3.0-only license');
   assert.ok(!/MIT License/i.test(footerHtml), 'home-footer.html must not conflict with GPL-3.0-only license');
+});
+
+test('Dependency license audit: root GPL-3.0-only and 130+ packages pass audit:license', async () => {
+  const { auditLicenses } = await import('../verify/check-licenses.js');
+  const res = auditLicenses(rootDir);
+  assert.ok(res.checked >= 100, `Expected >= 100 dependencies audited, checked ${res.checked}`);
+  assert.deepEqual(res.violations, []);
 });

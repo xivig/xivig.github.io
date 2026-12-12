@@ -6,6 +6,7 @@
  */
 
 import { escapeHtml, sanitizeUrl } from './security.js';
+import { getAppStorageKey } from './navigation-state.js';
 
 export const CMS_STORAGE_KEY = 'xivig_cms_lms_store_v1';
 export const CMS_AUTOSAVE_KEY = 'xivig_blog_autosave_v1';
@@ -321,7 +322,7 @@ function emitCmsChange(reason = 'update') {
     window.dispatchEvent(new CustomEvent('xivig:cms-change', { detail: { reason } }));
     try {
         if (typeof BroadcastChannel !== 'undefined') {
-            const ch = new BroadcastChannel(CMS_SYNC_CHANNEL);
+            const ch = new BroadcastChannel(getAppStorageKey(CMS_SYNC_CHANNEL));
             ch.postMessage({ reason, at: Date.now() });
             ch.close();
         }
@@ -330,8 +331,9 @@ function emitCmsChange(reason = 'update') {
 
 export function loadCmsState(storage) {
     const store = getStorage(storage);
+    const key = getAppStorageKey(CMS_STORAGE_KEY);
     try {
-        const raw = store?.getItem(CMS_STORAGE_KEY);
+        const raw = store?.getItem(key);
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.posts) && Array.isArray(parsed.courses)) {
@@ -347,7 +349,7 @@ export function loadCmsState(storage) {
 export function saveCmsState(state, storage, reason = 'update') {
     const store = getStorage(storage);
     try {
-        store?.setItem(CMS_STORAGE_KEY, JSON.stringify(state));
+        store?.setItem(getAppStorageKey(CMS_STORAGE_KEY), JSON.stringify(state));
     } catch {}
     emitCmsChange(reason);
     return state;

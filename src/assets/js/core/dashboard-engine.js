@@ -2,6 +2,7 @@ import Sortable from 'sortablejs';
 import { apiClient } from './api-client.js';
 import { escapeHtml } from './security.js';
 import { loadStaticJson } from './static-data.js';
+import { getAppStorageKey } from './navigation-state.js';
 
 const STORAGE_PREFIX = 'xivig_dashboard_layout_v1_';
 
@@ -330,7 +331,7 @@ export class DashboardShell {
         this.grid = document.querySelector(gridSelector);
         this.onLoad = onLoad;
         this.getExportSections = getExportSections;
-        this.storageKey = `${STORAGE_PREFIX}${dashboardId}`;
+        this.storageKey = getAppStorageKey(`${STORAGE_PREFIX}${dashboardId}`);
         this.filter = {
             range: '30d',
             startDate: '',

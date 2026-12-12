@@ -1,5 +1,5 @@
 import NotificationService from '../components/sweet-alert.js';
-import { NAV_STORAGE_KEYS } from './navigation-state.js';
+import { NAV_STORAGE_KEYS, getAppStorageKey } from './navigation-state.js';
 
 /**
  * XIVIG Unsaved Changes Guard
@@ -15,7 +15,7 @@ class UnsavedChangesController {
 
     isEnabled() {
         try {
-            return localStorage.getItem(NAV_STORAGE_KEYS.UNSAVED_GUARD) !== '0';
+            return localStorage.getItem(getAppStorageKey(NAV_STORAGE_KEYS.UNSAVED_GUARD)) !== '0';
         } catch {
             return true;
         }
@@ -23,7 +23,7 @@ class UnsavedChangesController {
 
     setEnabled(enabled) {
         try {
-            localStorage.setItem(NAV_STORAGE_KEYS.UNSAVED_GUARD, enabled ? '1' : '0');
+            localStorage.setItem(getAppStorageKey(NAV_STORAGE_KEYS.UNSAVED_GUARD), enabled ? '1' : '0');
             if (!enabled) this.clearAll();
         } catch {
             // Ignore storage restriction

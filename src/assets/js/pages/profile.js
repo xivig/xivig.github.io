@@ -1,6 +1,7 @@
 import * as bootstrap from 'bootstrap';
 import NotificationService from '../components/sweet-alert.js';
 import { sanitizeUrl, validateImageFile } from '../core/security.js';
+import { getAppStorageKey } from '../core/navigation-state.js';
 
 /**
  * Profile Module
@@ -16,7 +17,7 @@ export const initProfile = () => {
     const revokeSessionsBtn = document.getElementById('revoke-sessions-btn');
 
     // 1. Restore persisted avatar if exists and passes URL sanitization
-    const savedAvatar = localStorage.getItem('xivig_user_avatar');
+    const savedAvatar = localStorage.getItem(getAppStorageKey('xivig_user_avatar'));
     if (savedAvatar && avatarImg) {
         const safeSrc = sanitizeUrl(savedAvatar, {
             fallback: '',
@@ -54,7 +55,7 @@ export const initProfile = () => {
                 return;
             }
             if (avatarImg) avatarImg.src = safeDataUrl;
-            localStorage.setItem('xivig_user_avatar', safeDataUrl);
+            localStorage.setItem(getAppStorageKey('xivig_user_avatar'), safeDataUrl);
 
             const headerAvatar = document.querySelector('.header__user-img, .header__user-avatar, .header__profile-img');
             if (headerAvatar) headerAvatar.src = safeDataUrl;

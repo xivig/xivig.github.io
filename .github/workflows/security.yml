@@ -31,3 +31,6 @@ jobs:
 
       - name: Run high/critical vulnerability audit
         run: npm run audit:security
+
+      - name: Verify root & dependency licenses
+        run: npm run audit:license

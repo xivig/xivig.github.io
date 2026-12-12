@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
 test.describe('XIVIG Production Acceptance Suite', () => {
@@ -158,5 +159,42 @@ test.describe('XIVIG Production Acceptance Suite', () => {
         const currentTitle = await page.locator('#guide-reader-title').textContent();
         await page.locator('#guide-next-btn').click();
         await expect(page.locator('#guide-reader-title')).not.toHaveText(currentTitle || '');
+    });
+
+    test('Standalone dashboards: manifest-synced counts, isolated theme/localStorage, offline file:// execution', async ({ page }) => {
+        const res = await page.goto('/standalone-dashboards/manifest.json', { waitUntil: 'load' });
+        const manifest = await res.json();
+        expect(manifest.totalModules).toBe(7);
+
+        await page.goto('/standalone-dashboards/index.html', { waitUntil: 'load' });
+        await expect(page.locator('.kpi-val').nth(1)).toHaveText(String(manifest.totalCompiledViews));
+
+        // Switch 01-general-dashboard to Dark theme and confirm isolated scoped storage key
+        await page.goto('/standalone-dashboards/01-general-dashboard/index.html', { waitUntil: 'load' });
+        await page.locator('#header-theme-toggle').click();
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+        const generalKeys = await page.evaluate(() => ({
+            scopedTheme: localStorage.getItem('xivig-global-theme__standalone-general'),
+            globalTheme: localStorage.getItem('xivig-global-theme'),
+        }));
+        expect(generalKeys.scopedTheme).toBe('dark');
+        expect(generalKeys.globalTheme).toBeNull();
+
+        // Confirm 02-ecommerce-dashboard stays Light independently
+        await page.goto('/standalone-dashboards/02-ecommerce-dashboard/index.html', { waitUntil: 'load' });
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'light');
+
+        // Verify double-click file:// offline fallback execution on standalone dashboard
+        const offlineErrors = [];
+        page.on('pageerror', (err) => offlineErrors.push(err.message));
+        const standaloneFileUrl = 'file:///' + path.resolve('dist/standalone-dashboards/07-analytics-dashboard/index.html').replace(/\\/g, '/');
+        await page.goto(standaloneFileUrl, { waitUntil: 'load' });
+        const offlineState = await page.evaluate(() => ({
+            appId: window.XIVIG_APP_ID,
+            hasStatic: Boolean(window.XIVIG_STATIC_DATA && window.XIVIG_STATIC_DATA['routes-manifest.json']),
+        }));
+        expect(offlineState.appId).toBe('standalone-analytics');
+        expect(offlineState.hasStatic).toBe(true);
+        expect(offlineErrors).toEqual([]);
     });
 });
