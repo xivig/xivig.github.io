@@ -144,7 +144,7 @@ npm run build:all
 Generated output includes:
 - `laravel-generated/resources/views/layouts/` (`admin.blade.php`, `auth.blade.php`, `home.blade.php`)
 - `laravel-generated/resources/views/partials/` (`header`, `sidebar`, `right-sidebar`, `footer`)
-- `laravel-generated/resources/views/pages/` (111 categorized `.blade.php` views with Blade-safe syntax and `asset()` / `url()` helpers)
+- `laravel-generated/resources/views/pages/` (categorized `.blade.php` views generated from `dist/`, with Blade-safe syntax and `asset()` / `url()` helpers)
 - `laravel-generated/app/Http/Controllers/XivigPageController.php` & `config/xivig_views.php`
 - `laravel-generated/routes/web.php` (named routes `xivig.*`, 301 legacy redirect, `.html` compatibility bridge, and 404 fallback)
 - `laravel-generated/public/` (`assets/`, `images/`, and Laravel-routed JSON data feeds under `data/`)
@@ -163,13 +163,13 @@ npm run standalone:generate # or: npm run dashboards:generate
 ```
 
 Generated standalone directories:
-- `standalone-dashboards/01-general-dashboard/` — Executive overview, calendar, Kanban, tasks, inbox, compose & read mail (`60` pages)
-- `standalone-dashboards/02-ecommerce-dashboard/` — Commerce analytics, catalog CRUD, orders, cart, checkout & invoices (`68` pages)
-- `standalone-dashboards/03-blog-dashboard/` — Editorial CMS, Blog Studio, Quill editor & media uploader (`56` pages)
-- `standalone-dashboards/04-course-dashboard/` — LMS academy overview, course player, curriculum studio & video player (`56` pages)
-- `standalone-dashboards/05-projects-dashboard/` — Projects, milestones, Kanban, sprint tasks & team directory (`63` pages)
-- `standalone-dashboards/06-pipeline-dashboard/` — CI/CD deployments, live logs, build history, releases & metrics (`57` pages)
-- `standalone-dashboards/07-analytics-dashboard/` — Advanced analytics, system telemetry & ApexCharts/Chart.js/ECharts/Highcharts (`59` pages)
+- `standalone-dashboards/01-general-dashboard/` — Executive overview, calendar, Kanban, tasks, inbox, compose & read mail (`68` pages)
+- `standalone-dashboards/02-ecommerce-dashboard/` — Commerce analytics, catalog CRUD, orders, cart, checkout & invoices (`80` pages)
+- `standalone-dashboards/03-blog-dashboard/` — Editorial CMS, Blog Studio, Quill editor & media uploader (`81` pages)
+- `standalone-dashboards/04-course-dashboard/` — LMS academy overview, course player, curriculum studio & video player (`84` pages)
+- `standalone-dashboards/05-projects-dashboard/` — Projects, milestones, Kanban, sprint tasks & team directory (`84` pages)
+- `standalone-dashboards/06-pipeline-dashboard/` — CI/CD deployments, live logs, build history, releases & metrics (`86` pages)
+- `standalone-dashboards/07-analytics-dashboard/` — Advanced analytics, system telemetry & ApexCharts/Chart.js/ECharts/Highcharts (`76` pages)
 - `standalone-dashboards/index.html` — Hub launcher for all 7 modules (mirrored to `dist/standalone-dashboards/`)
 
 ---
