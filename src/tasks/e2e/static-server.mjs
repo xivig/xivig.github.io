@@ -1,5 +1,4 @@
 import http from 'node:http';
-import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 
@@ -23,24 +22,45 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer(async (req, res) => {
-    const rawPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    let filePath = path.join(rootDir, rawPath === '/' ? 'index.html' : rawPath);
-    if (!filePath.startsWith(rootDir)) {
-        res.writeHead(403);
-        res.end('Forbidden');
-        return;
-    }
+    res.on('error', () => {});
     try {
+        const urlPart = (req.url || '/').split('?')[0];
+        let rawPath;
+        try {
+            rawPath = decodeURIComponent(urlPart);
+        } catch {
+            res.writeHead(400);
+            res.end('Bad Request');
+            return;
+        }
+        const safeRel = rawPath === '/' ? 'index.html' : rawPath.replace(/^\/+/, '');
+        let filePath = path.resolve(rootDir, safeRel);
+        if (filePath !== rootDir && !filePath.startsWith(rootDir + path.sep)) {
+            res.writeHead(403);
+            res.end('Forbidden');
+            return;
+        }
         const stat = await fsp.stat(filePath);
         if (stat.isDirectory()) filePath = path.join(filePath, 'index.html');
         const ext = path.extname(filePath).toLowerCase();
-        res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
-        fs.createReadStream(filePath).pipe(res);
+        const body = await fsp.readFile(filePath);
+        res.writeHead(200, {
+            'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+            'Content-Length': body.byteLength,
+        });
+        res.end(body);
     } catch {
-        res.writeHead(404);
-        res.end('Not Found');
+        if (!res.headersSent) {
+            res.writeHead(404);
+        }
+        if (!res.writableEnded) {
+            res.end('Not Found');
+        }
     }
 });
+
+server.keepAliveTimeout = 60_000;
+server.headersTimeout = 65_000;
 
 server.listen(port, '127.0.0.1', () => {
     console.log(`E2E static server serving dist/ on http://127.0.0.1:${port}`);
