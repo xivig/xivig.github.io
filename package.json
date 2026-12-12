@@ -55,7 +55,7 @@
     "chart.js": "^4.5.1",
     "dayjs": "^1.11.20",
     "echarts": "^6.0.0",
-    "highcharts": "^12.6.0",
+    "highcharts": "^13.1.1",
     "plyr": "^3.8.4",
     "sortablejs": "^1.15.7",
     "sweetalert2": "^11.26.24"
