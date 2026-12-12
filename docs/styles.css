@@ -74,6 +74,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
@@ -205,6 +209,72 @@ a:hover {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.version-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.version-select {
+  appearance: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text-secondary);
+  font: 600 11px 'JetBrains Mono', monospace;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.version-select:hover,
+.version-select:focus {
+  border-color: var(--accent);
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.version-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--amber-line);
+  background: var(--amber-bg);
+  font-size: 12.5px;
+}
+
+.version-banner strong {
+  display: block;
+  color: var(--amber);
+}
+
+.version-banner p {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+}
+
+.version-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .version-pill {
@@ -969,27 +1039,92 @@ pre code {
 }
 
 .guide-pager-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  max-width: 48%;
+  padding: 10px 16px;
+  border-radius: 12px;
   border: 1px solid var(--line-strong);
   background: var(--panel);
   color: var(--text-secondary);
-  font: 600 12px 'Inter', sans-serif;
+  font: 600 12.5px 'Inter', sans-serif;
+  text-align: left;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
+.guide-pager-btn--next {
+  align-items: flex-end;
+  text-align: right;
+  margin-left: auto;
+}
+
+.guide-pager-kicker {
+  font: 600 9.5px 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.guide-pager-title {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 .guide-pager-btn:hover:not(:disabled) {
   border-color: var(--accent);
+  color: var(--accent);
+  background: var(--panel-hover);
+}
+
+.guide-pager-btn:hover:not(:disabled) .guide-pager-title {
   color: var(--accent);
 }
 
 .guide-pager-btn:disabled {
   opacity: 0.38;
   cursor: not-allowed;
+}
+
+.search-match-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 18px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font: 600 12px 'Inter', sans-serif;
+}
+
+.search-hl,
+.doc-match-hl {
+  background: rgba(251, 191, 36, 0.28);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+[data-theme="light"] .search-hl,
+[data-theme="light"] .doc-match-hl {
+  background: rgba(250, 204, 21, 0.45);
+  color: #0f172a;
+}
+
+.search-footer-hint {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding: 8px 12px 2px;
+  color: var(--dim);
+  font: 500 10.5px 'JetBrains Mono', monospace;
+  text-align: center;
 }
 
 .md-table-wrap {
@@ -1269,6 +1404,36 @@ details p {
 
   .guide-reader__body {
     padding: 18px 16px;
+  }
+
+  .guide-pager-btn {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .guide-pager-btn--next {
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .version-select {
+    max-width: 84px;
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+
+  .top-actions {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand span > span,
+  .top-btn {
+    padding: 4px 8px;
+    font-size: 11px;
   }
 }
 

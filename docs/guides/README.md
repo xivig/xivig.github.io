@@ -24,7 +24,7 @@
 - **Configurable Form Builder & Custom Report Builder**: Added visual `form-builder.html` (palette, reordering, constraint inspector, accessible validation, HTML/JSON export) and `report-builder.html` (metrics, dimensions, ApexCharts visualization, CSV/JSON export).
 - **PWA, Multi-Language Localization (`en`/`es`/`fr`/`ar`) & Extension Registry**: Added installable `manifest.webmanifest`, HTTP offline shell worker `sw.js`, locale-aware RTL mirroring (`i18n.js`), and lifecycle plugin hooks (`extensions.js`).
 - **Elite UI Refinements & Standalone Hub Launcher**: Upgraded `notification.html` (`src/pages/account/notification.html`), single-page `ecommerce-product-detail.html` (`src/pages/ecommerce/ecommerce-product-detail.html`), `ui-cards.html` (`src/pages/ui-elements/ui-cards.html`), and `ui-cards-hover.html` (`src/pages/ui-elements/ui-cards-hover.html`), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
-- **WCAG 2.2 AA, Playwright E2E, Full 134-Page Inventory & CI/CD**: Automated full page inventory (`page-inventory.json`), `8` Playwright E2E acceptance specs (`npm run test:e2e`), `50` unit/architecture tests, `10`-width responsive matrix (`190` checks), full `134`-page browser sweep, and GitHub Actions PR/push verification (`.github/workflows/deploy.yml`).
+- **WCAG 2.2 AA, Playwright E2E, Full 134-Page Inventory & CI/CD**: Automated full page inventory (`page-inventory.json`), `9` Playwright E2E acceptance specs (`npm run test:e2e`), `58` unit/architecture tests, `10`-width responsive matrix (`190` checks), full `134`-page browser sweep, and GitHub Actions PR/push verification (`.github/workflows/deploy.yml`).
 
 <details>
 <summary>Previous Release: v1.0.1 Summary</summary>
@@ -88,9 +88,9 @@ xivig.github.io/
 │       ├── standalone/         # generate.js (dist/ -> standalone-dashboards/)
 │       ├── e2e/                # Playwright acceptance E2E suite (`production-acceptance.spec.js`)
 │       ├── verify/             # check-links.js, browser-verify.js, page-inventory.js
-│       └── tests/              # Automated Node test suite (50 tests across *.test.js)
+│       └── tests/              # Automated Node test suite (58 tests across *.test.js)
 ├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
-├── docs/                       # Canonical Documentation Portal (README + all 12 guides rendered)
+├── docs/                       # Canonical Documentation Portal (README + all 16 guides rendered)
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
 │   ├── guides/                 # Rendered README.md & all architecture guides
 │   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
@@ -178,6 +178,10 @@ Generated standalone directories:
 
 ### Design System & Component Reference
 - **[Unified Design System Guide](./DESIGN_SYSTEM.md)**: Visual tokens, 25 documented components, Playground, Form/Report Builders, PWA, i18n, and Extension Registry.
+- **[API Reference](./API_REFERENCE.md)**: Runtime globals, `apiClient`, `auth-demo`, `security.js`, `i18n.js`, `XivigExtensions`, and Studio Schema v3.
+- **[Component API Reference](./COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
+- **[Browser Compatibility Matrix](./BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
+- **[Troubleshooting FAQ](./TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 
 ### Build & Automation
 - **[Build System Guide](./BUILD_SYSTEM_GUIDE.md)**: Vite 8 bundling, image optimization, and `dist/` + `docs/` export.

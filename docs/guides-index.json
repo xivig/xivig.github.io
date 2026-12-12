@@ -3,78 +3,136 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 17475
+    "sizeBytes": 18188,
+    "lastUpdated": "2026-12-12T20:15:59+05:30",
+    "version": "v1.0.2"
+  },
+  {
+    "file": "API_REFERENCE.md",
+    "path": "./guides/API_REFERENCE.md",
+    "title": "XIVIG JavaScript & Runtime API Reference",
+    "sizeBytes": 6973,
+    "lastUpdated": "2026-12-12T14:50:43.520Z",
+    "version": "v1.0.2"
+  },
+  {
+    "file": "BROWSER_COMPATIBILITY.md",
+    "path": "./guides/BROWSER_COMPATIBILITY.md",
+    "title": "Browser Compatibility & Runtime Matrix",
+    "sizeBytes": 3693,
+    "lastUpdated": "2026-12-12T14:50:43.563Z",
+    "version": "v1.0.2"
   },
   {
     "file": "BUILD_SYSTEM_GUIDE.md",
     "path": "./guides/BUILD_SYSTEM_GUIDE.md",
     "title": "Build System & Workflow Guide",
-    "sizeBytes": 6953
+    "sizeBytes": 6953,
+    "lastUpdated": "2026-12-12T20:15:59+05:30",
+    "version": "v1.0.2"
+  },
+  {
+    "file": "COMPONENT_API.md",
+    "path": "./guides/COMPONENT_API.md",
+    "title": "XIVIG Component API Documentation",
+    "sizeBytes": 7996,
+    "lastUpdated": "2026-12-12T14:50:43.539Z",
+    "version": "v1.0.2"
   },
   {
     "file": "DESIGN_SYSTEM.md",
     "path": "./guides/DESIGN_SYSTEM.md",
     "title": "XIVIG Unified Design System & Component Architecture",
-    "sizeBytes": 3980
+    "sizeBytes": 3980,
+    "lastUpdated": "2026-12-12T19:02:28+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "GEMINI.md",
     "path": "./guides/GEMINI.md",
     "title": "Xivig Admin Template - AI Assistant Guide",
-    "sizeBytes": 3119
+    "sizeBytes": 3119,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "GULP_WORKFLOW_GUIDE.md",
     "path": "./guides/GULP_WORKFLOW_GUIDE.md",
     "title": "Modern Task Workflow Guide (Vite 8 + Node ESM)",
-    "sizeBytes": 1850
+    "sizeBytes": 1850,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "HTML_STRUCTURE.md",
     "path": "./guides/HTML_STRUCTURE.md",
     "title": "HTML Directory Structure & Navigation Guide",
-    "sizeBytes": 2457
+    "sizeBytes": 2457,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "JS_ARCHITECTURE.md",
     "path": "./guides/JS_ARCHITECTURE.md",
     "title": "JavaScript Architecture & Modularization Guide",
-    "sizeBytes": 4193
+    "sizeBytes": 4193,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "LARAVEL_IMPLEMENTATION.md",
     "path": "./guides/LARAVEL_IMPLEMENTATION.md",
     "title": "Laravel Implementation Guide: Xivig Admin Template",
-    "sizeBytes": 3901
+    "sizeBytes": 3901,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "LARAVEL_TEMPLATE_CREATION.md",
     "path": "./guides/LARAVEL_TEMPLATE_CREATION.md",
     "title": "Laravel Template Creation Process",
-    "sizeBytes": 9690
+    "sizeBytes": 9690,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "ROOT_DIRECTORY.md",
     "path": "./guides/ROOT_DIRECTORY.md",
     "title": "Root Directory Organization Guide",
-    "sizeBytes": 1493
+    "sizeBytes": 1493,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "SCSS_ARCHITECTURE.md",
     "path": "./guides/SCSS_ARCHITECTURE.md",
     "title": "SCSS Architecture & Indexing Guide",
-    "sizeBytes": 3013
+    "sizeBytes": 3013,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   },
   {
     "file": "TEMPLATE_CREATION.md",
     "path": "./guides/TEMPLATE_CREATION.md",
     "title": "Template Creation & Development Guide",
-    "sizeBytes": 5304
+    "sizeBytes": 5304,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
+  },
+  {
+    "file": "TROUBLESHOOTING.md",
+    "path": "./guides/TROUBLESHOOTING.md",
+    "title": "XIVIG Troubleshooting FAQ",
+    "sizeBytes": 3948,
+    "lastUpdated": "2026-12-12T14:50:43.588Z",
+    "version": "v1.0.2"
   },
   {
     "file": "UTILITY_SCRIPTS.md",
     "path": "./guides/UTILITY_SCRIPTS.md",
     "title": "Tasks & Utility Scripts Documentation",
-    "sizeBytes": 2667
+    "sizeBytes": 2667,
+    "lastUpdated": "2026-12-12T16:44:01+05:30",
+    "version": "v1.0.2"
   }
 ]

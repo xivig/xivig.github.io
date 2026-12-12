@@ -8,6 +8,8 @@ import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
 import zlib from 'zlib';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import { build as viteBuild } from 'vite';
 import { fixLinks } from './replace-links.js';
@@ -217,6 +219,23 @@ async function refineAndExport() {
     await fsp.rm(stageDir, { recursive: true, force: true });
 }
 
+const execFileAsync = promisify(execFile);
+
+async function resolveGuideLastUpdated(relRepoPath, fallbackStat) {
+    try {
+        const { stdout } = await execFileAsync(
+            'git',
+            ['log', '-1', '--format=%cI', '--', relRepoPath],
+            { cwd: rootDir, timeout: 5000 }
+        );
+        const iso = stdout.trim();
+        if (iso) return iso;
+    } catch {
+        // Fall back to filesystem mtime when git metadata is unavailable
+    }
+    return fallbackStat.mtime.toISOString();
+}
+
 async function copyDocumentationSite() {
     console.log('📚 [6.5/8] Indexing canonical docs/ (GitHub Pages) & mirroring to dist/documentation/...');
     if (!fs.existsSync(docsDir)) return;
@@ -241,13 +260,15 @@ async function copyDocumentationSite() {
     const loadedDocs = await Promise.all(sortedNames.map(async (file) => {
         const fullPath = path.join(guidesDir, file);
         const [raw, stat] = await Promise.all([fsp.readFile(fullPath, 'utf8'), fsp.stat(fullPath)]);
+        const gitSourcePath = file === 'README.md' ? 'README.md' : `docs/guides/${file}`;
+        const lastUpdated = await resolveGuideLastUpdated(gitSourcePath, stat);
         const headingMatch = raw.match(/^#\s+(.+)$/m);
         const title = file === 'README.md'
             ? 'Project Overview (README)'
             : (headingMatch ? headingMatch[1].trim() : file.replace(/\.md$/, ''));
         return {
-            meta: { file, path: `./guides/${file}`, title, sizeBytes: stat.size },
-            full: { file, path: `./guides/${file}`, title, content: raw },
+            meta: { file, path: `./guides/${file}`, title, sizeBytes: stat.size, lastUpdated, version: 'v1.0.2' },
+            full: { file, path: `./guides/${file}`, title, lastUpdated, version: 'v1.0.2', content: raw },
         };
     }));
 

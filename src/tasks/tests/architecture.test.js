@@ -172,3 +172,33 @@ test('8. Next-Gen Build Artifacts: Telemetry Manifest, Complete Guides Index, Si
     assert.ok(inventory.totalSourcePages >= 133, `Expected >= 133 source pages inventoried, found ${inventory.totalSourcePages}`);
     assert.equal(inventory.compiledPagesMatched, inventory.totalSourcePages, 'Every inventoried source page must compile cleanly to dist/');
 });
+
+test('9. Documentation Portal Capabilities: Version Selector, Search Highlight, Code Copy, Prev/Next, API/Component/Browser/FAQ Manuals & Last-Updated Metadata', () => {
+    const docsHtml = fs.readFileSync(path.resolve('docs/index.html'), 'utf8');
+    const docsJs = fs.readFileSync(path.resolve('docs/app.js'), 'utf8');
+    const guidesIndex = JSON.parse(fs.readFileSync(path.resolve('docs/guides-index.json'), 'utf8'));
+
+    // Version selector, keyboard combobox search, prev/next cards, API/Component/Browser/FAQ sections
+    assert.match(docsHtml, /id="doc-version-select"/);
+    assert.match(docsHtml, /aria-controls="search-results"/);
+    assert.match(docsHtml, /id="guide-prev-btn"/);
+    assert.match(docsHtml, /id="guide-next-btn"/);
+    assert.match(docsHtml, /id="api-reference"/);
+    assert.match(docsHtml, /id="component-api"/);
+    assert.match(docsHtml, /id="browser-compatibility"/);
+    assert.match(docsHtml, /id="troubleshooting"/);
+
+    // Search highlighting, keyboard navigation, and automatic code block copy buttons
+    assert.match(docsJs, /ensureCodeCopyButtons/);
+    assert.match(docsJs, /makeHighlightedFragment/);
+    assert.match(docsJs, /applyDocumentHighlight/);
+    assert.match(docsJs, /aria-activedescendant/);
+    assert.match(docsJs, /ArrowDown/);
+
+    // Required reference manuals & real lastUpdated metadata
+    for (const file of ['API_REFERENCE.md', 'COMPONENT_API.md', 'BROWSER_COMPATIBILITY.md', 'TROUBLESHOOTING.md']) {
+        assert.ok(fs.existsSync(path.resolve('docs/guides', file)), `Missing required guide: ${file}`);
+        const entry = guidesIndex.find((g) => g.file === file);
+        assert.ok(entry && entry.lastUpdated, `Missing lastUpdated metadata for ${file}`);
+    }
+});

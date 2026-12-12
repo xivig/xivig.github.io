@@ -9,8 +9,74 @@
   const progressBar = document.querySelector('#read-progress');
   const breadcrumbCurrent = document.querySelector('#breadcrumb-current');
   const themeToggle = document.querySelector('#theme-toggle');
+  const versionSelect = document.querySelector('#doc-version-select');
+  const versionBanner = document.querySelector('#doc-version-banner');
+  const versionBannerTitle = document.querySelector('#doc-version-banner-title');
+  const versionBannerCopy = document.querySelector('#doc-version-banner-copy');
+  const versionReleaseLink = document.querySelector('#doc-version-release-link');
+  const versionResetBtn = document.querySelector('#doc-version-reset');
+  const heroGuidesCount = document.querySelector('#hero-guides-count');
+  const portalLastUpdated = document.querySelector('#portal-last-updated');
+  const matchBanner = document.querySelector('#search-match-banner');
+  const matchSummary = document.querySelector('#search-match-summary');
+  const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
+  const VERSION_META = {
+    'v1.0.2': {
+      current: true,
+      label: 'v1.0.2 (Current)',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.2',
+      summary: 'Unified Indigo & Slate design system, 25 reusable components, Component Playground, Form/Report Builders, shared Vite page router, and GPL-3.0 metadata alignment.',
+    },
+    'v1.0.1': {
+      current: false,
+      label: 'v1.0.1 Archive',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.1',
+      summary: 'Previous maintenance release featuring DOM-first navigation, zero-preloader first paint, 7 standalone dashboards, and unified Mail grammar. Below shows current v1.0.2 source reference.',
+    },
+    'v1.0.0': {
+      current: false,
+      label: 'v1.0.0 Baseline',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.0',
+      summary: 'Initial public baseline prior to the Vite 8 / Unified Design System overhaul. Open GitHub Release v1.0.0 for historical artifacts.',
+    },
+  };
+
+  const applyVersion = (ver, syncUrl = true) => {
+    const selected = VERSION_META[ver] ? ver : 'v1.0.2';
+    const meta = VERSION_META[selected];
+    if (versionSelect && versionSelect.value !== selected) versionSelect.value = selected;
+    if (versionBanner) {
+      versionBanner.hidden = Boolean(meta.current);
+      if (!meta.current) {
+        if (versionBannerTitle) versionBannerTitle.textContent = `Viewing historical reference: ${meta.label}`;
+        if (versionBannerCopy) versionBannerCopy.textContent = meta.summary;
+        if (versionReleaseLink) versionReleaseLink.href = meta.url;
+      }
+    }
+    if (syncUrl && window.location.protocol !== 'file:') {
+      try {
+        const u = new URL(window.location.href);
+        if (selected === 'v1.0.2') u.searchParams.delete('version');
+        else u.searchParams.set('version', selected);
+        window.history.replaceState(null, '', u.toString());
+      } catch {}
+    }
+  };
+
+  if (versionSelect) {
+    let initialVer = 'v1.0.2';
+    try {
+      const pVer = new URLSearchParams(window.location.search).get('version');
+      if (pVer && VERSION_META[pVer]) initialVer = pVer;
+    } catch {}
+    applyVersion(initialVer, false);
+    versionSelect.addEventListener('change', () => applyVersion(versionSelect.value, true));
+  }
+  if (versionResetBtn) {
+    versionResetBtn.addEventListener('click', () => applyVersion('v1.0.2', true));
+  }
 
   const applyTheme = (theme) => {
     const mode = theme === 'light' ? 'light' : 'dark';
@@ -226,29 +292,152 @@
 
   const estimateReadMin = (content) => Math.max(1, Math.ceil((content || '').trim().split(/\s+/).length / 220));
   const formatKb = (content) => `${Math.max(0.5, (content || '').length / 1024).toFixed(1)} KB`;
+  const formatDate = (iso) => {
+    if (!iso) return 'v1.0.2';
+    const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})/);
+    return m ? `Updated ${m[1]}` : 'v1.0.2';
+  };
 
-  const bindCodeCopyButtons = (container) => {
-    container.querySelectorAll('.md-copy-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const pre = btn.closest('.code-head')?.nextElementSibling;
-        const text = pre ? pre.innerText : '';
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-        } catch {
-          btn.textContent = 'Select code';
-        }
-      });
+  const attachCopyHandler = (btn, getCodeText) => {
+    if (!btn || btn.dataset.copyBound === '1') return;
+    btn.dataset.copyBound = '1';
+    btn.addEventListener('click', async () => {
+      const text = typeof getCodeText === 'function' ? getCodeText() : '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+      } catch {
+        btn.textContent = 'Select code';
+      }
     });
   };
 
-  const openGuide = (guide, shouldScroll = true) => {
+  const ensureCodeCopyButtons = (root = document) => {
+    root.querySelectorAll('pre').forEach((pre) => {
+      const prev = pre.previousElementSibling;
+      if (prev && prev.classList.contains('code-head')) {
+        const existingBtn = prev.querySelector('.copy');
+        if (existingBtn) {
+          attachCopyHandler(existingBtn, () => (existingBtn.dataset.copy ? existingBtn.dataset.copy.replace(/\\n/g, '\n') : pre.innerText));
+          return;
+        }
+      }
+      const codeEl = pre.querySelector('code');
+      const langMatch = codeEl?.className?.match(/language-([a-z0-9_-]+)/i);
+      const label = langMatch ? langMatch[1].toUpperCase() : 'SNIPPET';
+      const head = document.createElement('div');
+      head.className = 'code-head';
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = label;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy md-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.setAttribute('aria-label', `Copy ${label} code snippet`);
+      head.append(titleSpan, copyBtn);
+      pre.parentNode.insertBefore(head, pre);
+      attachCopyHandler(copyBtn, () => pre.innerText);
+    });
+  };
+
+  ensureCodeCopyButtons(document);
+
+  const clearDocumentHighlights = (root = document) => {
+    root.querySelectorAll('mark.doc-match-hl').forEach((markEl) => {
+      const parent = markEl.parentNode;
+      if (!parent) return;
+      parent.replaceChild(document.createTextNode(markEl.textContent || ''), markEl);
+      parent.normalize();
+    });
+    if (matchBanner) matchBanner.hidden = true;
+  };
+
+  const applyDocumentHighlight = (root, rawQuery, label = '') => {
+    clearDocumentHighlights(document);
+    const clean = String(rawQuery || '').trim();
+    if (!root || clean.length < 2) return 0;
+
+    const lowerQuery = clean.toLowerCase();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (['SCRIPT', 'STYLE', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'MARK'].includes(parent.tagName)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue && node.nodeValue.toLowerCase().includes(lowerQuery)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP;
+      },
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) nodes.push(current);
+
+    let firstMark = null;
+    let totalHits = 0;
+    for (const textNode of nodes) {
+      const val = textNode.nodeValue || '';
+      const lowerVal = val.toLowerCase();
+      let idx = 0;
+      const frag = document.createDocumentFragment();
+      while (idx < val.length) {
+        const matchIdx = lowerVal.indexOf(lowerQuery, idx);
+        if (matchIdx === -1) {
+          frag.appendChild(document.createTextNode(val.slice(idx)));
+          break;
+        }
+        if (matchIdx > idx) frag.appendChild(document.createTextNode(val.slice(idx, matchIdx)));
+        const mark = document.createElement('mark');
+        mark.className = 'doc-match-hl';
+        mark.textContent = val.slice(matchIdx, matchIdx + clean.length);
+        frag.appendChild(mark);
+        if (!firstMark) firstMark = mark;
+        totalHits += 1;
+        idx = matchIdx + clean.length;
+      }
+      textNode.parentNode?.replaceChild(frag, textNode);
+    }
+
+    if (totalHits > 0 && matchBanner && matchSummary && root === readerBody) {
+      matchSummary.textContent = `Highlighted ${totalHits} match${totalHits === 1 ? '' : 'es'} for "${clean}"${label ? ` in ${label}` : ''}`;
+      matchBanner.hidden = false;
+    }
+
+    if (firstMark) {
+      setTimeout(() => {
+        firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+    return totalHits;
+  };
+
+  if (matchClearBtn) {
+    matchClearBtn.addEventListener('click', () => clearDocumentHighlights(document));
+  }
+
+  const setPagerButton = (btn, kickerText, titleText, disabled) => {
+    if (!btn) return;
+    btn.disabled = Boolean(disabled);
+    const kickerEl = btn.querySelector('.guide-pager-kicker');
+    const titleEl = btn.querySelector('.guide-pager-title');
+    if (kickerEl && titleEl) {
+      kickerEl.textContent = kickerText;
+      titleEl.textContent = titleText;
+    } else {
+      btn.textContent = `${kickerText} ${titleText}`.trim();
+    }
+  };
+
+  const openGuide = (guide, shouldScroll = true, highlightQuery = '') => {
     if (!guide || !readerPanel || !readerBody || !readerTitle) return;
+    clearDocumentHighlights(document);
     activeGuideIndex = Math.max(0, guides.findIndex((g) => g.file === guide.file));
     readerTitle.textContent = guide.title || guide.file;
     if (readerMeta) {
-      readerMeta.textContent = `${guide.file}  •  ${estimateReadMin(guide.content)} min read  •  ${formatKb(guide.content)}`;
+      readerMeta.textContent = `${guide.file}  •  ${formatDate(guide.lastUpdated)}  •  ${estimateReadMin(guide.content)} min read  •  ${formatKb(guide.content)}`;
     }
     if (readerRaw) readerRaw.href = guide.path;
     readerBody.innerHTML = renderMarkdownToHtml(guide.content);
@@ -261,7 +450,7 @@
         }
       });
     });
-    bindCodeCopyButtons(readerBody);
+    ensureCodeCopyButtons(readerBody);
     readerPanel.hidden = false;
 
     if (breadcrumbCurrent) breadcrumbCurrent.textContent = `Guides / ${guide.title || guide.file}`;
@@ -271,15 +460,25 @@
       el.classList.toggle('active', el.dataset.guideFile === guide.file && el.classList.contains('nav-link'));
     });
 
-    if (prevBtn) {
-      const prevGuide = guides[activeGuideIndex - 1];
-      prevBtn.disabled = !prevGuide;
-      prevBtn.textContent = prevGuide ? `← ${prevGuide.file.replace(/\.md$/, '').replace(/_/g, ' ')}` : '← Start of Guides';
-    }
-    if (nextBtn) {
-      const nextGuide = guides[activeGuideIndex + 1];
-      nextBtn.disabled = !nextGuide;
-      nextBtn.textContent = nextGuide ? `${nextGuide.file.replace(/\.md$/, '').replace(/_/g, ' ')} →` : 'End of Guides →';
+    const prevGuide = guides[activeGuideIndex - 1];
+    setPagerButton(
+      prevBtn,
+      '← PREVIOUS GUIDE',
+      prevGuide ? prevGuide.title.replace(/\s+-\s+.*$/, '') : 'Start of Guides',
+      !prevGuide,
+    );
+
+    const nextGuide = guides[activeGuideIndex + 1];
+    setPagerButton(
+      nextBtn,
+      'NEXT GUIDE →',
+      nextGuide ? nextGuide.title.replace(/\s+-\s+.*$/, '') : 'End of Guides',
+      !nextGuide,
+    );
+
+    if (highlightQuery) {
+      const hits = applyDocumentHighlight(readerBody, highlightQuery, guide.file);
+      if (hits > 0) return;
     }
 
     if (shouldScroll) {
@@ -312,6 +511,12 @@
   }
 
   if (guides.length) {
+    if (heroGuidesCount) heroGuidesCount.textContent = String(guides.length);
+    const latestIso = guides.map((g) => g.lastUpdated).filter(Boolean).sort().pop();
+    if (portalLastUpdated && latestIso) {
+      portalLastUpdated.textContent = `· ${formatDate(latestIso)}`;
+    }
+
     if (pillsBar) {
       pillsBar.replaceChildren();
       guides.forEach((g) => {
@@ -341,7 +546,7 @@
         desc.textContent = snippet.slice(0, 108) + (snippet.length > 108 ? '…' : '');
         const meta = document.createElement('span');
         meta.className = 'guide-card-meta';
-        meta.textContent = `${estimateReadMin(g.content)} min read · ${formatKb(g.content)}`;
+        meta.textContent = `${formatDate(g.lastUpdated)} · ${estimateReadMin(g.content)} min read · ${formatKb(g.content)}`;
         card.append(h3, desc, meta);
         guidesGrid.appendChild(card);
       });
@@ -385,6 +590,13 @@
     });
   });
 
+  document.querySelectorAll('[data-open-guide]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = guides.find((g) => g.file === btn.dataset.openGuide);
+      if (target) openGuide(target, true);
+    });
+  });
+
   if (readerClose && readerPanel) {
     readerClose.addEventListener('click', () => {
       readerPanel.hidden = true;
@@ -396,19 +608,75 @@
     results.hidden = true;
     results.innerHTML = '';
     selectedIndex = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
   };
 
   const highlightSelection = (items) => {
-    items.forEach((el, idx) => el.classList.toggle('is-selected', idx === selectedIndex));
+    items.forEach((el, idx) => {
+      const isSel = idx === selectedIndex;
+      el.classList.toggle('is-selected', isSel);
+      el.setAttribute('aria-selected', String(isSel));
+      if (isSel) {
+        input.setAttribute('aria-activedescendant', el.id);
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  };
+
+  const makeHighlightedFragment = (text, rawQuery) => {
+    const frag = document.createDocumentFragment();
+    const str = String(text || '');
+    const q = String(rawQuery || '').trim();
+    if (!q) {
+      frag.appendChild(document.createTextNode(str));
+      return frag;
+    }
+    const lowerStr = str.toLowerCase();
+    const lowerQ = q.toLowerCase();
+    let idx = 0;
+    while (idx < str.length) {
+      const hit = lowerStr.indexOf(lowerQ, idx);
+      if (hit === -1) {
+        frag.appendChild(document.createTextNode(str.slice(idx)));
+        break;
+      }
+      if (hit > idx) frag.appendChild(document.createTextNode(str.slice(idx, hit)));
+      const mark = document.createElement('mark');
+      mark.className = 'search-hl';
+      mark.textContent = str.slice(hit, hit + q.length);
+      frag.appendChild(mark);
+      idx = hit + q.length;
+    }
+    return frag;
+  };
+
+  const buildMatchExcerpt = (rawText, rawQuery) => {
+    const compact = String(rawText || '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ').trim();
+    const lower = compact.toLowerCase();
+    const hitIdx = lower.indexOf(String(rawQuery || '').trim().toLowerCase());
+    if (hitIdx <= 40) {
+      return compact.slice(0, 140) + (compact.length > 140 ? '…' : '');
+    }
+    const start = Math.max(0, hitIdx - 40);
+    const slice = compact.slice(start, start + 140);
+    return (start > 0 ? '…' : '') + slice + (start + 140 < compact.length ? '…' : '');
   };
 
   const search = (value) => {
-    const query = value.trim().toLowerCase();
+    const rawQuery = value.trim();
+    const query = rawQuery.toLowerCase();
     if (!query) return closeResults();
     const sectionMatches = sections.map((section) => {
       const title = section.dataset.title || section.querySelector('h1')?.innerText || '';
-      const text = section.innerText.toLowerCase();
-      return { id: section.id, title, text, excerpt: section.innerText.replace(/\s+/g, ' ').slice(0, 140) };
+      const plain = section.innerText;
+      return {
+        sectionEl: section,
+        id: section.id,
+        title,
+        text: plain.toLowerCase(),
+        excerpt: buildMatchExcerpt(plain, rawQuery),
+      };
     }).filter((item) => item.title.toLowerCase().includes(query) || item.text.includes(query));
 
     const guideMatches = guides
@@ -416,38 +684,54 @@
       .map((g) => ({
         guide: g,
         title: `Guide: ${g.title}`,
-        excerpt: g.content.replace(/[#*`]/g, '').replace(/\s+/g, ' ').slice(0, 140),
+        excerpt: buildMatchExcerpt(g.content, rawQuery),
       }));
 
-    const combined = [...sectionMatches, ...guideMatches].slice(0, 8);
+    const combined = [...sectionMatches, ...guideMatches].slice(0, 10);
     results.replaceChildren();
     selectedIndex = combined.length ? 0 : -1;
+    input.setAttribute('aria-expanded', 'true');
 
     if (combined.length) {
       combined.forEach((item, idx) => {
         const link = document.createElement('a');
+        link.id = `search-opt-${idx}`;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', String(idx === 0));
         if (idx === 0) link.classList.add('is-selected');
         if (item.guide) {
           link.href = item.guide.path;
           link.addEventListener('click', (e) => {
             e.preventDefault();
             closeResults();
-            openGuide(item.guide);
+            openGuide(item.guide, true, rawQuery);
           });
         } else {
           link.href = `#${item.id}`;
+          link.addEventListener('click', () => {
+            closeResults();
+            applyDocumentHighlight(item.sectionEl, rawQuery, item.title);
+          });
         }
-        link.append(document.createTextNode(item.title));
+        const titleWrap = document.createElement('span');
+        titleWrap.className = 'search-result-title';
+        titleWrap.appendChild(makeHighlightedFragment(item.title, rawQuery));
         const excerpt = document.createElement('small');
-        excerpt.textContent = item.excerpt;
-        link.append(excerpt);
+        excerpt.appendChild(makeHighlightedFragment(item.excerpt, rawQuery));
+        link.append(titleWrap, excerpt);
         results.append(link);
       });
+      input.setAttribute('aria-activedescendant', 'search-opt-0');
+      const hint = document.createElement('div');
+      hint.className = 'search-footer-hint';
+      hint.textContent = '↑ ↓ Navigate   •   Enter Open & highlight matches   •   Esc Close';
+      results.append(hint);
     } else {
       const empty = document.createElement('div');
       empty.className = 'search-empty';
-      empty.textContent = 'No matching documentation sections or Markdown guides.';
+      empty.textContent = `No documentation matches for "${rawQuery}".`;
       results.append(empty);
+      input.removeAttribute('aria-activedescendant');
     }
     results.hidden = false;
   };

@@ -96,10 +96,41 @@ test.describe('XIVIG Production Acceptance Suite', () => {
 
     test('Mobile viewport 390px zero horizontal overflow', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
-        for (const route of ['/index.html', '/login.html', '/component-playground.html', '/form-builder.html', '/report-builder.html']) {
+        for (const route of ['/index.html', '/login.html', '/component-playground.html', '/form-builder.html', '/report-builder.html', '/documentation/index.html']) {
             await page.goto(route, { waitUntil: 'load' });
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
             expect(overflow, `Horizontal overflow detected on ${route} at 390px`).toBe(false);
         }
+    });
+
+    test('Documentation portal: version selector, keyboard search highlight, code copy & prev/next navigation', async ({ page }) => {
+        await page.goto('/documentation/index.html', { waitUntil: 'load' });
+        await expect(page.locator('#doc-version-select')).toHaveValue('v1.0.2');
+
+        await page.locator('#doc-version-select').selectOption('v1.0.1');
+        await expect(page.locator('#doc-version-banner')).toBeVisible();
+        await page.locator('#doc-version-reset').click();
+        await expect(page.locator('#doc-version-banner')).toBeHidden();
+
+        // Verify every <pre> block has an adjacent Copy header
+        const missingCopy = await page.evaluate(() =>
+            [...document.querySelectorAll('pre')].filter((pre) => !pre.previousElementSibling?.classList.contains('code-head')).length
+        );
+        expect(missingCopy).toBe(0);
+
+        // Search keyboard navigation + highlight in dropdown and opened guide
+        const searchInput = page.locator('#doc-search');
+        await searchInput.fill('apiClient');
+        await expect(page.locator('#search-results')).toBeVisible();
+        await expect(page.locator('#search-results mark.search-hl').first()).toBeVisible();
+        await searchInput.press('ArrowDown');
+        await searchInput.press('Enter');
+        await expect(page.locator('mark.doc-match-hl').first()).toBeVisible();
+
+        // Previous / Next guide navigation + Updated metadata
+        await expect(page.locator('#guide-reader-meta')).toContainText('Updated');
+        const currentTitle = await page.locator('#guide-reader-title').textContent();
+        await page.locator('#guide-next-btn').click();
+        await expect(page.locator('#guide-reader-title')).not.toHaveText(currentTitle || '');
     });
 });
