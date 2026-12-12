@@ -100,6 +100,12 @@ class CdpClient {
         return new Promise((resolve, reject) => {
             this.ws.addEventListener('open', resolve, { once: true });
             this.ws.addEventListener('error', reject, { once: true });
+            this.ws.addEventListener('close', () => {
+                for (const { reject: rej } of this.pending.values()) {
+                    rej(new Error('CDP WebSocket closed unexpectedly.'));
+                }
+                this.pending.clear();
+            });
             this.ws.addEventListener('message', (event) => {
                 const msg = JSON.parse(event.data);
                 if (msg.id && this.pending.has(msg.id)) {
@@ -126,10 +132,25 @@ class CdpClient {
         if (idx >= 0) list.splice(idx, 1);
     }
 
-    send(method, params = {}) {
+    send(method, params = {}, timeoutMs = 15000) {
         const id = this.id++;
         return new Promise((resolve, reject) => {
-            this.pending.set(id, { resolve, reject });
+            const timer = setTimeout(() => {
+                if (this.pending.has(id)) {
+                    this.pending.delete(id);
+                    reject(new Error(`CDP timeout after ${timeoutMs}ms calling ${method}`));
+                }
+            }, timeoutMs);
+            this.pending.set(id, {
+                resolve: (val) => {
+                    clearTimeout(timer);
+                    resolve(val);
+                },
+                reject: (err) => {
+                    clearTimeout(timer);
+                    reject(err);
+                },
+            });
             this.ws.send(JSON.stringify({ id, method, params }));
         });
     }
@@ -268,6 +289,38 @@ async function run() {
 
         const failures = [];
 
+        const navigateFast = (client, url, timeoutMs = 4000) => {
+            let mainFrameId = null;
+            let timer = null;
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    if (timer) clearTimeout(timer);
+                    client.off('Page.loadEventFired', onLoad);
+                    client.off('Page.frameStoppedLoading', onStop);
+                    resolve();
+                };
+                const onLoad = () => finish();
+                const onStop = (params) => {
+                    if (mainFrameId && params?.frameId === mainFrameId) finish();
+                };
+                client.on('Page.loadEventFired', onLoad);
+                client.on('Page.frameStoppedLoading', onStop);
+                timer = setTimeout(finish, timeoutMs);
+                client.send('Page.navigate', { url })
+                    .then((res) => { mainFrameId = res?.frameId || null; })
+                    .catch((err) => {
+                        settled = true;
+                        if (timer) clearTimeout(timer);
+                        client.off('Page.loadEventFired', onLoad);
+                        client.off('Page.frameStoppedLoading', onStop);
+                        reject(err);
+                    });
+            });
+        };
+
         for (const page of pagesToTest) {
             for (const vp of viewports) {
                 const errCountBefore = pageErrors.length;
@@ -278,33 +331,8 @@ async function run() {
                     mobile: vp.width < 768,
                 });
 
-                const loadDone = new Promise((res) => {
-                    let settled = false;
-                    let sawFrameStart = false;
-                    const onStart = () => { sawFrameStart = true; };
-                    const finish = () => {
-                        if (!settled && sawFrameStart) {
-                            settled = true;
-                            cdp.off('Page.frameStartedLoading', onStart);
-                            cdp.off('Page.loadEventFired', finish);
-                            res();
-                        }
-                    };
-                    cdp.on('Page.frameStartedLoading', onStart);
-                    cdp.on('Page.loadEventFired', finish);
-                    setTimeout(() => {
-                        if (!settled) {
-                            settled = true;
-                            cdp.off('Page.frameStartedLoading', onStart);
-                            cdp.off('Page.loadEventFired', finish);
-                            res();
-                        }
-                    }, 3500);
-                });
-
-                await cdp.send('Page.navigate', { url: `${baseUrl}/${page}` });
-                await loadDone;
-                await new Promise((r) => setTimeout(r, 300));
+                await navigateFast(cdp, `${baseUrl}/${page}`, 3500);
+                await new Promise((r) => setTimeout(r, 150));
 
                 const evalRes = await cdp.send('Runtime.evaluate', {
                     expression: `(() => {
@@ -449,14 +477,17 @@ async function run() {
         }
         console.log(`   Verified 10-width Responsive Matrix (${matrixPages.length} surfaces x ${releaseWidths.length} widths = ${matrixPages.length * releaseWidths.length} checks).`);
 
-        // Fresh clean desktop tab for interactive checks + 2nd tab for real cross-tab sync
-        cdp.close();
-        const newTab1 = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, { method: 'PUT' })).json();
-        const newTab2 = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, { method: 'PUT' })).json();
+        // Open two clean tabs BEFORE closing initial tab so headless Chromium never exits on 0 tabs
+        const { targetId: tab1Id } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+        const { targetId: tab2Id } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+        const listRes = await (await fetch(`http://127.0.0.1:${debugPort}/json/list`)).json();
+        const newTab1 = listRes.find((t) => t.id === tab1Id) || listRes.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+        const newTab2 = listRes.find((t) => t.id === tab2Id);
         const cdp1 = new CdpClient(newTab1.webSocketDebuggerUrl);
         const cdp2 = new CdpClient(newTab2.webSocketDebuggerUrl);
         await cdp1.connect();
         await cdp2.connect();
+        cdp.close();
         await cdp1.send('Page.enable');
         await cdp1.send('Runtime.enable');
         await cdp2.send('Page.enable');
@@ -466,33 +497,7 @@ async function run() {
         await cdp1.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
         await cdp2.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
-        const navWait = async (client, url) => {
-            const loaded = new Promise((res) => {
-                let settled = false;
-                let sawStart = false;
-                const onStart = () => { sawStart = true; };
-                const finish = () => {
-                    if (!settled && sawStart) {
-                        settled = true;
-                        client.off('Page.frameStartedLoading', onStart);
-                        client.off('Page.loadEventFired', finish);
-                        res();
-                    }
-                };
-                client.on('Page.frameStartedLoading', onStart);
-                client.on('Page.loadEventFired', finish);
-                setTimeout(() => {
-                    if (!settled) {
-                        settled = true;
-                        client.off('Page.frameStartedLoading', onStart);
-                        client.off('Page.loadEventFired', finish);
-                        res();
-                    }
-                }, 4000);
-            });
-            await client.send('Page.navigate', { url });
-            await loaded;
-        };
+        const navWait = (client, url) => navigateFast(client, url, 4000);
 
         await navWait(cdp1, `${baseUrl}/index.html`);
         await navWait(cdp2, `${baseUrl}/dashboard-v2.html`);
