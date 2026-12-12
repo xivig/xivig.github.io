@@ -10,8 +10,8 @@
 **XIVIG** is a responsive Bootstrap 5.3 administrative UI template built around a clean **single `src/` source tree** and a canonical **`docs/` output** powered by **Vite 8 + Node + Sharp** (legacy Gulp removed).
 
 - **`src/`** holds all application views (`pages/`, `index.html`), assets (`assets/{images,js,scss}`), static JSON/data (`public/`), and build/verification tasks (`tasks/`).
-- **`dist/`** is the compiled, standalone Admin App static distribution generated cleanly by `npm run build` (`dist/*.html`, `dist/documentation/`, HTTP & `file://` compatible). `.github/workflows/deploy.yml` builds `src/` → `dist/` and deploys it automatically to the `gh-pages` branch, and `dist/` also serves as the source for `laravel-generated/`.
-- **`docs/`** holds the canonical documentation portal and Markdown guides (**GitHub Pages Documentation Site**: `docs/index.html` + `docs/guides/*.md`), ready for GitHub Pages deployment via `.github/workflows/deploy.yml`.
+- **`dist/`** is the compiled, standalone Admin App static distribution generated cleanly by `npm run build` (`dist/*.html`, `dist/documentation/`, `dist/standalone-dashboards/`, HTTP & `file://` compatible). `.github/workflows/deploy.yml` builds `src/` → `dist/` and deploys it automatically to the `gh-pages` branch (`https://xivig.github.io/`), and `dist/` also serves as the source for `laravel-generated/`.
+- **`docs/`** holds the canonical documentation portal and Markdown guides (`docs/index.html` + `docs/guides/*.md`), mirrored cleanly into `dist/documentation/` (`https://xivig.github.io/documentation/`) by `.github/workflows/deploy.yml`.
 
 > **Frontend UI Template Notice:** Static pages use simulated demo data and demo authentication flows. Connect `window.XIVIG_API_BASE_URL`, `window.XIVIG_AUTH_CONFIG`, and `window.XIVIG_UPLOAD_URL` (or deploy with `npm run laravel:generate` into `laravel-generated/`) for production authentication, authorization, and persistence.
 
@@ -38,13 +38,16 @@
 
 ---
 
-## 📚 Documentation
+## 📚 Live Portals & Documentation
 
-The documentation portal renders live directly inside GitHub Pages (`docs/`):
+| Surface | Live GitHub Pages URL | Source / Output |
+| :--- | :--- | :--- |
+| **Admin App Showcase (`index.html`)** | [https://xivig.github.io/](https://xivig.github.io/) | `src/` → `dist/` |
+| **Documentation Portal** | [https://xivig.github.io/documentation/](https://xivig.github.io/documentation/) | `docs/` → `dist/documentation/` |
+| **Component Playground** | [https://xivig.github.io/component-playground.html](https://xivig.github.io/component-playground.html) | `src/pages/ui-elements/component-playground.html` |
+| **Standalone Dashboards Hub (7 Apps)** | [https://xivig.github.io/standalone-dashboards/](https://xivig.github.io/standalone-dashboards/) | `standalone-dashboards/` → `dist/standalone-dashboards/` |
 
-**[Open XIVIG Documentation](https://xivig.github.io/)**
-
-All Markdown guides live directly under `docs/guides/` (`docs/index.html` renders both `docs/guides/*.md` and root `README.md`). Running `npm run build` refreshes `docs/` indexes (`guides-data.js`, `guides-index.json`, `sitemap.xml`), builds the Admin App into `dist/`, and mirrors the documentation portal into `dist/documentation/`. Preview locally with:
+All Markdown guides live directly under `docs/guides/` (`docs/index.html` renders both `docs/guides/*.md` and root `README.md`). Running `npm run build` refreshes `docs/` indexes (`guides-data.js`, `guides-index.json`, `sitemap.xml`), builds the Admin App into `dist/`, mirrors `docs/` into `dist/documentation/`, and mirrors all 7 standalone apps into `dist/standalone-dashboards/`. Preview locally with:
 
 ```bash
 npm run build
@@ -87,7 +90,7 @@ xivig.github.io/
 │       ├── verify/             # check-links.js, browser-verify.js, page-inventory.js
 │       └── tests/              # Automated Node test suite (50 tests across *.test.js)
 ├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
-├── docs/                       # Canonical GitHub Pages Documentation Site (README + all 11 guides rendered)
+├── docs/                       # Canonical Documentation Portal (README + all 12 guides rendered)
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
 │   ├── guides/                 # Rendered README.md & all architecture guides
 │   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
@@ -183,10 +186,15 @@ Generated standalone directories:
 
 ### Frontend Architecture & Laravel
 - **[Template Creation Guide](./TEMPLATE_CREATION.md)**
+- **[HTML Structure Guide](./HTML_STRUCTURE.md)**
 - **[SCSS Architecture](./SCSS_ARCHITECTURE.md)**
 - **[JS Architecture](./JS_ARCHITECTURE.md)**
 - **[Laravel Implementation Guide](./LARAVEL_IMPLEMENTATION.md)**
 - **[Laravel Template Process](./LARAVEL_TEMPLATE_CREATION.md)**
+
+### Agent & Migration Notes
+- **[Workspace Reference](./GEMINI.md)**
+- **[Zero-Gulp Migration History](./GULP_WORKFLOW_GUIDE.md)**
 
 ---
 
