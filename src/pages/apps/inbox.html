@@ -1,0 +1,24 @@
+{{#> admin-layout title="Mail Inbox" parentTitle="Apps" actionText="Compose Email" actionUrl="compose.html" }}
+
+<div class="mail-module pb-4" id="mailboxRoot">
+    <div class="row g-4 align-items-start">
+        {{> mail-sidebar isInbox=true }}
+
+        <div class="col-lg-9" id="mailboxWorkspace">
+            <div class="card-box mail-pane mb-4">
+                <div class="mail-pane__header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">INBOX</span>
+                        <h2 class="h5 mb-0 fw-bold text-main">Mailbox</h2>
+                    </div>
+                    <span class="extra-small text-muted">Synchronizing folder...</span>
+                </div>
+                <div class="mail-pane__body text-center py-5 text-muted">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading messages...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

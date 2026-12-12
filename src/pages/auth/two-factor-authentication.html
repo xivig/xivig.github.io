@@ -1,0 +1,30 @@
+{{#> auth-layout title="2FA Verification | Xivig UI" description="Demo two-factor verification UI for the Xivig template." }}
+
+<div class="text-center">
+    <div class="mb-4">
+        <i class="fa-solid fa-shield-halved text-primary display-4 opacity-75" aria-hidden="true"></i>
+    </div>
+    <h3 class="auth-card__title">Two-Step Verification</h3>
+    <p class="auth-card__subtitle small">Sample verification prompt for <br><strong>+1 (***) ***-0199 (Demo)</strong></p>
+</div>
+
+<div class="alert alert-info py-2 px-3 small border-0 rounded-3 mb-3 d-flex align-items-center" role="note">
+    <i class="bi bi-info-circle me-2 flex-shrink-0" aria-hidden="true"></i>
+    <span><strong>Demo Mode:</strong> Enter any 6 digits to preview OTP UI behavior.</span>
+</div>
+
+<form action="#" method="get" id="twoFactorForm" data-auth-mode="demo" novalidate class="text-center">
+    <div class="d-flex justify-content-between gap-2 my-4" role="group" aria-label="6-digit verification code">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 1" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 2" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 3" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 4" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 5" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+        <input type="text" inputmode="numeric" pattern="[0-9]" class="form-control otp-input text-center" maxlength="1" aria-label="Verification digit 6" style="height: 50px; font-size: 1.5rem; font-weight: bold;">
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill mb-4 shadow-sm">Verify Demo Code</button>
+    <p class="small text-muted mb-0">Didn't receive a code? <a href="#" id="resendOtpLink" class="text-primary text-decoration-none fw-bold">Simulate Resend</a></p>
+</form>
+
+{{/auth-layout}}

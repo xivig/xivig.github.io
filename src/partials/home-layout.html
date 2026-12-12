@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {{> home-head title=title description=description }}
+</head>
+
+<body class="home-layout {{bodyClass}}" data-bs-spy="scroll" data-bs-target="#mainNav">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    {{#unless hideHeader}}
+    {{> home-header }}
+    {{/unless}}
+
+    <main id="main-content" tabindex="-1" {{#unless hideHeader}}class="pt-5 mt-5"{{/unless}}>
+        {{> @partial-block }}
+    </main>
+
+    {{#unless hideFooter}}
+    {{> home-footer }}
+    {{/unless}}
+
+    {{> home-scripts }}
+
+</body>
+
+</html>

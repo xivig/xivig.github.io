@@ -1,0 +1,581 @@
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+        <a href="index.html" class="sidebar__brand-wrapper text-decoration-none">
+            <img src="/assets/images/logo.png" alt="XIVIG" class="sidebar__logo" />
+            <div class="sidebar__brand-info d-flex align-items-center gap-2">
+                <h4 class="sidebar__title mb-0">XIVIG</h4>
+                <span class="sidebar__version-tag">UI DEMO</span>
+            </div>
+        </a>
+        <button type="button" class="sidebar__close d-xl-none" id="sidebar-close" aria-label="Close navigation">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar__nav custom-scroll">
+        <div class="sidebar__quick-links d-none" id="sidebar-quick-links" aria-label="Pinned and recent pages"></div>
+        <div class="sidebar__section-header d-flex align-items-center justify-content-between">
+            <span>WORKSPACE</span>
+            <div class="d-flex align-items-center gap-1">
+                <span class="badge rounded-pill extra-small fw-semibold d-none" id="sidebarRoleBadge"></span>
+                <button type="button" class="btn btn-link p-0 text-muted text-decoration-none sidebar__collapse-all-btn" id="sidebarCollapseAllBtn" title="Expand / Collapse All Groups" aria-label="Toggle expand or collapse all navigation groups">
+                    <i class="bi bi-arrows-collapse" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <ul class="sidebar__menu" id="accordion-menu">
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-speedometer2"></span>
+                    <span class="sidebar__text">Dashboard</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="index.html" class="sidebar__sub-link">Dashboard v1</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="dashboard-v2.html"
+                                class="sidebar__sub-link">Dashboard v2</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-shop"></span>
+                    <span class="sidebar__text">Commerce</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item sidebar__sub-item--has-dropdown">
+                            <a href="javascript:;" class="sidebar__sub-link">Product Management</a>
+                            <div class="sidebar__submenu-wrapper">
+                                <ul class="sidebar__submenu">
+                                    <li class="sidebar__sub-item"><a href="ecommerce-products.html"
+                                            class="sidebar__sub-link">Product List</a></li>
+                                    <li class="sidebar__sub-item"><a
+                                            href="ecommerce-product-detail.html"
+                                            class="sidebar__sub-link">Product Details</a></li>
+                                    <li class="sidebar__sub-item"><a
+                                            href="ecommerce-add-product.html"
+                                            class="sidebar__sub-link">Add Product</a></li>
+                                    <li class="sidebar__sub-item"><a
+                                            href="ecommerce-product-show.html"
+                                            class="sidebar__sub-link">Product Show</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ecommerce-product-analytics.html"
+                                class="sidebar__sub-link">Product Analytics</a></li>
+                        <li class="sidebar__sub-item sidebar__sub-item--has-dropdown">
+                            <a href="javascript:;" class="sidebar__sub-link">Order Management</a>
+                            <div class="sidebar__submenu-wrapper">
+                                <ul class="sidebar__submenu">
+                                    <li class="sidebar__sub-item"><a href="ecommerce-orders.html"
+                                            class="sidebar__sub-link">Order List</a></li>
+                                    <li class="sidebar__sub-item"><a href="create-order.html"
+                                            class="sidebar__sub-link">Create Order</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ecommerce-cart.html"
+                                class="sidebar__sub-link">Shopping
+                                Cart</a></li>
+                        <li class="sidebar__sub-item"><a href="ecommerce-operations.html"
+                                class="sidebar__sub-link">Operations Hub</a></li>
+                        <li class="sidebar__sub-item"><a href="store-settings.html"
+                                class="sidebar__sub-link">Store
+                                Settings</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-journal-text"></span>
+                    <span class="sidebar__text">Content</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="blog-list.html" class="sidebar__sub-link">Blog
+                                List</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="blog-detail.html"
+                                class="sidebar__sub-link">Blog
+                                Details</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-studio.html"
+                                class="sidebar__sub-link">Blog Studio</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-categories.html"
+                                class="sidebar__sub-link">Categories &amp; Tags</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-authors.html"
+                                class="sidebar__sub-link">Authors</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-analytics.html"
+                                class="sidebar__sub-link">Editorial Analytics</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-book-half"></span>
+                    <span class="sidebar__text">Learning</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="course-dashboard.html"
+                                class="sidebar__sub-link">Course
+                                Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="course-catalog.html"
+                                class="sidebar__sub-link">Course Catalog</a></li>
+                        <li class="sidebar__sub-item"><a href="course-interface.html"
+                                class="sidebar__sub-link">Course
+                                Interface</a></li>
+                        <li class="sidebar__sub-item"><a href="course-studio.html"
+                                class="sidebar__sub-link">Course Studio</a></li>
+                        <li class="sidebar__sub-item"><a href="course-students.html"
+                                class="sidebar__sub-link">Students &amp; Certificates</a></li>
+                        <li class="sidebar__sub-item"><a href="course-instructors.html"
+                                class="sidebar__sub-link">Instructors</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-grid"></span>
+                    <span class="sidebar__text">Apps</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="calendar.html"
+                                class="sidebar__sub-link">Calendar</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="chat.html" class="sidebar__sub-link">Chat
+                                {{> notification-badge id="sidebar-chat-badge" count="3" color="info" class="ms-auto" }}
+                            </a></li>
+
+                        <li class="sidebar__sub-item"><a href="video-player.html"
+                                class="sidebar__sub-link">Video
+                                Player</a></li>
+                        <li class="sidebar__sub-item"><a href="kanban.html"
+                                class="sidebar__sub-link">Kanban</a></li>
+                        <li class="sidebar__sub-item"><a href="task-manager.html"
+                                class="sidebar__sub-link">Task</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="file-manager.html"
+                                class="sidebar__sub-link">File
+                                Manager</a></li>
+                        <li class="sidebar__sub-item"><a href="inbox.html"
+                                class="sidebar__sub-link">Mailbox
+                                {{> notification-badge id="sidebar-inbox-badge" count="12" color="primary"
+                                class="ms-auto" }}
+                            </a></li>
+                        <li class="sidebar__sub-item"><a href="read.html"
+                                class="sidebar__sub-link">Read Mail</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-briefcase"></span>
+                    <span class="sidebar__text">Projects</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="project-list.html"
+                                class="sidebar__sub-link">Project List</a></li>
+                        <li class="sidebar__sub-item"><a href="project-add.html"
+                                class="sidebar__sub-link">Add Project</a></li>
+                        <li class="sidebar__sub-item"><a href="project-timeline.html"
+                                class="sidebar__sub-link">Project Timeline</a></li>
+                        <li class="sidebar__sub-item"><a href="project-reports.html"
+                                class="sidebar__sub-link">Budget &amp; Reports</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-people"></span>
+                    <span class="sidebar__text">Users</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="user-list.html"
+                                class="sidebar__sub-link">User List</a></li>
+                        <li class="sidebar__sub-item"><a href="user-add.html"
+                                class="sidebar__sub-link">Add User</a></li>
+                        <li class="sidebar__sub-item"><a href="user-roles.html"
+                                class="sidebar__sub-link">Roles &amp; Permissions</a></li>
+                        <li class="sidebar__sub-item"><a href="user-activity.html"
+                                class="sidebar__sub-link">Activity &amp; Audit</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-rocket-takeoff"></span>
+                    <span class="sidebar__text">Pipeline</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="deployment-list.html"
+                                class="sidebar__sub-link">Deployments</a></li>
+                        <li class="sidebar__sub-item"><a href="build-history.html"
+                                class="sidebar__sub-link">Build History</a></li>
+                        <li class="sidebar__sub-item"><a href="releases.html"
+                                class="sidebar__sub-link">Releases</a></li>
+                        <li class="sidebar__sub-item"><a href="environments.html"
+                                class="sidebar__sub-link">Environments</a></li>
+                        <li class="sidebar__sub-item"><a href="pipeline-webhooks.html"
+                                class="sidebar__sub-link">Webhooks</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-bar-chart"></span>
+                    <span class="sidebar__text">Analytics</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="overview.html"
+                                class="sidebar__sub-link">Overview</a></li>
+                        <li class="sidebar__sub-item"><a href="system-metrics.html"
+                                class="sidebar__sub-link">System Metrics</a></li>
+                        <li class="sidebar__sub-item"><a href="audience-analytics.html"
+                                class="sidebar__sub-link">Audience</a></li>
+                        <li class="sidebar__sub-item"><a href="conversion-funnel.html"
+                                class="sidebar__sub-link">Conversion Funnel</a></li>
+                        <li class="sidebar__sub-item"><a href="realtime-monitor.html"
+                                class="sidebar__sub-link">Realtime Monitor</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-textarea-resize"></span>
+                    <span class="sidebar__text">Form</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="form-basic.html"
+                                class="sidebar__sub-link">Form Basic</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="quill-editor.html"
+                                class="sidebar__sub-link">Quill Editor</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="advanced-components.html"
+                                class="sidebar__sub-link">Advanced Components</a></li>
+                        <li class="sidebar__sub-item"><a href="form-pickers.html"
+                                class="sidebar__sub-link">Form
+                                Pickers</a></li>
+                        <li class="sidebar__sub-item"><a href="form-extras.html"
+                                class="sidebar__sub-link">Form
+                                Extras</a></li>
+                        <li class="sidebar__sub-item"><a href="form-grid.html"
+                                class="sidebar__sub-link">Form Grid</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="form-wizard.html"
+                                class="sidebar__sub-link">Form
+                                Wizard</a></li>
+                        <li class="sidebar__sub-item"><a href="image-cropper.html"
+                                class="sidebar__sub-link">Image
+                                Cropper</a></li>
+                        <li class="sidebar__sub-item"><a href="image-dropzone.html"
+                                class="sidebar__sub-link">Image
+                                Dropzone</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-table"></span>
+                    <span class="sidebar__text">Table</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="basic-table.html"
+                                class="sidebar__sub-link">Basic
+                                Table</a></li>
+                        <li class="sidebar__sub-item"><a href="datatable.html"
+                                class="sidebar__sub-link">Datatables</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="responsive-table.html"
+                                class="sidebar__sub-link">Responsive Tables</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="editable-table.html"
+                                class="sidebar__sub-link">Editable Tables</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-archive"></span>
+                    <span class="sidebar__text">UI Elements</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="ui-buttons.html"
+                                class="sidebar__sub-link">Buttons</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ui-badges-alerts.html"
+                                class="sidebar__sub-link">Badges &amp; Alerts</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ui-cards.html"
+                                class="sidebar__sub-link">Cards</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-cards-hover.html"
+                                class="sidebar__sub-link">Cards
+                                Hover</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-modals.html"
+                                class="sidebar__sub-link">Modals</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-tabs.html"
+                                class="sidebar__sub-link">Tabs</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-sweet-alert.html"
+                                class="sidebar__sub-link">Sweet
+                                Alert</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-notification.html"
+                                class="sidebar__sub-link">Notification</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-timeline.html"
+                                class="sidebar__sub-link">Timeline</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ui-progressbar.html"
+                                class="sidebar__sub-link">Progressbar</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-typography.html"
+                                class="sidebar__sub-link">Typography</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-list-group.html"
+                                class="sidebar__sub-link">List
+                                group</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-range-slider.html"
+                                class="sidebar__sub-link">Range
+                                slider</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-carousel.html"
+                                class="sidebar__sub-link">Carousel</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="ui-toggle.html"
+                                class="sidebar__sub-link">Collapsible
+                                Toggle</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-tooltip-popover.html"
+                                class="sidebar__sub-link">Tooltip &amp; Popover</a></li>
+                        <li class="sidebar__sub-item"><a href="ui-offcanvas.html"
+                                class="sidebar__sub-link">Offcanvas</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-command"></span>
+                    <span class="sidebar__text">Icons</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="bootstrap-icon.html"
+                                class="sidebar__sub-link">Bootstrap
+                                Icons</a></li>
+                        <li class="sidebar__sub-item"><a href="font-awesome.html"
+                                class="sidebar__sub-link">FontAwesome
+                                Icons</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-pie-chart"></span>
+                    <span class="sidebar__text">Charts</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="apexcharts.html"
+                                class="sidebar__sub-link">Apexcharts</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="chartjs.html"
+                                class="sidebar__sub-link">Chart.js</a></li>
+                        <li class="sidebar__sub-item"><a href="e-chart.html"
+                                class="sidebar__sub-link">E-Charts</a></li>
+                        <li class="sidebar__sub-item"><a href="highchart.html"
+                                class="sidebar__sub-link">Highcharts</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="jtvector-map.html"
+                                class="sidebar__sub-link">Vector
+                                Map</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-file-earmark-text"></span>
+                    <span class="sidebar__text">Extras</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+
+                        <li class="sidebar__sub-item"><a href="invoice.html"
+                                class="sidebar__sub-link">Invoice</a></li>
+                        <li class="sidebar__sub-item"><a href="faq.html" class="sidebar__sub-link">FAQ</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="gallery.html"
+                                class="sidebar__sub-link">Gallery</a></li>
+                        <li class="sidebar__sub-item"><a href="pricing-table.html"
+                                class="sidebar__sub-link">Pricing
+                                Table</a></li>
+                        <li class="sidebar__sub-item"><a href="sitemap.html"
+                                class="sidebar__sub-link">Sitemap</a></li>
+                        <li class="sidebar__sub-item"><a href="blank.html" class="sidebar__sub-link">Blank
+                                Page</a></li>
+                        <li class="sidebar__sub-item"><a href="search.html" class="sidebar__sub-link">Search
+                                Result</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-bug"></span>
+                    <span class="sidebar__text">Errors</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="400.html" class="sidebar__sub-link">400
+                                Bad Request</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="403.html" class="sidebar__sub-link">403
+                                Forbidden</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="404.html" class="sidebar__sub-link">404
+                                Not Found</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="500.html" class="sidebar__sub-link">500
+                                Internal
+                                Error</a></li>
+                        <li class="sidebar__sub-item"><a href="503.html" class="sidebar__sub-link">503
+                                Service
+                                Unavailable</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-file-earmark-text"></span>
+                    <span class="sidebar__text">Additional Pages</span>
+                </a>
+
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="maintenance.html"
+                                class="sidebar__sub-link">Maintenance</a></li>
+                        <li class="sidebar__sub-item"><a href="account-onboarding.html"
+                                class="sidebar__sub-link">Account Onboarding</a></li>
+                        <li class="sidebar__sub-item"><a href="help-support.html"
+                                class="sidebar__sub-link">Help &
+                                Support</a></li>
+                        <li class="sidebar__sub-item"><a href="profile.html"
+                                class="sidebar__sub-link">Profile</a></li>
+                        <li class="sidebar__sub-item"><a href="account-settings.html"
+                                class="sidebar__sub-link">Account
+                                Settings</a></li>
+                        <li class="sidebar__sub-item"><a href="login.html"
+                                class="sidebar__sub-link">Login</a></li>
+                        <li class="sidebar__sub-item"><a href="register.html"
+                                class="sidebar__sub-link">Register</a>
+                        </li>
+                        <li class="sidebar__sub-item"><a href="forgot-password.html"
+                                class="sidebar__sub-link">Forgot
+                                Password</a></li>
+                        <li class="sidebar__sub-item"><a href="reset-password.html"
+                                class="sidebar__sub-link">Reset
+                                Password</a></li>
+                        <li class="sidebar__sub-item"><a href="two-factor-authentication.html"
+                                class="sidebar__sub-link">Two Factor Authentication</a></li>
+                        <li class="sidebar__sub-item"><a href="lockscreen.html"
+                                class="sidebar__sub-link">Lock
+                                Screen</a></li>
+                    </ul>
+                </div>
+
+            </li>
+
+
+            <li class="sidebar__item" data-roles="admin">
+                <a href="admin-settings.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-gear"></span>
+                    <span class="sidebar__text">Settings</span>
+                </a>
+            </li>
+            <li class="sidebar__item">
+                <a href="documentation.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-file-earmark-medical"></span>
+                    <span class="sidebar__text">Documentation</span>
+                </a>
+            </li>
+            <li class="sidebar__item">
+                <a href="documentation/index.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-book" aria-hidden="true"></span>
+                    <span class="sidebar__text">Docs Site</span>
+                </a>
+            </li>
+            <li class="sidebar__item">
+                <a href="xivig.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-display"></span>
+                    <span class="sidebar__text">Brand Showcase</span>
+                </a>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="javascript:;" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-layers" aria-hidden="true"></span>
+                    <span class="sidebar__text">Standalone Dashboards</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/index.html" class="sidebar__sub-link">Launcher Hub</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/01-general-dashboard/index.html" class="sidebar__sub-link">01. General Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/02-ecommerce-dashboard/index.html" class="sidebar__sub-link">02. E-Commerce Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/03-blog-dashboard/index.html" class="sidebar__sub-link">03. Blog CMS Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/04-course-dashboard/index.html" class="sidebar__sub-link">04. Course LMS Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/05-projects-dashboard/index.html" class="sidebar__sub-link">05. Projects Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/06-pipeline-dashboard/index.html" class="sidebar__sub-link">06. Pipeline &amp; Deployments</a></li>
+                        <li class="sidebar__sub-item"><a href="standalone-dashboards/07-analytics-dashboard/index.html" class="sidebar__sub-link">07. Analytics Dashboard</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item mt-auto">
+                <a href="login.html" class="sidebar__link sidebar__link--logout text-danger">
+                    <span class="sidebar__icon bi bi-box-arrow-right"></span>
+                    <span class="sidebar__text">Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar__footer p-3 m-3 rounded-4">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="pulse-beacon-emerald" aria-hidden="true"></span>
+                <span class="fw-bold sidebar__footer-title">PREVIEW MODE</span>
+            </div>
+            <span class="badge rounded-pill fw-bold sidebar__footer-badge">DEMO</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2 sidebar__footer-meta">
+            <span>Static UI Template</span>
+            <strong>Mock Data</strong>
+        </div>
+        <div class="progress mb-3 sidebar__footer-progress">
+            <div class="progress-bar rounded-pill" role="progressbar" aria-label="Demo workspace indicator" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
+        </div>
+        <a href="xivig.html" class="btn btn-sm w-100 rounded-pill fw-semibold py-2 d-flex align-items-center justify-content-center gap-2 sidebar__footer-cta">
+            <i class="bi bi-stars" aria-hidden="true"></i> Launch Showcase
+        </a>
+    </div>
+</aside>

@@ -1,0 +1,316 @@
+/* ==========================================================================
+   XIVIG ELITE - DESIGN SYSTEM TOKENS & FOUNDATIONS
+   Source of Truth: XIVIG Elite Design System & Implementation Blueprint
+   ========================================================================== */
+
+:root {
+    /* --- Brand & Semantic Palette (From Blueprint Page 5 & 17) --- */
+    --xv-brand: #4059E8;
+    --xv-brand-hover: #3146C7;
+    --xv-brand-active: #2536A5;
+    --xv-accent: #20C5D7;
+    --xv-violet: #8B5CF6;
+
+    /* Surfaces & Layout Canvas (Porcelain Light Default) */
+    --xv-canvas: #F6F8FC;
+    --xv-surface: #FFFFFF;
+    --xv-sidebar: #101B33;
+    --xv-sidebar-hover: rgba(255, 255, 255, 0.05);
+    --xv-sidebar-active: rgba(64, 89, 232, 0.14);
+
+    /* Typography & Font Stack Tokens */
+    --xv-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --xv-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+    /* Focus & Accessibility Tokens (WCAG 2.2 AA) */
+    --xv-focus-outline: #4059E8;
+    --xv-focus-ring: 0 0 0 3px rgba(64, 89, 232, 0.3);
+
+    /* Typography & Neutral Colors (WCAG AA Accessible Contrast) */
+    --xv-text: #111827;
+    --xv-muted: #526077;
+    --xv-border: #E6EBF3;
+
+    /* Status Tokens */
+    --xv-success: #12B981;
+    --xv-warning: #F5A524;
+    --xv-danger: #EF5A6F;
+    --xv-info: #3B82F6;
+
+    /* Status Soft Fills & Text (From Blueprint Page 7) */
+    --xv-badge-success-bg: #E8F8F1;
+    --xv-badge-success-text: #087B55;
+    --xv-badge-warning-bg: #FFF5DF;
+    --xv-badge-warning-text: #9A6200;
+    --xv-badge-danger-bg: #FFF0F1;
+    --xv-badge-danger-text: #B42335;
+    --xv-badge-info-bg: #EEF4FF;
+    --xv-badge-info-text: #3159B8;
+
+    /* Geometry & Spacing (Base Unit: 4px) */
+    --xv-radius-card: 16px;
+    --xv-radius-control: 12px;
+    --xv-radius-menu: 16px;
+    --xv-radius-pill: 999px;
+    --xv-shadow-overlay: 0 16px 40px rgba(16, 27, 51, 0.14);
+    --xv-sidebar-width: 256px;
+    --xv-sidebar-collapsed-width: 76px;
+    --xv-topbar-height: 68px;
+    --xv-content-gap: 24px;
+    --xv-card-padding: 1.5rem;
+    --xv-nav-row-height: 40px;
+    --xv-control-height: 38px;
+    --xv-table-cell-y: 0.75rem;
+
+    /* --- Application Layer Aliases (Compatible with Bootstrap & Components) --- */
+    --elite-primary: var(--xv-brand);
+    --elite-primary-rgb: 64, 89, 232;
+    --elite-secondary: var(--xv-muted);
+    --elite-success: var(--xv-success);
+    --elite-danger: var(--xv-danger);
+    --elite-warning: var(--xv-warning);
+    --elite-info: var(--xv-info);
+    --elite-dark: var(--xv-sidebar);
+
+    --bs-primary: var(--xv-brand);
+    --bs-primary-rgb: 64, 89, 232;
+
+    --xivig-primary: var(--xv-brand);
+    --xivig-primary-glow: rgba(64, 89, 232, 0.20);
+    --xivig-dark: var(--xv-sidebar);
+    --xivig-secondary: var(--xv-muted);
+
+    /* Theme Tokens - Default (Light) */
+    --bg-body: var(--xv-canvas);
+    --text-main: var(--xv-text);
+    --text-muted: var(--xv-muted);
+    --card-bg: var(--xv-surface);
+    --card-bg-rgb: 255, 255, 255;
+    --card-border: var(--xv-border);
+    --header-bg: var(--xv-surface);
+    --sidebar-bg: var(--xv-sidebar);
+    --sidebar-text: #94A3B8;
+    --sidebar-active: #FFFFFF;
+
+    /* Layout & Surface */
+    --bg-subtle: #F8FAFC;
+    --elite-radius: var(--xv-radius-card);
+    --elite-soft: rgba(64, 89, 232, 0.05);
+    --elite-primary-soft: rgba(64, 89, 232, 0.1);
+    --elite-success-soft: rgba(18, 185, 129, 0.1);
+    --elite-danger-soft: rgba(239, 90, 111, 0.1);
+    --elite-warning-soft: rgba(245, 165, 36, 0.1);
+    --elite-info-soft: rgba(59, 130, 246, 0.1);
+
+    /* Animations & Shadows (Flat / Subtle as required by blueprint) */
+    --transition-elite: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --card-shadow-hover: 0 6px 16px rgba(16, 27, 51, 0.08);
+
+    --primary-accent: var(--xv-brand);
+    --primary-hover: var(--xv-brand-hover);
+    --primary-gradient: var(--xv-brand);
+    --elite-gradient: var(--xv-brand);
+}
+
+/* --- Dark Theme Tokens (Deep Neutral Obsidian, Restrained Accents, Clear Elevation) --- */
+[data-theme="dark"],
+[data-bs-theme="dark"] {
+    --xv-canvas: #0A0B0F;
+    --xv-surface: #14161D;
+    --xv-sidebar: #0E0F14;
+    --xv-sidebar-hover: rgba(255, 255, 255, 0.045);
+    --xv-sidebar-active: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.16);
+    --xv-text: #F3F4F6;
+    --xv-muted: #9398A6;
+    --xv-border: #252834;
+
+    --bg-body: var(--xv-canvas);
+    --text-main: var(--xv-text);
+    --text-muted: var(--xv-muted);
+    --card-bg: var(--xv-surface);
+    --card-bg-rgb: 20, 22, 29;
+    --card-border: var(--xv-border);
+    --header-bg: rgba(16, 17, 23, 0.88);
+    --sidebar-bg: var(--xv-sidebar);
+    --sidebar-text: #8E93A2;
+    --sidebar-active: #F3F4F6;
+
+    --bg-subtle: #1A1D26;
+    --bs-body-bg: var(--xv-canvas);
+    --bs-body-color: var(--xv-text);
+    --bs-secondary-bg: #181B24;
+    --bs-tertiary-bg: #1A1D26;
+    --bs-border-color: var(--xv-border);
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.08);
+    --bs-heading-color: #F3F4F6;
+
+    --elite-soft: rgba(255, 255, 255, 0.03);
+    --elite-primary-soft: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14);
+    --elite-success-soft: rgba(16, 185, 129, 0.12);
+    --elite-danger-soft: rgba(239, 68, 68, 0.12);
+    --elite-warning-soft: rgba(245, 158, 11, 0.12);
+    --elite-info-soft: rgba(59, 130, 246, 0.12);
+
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --xv-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --xv-focus-outline: #8B9BFF;
+    --xv-focus-ring: 0 0 0 3px rgba(139, 155, 255, 0.28);
+}
+
+/* --- Unified Visual Configuration System Tokens (XIVIG Studio) --- */
+[data-radius="sharp"] {
+    --xv-radius-card: 8px;
+    --xv-radius-control: 8px;
+    --xv-radius-menu: 10px;
+    --elite-radius: 8px;
+}
+
+[data-radius="balanced"] {
+    --xv-radius-card: 16px;
+    --xv-radius-control: 12px;
+    --xv-radius-menu: 16px;
+    --elite-radius: 16px;
+}
+
+[data-radius="soft"] {
+    --xv-radius-card: 22px;
+    --xv-radius-control: 16px;
+    --xv-radius-menu: 20px;
+    --elite-radius: 22px;
+}
+
+[data-surface="crisp"] {
+    --xv-border: #CBD5E1;
+    --card-border: #CBD5E1;
+    --card-shadow: 0 2px 6px rgba(16, 27, 51, 0.06);
+}
+
+[data-bs-theme="dark"][data-surface="crisp"] {
+    --xv-border: #343846;
+    --card-border: #343846;
+    --bs-border-color: #343846;
+}
+
+/* --- Typography Typeface Presets (XIVIG Studio) --- */
+[data-font="inter"] {
+    --xv-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-font="jakarta"] {
+    --xv-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-font="dmsans"] {
+    --xv-font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-font="ibmplex"] {
+    --xv-font-sans: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- Interface Density Presets (XIVIG Studio) --- */
+[data-density="compact"] {
+    --xv-content-gap: 16px;
+    --xv-card-padding: 1rem;
+    --xv-nav-row-height: 34px;
+    --xv-control-height: 34px;
+    --xv-table-cell-y: 0.45rem;
+}
+
+[data-density="comfortable"] {
+    --xv-content-gap: 24px;
+    --xv-card-padding: 1.5rem;
+    --xv-nav-row-height: 40px;
+    --xv-control-height: 38px;
+    --xv-table-cell-y: 0.75rem;
+}
+
+[data-density="spacious"] {
+    --xv-content-gap: 32px;
+    --xv-card-padding: 2rem;
+    --xv-nav-row-height: 46px;
+    --xv-control-height: 42px;
+    --xv-table-cell-y: 1rem;
+}
+
+/* --- Sidebar Width Presets (XIVIG Studio) --- */
+html[data-sidebar-layout="compact"] {
+    --xv-sidebar-width: 216px;
+}
+
+html[data-sidebar-layout="expanded"],
+html[data-sidebar-layout="wide"] {
+    --xv-sidebar-width: 256px;
+}
+
+html[data-sidebar-layout="wide"] {
+    --xv-sidebar-width: 284px;
+}
+
+html[data-sidebar-layout="icon-only"] {
+    --xv-sidebar-width: 76px;
+}
+
+/* --- Card Shadow Presets (XIVIG Studio) --- */
+[data-card-shadow="none"] {
+    --card-shadow: none;
+    --card-shadow-hover: none;
+}
+
+[data-card-shadow="subtle"] {
+    --card-shadow: 0 2px 8px rgba(16, 27, 51, 0.05);
+    --card-shadow-hover: 0 8px 18px rgba(16, 27, 51, 0.09);
+}
+
+[data-card-shadow="elevated"] {
+    --card-shadow: 0 12px 30px rgba(16, 27, 51, 0.11);
+    --card-shadow-hover: 0 18px 40px rgba(16, 27, 51, 0.16);
+}
+
+[data-bs-theme="dark"][data-card-shadow="subtle"] {
+    --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    --card-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme="dark"][data-card-shadow="elevated"] {
+    --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --card-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* --- Header Chrome Modes (XIVIG Studio) --- */
+[data-header="compact"] {
+    --xv-topbar-height: 56px;
+}
+
+[data-header="solid"] .header {
+    background: var(--xv-surface, #FFFFFF) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 1px 0 var(--xv-border, #E6EBF3);
+}
+
+[data-bs-theme="dark"][data-header="solid"] .header {
+    background: var(--xv-surface, #14161D) !important;
+    box-shadow: 0 1px 0 var(--xv-border, #252834);
+}
+
+/* --- Component Surface Elevation Presets (XIVIG Studio) --- */
+[data-component-style="bordered"] {
+    --card-shadow: none;
+    --card-shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.08);
+    --xv-border-width: 1.5px;
+}
+
+[data-component-style="flat"] {
+    --card-shadow: none;
+    --card-shadow-hover: none;
+    --xv-surface: var(--bg-subtle, #F8FAFC);
+    --card-bg: var(--bg-subtle, #F8FAFC);
+}
+
+[data-bs-theme="dark"][data-component-style="flat"] {
+    --xv-surface: #12141B;
+    --card-bg: #12141B;
+}

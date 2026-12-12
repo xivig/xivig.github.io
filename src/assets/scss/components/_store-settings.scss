@@ -1,0 +1,209 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.store-settings {
+    padding-bottom: 100px;
+
+    /* Left Navigation Rail (Single unified surface matching Mail Suite grammar) */
+    .store-settings-rail {
+        margin-bottom: 1.5rem;
+    }
+
+    .nav-pills {
+        background: transparent;
+        padding: 0.25rem;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        margin-bottom: 0;
+    }
+
+    .nav-pills .nav-link {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.8125rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        transition: var(--transition-elite);
+        background: transparent;
+        text-align: left;
+        border: none;
+        width: 100%;
+
+        .store-rail-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+
+            span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            i {
+                font-size: 0.95rem;
+                width: 18px;
+                flex-shrink: 0;
+                text-align: center;
+                color: var(--xv-brand, #4059E8);
+                opacity: 0.9;
+            }
+        }
+
+        .store-rail-chevron {
+            font-size: 0.72rem;
+            opacity: 0.45;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .store-rail-badge {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.1);
+            color: var(--xv-brand, #4059E8);
+            flex-shrink: 0;
+        }
+
+        &:hover:not(.active) {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+
+            .store-rail-chevron {
+                opacity: 0.8;
+                transform: translateX(2px);
+            }
+        }
+
+        &.active {
+            background: var(--xv-brand, #4059E8) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.26);
+
+            .store-rail-label i {
+                color: #fff !important;
+                opacity: 1;
+            }
+
+            .store-rail-chevron {
+                color: #fff !important;
+                opacity: 0.85;
+            }
+
+            .store-rail-badge {
+                background: rgba(255, 255, 255, 0.22) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    /* Card Architecture */
+    .card {
+        border: 1px solid var(--card-border);
+        border-radius: var(--elite-radius);
+        box-shadow: var(--card-shadow);
+        margin-bottom: 1.5rem;
+        background: var(--card-bg);
+        overflow: hidden;
+
+        &:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+    }
+
+    .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--card-border);
+        padding: 1.5rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--text-main);
+    }
+
+    /* Form Elements */
+    .form-label { 
+        font-size: 0.85rem; 
+        font-weight: 600; 
+        color: var(--text-muted); 
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid var(--card-border);
+        border-radius: var(--xv-radius-pill, 999px);
+        background: var(--bg-body);
+        color: var(--text-main);
+
+        &:focus {
+            border-color: var(--elite-primary);
+            box-shadow: 0 0 0 4px var(--xivig-primary-glow);
+        }
+    }
+
+    textarea.form-control {
+        border-radius: 12px !important;
+    }
+
+    .form-control {
+        padding: 0.7rem 1rem;
+    }
+
+    .form-select {
+        padding: 0.65rem 2.25rem 0.65rem 1rem;
+    }
+
+    /* Special Components */
+    .alert-soft-info {
+        background: rgba(14, 165, 233, 0.1);
+        color: #0ea5e9;
+        border: 1px solid rgba(14, 165, 233, 0.2);
+        border-radius: 12px;
+        padding: 1.25rem;
+    }
+
+    .badge-pending { 
+        background: rgba(245, 158, 11, 0.1); 
+        color: #f59e0b; 
+        font-weight: 600; 
+    }
+
+    /* Floating Action Bar */
+    .action-bar {
+        position: fixed;
+        bottom: 30px;
+        right: 40px;
+        left: calc(var(--sidebar-width) + 40px);
+        background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 1rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        transition: left 0.3s ease;
+    }
+}
+
+/* Response adjustments for collapsed sidebar */
+body.sidebar--collapsed .store-settings .action-bar {
+    left: 120px;
+}
+
+@media (max-width: 1200px) {
+    .store-settings .action-bar {
+        left: 30px;
+        right: 30px;
+    }
+}

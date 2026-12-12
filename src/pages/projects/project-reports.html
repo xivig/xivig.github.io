@@ -1,0 +1,16 @@
+{{#> admin-layout title="Project Budget & Reports" parentTitle="Projects" actionText="Project List" actionUrl="project-list.html" }}
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3"><div class="stat-card card-box"><div class="stat-card__header"><span class="stat-card__tag">ALLOCATED</span><div class="stat-card__icon stat-card__icon--primary"><i class="bi bi-wallet2"></i></div></div><div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value">$331.5K</h3><div class="stat-card__label">Portfolio Q4 budget</div></div></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card card-box"><div class="stat-card__header"><span class="stat-card__tag">UTILIZED</span><div class="stat-card__icon stat-card__icon--emerald"><i class="bi bi-cash-coin"></i></div></div><div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value">$251.0K</h3><div class="stat-card__label">75.7% budget burn</div></div></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card card-box"><div class="stat-card__header"><span class="stat-card__tag">ON-TIME RATE</span><div class="stat-card__icon stat-card__icon--cyan"><i class="bi bi-check2-circle"></i></div></div><div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value">92%</h3><div class="stat-card__label">Milestone adherence</div></div></div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card card-box"><div class="stat-card__header"><span class="stat-card__tag">VELOCITY</span><div class="stat-card__icon stat-card__icon--warning"><i class="bi bi-lightning"></i></div></div><div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value">38 pts</h3><div class="stat-card__label">Average sprint throughput</div></div></div></div></div>
+</div>
+
+<div class="card card-box border rounded-4 p-4">
+    <h2 class="h6 fw-bold text-main mb-1">Allocated vs Utilized Budget by Initiative</h2>
+    <p class="text-muted extra-small mb-3">Financial utilization comparison across active engineering programs</p>
+    <div id="projectBudgetChart" style="min-height: 320px;"></div>
+</div>
+
+{{/admin-layout}}

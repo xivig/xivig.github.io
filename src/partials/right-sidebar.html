@@ -1,0 +1,411 @@
+<!-- Xivig Studio (Unified Visual Configuration System) -->
+<div class="settings-panel atelier-studio offcanvas offcanvas-end shadow" tabindex="-1" id="rightSidebar"
+    aria-labelledby="xivigStudioLabel">
+    <!-- Header -->
+    <div class="atelier-header offcanvas-header">
+        <div class="d-flex align-items-center gap-3">
+            <a href="https://github.com/xivig/xivig.github.io" target="_blank" class="atelier-emblem text-decoration-none" title="Visit xivig.github.io on GitHub" aria-label="XIVIG GitHub Repository" rel="noopener noreferrer">
+                <img src="/assets/images/logo.png" alt="XIVIG" width="26" height="26">
+            </a>
+            <div>
+                <h5 class="atelier-title mb-1" id="xivigStudioLabel">Xivig Studio</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="atelier-live-pill"><span class="atelier-live-dot" aria-hidden="true"></span> Visual System</span>
+                    <span class="atelier-subtitle mb-0">THEME CONFIGURATOR</span>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="atelier-close-btn" data-bs-dismiss="offcanvas" aria-label="Close">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="atelier-body offcanvas-body custom-scroll">
+
+        <!-- 0. Live Workspace Preview -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-display me-1 text-primary" aria-hidden="true"></i> LIVE WORKSPACE PREVIEW
+                </div>
+                <span class="atelier-active-label" id="studio-preview-summary">Light • Inter • Balanced</span>
+            </div>
+            <div class="studio-preview-card" id="studio-live-preview" aria-label="Live configuration preview">
+                <div class="studio-preview-shell">
+                    <div class="studio-preview-shell__sidebar" id="studio-preview-sidebar">
+                        <div class="studio-preview-shell__brand-dot"></div>
+                        <div class="studio-preview-shell__nav-item active"><span class="studio-preview-nav-label"></span></div>
+                        <div class="studio-preview-shell__nav-item"><span class="studio-preview-nav-label"></span></div>
+                        <div class="studio-preview-shell__nav-item"><span class="studio-preview-nav-label"></span></div>
+                    </div>
+                    <div class="studio-preview-shell__main">
+                        <div class="studio-preview-shell__header" id="studio-preview-header">
+                            <span class="extra-small fw-semibold text-muted" style="font-size: 0.62rem;">Search ⌘K</span>
+                            <span class="badge rounded-pill" style="background: var(--elite-primary-soft); color: var(--xv-brand); font-size: 0.58rem;">LIVE</span>
+                        </div>
+                        <div class="studio-preview-shell__content" id="studio-preview-content">
+                            <div class="studio-preview-shell__card">
+                                <div>
+                                    <div class="fw-bold text-main" id="studio-preview-specimen" style="font-size: 0.82rem; line-height: 1.1;">Aa 0123</div>
+                                    <div class="text-muted" id="studio-preview-meta" style="font-size: 0.58rem;">Comfortable • Elevated</div>
+                                </div>
+                                <span class="studio-preview-btn">Action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Quick Layout Presets -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-grid-1x2 me-1 text-primary" aria-hidden="true"></i> LAYOUT PRESETS
+                </div>
+                <span class="atelier-active-label" id="studio-preset-label">Porcelain Executive</span>
+            </div>
+            <div class="studio-preset-grid" role="group" aria-label="Layout Presets">
+                <button type="button" class="studio-preset-btn active" data-layout-preset="porcelain-executive" aria-pressed="true">
+                    <span class="preset-name">Porcelain Exec</span>
+                    <span class="preset-meta">Light • Balanced • Subtle</span>
+                </button>
+                <button type="button" class="studio-preset-btn" data-layout-preset="obsidian-focus" aria-pressed="false">
+                    <span class="preset-name">Obsidian Focus</span>
+                    <span class="preset-meta">Dark • Jakarta • Elevated</span>
+                </button>
+                <button type="button" class="studio-preset-btn" data-layout-preset="compact-analyst" aria-pressed="false">
+                    <span class="preset-name">Compact Analyst</span>
+                    <span class="preset-meta">Compact • Sharp • Bordered</span>
+                </button>
+                <button type="button" class="studio-preset-btn" data-layout-preset="editorial-spacious" aria-pressed="false">
+                    <span class="preset-name">Editorial Airy</span>
+                    <span class="preset-meta">Spacious • Static • Soft</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Theme Atmosphere (Light, Dark & System) -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-sun me-1 text-primary" aria-hidden="true"></i> THEME ATMOSPHERE
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="atelier-active-label" id="atelier-atmosphere-label">Porcelain Couture</div>
+                    <button type="button" class="studio-section-reset" data-reset-section="atmosphere" title="Reset theme mode" aria-label="Reset theme mode"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="atelier-atmosphere-grid" role="group" aria-label="Theme Atmosphere">
+                <!-- Porcelain (Light Mode) -->
+                <div class="atelier-atmosphere-tile active" data-atmosphere="light" role="button" tabindex="0" aria-pressed="true">
+                    <div class="atelier-preview-mockup mockup-porcelain">
+                        <div class="mockup-header-bar"></div>
+                        <div class="mockup-sidebar"></div>
+                        <div class="mockup-body-lines">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="atelier-atmosphere-meta">
+                        <span class="atelier-atmosphere-name">Porcelain</span>
+                        <span class="atelier-atmosphere-sub">Light Mode</span>
+                    </div>
+                </div>
+
+                <!-- Noir (Dark Mode) -->
+                <div class="atelier-atmosphere-tile" data-atmosphere="dark" role="button" tabindex="0" aria-pressed="false">
+                    <div class="atelier-preview-mockup mockup-noir">
+                        <div class="mockup-header-bar"></div>
+                        <div class="mockup-body-lines">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="atelier-atmosphere-meta">
+                        <span class="atelier-atmosphere-name">Noir</span>
+                        <span class="atelier-atmosphere-sub">Dark Mode</span>
+                    </div>
+                </div>
+
+                <!-- Horizon (System Sync) -->
+                <div class="atelier-atmosphere-tile" data-atmosphere="auto" role="button" tabindex="0" aria-pressed="false">
+                    <div class="atelier-preview-mockup mockup-horizon">
+                        <div class="mockup-horizon-split"></div>
+                        <div class="mockup-horizon-line"></div>
+                    </div>
+                    <div class="atelier-atmosphere-meta">
+                        <span class="atelier-atmosphere-name">Horizon</span>
+                        <span class="atelier-atmosphere-sub">System Sync</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Sidebar Surface (Auto Synced to Porcelain in Light Mode) -->
+        <div class="atelier-section mb-4">
+            <h6 class="atelier-section-heading">Sidebar Surface</h6>
+            <div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Sidebar Surface Mode">
+                <input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-auto-btn" value="auto" checked>
+                <label class="atelier-toggle-btn btn" for="sidebar-auto-btn">Match Theme</label>
+
+                <input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-light-btn" value="light">
+                <label class="atelier-toggle-btn btn" for="sidebar-light-btn">Porcelain</label>
+
+                <input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-dark-btn" value="dark">
+                <label class="atelier-toggle-btn btn" for="sidebar-dark-btn">Midnight</label>
+            </div>
+        </div>
+
+        <!-- 3. Signature Accent Hue & Custom Brand Color -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-palette me-1 text-primary" aria-hidden="true"></i> SIGNATURE ACCENT HUE
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="atelier-active-label" id="atelier-accent-label">Luminous Indigo</div>
+                    <button type="button" class="studio-section-reset" data-reset-section="accent" title="Reset accent color" aria-label="Reset accent color"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="atelier-swatches-row">
+                <button type="button" class="atelier-swatch active" data-accent="#4059E8" data-name="Luminous Indigo" style="--swatch-color: #4059E8;" title="Luminous Indigo" aria-label="Luminous Indigo" aria-pressed="true">
+                    <i class="bi bi-check-lg" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="atelier-swatch" data-accent="#0D9488" data-name="Emerald Teal" style="--swatch-color: #0D9488;" title="Emerald Teal" aria-label="Emerald Teal" aria-pressed="false"></button>
+                <button type="button" class="atelier-swatch" data-accent="#B45309" data-name="Amber Sovereign" style="--swatch-color: #B45309;" title="Amber Sovereign" aria-label="Amber Sovereign" aria-pressed="false"></button>
+                <button type="button" class="atelier-swatch" data-accent="#E11D48" data-name="Crimson Core" style="--swatch-color: #E11D48;" title="Crimson Core" aria-label="Crimson Core" aria-pressed="false"></button>
+                <button type="button" class="atelier-swatch" data-accent="#0284C7" data-name="Ocean Cyan" style="--swatch-color: #0284C7;" title="Ocean Cyan" aria-label="Ocean Cyan" aria-pressed="false"></button>
+                <button type="button" class="atelier-swatch" data-accent="#7C3AED" data-name="Amethyst Atelier" style="--swatch-color: #7C3AED;" title="Amethyst Atelier" aria-label="Amethyst Atelier" aria-pressed="false"></button>
+                <label class="atelier-swatch studio-custom-swatch" title="Custom Brand Color" aria-label="Custom Brand Accent Color">
+                    <input type="color" id="studio-custom-accent" value="#4059E8" aria-label="Pick custom accent hex color">
+                </label>
+            </div>
+        </div>
+
+        <!-- 4. Typography & Specimen Selector -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-fonts me-1 text-primary" aria-hidden="true"></i> TYPEFACE &amp; SCALE
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="atelier-active-label" id="studio-font-label">Inter</span>
+                    <button type="button" class="studio-section-reset" data-reset-section="typography" title="Reset typography settings" aria-label="Reset typography settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="studio-font-grid mb-3" role="group" aria-label="Interface Typeface">
+                <button type="button" class="studio-font-card active" data-font-choice="inter" data-font-label="Inter" aria-pressed="true" style="font-family: 'Inter', sans-serif;">
+                    <span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span>
+                    <span class="studio-font-name">Inter</span>
+                    <span class="studio-font-desc">Balanced UI default</span>
+                </button>
+                <button type="button" class="studio-font-card" data-font-choice="jakarta" data-font-label="Plus Jakarta" aria-pressed="false" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span>
+                    <span class="studio-font-name">Jakarta Sans</span>
+                    <span class="studio-font-desc">Crisp geometric display</span>
+                </button>
+                <button type="button" class="studio-font-card" data-font-choice="dmsans" data-font-label="DM Sans" aria-pressed="false" style="font-family: 'DM Sans', sans-serif;">
+                    <span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span>
+                    <span class="studio-font-name">DM Sans</span>
+                    <span class="studio-font-desc">Friendly modern grotesque</span>
+                </button>
+                <button type="button" class="studio-font-card" data-font-choice="ibmplex" data-font-label="IBM Plex Sans" aria-pressed="false" style="font-family: 'IBM Plex Sans', sans-serif;">
+                    <span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span>
+                    <span class="studio-font-name">IBM Plex Sans</span>
+                    <span class="studio-font-desc">Structured editorial</span>
+                </button>
+            </div>
+            <div class="atelier-type-segmented">
+                <button type="button" class="atelier-type-btn" data-scale="92" aria-pressed="false">
+                    <span class="type-name">Compact</span>
+                    <span class="type-pct">(92%)</span>
+                </button>
+                <button type="button" class="atelier-type-btn active" data-scale="100" aria-pressed="true">
+                    <span class="type-name">Default</span>
+                    <span class="type-pct">(100%)</span>
+                </button>
+                <button type="button" class="atelier-type-btn" data-scale="108" aria-pressed="false">
+                    <span class="type-name">Generous</span>
+                    <span class="type-pct">(108%)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5. Density, Sidebar & Header Shell -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="atelier-section-heading mb-0">Layout Density</h6>
+                <button type="button" class="studio-section-reset" data-reset-section="density" title="Reset layout density" aria-label="Reset layout density"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+            </div>
+            <div class="atelier-toggle-group btn-group w-100 mb-3" role="group" aria-label="Interface Density">
+                <input type="radio" class="btn-check" name="studio-density-toggle" id="density-compact-btn" value="compact">
+                <label class="atelier-toggle-btn btn" for="density-compact-btn">Compact</label>
+
+                <input type="radio" class="btn-check" name="studio-density-toggle" id="density-comfortable-btn" value="comfortable" checked>
+                <label class="atelier-toggle-btn btn" for="density-comfortable-btn">Comfortable</label>
+
+                <input type="radio" class="btn-check" name="studio-density-toggle" id="density-spacious-btn" value="spacious">
+                <label class="atelier-toggle-btn btn" for="density-spacious-btn">Spacious</label>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="atelier-section-heading mb-0">Sidebar Customization</h6>
+                <button type="button" class="studio-section-reset" data-reset-section="sidebar" title="Reset sidebar settings" aria-label="Reset sidebar settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+            </div>
+            <div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Sidebar Layout Mode">
+                <input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-compact" value="compact">
+                <label class="atelier-toggle-btn btn" for="sidebar-layout-compact">Compact</label>
+
+                <input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-expanded" value="expanded" checked>
+                <label class="atelier-toggle-btn btn" for="sidebar-layout-expanded">Expanded</label>
+
+                <input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-icon-only" value="icon-only">
+                <label class="atelier-toggle-btn btn" for="sidebar-layout-icon-only">Icon-Only</label>
+            </div>
+
+            <div class="atelier-toggle-group btn-group w-100 mb-3" role="group" aria-label="Sidebar Position">
+                <input type="radio" class="btn-check" name="studio-sidebar-position" id="sidebar-pos-fixed" value="fixed" checked>
+                <label class="atelier-toggle-btn btn" for="sidebar-pos-fixed">Fixed Sidebar</label>
+
+                <input type="radio" class="btn-check" name="studio-sidebar-position" id="sidebar-pos-static" value="static">
+                <label class="atelier-toggle-btn btn" for="sidebar-pos-static">Static Sidebar</label>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="atelier-section-heading mb-0">Header &amp; Direction</h6>
+                <button type="button" class="studio-section-reset" data-reset-section="header" title="Reset header and RTL settings" aria-label="Reset header and RTL settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+            </div>
+            <div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Header Bar Style">
+                <input type="radio" class="btn-check" name="studio-header-toggle" id="header-glass-btn" value="glass" checked>
+                <label class="atelier-toggle-btn btn" for="header-glass-btn">Glass</label>
+
+                <input type="radio" class="btn-check" name="studio-header-toggle" id="header-solid-btn" value="solid">
+                <label class="atelier-toggle-btn btn" for="header-solid-btn">Solid</label>
+
+                <input type="radio" class="btn-check" name="studio-header-toggle" id="header-compact-btn" value="compact">
+                <label class="atelier-toggle-btn btn" for="header-compact-btn">Compact</label>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6">
+                    <div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Header Position">
+                        <input type="radio" class="btn-check" name="studio-header-position" id="header-pos-fixed" value="fixed" checked>
+                        <label class="atelier-toggle-btn btn" for="header-pos-fixed">Fixed</label>
+
+                        <input type="radio" class="btn-check" name="studio-header-position" id="header-pos-static" value="static">
+                        <label class="atelier-toggle-btn btn" for="header-pos-static">Static</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Layout Direction">
+                        <input type="radio" class="btn-check" name="studio-direction-toggle" id="dir-ltr-btn" value="ltr" checked>
+                        <label class="atelier-toggle-btn btn" for="dir-ltr-btn">LTR</label>
+
+                        <input type="radio" class="btn-check" name="studio-direction-toggle" id="dir-rtl-btn" value="rtl">
+                        <label class="atelier-toggle-btn btn" for="dir-rtl-btn">RTL</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Component Customization: Radius, Shadows & Contrast -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="atelier-section-heading mb-0">Components &amp; Elevation</h6>
+                <button type="button" class="studio-section-reset" data-reset-section="components" title="Reset component styles" aria-label="Reset component styles"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+            </div>
+            <div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Card Corner Radius">
+                <input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-sharp-btn" value="sharp">
+                <label class="atelier-toggle-btn btn" for="radius-sharp-btn">Sharp (8px)</label>
+
+                <input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-balanced-btn" value="balanced" checked>
+                <label class="atelier-toggle-btn btn" for="radius-balanced-btn">Balanced</label>
+
+                <input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-soft-btn" value="soft">
+                <label class="atelier-toggle-btn btn" for="radius-soft-btn">Soft (22px)</label>
+            </div>
+
+            <div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Card Shadow Configuration">
+                <input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-none-btn" value="none">
+                <label class="atelier-toggle-btn btn" for="shadow-none-btn">Flat Shadow</label>
+
+                <input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-subtle-btn" value="subtle" checked>
+                <label class="atelier-toggle-btn btn" for="shadow-subtle-btn">Subtle Shadow</label>
+
+                <input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-elevated-btn" value="elevated">
+                <label class="atelier-toggle-btn btn" for="shadow-elevated-btn">Elevated</label>
+            </div>
+
+            <div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Component Surface Style">
+                <input type="radio" class="btn-check" name="studio-component-toggle" id="component-elevated-btn" value="elevated" checked>
+                <label class="atelier-toggle-btn btn" for="component-elevated-btn">Elevated</label>
+
+                <input type="radio" class="btn-check" name="studio-component-toggle" id="component-bordered-btn" value="bordered">
+                <label class="atelier-toggle-btn btn" for="component-bordered-btn">Bordered</label>
+
+                <input type="radio" class="btn-check" name="studio-component-toggle" id="component-flat-btn" value="flat">
+                <label class="atelier-toggle-btn btn" for="component-flat-btn">Flat Matte</label>
+            </div>
+
+            <div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Surface Border Contrast">
+                <input type="radio" class="btn-check" name="studio-surface-toggle" id="surface-subtle-btn" value="subtle" checked>
+                <label class="atelier-toggle-btn btn" for="surface-subtle-btn">Subtle Border</label>
+
+                <input type="radio" class="btn-check" name="studio-surface-toggle" id="surface-crisp-btn" value="crisp">
+                <label class="atelier-toggle-btn btn" for="surface-crisp-btn">High Contrast</label>
+            </div>
+        </div>
+
+        <!-- 7. Menu Dropdown Icon -->
+        <div class="atelier-section mb-4">
+            <h6 class="atelier-section-heading">Menu Dropdown Icon</h6>
+            <div class="atelier-icon-grid">
+                <input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-1" value="menu-icon-1" checked>
+                <label class="atelier-icon-tile btn" for="menu-icon-1" title="Chevron" aria-label="Chevron icon">
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </label>
+
+                <input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-2" value="menu-icon-2">
+                <label class="atelier-icon-tile btn" for="menu-icon-2" title="Plus / Minus" aria-label="Plus icon">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                </label>
+
+                <input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-3" value="menu-icon-3">
+                <label class="atelier-icon-tile btn" for="menu-icon-3" title="Double Chevron" aria-label="Right chevron icon">
+                    <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+                </label>
+            </div>
+        </div>
+
+        <!-- 8. Versioned Profile Backup & Cross-Tab Sync -->
+        <div class="atelier-section mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="atelier-section-title">
+                    <i class="bi bi-sliders2 me-1 text-primary" aria-hidden="true"></i> PROFILE BACKUP (SCHEMA v3)
+                </div>
+                <span class="badge bg-success-subtle text-success rounded-pill" style="font-size: 0.62rem;">Cross-Tab Sync</span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100 fw-semibold" id="studio-export-theme">
+                    <i class="bi bi-download me-1" aria-hidden="true"></i> Export JSON
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100 fw-semibold" id="studio-import-trigger">
+                    <i class="bi bi-upload me-1" aria-hidden="true"></i> Import JSON
+                </button>
+                <input type="file" id="studio-import-input" class="d-none" accept=".json">
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="atelier-actions pt-2 pb-2">
+            <button type="button" class="btn atelier-btn-restore w-100 mb-2" id="reset-settings">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Restore Porcelain Defaults
+            </button>
+            <button type="button" class="btn atelier-btn-close w-100" data-bs-dismiss="offcanvas">
+                Done &amp; Close Studio
+            </button>
+        </div>
+    </div>
+</div>

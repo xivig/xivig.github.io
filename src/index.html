@@ -1,0 +1,378 @@
+{{#> admin-layout title="Dashboard v1" actionText="Advanced Analytics" actionUrl="dashboard-v2.html" description="Executive overview with revenue, users, orders, project statistics, activity timeline, transactions, system health, alerts, and quick actions." }}
+
+<!-- Demo Data Notice -->
+<div class="alert alert-info border-0 rounded-4 py-2 px-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2 small" role="note">
+    <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
+        <span><strong>Executive Overview (Sample Data):</strong> Powered by external JSON feeds (<code>/data/dashboard-v1.json</code>). Configure <code>window.XIVIG_DASHBOARD_CONFIG</code> to bind live APIs.</span>
+    </div>
+    <a href="dashboard-v2.html" class="fw-bold text-decoration-none small">Switch to Advanced Analytics v2 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+</div>
+
+<!-- Shared Dashboard Controls Toolbar -->
+{{> dashboard-toolbar }}
+
+<!-- 1. Executive KPI Row (Revenue, Users, Orders, Projects) -->
+<div class="row g-4 mb-4" id="dashboardV1Kpis">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box h-100">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">TOTAL REVENUE</span>
+                <div class="stat-card__icon stat-card__icon--warning"><i class="bi bi-currency-dollar" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiRevenueValue">--</h3>
+                    <div class="stat-card__label">Net Invoiced Volume</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up" id="kpiRevenueTrend">--</span>
+                <span class="stat-card__context" id="kpiRevenueContext">loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box h-100">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">ACTIVE USERS</span>
+                <div class="stat-card__icon stat-card__icon--primary"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiUsersValue">--</h3>
+                    <div class="stat-card__label">Verified Accounts</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up" id="kpiUsersTrend">--</span>
+                <span class="stat-card__context" id="kpiUsersContext">loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box h-100">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">TOTAL ORDERS</span>
+                <div class="stat-card__icon stat-card__icon--info"><i class="bi bi-bag-check-fill" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiOrdersValue">--</h3>
+                    <div class="stat-card__label">Fulfilled Orders</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up" id="kpiOrdersTrend">--</span>
+                <span class="stat-card__context" id="kpiOrdersContext">loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box h-100">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">ACTIVE PROJECTS</span>
+                <div class="stat-card__icon stat-card__icon--success"><i class="bi bi-folder-check" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiProjectsValue">--</h3>
+                    <div class="stat-card__label">Delivery Pipeline</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up" id="kpiProjectsTrend">--</span>
+                <span class="stat-card__context" id="kpiProjectsContext">loading...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Rearrangeable Executive Widgets Grid -->
+<div class="row g-4 dashboard-grid" id="dashboardV1Grid">
+
+    <!-- Widget: Revenue & Orders Trajectory -->
+    <div class="col-lg-8 dashboard-widget-col" data-widget-id="revenue-orders" data-widget-title="Revenue & Orders">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Revenue and Orders">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Revenue &amp; Orders Overview</h5>
+                        <p class="text-muted extra-small mb-0">Revenue ($k) and order volume across selected date range</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Revenue and Orders data table">
+                        <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" title="Move widget up" aria-label="Move Revenue and Orders up" style="width: 28px; height: 28px; padding: 0;">
+                        <i class="bi bi-arrow-up extra-small" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" title="Move widget down" aria-label="Move Revenue and Orders down" style="width: 28px; height: 28px; padding: 0;">
+                        <i class="bi bi-arrow-down extra-small" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div id="activities-chart" style="min-height: 310px;" role="img" aria-label="Area chart of revenue and orders over time"></div>
+                <div class="widget-data-table d-none"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: System Health -->
+    <div class="col-lg-4 dashboard-widget-col" data-widget-id="system-health" data-widget-title="System Health">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="System Health">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">System Health</h5>
+                        <p class="text-muted extra-small mb-0">Resource load &amp; sample availability</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle System Health data table">
+                        <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move System Health up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move System Health down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div id="health-chart" style="min-height: 270px;" role="img" aria-label="Radial gauge chart showing CPU, Memory, Error Rate, and Availability"></div>
+                <div class="d-flex justify-content-around text-center pt-2 border-top border-secondary border-opacity-10">
+                    <div>
+                        <span class="d-block extra-small text-muted">CPU Load</span>
+                        <strong class="text-primary small" id="healthCpuVal">--</strong>
+                    </div>
+                    <div>
+                        <span class="d-block extra-small text-muted">Memory</span>
+                        <strong class="text-info small" id="healthMemVal">--</strong>
+                    </div>
+                    <div>
+                        <span class="d-block extra-small text-muted">Latency</span>
+                        <strong class="text-success small" id="healthLatVal">--</strong>
+                    </div>
+                </div>
+                <div class="widget-data-table d-none"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: Project Statistics -->
+    <div class="col-lg-4 dashboard-widget-col" data-widget-id="project-stats" data-widget-title="Project Statistics">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Project Statistics">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Project Statistics</h5>
+                        <p class="text-muted extra-small mb-0">Delivery breakdown &amp; sprint velocity</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Project Statistics data table">
+                        <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Project Statistics up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Project Statistics down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 bg-body-tertiary border">
+                            <span class="extra-small text-muted d-block">Completed</span>
+                            <strong class="fs-5 text-success" id="projCompletedVal">--</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 bg-body-tertiary border">
+                            <span class="extra-small text-muted d-block">In Progress</span>
+                            <strong class="fs-5 text-primary" id="projProgressVal">--</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 bg-body-tertiary border">
+                            <span class="extra-small text-muted d-block">Planned</span>
+                            <strong class="fs-5 text-info" id="projPlannedVal">--</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 bg-body-tertiary border">
+                            <span class="extra-small text-muted d-block">At Risk</span>
+                            <strong class="fs-5 text-danger" id="projRiskVal">--</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                    <span class="extra-small text-muted fw-semibold">Velocity Trend</span>
+                    <div id="deployment-chart" style="width: 140px; min-height: 56px;"></div>
+                </div>
+                <div class="widget-data-table d-none"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: Activity Timeline -->
+    <div class="col-lg-4 dashboard-widget-col" data-widget-id="activity-timeline" data-widget-title="Activity Timeline">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Activity Timeline">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Activity Timeline</h5>
+                        <p class="text-muted extra-small mb-0">Recent workspace milestones</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Activity Timeline up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Activity Timeline down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <ul class="list-unstyled vstack gap-3 mb-0" id="activityTimelineList"></ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: Quick Actions -->
+    <div class="col-lg-4 dashboard-widget-col" data-widget-id="quick-actions" data-widget-title="Quick Actions">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Quick Actions">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Quick Actions</h5>
+                        <p class="text-muted extra-small mb-0">Executive shortcuts &amp; workflows</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Quick Actions up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Quick Actions down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <a href="create-order.html" class="btn btn-outline-primary w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-plus-circle fs-5" aria-hidden="true"></i>
+                            <span>Create Order</span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="project-add.html" class="btn btn-outline-secondary w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-folder-plus fs-5" aria-hidden="true"></i>
+                            <span>New Project</span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="user-add.html" class="btn btn-outline-secondary w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-person-plus fs-5" aria-hidden="true"></i>
+                            <span>Invite User</span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="dashboard-v2.html" class="btn btn-outline-info w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-graph-up-arrow fs-5" aria-hidden="true"></i>
+                            <span>Analytics v2</span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="invoice.html" class="btn btn-outline-secondary w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-receipt fs-5" aria-hidden="true"></i>
+                            <span>Invoices</span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="admin-settings.html" class="btn btn-outline-secondary w-100 py-3 rounded-4 d-flex flex-column align-items-center justify-content-center gap-1 extra-small fw-semibold">
+                            <i class="bi bi-sliders fs-5" aria-hidden="true"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: Recent Transactions -->
+    <div class="col-lg-7 dashboard-widget-col" data-widget-id="recent-transactions" data-widget-title="Recent Transactions">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Recent Transactions">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Recent Transactions</h5>
+                        <p class="text-muted extra-small mb-0">Latest sample invoices and order settlements</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <label class="visually-hidden" for="txnStatusFilter">Filter transactions by status</label>
+                    <select id="txnStatusFilter" class="form-select form-select-sm rounded-pill" style="width: auto;">
+                        <option value="all">All Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Refunded">Refunded</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Recent Transactions up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Recent Transactions down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 small">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Item</th>
+                                <th scope="col">Date</th>
+                                <th scope="col" class="text-end">Amount</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Widget: Notifications & Alerts -->
+    <div class="col-lg-5 dashboard-widget-col" data-widget-id="notifications-alerts" data-widget-title="Notifications & Alerts">
+        <section class="card card-box dashboard-widget-card h-100 p-4" aria-label="Notifications and Alerts">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-main">Notifications &amp; Alerts</h5>
+                        <p class="text-muted extra-small mb-0">Action items requiring attention</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <a href="notification.html" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small">View All</a>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Notifications up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Notifications down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="widget-state-layer d-none"></div>
+            <div class="widget-body-content">
+                <div class="vstack gap-2.5" id="dashboardAlertsList"></div>
+            </div>
+        </section>
+    </div>
+
+</div>
+
+{{/admin-layout}}

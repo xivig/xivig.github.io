@@ -1,0 +1,206 @@
+/* Xivig Invoice Ledger & Sheet (Porcelain Light + Obsidian Dark) */
+.extra-small {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+.fw-800 {
+    font-weight: 800;
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+/* Telemetry Metric Card */
+.invoice-stat-card {
+    background: var(--card-bg, #ffffff);
+    border: var(--xv-border-width, 1px) solid var(--card-border, #e2e8f0);
+    border-radius: var(--xv-radius-card, 16px);
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--card-shadow-hover);
+        border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.32);
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Invoice Registry / Ledger */
+.invoice-registry-card {
+    background: var(--card-bg, #ffffff);
+    border: var(--xv-border-width, 1px) solid var(--card-border, #e2e8f0);
+    border-radius: var(--xv-radius-card, 16px);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.invoice-filter-well {
+    background: var(--bg-subtle, #f8fafc);
+    border-bottom: 1px solid var(--card-border, #e6ebf3);
+}
+
+.invoice-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--card-border, #e6ebf3);
+    border-inline-start: 3px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+    display: block;
+    color: var(--text-main);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: var(--elite-soft, rgba(64, 89, 232, 0.04));
+    }
+
+    &.active {
+        background-color: var(--elite-primary-soft, rgba(64, 89, 232, 0.08));
+        border-inline-start-color: var(--xv-brand, #4059e8);
+    }
+}
+
+/* Action Bar & Printable Invoice Sheet */
+.invoice-action-bar {
+    background: var(--card-bg, #ffffff);
+    border: var(--xv-border-width, 1px) solid var(--card-border, #e2e8f0);
+    border-radius: var(--xv-radius-card, 16px);
+    box-shadow: var(--card-shadow);
+}
+
+.invoice-sheet {
+    background: var(--card-bg, #ffffff);
+    border: var(--xv-border-width, 1px) solid var(--card-border, #e2e8f0);
+    border-radius: var(--xv-radius-card, 16px);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+
+    .invoice-sheet__header {
+        padding: 2rem 2.25rem;
+        border-bottom: 1px solid var(--card-border, #e6ebf3);
+    }
+
+    .invoice-sheet__body {
+        padding: 2rem 2.25rem;
+    }
+
+    .invoice-sheet__footer {
+        padding: 1.4rem 2.25rem;
+        background: var(--bg-subtle, #f8fafc);
+        border-top: 1px solid var(--card-border, #e6ebf3);
+    }
+}
+
+.invoice-subpanel {
+    background: var(--bg-subtle, #f8fafc);
+    border: 1px solid var(--card-border, #e6ebf3);
+    border-radius: 14px;
+}
+
+.invoice__total-box {
+    background: transparent;
+    border: 1px solid var(--card-border, #e6ebf3);
+    color: var(--text-main, #0f172a);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+}
+
+.invoice-qr-box {
+    width: 76px;
+    height: 76px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111827;
+}
+
+/* Deep Neutral Dark Overrides */
+[data-bs-theme="dark"] {
+    .invoice-stat-card,
+    .invoice-registry-card,
+    .invoice-action-bar,
+    .invoice-sheet {
+        background: var(--card-bg, #14161D);
+        border-color: var(--card-border, #252834);
+    }
+
+    .invoice-filter-well,
+    .invoice-subpanel,
+    .invoice-sheet__footer {
+        background: var(--bg-subtle, #1A1D26);
+        border-color: var(--card-border, #252834);
+    }
+
+    .invoice__total-box {
+        background: transparent;
+        border-color: var(--card-border, #252834);
+        color: var(--text-main, #f1f5f9);
+    }
+
+    .invoice-item:hover {
+        background-color: rgba(255, 255, 255, 0.035);
+    }
+
+    .invoice-item.active {
+        background-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14);
+    }
+
+    .invoice-qr-box {
+        background: #f3f4f6;
+        border-color: #343846;
+        color: #0a0b0f;
+    }
+}
+
+/* Print Optimization */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+
+    .header,
+    .sidebar,
+    .right-sidebar,
+    .page-header,
+    .invoice-stat-card,
+    .invoice-registry-card,
+    .invoice-action-bar,
+    .footer,
+    .mobile-bottom-nav {
+        display: none !important;
+    }
+
+    .main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .invoice-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+}

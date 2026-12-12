@@ -1,0 +1,58 @@
+{{#> admin-layout title="Compose" parentTitle="Apps" actionText="Back to Inbox" actionUrl="inbox.html" }}
+
+<div class="mail-module pb-4">
+    <div class="row g-4 align-items-start">
+        {{> mail-sidebar isCompose=true }}
+
+        <div class="col-lg-9">
+            <div class="card-box mail-pane">
+                <div class="mail-pane__header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">DRAFT</span>
+                        <h2 class="h5 mb-0 fw-bold text-main">New Message</h2>
+                    </div>
+                    <a href="inbox.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Inbox
+                    </a>
+                </div>
+
+                <form id="composeForm">
+                    <div class="mail-pane__body">
+                        <div class="mb-3">
+                            <label for="composeToInput" class="form-label fs-12 fw-semibold">Recipient (To)</label>
+                            <input type="email" id="composeToInput" class="form-control" placeholder="architect@xivig.com" value="architect@xivig.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="composeSubjectInput" class="form-label fs-12 fw-semibold">Subject</label>
+                            <input type="text" id="composeSubjectInput" class="form-control" placeholder="Enter subject line..." required>
+                        </div>
+                        <div class="mb-0">
+                            <label for="composeBodyInput" class="form-label fs-12 fw-semibold">Message Body</label>
+                            <textarea id="composeBodyInput" class="form-control" rows="10" placeholder="Write your message..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mail-pane__footer">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <label for="composeAttachInput" class="btn btn-outline-secondary btn-sm rounded-pill px-3 mb-0 cursor-pointer">
+                                <i class="bi bi-paperclip me-1" aria-hidden="true"></i>Attach Files
+                                <input type="file" id="composeAttachInput" class="d-none" multiple>
+                            </label>
+                            <span id="composeAttachList" class="fs-12"></span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="composeSaveDraftBtn">
+                                <i class="bi bi-file-earmark-check me-1" aria-hidden="true"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4" id="composeSendBtn">
+                                <i class="bi bi-send-fill me-1" aria-hidden="true"></i>Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

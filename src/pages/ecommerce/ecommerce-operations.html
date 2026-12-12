@@ -1,0 +1,109 @@
+{{#> admin-layout title="Commerce Operations" parentTitle="Ecommerce" actionText="Store Settings" actionUrl="store-settings.html" }}
+
+<div id="commerceOperationsRoot">
+    <!-- Top Operations KPI Strip -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Customers</span><h4 class="fw-black mb-0 mt-1 text-main" id="opsKpiCustomers">0</h4></div>
+        </div>
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Low Stock Alerts</span><h4 class="fw-black mb-0 mt-1 text-warning" id="opsKpiLowStock">0</h4></div>
+        </div>
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Active Coupons</span><h4 class="fw-black mb-0 mt-1 text-success" id="opsKpiCoupons">0</h4></div>
+        </div>
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Active Shipments</span><h4 class="fw-black mb-0 mt-1 text-info" id="opsKpiShipments">0</h4></div>
+        </div>
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Open Returns</span><h4 class="fw-black mb-0 mt-1 text-danger" id="opsKpiReturns">0</h4></div>
+        </div>
+        <div class="col-6 col-xl-2">
+            <div class="card card-box p-3 h-100"><span class="extra-small text-muted text-uppercase fw-bold">Audit Events</span><h4 class="fw-black mb-0 mt-1 text-primary" id="opsKpiAudit">0</h4></div>
+        </div>
+    </div>
+
+    <!-- Simulated Error Banner -->
+    <div class="alert alert-danger rounded-4 d-none d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" id="opsErrorBanner" role="alert">
+        <div class="d-flex align-items-center gap-2 small">
+            <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+            <span id="opsErrorMessage">Operation failed.</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold" id="opsRetryBtn">Retry</button>
+    </div>
+
+    <!-- Module Switcher Card -->
+    <div class="card card-box p-0 border shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="p-3 px-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="nav nav-pills gap-1.5 flex-wrap" id="opsTabButtons" role="tablist">
+                <button type="button" class="nav-link active rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="customers"><i class="bi bi-people me-1" aria-hidden="true"></i>Customers</button>
+                <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="inventory"><i class="bi bi-boxes me-1" aria-hidden="true"></i>Inventory</button>
+                <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="coupons"><i class="bi bi-ticket-perforated me-1" aria-hidden="true"></i>Coupons</button>
+                <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="shipping"><i class="bi bi-truck me-1" aria-hidden="true"></i>Shipping</button>
+                <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="returns"><i class="bi bi-arrow-return-left me-1" aria-hidden="true"></i>Returns</button>
+                <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-ops-tab="audit"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Audit History</button>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 extra-small fw-bold" id="opsPrimaryCreateBtn">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i><span id="opsPrimaryCreateLabel">New Record</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-3 extra-small fw-bold" id="opsSimulateErrorBtn"><i class="bi bi-bug me-1" aria-hidden="true"></i>Error Test</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold" id="opsExportCsvBtn"><i class="bi bi-download me-1" aria-hidden="true"></i>CSV</button>
+            </div>
+        </div>
+
+        <!-- Search, Filter & Page Size Toolbar -->
+        <div class="p-3 px-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: var(--bg-subtle, rgba(148,163,184,0.04));">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <input type="search" class="form-control form-control-sm" id="opsSearchInput" placeholder="Search records..." style="width: 220px;" aria-label="Search operations table">
+                <select class="form-select form-select-sm" id="opsStatusFilter" style="width: 165px;" aria-label="Filter status">
+                    <option value="all">All Statuses / Types</option>
+                </select>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="extra-small text-muted fw-semibold">Page Size:</span>
+                <select class="form-select form-select-sm" id="opsPageSize" style="width: 78px;" aria-label="Rows per page">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Dynamic Bulk Action Strip -->
+        <div class="px-4 py-2 border-bottom d-none d-flex flex-wrap align-items-center justify-content-between gap-2 bg-primary bg-opacity-10" id="opsBulkBar">
+            <span class="small fw-bold text-primary" id="opsSelectedCount">0 selected</span>
+            <div class="d-flex gap-2" id="opsBulkActions"></div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="opsDataTable">
+                <thead class="text-muted extra-small text-uppercase fw-bold border-bottom" id="opsTableHead"></thead>
+                <tbody id="opsTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="p-3 px-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2" id="opsPaginationFooter"></div>
+    </div>
+</div>
+
+<!-- Shared Operations Action / Create Modal -->
+<div class="modal fade" id="opsActionModal" tabindex="-1" aria-labelledby="opsActionModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-box border rounded-4 shadow-lg">
+            <div class="modal-header border-bottom px-4 py-3">
+                <h5 class="modal-title fw-bold mb-0 text-main" id="opsActionModalTitle">Update Record</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="opsModalForm">
+                <div class="modal-body p-4" id="opsModalBody"></div>
+                <div class="modal-footer border-top px-4 py-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 extra-small fw-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 extra-small fw-bold" id="opsModalSubmitBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

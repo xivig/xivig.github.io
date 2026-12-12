@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    {{> head title=title description=description }}
+    {{#if customStyle}}
+    <style>
+        {{{customStyle}}}
+    </style>
+    {{/if}}
+</head>
+
+<body class="{{bodyClass}}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content" tabindex="-1">
+        {{> @partial-block }}
+    </main>
+    {{> scripts }}
+</body>
+
+</html>

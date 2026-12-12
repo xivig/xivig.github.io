@@ -1,0 +1,304 @@
+{{#> admin-layout title="Admin Settings" parentTitle="System" }}
+
+<div class="admin-settings">
+    <!-- Overview Action Bar -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card card-box admin-stat-tile h-100 p-3 d-flex flex-row align-items-center gap-3">
+                <div class="admin-stat-icon bg-primary-subtle text-primary">
+                    <i class="bi bi-list-nested" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <span class="extra-small text-muted text-uppercase fw-bold d-block">Navigation Tree</span>
+                    <strong class="text-main small">Drag &amp; Drop + Nested JSON</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-box admin-stat-tile h-100 p-3 d-flex flex-row align-items-center gap-3">
+                <div class="admin-stat-icon bg-success-subtle text-success">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <span class="extra-small text-muted text-uppercase fw-bold d-block">Storage Mode</span>
+                    <strong class="text-main small">Browser LocalStorage (Demo)</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-box admin-stat-tile h-100 p-3 d-flex flex-row align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="admin-stat-icon bg-info-subtle text-info">
+                        <i class="bi bi-sliders2" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <span class="extra-small text-muted text-uppercase fw-bold d-block">Theme &amp; Density</span>
+                        <strong class="text-main small">Live Xivig Studio</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-controls="rightSidebar">
+                    Customize
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <!-- Left: Navigation Menu Architect -->
+        <div class="col-xl-7">
+            <section class="card card-box p-0 admin-architect-card overflow-hidden mb-4" aria-label="Sidebar Navigation Architect">
+                <div class="admin-section-header p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill extra-small fw-bold px-2.5">WORKSPACE SHELL</span>
+                            <span class="text-muted extra-small">Unlimited Nesting &bull; RBAC</span>
+                        </div>
+                        <h5 class="mb-0 fw-bold text-main">Sidebar Navigation Architect</h5>
+                        <p class="text-muted extra-small mb-0 mt-1">Drag handles at any depth to reorder routes, assign role permissions, and inspect nested hierarchies.</p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <input type="search" class="form-control form-control-sm" id="adminNavFilterInput" placeholder="Filter menu items..." style="width: 175px;" aria-label="Filter navigation menu items">
+                        <button type="button" class="btn btn-primary rounded-pill px-3.5 shadow-sm extra-small fw-bold d-inline-flex align-items-center gap-1.5" data-bs-toggle="modal" data-bs-target="#addMenuModal">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Menu Item
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush admin-sortable-list" id="sortable-sidebar">
+                        <li class="list-group-item p-5 text-center border-0">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading sidebar items...</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation Policy, Role Guard & Quick Links Controls -->
+            <section class="card card-box p-0 overflow-hidden mb-4" aria-label="Navigation Shell Policy">
+                <div class="admin-section-header p-4 border-bottom d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-main">Shell Behavior &amp; Permission Subsystem</h6>
+                        <p class="text-muted extra-small mb-0">Simulate demo roles, restricted route policy, and unsaved-changes warnings</p>
+                    </div>
+                    <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 extra-small fw-bold">RBAC DEMO</span>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-uppercase text-muted" for="shellDemoRoleSelect">Active Demo Role</label>
+                            <select class="form-select" id="shellDemoRoleSelect">
+                                <option value="admin">Admin (Full Workspace Access)</option>
+                                <option value="editor">Editor (Content &amp; Ops Only)</option>
+                                <option value="viewer">Viewer (Read-Only Dashboard)</option>
+                                <option value="guest">Guest (Restricted Preview)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-uppercase text-muted" for="shellPermissionPolicySelect">Restricted Route Handling</label>
+                            <select class="form-select" id="shellPermissionPolicySelect">
+                                <option value="hide">Hide Unauthorized Items</option>
+                                <option value="lock">Show Items with Lock Badge</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 mt-3 border-top">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="toggleUnsavedGuard" checked>
+                            <label class="form-check-label small fw-semibold text-main" for="toggleUnsavedGuard">Warn on Unsaved Form Navigation</label>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold" id="clearNavHistoryBtn">
+                                <i class="bi bi-clock-history me-1" aria-hidden="true"></i> Clear Recents
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold" id="clearGroupStatesBtn">
+                                <i class="bi bi-arrows-collapse me-1" aria-hidden="true"></i> Reset Open Groups
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right: Inspector, Branding & Backup Rail -->
+        <div class="col-xl-5">
+            <!-- Brand Identity Card -->
+            <section class="card card-box p-0 overflow-hidden mb-4" aria-label="Brand Identity and Accent">
+                <div class="admin-section-header p-4 border-bottom d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-main">Brand Identity &amp; Accent</h6>
+                        <p class="text-muted extra-small mb-0">Customize sidebar brand mark, title, and highlight hue</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 extra-small fw-semibold" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-controls="rightSidebar">
+                        <i class="bi bi-sliders2 me-1" aria-hidden="true"></i> Studio
+                    </button>
+                </div>
+                <div class="card-body p-4">
+                    <form id="branding-form" data-unsaved-guard="true">
+                        <div class="admin-brand-upload-box p-3 rounded-4 border bg-body-tertiary mb-4 d-flex align-items-center gap-3">
+                            <div class="position-relative flex-shrink-0">
+                                <div class="admin-logo-frame rounded-circle border d-flex align-items-center justify-content-center">
+                                    <img src="/assets/images/logo.png" id="preview-logo" class="object-fit-contain" style="width: 48px; height: 48px;" alt="Logo Preview">
+                                </div>
+                                <label for="logo-upload" class="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0 shadow d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; padding: 0; cursor: pointer;" title="Upload Logo" aria-label="Upload platform logo">
+                                    <i class="bi bi-camera text-white extra-small" aria-hidden="true"></i>
+                                </label>
+                                <input type="file" id="logo-upload" class="d-none" accept="image/*">
+                            </div>
+                            <div class="min-width-0">
+                                <span class="extra-small fw-bold text-uppercase text-muted d-block">Platform Logo</span>
+                                <span class="small fw-semibold text-main d-block">PNG, JPG or WebP up to 2 MB</span>
+                                <span class="extra-small text-muted">Click camera icon to preview custom mark</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label extra-small fw-bold text-uppercase text-muted" for="sidebar-title-input">Brand Name</label>
+                            <input type="text" class="form-control" id="sidebar-title-input" value="XIVIG ELITE OS" placeholder="Enter brand name">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label extra-small fw-bold text-uppercase text-muted" for="accent-color-hex">Accent Theme Color</label>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <input type="color" class="form-control form-control-color border rounded-circle p-1 flex-shrink-0" id="accent-color" value="#4059E8" title="Choose color" style="width: 40px; height: 40px; min-height: 40px; cursor: pointer;">
+                                <input type="text" class="form-control font-monospace small" id="accent-color-hex" value="#4059E8" readonly aria-label="Selected accent hex value">
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                <span class="extra-small text-muted fw-semibold">Quick Presets:</span>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#4059E8" style="width: 26px; height: 26px; min-height: 26px; background: #4059E8;" title="Atelier Sapphire" aria-label="Atelier Sapphire swatch"></button>
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#10B981" style="width: 26px; height: 26px; min-height: 26px; background: #10B981;" title="Cyber Emerald" aria-label="Cyber Emerald swatch"></button>
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#8B5CF6" style="width: 26px; height: 26px; min-height: 26px; background: #8B5CF6;" title="Violet Neon" aria-label="Violet Neon swatch"></button>
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#F43F5E" style="width: 26px; height: 26px; min-height: 26px; background: #F43F5E;" title="Rose Amber" aria-label="Rose Amber swatch"></button>
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#06B6D4" style="width: 26px; height: 26px; min-height: 26px; background: #06B6D4;" title="Electric Cyan" aria-label="Electric Cyan swatch"></button>
+                                    <button type="button" class="swatch-btn btn p-0 rounded-circle border" data-color="#F59E0B" style="width: 26px; height: 26px; min-height: 26px; background: #F59E0B;" title="Sunset Gold" aria-label="Sunset Gold swatch"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold shadow-sm extra-small">
+                            <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Apply Brand Settings
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Live Sidebar Preview Card -->
+            <section class="card card-box p-0 overflow-hidden mb-4" aria-label="Sidebar Live Preview">
+                <div class="admin-section-header p-4 border-bottom d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-main">Live Shell Preview</h6>
+                        <p class="text-muted extra-small mb-0">Compact scrollable sidebar &amp; accent mockup</p>
+                    </div>
+                    <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold">Synchronized</span>
+                </div>
+                <div class="card-body p-3">
+                    <div id="sidebar-live-preview" class="admin-preview-frame" style="height: 302px;">
+                        <div class="text-center py-5 opacity-25">
+                            <i class="bi bi-eye fs-1" aria-hidden="true"></i>
+                            <p class="small mb-0 mt-2">Real-time Shell View</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration Backup & Reset Card -->
+            <section class="card card-box p-0 overflow-hidden" aria-label="Configuration Backup">
+                <div class="admin-section-header p-4 border-bottom">
+                    <h6 class="mb-0 fw-bold text-main">Configuration Backup</h6>
+                    <p class="text-muted extra-small mb-0">Export, validate and import local sidebar &amp; branding JSON</p>
+                </div>
+                <div class="card-body p-4">
+                    <div class="d-flex gap-2 mb-3">
+                        <button type="button" class="btn btn-outline-secondary w-100 rounded-pill py-2 fw-bold extra-small" id="export-config">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Export JSON
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary w-100 rounded-pill py-2 fw-bold extra-small" id="import-trigger">
+                            <i class="bi bi-upload me-1" aria-hidden="true"></i> Import JSON
+                        </button>
+                        <input type="file" id="import-config" class="d-none" accept=".json">
+                    </div>
+                    <button type="button" class="btn btn-outline-danger w-100 rounded-pill py-2 fw-bold extra-small" id="admin-reset-settings">
+                        <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i> Factory Reset Defaults
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Menu Modal -->
+<div class="modal fade" id="addMenuModal" tabindex="-1" aria-labelledby="menuModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-box border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-bottom p-4">
+                <h5 class="modal-title fw-bold text-main" id="menuModalLabel">Add Menu Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="menu-item-form">
+                    <input type="hidden" id="edit-index" value="-1">
+                    <div class="mb-3">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="item-label">Menu Label</label>
+                        <input type="text" class="form-control" id="item-label" required placeholder="e.g. Analytics Hub">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="item-icon">Bootstrap Icon Class</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-body-tertiary border-end-0"><i id="icon-preview" class="bi bi-star text-primary" aria-hidden="true"></i></span>
+                            <input type="text" class="form-control border-start-0" id="item-icon" value="bi bi-grid" required placeholder="bi bi-grid">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="item-path">Destination Path / URL</label>
+                        <input type="text" class="form-control" id="item-path" list="adminRouteSuggestions" required placeholder="overview.html">
+                        <datalist id="adminRouteSuggestions"></datalist>
+                        <div class="extra-small mt-1" id="item-path-validation"></div>
+                    </div>
+                    <div class="mb-3">
+                        <span class="form-label extra-small fw-bold text-uppercase text-muted d-block">Allowed Roles (leave empty for all users)</span>
+                        <div class="d-flex flex-wrap gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input item-role-check" type="checkbox" value="admin" id="roleCheckAdmin">
+                                <label class="form-check-label small" for="roleCheckAdmin">Admin</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input item-role-check" type="checkbox" value="editor" id="roleCheckEditor">
+                                <label class="form-check-label small" for="roleCheckEditor">Editor</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input item-role-check" type="checkbox" value="viewer" id="roleCheckViewer">
+                                <label class="form-check-label small" for="roleCheckViewer">Viewer</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input item-role-check" type="checkbox" value="guest" id="roleCheckGuest">
+                                <label class="form-check-label small" for="roleCheckGuest">Guest</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="item-has-dropdown">
+                            <label class="form-check-label extra-small fw-bold text-uppercase text-muted" for="item-has-dropdown">Enable Nested Submenu</label>
+                        </div>
+                    </div>
+                    <div id="submenu-container" class="d-none border-start border-primary border-3 ps-3 mb-4">
+                        <h6 class="fw-bold mb-3 extra-small text-uppercase text-primary">Submenu Items</h6>
+                        <div id="submenu-list"></div>
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 mt-2" id="add-submenu-item">
+                            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Add Sub-item
+                        </button>
+                    </div>
+                    <div class="d-flex gap-2 pt-2">
+                        <button type="button" class="btn btn-light rounded-pill px-4 w-100 extra-small fw-bold" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 w-100 shadow-sm extra-small fw-bold" id="save-menu-item">Save Menu Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

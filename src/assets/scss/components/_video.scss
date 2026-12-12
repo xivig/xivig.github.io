@@ -1,0 +1,69 @@
+/* Xivig Media Studio & Plyr Overrides */
+:root {
+    --plyr-color-main: var(--xv-brand, #4059E8);
+    --plyr-video-border-radius: 12px;
+    --plyr-audio-border-radius: 12px;
+}
+
+.media-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.media-card:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.media-card__header {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.plyr {
+    font-family: var(--xv-font-family, 'Inter', sans-serif);
+    --plyr-color-main: var(--xv-brand, #4059E8);
+}
+
+.xv-media-chapter {
+    background: var(--card-bg);
+    color: var(--text-main);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--xv-brand, #4059E8) !important;
+        background: var(--bg-subtle);
+    }
+
+    &.is-active {
+        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.08) !important;
+        border-color: var(--xv-brand, #4059E8) !important;
+    }
+
+    .xv-chapter-duration {
+        background: var(--bg-subtle);
+        color: var(--text-main);
+        border: 1px solid var(--card-border);
+        font-weight: 600;
+    }
+}
+
+[data-bs-theme="dark"] {
+    .plyr--audio .plyr__controls {
+        background: var(--bg-subtle, #1A1D26);
+        color: var(--text-main, #F3F4F6);
+        border: 1px solid var(--card-border, #252834);
+        border-radius: 12px;
+    }
+
+    .plyr--audio .plyr__control:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .plyr__menu__container {
+        background: var(--card-bg, #14161D);
+        color: var(--text-main, #F3F4F6);
+        border: 1px solid var(--card-border, #252834);
+    }
+}

@@ -1,0 +1,519 @@
+// ==========================================================================
+// XIVIG ELITE ARCHITECTURE - ULTRA-FAST MODULAR APPLICATION RUNTIME
+// Zero render-blocking delays, dynamic code-splitting, instantaneous FCP
+// ==========================================================================
+
+// 1. CORE BUNDLE STYLES (Synchronous minimal critical CSS)
+import '../scss/admin-bundle.scss';
+
+// 2. CORE RUNTIME DEPENDENCIES
+import * as bootstrap from 'bootstrap';
+
+// Expose Core Globals
+window.bootstrap = bootstrap;
+
+// 3. CORE FOUNDATION & UI SERVICES (Always active; heavy interactive tools lazy-loaded)
+import { initXivig, releaseInitialTransitionLock } from './core/xivig-core.js';
+import UiController from './core/ui-controller.js';
+import NotificationService from './components/sweet-alert.js';
+import { initSidebar } from './core/sidebar.js';
+import { initSettings } from './core/settings.js';
+import { initMobileController } from './core/mobile-controller.js';
+import { NotificationBadge } from './components/notification-badge.js';
+import { apiClient } from './core/api-client.js';
+window.xivigApi = apiClient;
+
+// Global reference for legacy notifications
+window.NotificationService = NotificationService;
+
+function scheduleIdle(fn, timeout = 1200) {
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(fn, { timeout });
+    } else {
+        setTimeout(fn, 250);
+    }
+}
+
+const App = {
+    async init() {
+        // Kick off conditional page module imports in parallel with shell setup
+        const conditionalMountPromise = this.mountConditionalModules();
+
+        // Global structural shell (critical path only)
+        try {
+            initXivig();
+            UiController.init();
+            await initSidebar();
+            initSettings();
+            initMobileController();
+            window.headerBadge = new NotificationBadge('header-notification-badge');
+        } catch (error) {
+            console.error("Shell initialization error:", error);
+        }
+
+        releaseInitialTransitionLock();
+        this.bindDeferredShellModules();
+        await conditionalMountPromise;
+    },
+
+    bindDeferredShellModules() {
+        let searchLoaded = false;
+        const loadSearch = (triggerEl) => {
+            if (searchLoaded) return;
+            searchLoaded = true;
+            import('./core/global-search.js')
+                .then(({ initGlobalSearch }) => {
+                    initGlobalSearch();
+                    if (triggerEl && triggerEl.id === 'mobileSearchTrigger') {
+                        triggerEl.click();
+                    }
+                })
+                .catch((err) => console.error('Global search init error:', err));
+        };
+        const headerSearch = document.getElementById('headerGlobalSearchInput');
+        headerSearch?.addEventListener('focus', () => loadSearch(headerSearch), { once: true });
+        const mobileSearch = document.getElementById('mobileSearchTrigger');
+        mobileSearch?.addEventListener('click', () => loadSearch(mobileSearch), { once: true });
+        document.addEventListener('keydown', (e) => {
+            if (!searchLoaded && ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+                loadSearch(null);
+            }
+        }, { once: true });
+
+        let headerActionsLoaded = false;
+        const loadHeaderActions = () => {
+            if (headerActionsLoaded) return;
+            headerActionsLoaded = true;
+            import('./components/header-actions.js')
+                .then(({ initHeaderActions }) => initHeaderActions())
+                .catch((err) => console.error('Header actions init error:', err));
+        };
+
+        let guardLoaded = false;
+        const loadUnsavedGuard = () => {
+            if (guardLoaded) return;
+            guardLoaded = true;
+            import('./core/unsaved-changes.js')
+                .then(({ initUnsavedChangesGuard }) => initUnsavedChangesGuard())
+                .catch((err) => console.error('Unsaved guard init error:', err));
+        };
+        document.addEventListener('input', loadUnsavedGuard, { once: true, capture: true });
+
+        scheduleIdle(() => {
+            loadSearch(null);
+            loadHeaderActions();
+            loadUnsavedGuard();
+            import('./core/rounded-select.js')
+                .then(({ initRoundedSelects }) => initRoundedSelects())
+                .catch((err) => console.error('Rounded select init error:', err));
+        });
+    },
+
+    async mountConditionalModules() {
+        const tasks = [];
+        const mountWhen = (condition, loader) => {
+            if (!condition) return;
+            tasks.push(Promise.resolve().then(loader));
+        };
+
+        // 1. Alert Triggers
+        initNotifications();
+
+        // 2. Notification Drawer
+        mountWhen(document.querySelector('.notification-select-all'), async () => {
+            const { initNotificationSelect } = await import('./components/notification-manager.js');
+            initNotificationSelect();
+        });
+
+        // 3. Lightbox & Gallery
+        mountWhen(document.querySelector('[data-fancybox], .gallery-filter, .filter-btn, #gallery-grid'), async () => {
+            const { initLightbox, initGalleryFilter } = await import('./components/lightbox.js');
+            initLightbox();
+            initGalleryFilter();
+        });
+
+        // 4. Pricing Toggle
+        mountWhen(document.getElementById('pricingSwitch') || document.querySelector('.pricing-card'), async () => {
+            const { initPricingToggle } = await import('./components/pricing.js');
+            initPricingToggle();
+        });
+
+        // 5. Kanban Board
+        mountWhen(document.getElementById('kanbanBoardHost') || document.querySelector('.kanban-wrapper, .kanban-column, #todo, #inprogress'), async () => {
+            const { initKanban } = await import('./apps/Kanban.js');
+            initKanban();
+        });
+
+        // 6. Task Manager
+        mountWhen(document.getElementById('taskManagerRoot') || document.querySelector('.task-manager-module, #taskListContainer'), async () => {
+            const { initTaskManager } = await import('./apps/task-manager.js');
+            initTaskManager();
+        });
+
+        // 7. Calendar
+        mountWhen(document.getElementById('calendar'), async () => {
+            const { initCalendarApp } = await import('./apps/calendar.js');
+            initCalendarApp();
+        });
+
+        // 8. Chat Application
+        mountWhen(document.getElementById('chatAppRoot'), async () => {
+            const { initChatApp } = await import('./apps/chat-app.js');
+            initChatApp();
+        });
+
+        // 9. Mail Application & File Manager
+        mountWhen(document.getElementById('mailboxRoot') || document.getElementById('mailReaderRoot') || document.querySelector('.mail-list, #mail-container, .mail-sidebar, #composeForm'), async () => {
+            const { initMailSelection, initComposeMail, initReadMail } = await import('./apps/mail-logic.js');
+            initMailSelection();
+            if (initComposeMail) initComposeMail();
+            if (initReadMail) initReadMail();
+        });
+        mountWhen(document.getElementById('fileManagerRoot'), async () => {
+            const { initFileManager } = await import('./apps/file-manager.js');
+            initFileManager();
+        });
+
+        // 10. Search Application
+        mountWhen(document.getElementById('search-input') || document.querySelector('.search-results'), async () => {
+            const { initSearchApp } = await import('./apps/search.js');
+            initSearchApp();
+        });
+
+        // 11. Icon Suites
+        mountWhen(document.getElementById('iconFilterInput') || document.getElementById('faSearchInput') || document.getElementById('iconContainer'), async () => {
+            const { initIconApp } = await import('./apps/fontawesome-logic.js');
+            initIconApp();
+        });
+        mountWhen(document.getElementById('filter_input') && document.getElementById('bsIconContainer'), async () => {
+            const { initIconFilter } = await import('./apps/bs-icon.js');
+            initIconFilter('filter_input', 'bsIconContainer');
+        });
+
+        // 12. Video Players
+        mountWhen(document.querySelector('video, audio, .plyr'), async () => {
+            const { initMediaPlayers } = await import('./components/video-player.js');
+            initMediaPlayers();
+        });
+
+        // 13. DataTables
+        mountWhen(document.querySelector('#example, .dataTable, table.table-hover[id]'), async () => {
+            const { initDataTables } = await import('./components/data-table.js');
+            initDataTables();
+        });
+
+        // 14. Vector Map
+        mountWhen(document.getElementById('map') || document.getElementById('map-vector') || document.querySelector('.vector-map, .vector-map-module'), async () => {
+            const { initVectorMap } = await import('./components/vector-map.js');
+            initVectorMap();
+        });
+
+        // 15. Store Settings & Commerce Subsystem
+        mountWhen(document.getElementById('storeSettingsForm') || document.getElementById('shippingMatrixTable'), async () => {
+            const { initStoreSettings } = await import('./pages/store-settings.js');
+            initStoreSettings();
+        });
+        mountWhen(
+            document.getElementById('productsTable') ||
+            document.getElementById('addProductForm') ||
+            document.getElementById('editProductForm') ||
+            document.getElementById('productDetailRoot') ||
+            document.getElementById('ordersTable') ||
+            document.getElementById('orderEditorForm') ||
+            document.getElementById('orderDetailContainer') ||
+            document.getElementById('cart-items-container') ||
+            document.getElementById('checkoutOrderForm'),
+            async () => {
+                const {
+                    initProductsPage,
+                    initProductFormPage,
+                    initProductDetailPage,
+                    initOrdersPage,
+                    initOrderFormPage,
+                    initOrderDetailPage,
+                    initCartAndCheckoutPage,
+                } = await import('./pages/commerce-ui.js');
+                initProductsPage();
+                initProductFormPage();
+                initProductDetailPage();
+                initOrdersPage();
+                initOrderFormPage();
+                initOrderDetailPage();
+                initCartAndCheckoutPage();
+            }
+        );
+        mountWhen(document.getElementById('commerceOperationsRoot'), async () => {
+            const { initCommerceOperationsPage } = await import('./pages/commerce-operations.js');
+            initCommerceOperationsPage();
+        });
+
+        // 15b. Content Management System (Blog CMS)
+        mountWhen(document.getElementById('blogListRoot'), async () => {
+            const { initBlogListPage } = await import('./pages/cms-ui.js');
+            initBlogListPage();
+        });
+        mountWhen(document.getElementById('blogDetailRoot'), async () => {
+            const { initBlogDetailPage } = await import('./pages/cms-ui.js');
+            initBlogDetailPage();
+        });
+        mountWhen(document.getElementById('blogStudioRoot'), async () => {
+            const { initBlogStudioPage } = await import('./pages/cms-ui.js');
+            initBlogStudioPage();
+        });
+
+        // 15c. Learning Management System (Courses, Assessments, Certificates & Analytics)
+        mountWhen(document.getElementById('courseDashboardRoot'), async () => {
+            const { initCourseDashboardPage } = await import('./pages/lms-ui.js');
+            initCourseDashboardPage();
+        });
+        mountWhen(document.getElementById('courseInterfaceRoot'), async () => {
+            const { initCourseInterfacePage } = await import('./pages/lms-ui.js');
+            initCourseInterfacePage();
+        });
+        mountWhen(document.getElementById('courseStudioRoot'), async () => {
+            const { initCourseStudioPage } = await import('./pages/lms-ui.js');
+            initCourseStudioPage();
+        });
+
+        // 15d. Section F: Projects, Users & Deployments Management
+        mountWhen(document.getElementById('projectListRoot') || document.getElementById('projectDetailsRoot') || document.getElementById('projectFormRoot'), async () => {
+            const { initProjectListPage, initProjectDetailsPage, initProjectFormPage } = await import('./pages/projects-ui.js');
+            initProjectListPage();
+            initProjectDetailsPage();
+            initProjectFormPage();
+        });
+        mountWhen(document.getElementById('userListRoot') || document.getElementById('userDetailsRoot') || document.getElementById('userFormRoot'), async () => {
+            const { initUserListPage, initUserDetailsPage, initUserFormPage } = await import('./pages/users-ui.js');
+            initUserListPage();
+            initUserDetailsPage();
+            initUserFormPage();
+        });
+        mountWhen(document.getElementById('deploymentListRoot') || document.getElementById('deploymentDetailsRoot') || document.getElementById('deploymentAddRoot') || document.getElementById('releasesHistoryRoot'), async () => {
+            const { initDeploymentListPage, initDeploymentDetailsPage, initDeploymentAddPage, initReleasesHistoryPage } = await import('./pages/deployments-ui.js');
+            initDeploymentListPage();
+            initDeploymentDetailsPage();
+            initDeploymentAddPage();
+            initReleasesHistoryPage();
+        });
+
+        // 16. Form Wizards
+        mountWhen(document.querySelector('[data-wizard], #smartwizard, #wizard-form'), async () => {
+            const { initFormWizard } = await import('./forms/form-wizard.js');
+            initFormWizard();
+        });
+
+        // 17. Form Pickers & Advanced Inputs
+        mountWhen(document.querySelector('.color-picker, .flatpickr, .air-datepicker, input[type="date"]'), async () => {
+            const { initFormPickers } = await import('./forms/form-pickers.js');
+            initFormPickers();
+        });
+        mountWhen(document.querySelector('.cleave-input, [data-cleave], .advanced-form'), async () => {
+            const { initFormAdv } = await import('./forms/form-adv.js');
+            initFormAdv();
+        });
+
+        // 18. Image Plugins
+        mountWhen(document.getElementById('cropper-image') || (document.getElementById('image') && (document.getElementById('croppedResult') || document.querySelector('.img-preview'))), async () => {
+            const { initImageCropper } = await import('./forms/form-plugins.js');
+            initImageCropper();
+        });
+        mountWhen(document.querySelector('.dropzone, #myDropzone'), async () => {
+            const { initImageDropzone } = await import('./forms/form-plugins.js');
+            initImageDropzone();
+        });
+        mountWhen(document.getElementById('quill-editor') || document.getElementById('summernote-editor') || document.getElementById('editor'), async () => {
+            const { initSummernote } = await import('./forms/form-plugins.js');
+            initSummernote();
+        });
+
+        // 19. Specialized Pages
+        mountWhen(document.querySelector('.maintenance-container'), async () => {
+            const { initMaintenance } = await import('./pages/maintenance.js');
+            initMaintenance();
+        });
+        mountWhen(document.querySelector('.analytics-dashboard, #growthChart, #userDistChart'), async () => {
+            try {
+                const { initAnalyticsOverview } = await import('./pages/analytics.js');
+                initAnalyticsOverview();
+            } catch (e) {
+                console.error("Analytics Overview init error:", e);
+            }
+        });
+        mountWhen(document.querySelector('.system-metrics-container, #realtimeChart, #cpuChart'), async () => {
+            try {
+                const { initSystemMetrics } = await import('./pages/system-metrics.js');
+                initSystemMetrics();
+            } catch (e) {
+                console.error("System Metrics init error:", e);
+            }
+        });
+
+        // 20. Dashboard v1 (Executive Overview)
+        mountWhen(document.getElementById('dashboardV1Grid') || document.getElementById('activities-chart'), async () => {
+            try {
+                const { initDashboard } = await import('./pages/dashboard.js');
+                await initDashboard();
+            } catch (e) {
+                console.warn("Dashboard v1 init skipped:", e);
+            }
+        });
+
+        // 21. Dashboard v2 (Advanced Analytics)
+        mountWhen(document.getElementById('dashboardV2Grid') || document.getElementById('scatterChart'), async () => {
+            try {
+                const { initDashboardV2 } = await import('./pages/dashboard-v2.js');
+                await initDashboardV2();
+            } catch (e) {
+                console.warn("Dashboard v2 init skipped:", e);
+            }
+        });
+
+        // 22. Dedicated Chart Pages (ECharts, Highcharts, ApexCharts, Chart.js)
+        mountWhen(document.querySelector('.echart, #echart, [id*="echart"], #barChart, #miniPie, #trafficPie, #deviceArea'), async () => {
+            try {
+                const { EChartModule } = await import('./charts/echart.js');
+                EChartModule.initAll();
+            } catch (e) {
+                console.error("ECharts init error:", e);
+            }
+        });
+        mountWhen(document.querySelector('#highchart, .highchart, [id*="highchart"], #highchartLine, #highchartArea'), async () => {
+            try {
+                const { default: HighchartManager } = await import('./charts/highchart-manager.js');
+                HighchartManager.initAll();
+            } catch (e) {
+                console.error("Highcharts init error:", e);
+            }
+        });
+        mountWhen(document.querySelector('#apex-chart, .apex-chart, [id*="apex"], #apexSpline, #apexColumn'), async () => {
+            try {
+                const { default: ApexchartManager } = await import('./charts/apexchart-manager.js');
+                ApexchartManager.initAll();
+            } catch (e) {
+                console.error("Apexcharts init error:", e);
+            }
+        });
+        mountWhen(document.querySelector('canvas.chartjs, #myChart, [id*="chartjs"], #verticalBar, #horizontalBar, #groupedBar, #stackedBar, #lineChart, #areaChart'), async () => {
+            try {
+                const { default: ChartManager } = await import('./charts/chart-manager.js');
+                ChartManager.initAll();
+            } catch (e) {
+                console.error("Chart.js init error:", e);
+            }
+        });
+
+        // 23. Admin Settings
+        mountWhen(document.getElementById('sortable-sidebar') || document.querySelector('.admin-settings'), async () => {
+            try {
+                const { initAdminSettings } = await import('./pages/admin-settings.js');
+                initAdminSettings();
+            } catch (e) {
+                console.error("Admin Settings init error:", e);
+            }
+        });
+
+        // 24. Help & Support
+        mountWhen(document.querySelector('.help-support-module') || document.getElementById('faqAccordion'), async () => {
+            try {
+                const { initHelpSupport } = await import('./pages/help-support.js');
+                initHelpSupport();
+            } catch (e) {
+                console.error("Help Support init error:", e);
+            }
+        });
+
+        // 25. Profile Page
+        mountWhen(document.querySelector('.profile-module') || document.getElementById('pills-profile-tab'), async () => {
+            try {
+                const { initProfile } = await import('./pages/profile.js');
+                initProfile();
+            } catch (e) {
+                console.error("Profile init error:", e);
+            }
+        });
+
+        // 26. Account Onboarding & Account Settings
+        mountWhen(document.querySelector('.onboarding-module'), async () => {
+            try {
+                const { initAccountOnboarding } = await import('./pages/account-onboarding.js');
+                initAccountOnboarding();
+            } catch (e) {
+                console.error("Account Onboarding init error:", e);
+            }
+        });
+        mountWhen(document.querySelector('.account-settings'), async () => {
+            try {
+                const { initAccountSettings } = await import('./pages/account-settings.js');
+                initAccountSettings();
+            } catch (e) {
+                console.error("Account Settings init error:", e);
+            }
+        });
+
+        // 26b. Product Analytics (ApexCharts interactive telemetry)
+        mountWhen(document.getElementById('productSalesTrendChart') || document.getElementById('categoryDonutChart'), async () => {
+            try {
+                const { initProductAnalyticsPage } = await import('./pages/product-analytics.js');
+                initProductAnalyticsPage();
+            } catch (e) {
+                console.error("Product Analytics init error:", e);
+            }
+        });
+
+        // 26c. Extended Section Modules (Content, Learning, Projects, Users, Pipeline, Analytics, Tables)
+        mountWhen(document.querySelector('#blogCategoriesRoot, #blogAuthorsRoot, #blogTrafficTrendChart, #courseCatalogRoot, #courseInstructorsRoot, #courseStudentsRoot, #projectTimelineRoot, #projectBudgetChart, #userRolesRoot, #userActivityRoot, #pipelineEnvironmentsRoot, #pipelineWebhooksRoot, #audienceChannelChart, #conversionFunnelChart, #realtimeFeedBody, #editableTableRoot'), async () => {
+            try {
+                const mods = await import('./pages/section-modules.js');
+                mods.initBlogCategoriesPage();
+                mods.initBlogAuthorsPage();
+                mods.initBlogAnalyticsPage();
+                mods.initCourseCatalogPage();
+                mods.initCourseInstructorsPage();
+                mods.initCourseStudentsPage();
+                mods.initProjectTimelinePage();
+                mods.initProjectReportsPage();
+                mods.initUserRolesPage();
+                mods.initUserActivityPage();
+                mods.initPipelineEnvironmentsPage();
+                mods.initPipelineWebhooksPage();
+                mods.initAnalyticsExtensions();
+                mods.initEditableTablePage();
+            } catch (e) {
+                console.error("Section modules init error:", e);
+            }
+        });
+
+        await Promise.allSettled(tasks);
+    }
+};
+
+const initNotifications = () => {
+    const selectors = {
+        'sa-basic': () => NotificationService.basic('Elite Notification', 'This is a clean, modular alert.'),
+        'sa-success': () => NotificationService.success('Task Finished', 'Data synchronized successfully.'),
+        'sa-error': () => NotificationService.error('System Error', 'Unable to reach the secure server.'),
+        'sa-warning': () => {
+            NotificationService.confirm('Delete Record?', 'This action is permanent.')
+                .then(res => res.isConfirmed && NotificationService.success('Deleted', 'File removed.'));
+        },
+        'custom-html-alert': () => NotificationService.basic('Rich Content', 'You can use <b>HTML</b> and <br> custom layouts.'),
+        'ajax-alert': () => {
+            const mockApi = () => new Promise(resolve => setTimeout(resolve, 2500));
+            NotificationService.loader('Fetching Data', 'Talking to Xivig API...', mockApi);
+        }
+    };
+    Object.entries(selectors).forEach(([id, action]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', action);
+    });
+};
+
+window.App = App;
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+        App.init();
+    });
+} else {
+    App.init();
+}

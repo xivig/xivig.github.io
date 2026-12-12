@@ -1,0 +1,149 @@
+<!-- Header -->
+<header class="header">
+    <div class="header__container">
+
+        <div class="header__left">
+            <button type="button" class="header__menu-toggle menu-icon" aria-label="Toggle Sidebar" aria-controls="sidebar" aria-expanded="false">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+
+            <div class="header__search d-none d-md-block">
+                <div class="header__search-wrapper">
+                    <i class="bi bi-search header__search-icon" aria-hidden="true"></i>
+                    <input type="text" class="header__search-input" id="headerGlobalSearchInput" placeholder="Search pages &amp; actions..." aria-label="Search pages and commands" autocomplete="off">
+                    <kbd class="header__kbd d-none d-lg-inline-block">⌘K</kbd>
+                </div>
+            </div>
+            <button type="button" class="header__action-btn d-md-none" id="mobileSearchTrigger" aria-label="Search pages" title="Search pages (Ctrl+K)">
+                <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="header__right">
+            <!-- Unsaved Changes Status Indicator -->
+            <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning border-opacity-25 px-2.5 py-1 extra-small fw-bold d-none d-md-inline-flex align-items-center gap-1.5" data-unsaved-indicator role="status" aria-live="polite" title="You have unsaved form changes on this page">
+                <i class="bi bi-dot fs-6 lh-1" aria-hidden="true"></i>
+                <span>Unsaved Edits</span>
+            </span>
+
+            <!-- Demo Environment Indicator -->
+            <div class="header__cluster-pill d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill" title="Static frontend template using sample demo data" style="background: rgba(64, 89, 232, 0.08); border: 1px solid rgba(64, 89, 232, 0.25);">
+                <span class="pulse-beacon-emerald" aria-hidden="true"></span>
+                <span class="extra-small fw-bold text-primary" style="letter-spacing: 0.04em;">DEMO DATA</span>
+            </div>
+
+            <!-- Theme Toggle Quick Button -->
+            <button type="button" class="header__action-btn header__theme-toggle me-1" id="header-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+                <i class="bi bi-moon-stars theme-icon-dark" aria-hidden="true"></i>
+                <i class="bi bi-sun theme-icon-light d-none" aria-hidden="true"></i>
+            </button>
+
+            <div class="header__actions">
+                <div class="dropdown header__dropdown">
+                    <button type="button" class="header__action-btn me-2" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-label="Open Layout Settings" title="Layout Settings">
+                        <i class="bi bi-gear" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="header__action-btn header__action-btn--badge" data-bs-toggle="dropdown" aria-label="Notifications" aria-expanded="false">
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                        {{> notification-badge id="header-notification-badge" count="4" class="position-absolute top-0 start-100 translate-middle" }}
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end header__dropdown-menu shadow">
+                        <h6 class="dropdown-header">Sample Notifications (Demo)</h6>
+                        <a class="dropdown-item header__dropdown-item" href="notification.html">
+                            <div class="header__dropdown-icon rounded-circle bg-success bg-opacity-15 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            </div>
+                            <div class="header__dropdown-info">
+                                <span class="header__dropdown-title">Static Build Preview</span>
+                                <small class="header__dropdown-text text-muted">Sample build notification</small>
+                            </div>
+                        </a>
+                        <a class="dropdown-item header__dropdown-item" href="notification.html">
+                            <div class="header__dropdown-icon rounded-circle bg-primary bg-opacity-15 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                                <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+                            </div>
+                            <div class="header__dropdown-info">
+                                <span class="header__dropdown-title">Sample Capacity Alert</span>
+                                <small class="header__dropdown-text text-muted">Demo node capacity entry</small>
+                            </div>
+                        </a>
+                        <a class="dropdown-item header__dropdown-item" href="notification.html">
+                            <div class="header__dropdown-icon rounded-circle bg-info bg-opacity-15 text-info d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                                <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                            </div>
+                            <div class="header__dropdown-info">
+                                <span class="header__dropdown-title">Review Checklist Ready</span>
+                                <small class="header__dropdown-text text-muted">Sample compliance event</small>
+                            </div>
+                        </a>
+                        <a class="dropdown-item header__dropdown-item" href="notification.html">
+                            <div class="header__dropdown-icon rounded-circle bg-warning bg-opacity-15 text-warning d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                                <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                            </div>
+                            <div class="header__dropdown-info">
+                                <span class="header__dropdown-title">Sample Throughput Spike</span>
+                                <small class="header__dropdown-text text-muted">Simulated chart metric</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown header__user">
+                <button type="button" class="header__user-btn" data-bs-toggle="dropdown" aria-label="User account menu" aria-expanded="false">
+                    <img src="/assets/images/avatar-05.jpg" alt="Alex Carter" class="header__user-img">
+                    <span class="header__user-name d-none d-sm-inline">Alex Carter</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end header__dropdown-menu shadow">
+                    <li>
+                        <a class="dropdown-item" href="profile.html">
+                            <i class="bi bi-person me-2"></i> Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="account-settings.html">
+                            <i class="bi bi-gear me-2"></i> Account Settings
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="help-support.html">
+                            <i class="bi bi-question-circle me-2"></i> Help & Support
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item" id="headerShortcutsHelpBtn">
+                            <i class="bi bi-keyboard me-2"></i> Keyboard Shortcuts <kbd class="ms-auto header__kbd">?</kbd>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li>
+                        <h6 class="dropdown-header extra-small text-uppercase py-1">Demo Role (RBAC)</h6>
+                        <div class="px-3 py-1 d-flex gap-1" id="headerRoleSwitcher" role="group" aria-label="Switch demo permission role">
+                            <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="admin">Admin</button>
+                            <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="editor">Editor</button>
+                            <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="viewer">Viewer</button>
+                        </div>
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li><a class="dropdown-item text-danger" href="login.html"><i
+                                class="bi bi-box-arrow-right me-2"></i>
+                            Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="header__showcase d-none d-md-block me-2">
+                <a href="xivig.html" class="header__showcase-btn btn btn-sm rounded-pill px-3 py-1.5 extra-small fw-bold d-inline-flex align-items-center gap-2 text-white shadow-sm" title="Launch Brand Showcase">
+                    <i class="bi bi-stars"></i>
+                    <span>Showcase</span>
+                    <span class="badge bg-white text-primary rounded-pill px-1.5 py-0.5 fw-bold" style="font-size: 9px; letter-spacing: 0.5px;">PRO</span>
+                </a>
+            </div>
+
+            <div class="header__github">
+                <a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer" class="header__action-btn header__github-btn" title="Fork xivig.github.io on GitHub" aria-label="GitHub Repository">
+                    <i class="bi bi-github"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

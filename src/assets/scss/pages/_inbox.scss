@@ -1,0 +1,177 @@
+/* ==========================================================================
+   XIVIG UNIFIED MAIL SUITE - SHARED DESIGN GRAMMAR
+   Applies consistently across Inbox, Compose, and Read Mail views
+   ========================================================================== */
+
+.mail-sidebar__heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.mail-nav__link {
+    padding: 0.56rem 0.85rem;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-elite);
+
+    &:hover {
+        background-color: var(--elite-primary-soft);
+        color: var(--elite-primary);
+    }
+
+    &.is-active {
+        background-color: var(--elite-primary) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(var(--elite-primary-rgb), 0.28);
+
+        .mail-nav__badge {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+    }
+
+    &--compact {
+        font-size: 0.82rem;
+        padding: 0.48rem 0.85rem;
+    }
+}
+
+.mail-nav__badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.24rem 0.52rem;
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+}
+
+.mail-label-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Unified Mail Pane Grammar */
+.mail-pane {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.mail-pane__header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    background: var(--card-bg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.mail-pane__body {
+    padding: 1.5rem;
+}
+
+.mail-pane__footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--card-border);
+    background: var(--bg-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.mail-pane__message-box {
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.mail-avatar-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: var(--elite-primary-soft);
+    color: var(--elite-primary);
+    border: 1px solid rgba(var(--elite-primary-rgb), 0.22);
+    flex-shrink: 0;
+}
+
+.mail-attachment-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.mail-item {
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+    border-left: 3px solid transparent;
+
+    &:hover {
+        background-color: var(--elite-soft) !important;
+    }
+
+    &.is-unread {
+        background-color: rgba(var(--elite-primary-rgb), 0.04);
+        border-left-color: var(--elite-primary);
+
+        .mail-item__sender,
+        .mail-item__subject-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+    }
+
+    &.is-selected,
+    &.table-active {
+        background-color: rgba(var(--elite-primary-rgb), 0.08) !important;
+        border-left: 3px solid var(--elite-primary);
+    }
+}
+
+.mail-item__star {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    transition: var(--transition-elite);
+
+    &:hover {
+        color: var(--xv-warning);
+        transform: scale(1.12);
+    }
+}
+
+[data-bs-theme="dark"] .mail-pane__footer,
+[data-bs-theme="dark"] .mail-pane__message-box,
+[data-bs-theme="dark"] .mail-attachment-pill,
+[data-bs-theme="dark"] .mail-nav__badge {
+    background-color: rgba(255, 255, 255, 0.03);
+}

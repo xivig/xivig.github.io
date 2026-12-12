@@ -1,0 +1,57 @@
+{{#> admin-layout title="Responsive Tables" parentTitle="Table" actionText="DataTables" actionUrl="datatable.html" }}
+
+<div class="card card-box p-0 border rounded-4 overflow-hidden mb-4">
+    <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h2 class="h6 fw-bold text-main mb-0">Horizontal Scroll &amp; Condensed Ledger</h2>
+            <small class="text-muted extra-small">Responsive wrapper with nowrap columns, avatar badges, and clean row separators</small>
+        </div>
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">Bootstrap 5 Responsive</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 text-nowrap">
+            <thead>
+                <tr>
+                    <th class="ps-4">Account Lead</th>
+                    <th>Workspace ID</th>
+                    <th>Plan Tier</th>
+                    <th>Monthly Seats</th>
+                    <th>MRR Contribution</th>
+                    <th>Region</th>
+                    <th class="pe-4 text-end">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ps-4"><div class="d-flex align-items-center gap-2.5"><img src="/assets/images/avatar-01.jpg" alt="Marcus Architect" class="rounded-circle object-fit-cover" width="34" height="34"><div><div class="fw-bold text-main small">Marcus Architect</div><div class="extra-small text-muted">marcus@xivig.dev</div></div></div></td>
+                    <td class="font-monospace extra-small text-muted">WS-US-0912</td>
+                    <td><span class="badge bg-primary-subtle text-primary rounded-pill">Enterprise</span></td>
+                    <td class="fw-semibold text-main">48 seats</td>
+                    <td class="fw-bold text-main">$2,400.00</td>
+                    <td class="small text-muted">us-west-2</td>
+                    <td class="pe-4 text-end"><span class="badge bg-success-subtle text-success rounded-pill">Active</span></td>
+                </tr>
+                <tr>
+                    <td class="ps-4"><div class="d-flex align-items-center gap-2.5"><img src="/assets/images/avatar-02.jpg" alt="Sarah Chen" class="rounded-circle object-fit-cover" width="34" height="34"><div><div class="fw-bold text-main small">Sarah Chen</div><div class="extra-small text-muted">sarah@northwind.io</div></div></div></td>
+                    <td class="font-monospace extra-small text-muted">WS-EU-4401</td>
+                    <td><span class="badge bg-info-subtle text-info rounded-pill">Pro Studio</span></td>
+                    <td class="fw-semibold text-main">16 seats</td>
+                    <td class="fw-bold text-main">$640.00</td>
+                    <td class="small text-muted">eu-central-1</td>
+                    <td class="pe-4 text-end"><span class="badge bg-success-subtle text-success rounded-pill">Active</span></td>
+                </tr>
+                <tr>
+                    <td class="ps-4"><div class="d-flex align-items-center gap-2.5"><img src="/assets/images/avatar-03.jpg" alt="Julian Vance" class="rounded-circle object-fit-cover" width="34" height="34"><div><div class="fw-bold text-main small">Julian Vance</div><div class="extra-small text-muted">julian@fincore.dev</div></div></div></td>
+                    <td class="font-monospace extra-small text-muted">WS-AP-1180</td>
+                    <td><span class="badge bg-secondary-subtle text-main rounded-pill">Starter</span></td>
+                    <td class="fw-semibold text-main">5 seats</td>
+                    <td class="fw-bold text-main">$95.00</td>
+                    <td class="small text-muted">ap-south-1</td>
+                    <td class="pe-4 text-end"><span class="badge bg-warning-subtle text-warning rounded-pill">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{/admin-layout}}

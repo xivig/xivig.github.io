@@ -1,0 +1,79 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+/* ==========================================================================
+   MAIN CONTENT CANVAS LAYOUT (PER BLUEPRINT)
+   ========================================================================== */
+
+.main {
+    position: relative;
+    display: block;
+    min-height: 100vh;
+    background:
+        radial-gradient(920px 260px at 88% 0%, rgba(var(--xv-brand-rgb, 64, 89, 232), 0.055), transparent 65%),
+        var(--xv-canvas, #F6F8FC);
+    color: var(--xv-text, #111827);
+    margin-left: var(--xv-sidebar-width, 256px) !important;
+    padding-top: var(--xv-topbar-height, 68px) !important;
+    padding-bottom: 2rem !important;
+    width: auto !important;
+    transition: var(--transition-elite);
+    overflow-x: hidden !important;
+
+    [data-bs-theme="dark"] & {
+        background:
+            radial-gradient(880px 240px at 88% 0%, rgba(255, 255, 255, 0.02), transparent 65%),
+            var(--xv-canvas, #0A0B0F);
+        color: var(--xv-text, #F3F4F6);
+    }
+}
+
+/* Sidebar Collapsed & Static Header Adjustments */
+.sidebar--collapsed .main,
+[data-sidebar-layout="icon-only"] .main {
+    margin-left: var(--xv-sidebar-collapsed-width, 76px) !important;
+}
+
+[data-header-position="static"] .main {
+    padding-top: 0 !important;
+}
+
+[data-sidebar-position="static"] body {
+    position: relative;
+}
+
+/* RTL Layout Mirroring */
+[dir="rtl"] .main {
+    margin-left: 0 !important;
+    margin-right: var(--xv-sidebar-width, 256px) !important;
+}
+
+[dir="rtl"] .sidebar--collapsed .main,
+[dir="rtl"][data-sidebar-layout="icon-only"] .main {
+    margin-left: 0 !important;
+    margin-right: var(--xv-sidebar-collapsed-width, 76px) !important;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 1200px) {
+    .main,
+    [dir="rtl"] .main {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Main Container Inner (12-col grid, max 1600px, 24px padding) */
+.main__container, 
+.main-container {
+    max-width: 1600px;
+    padding: var(--xv-content-gap, 24px) !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    transition: padding 0.2s ease;
+
+    @media (max-width: 991px) {
+        padding: 1.25rem 16px !important;
+    }
+}

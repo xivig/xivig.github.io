@@ -1,0 +1,112 @@
+{{#> admin-layout title="Order List" parentTitle="Ecommerce" actionText="Create Order" actionUrl="create-order.html" }}
+
+<!-- Order Telemetry KPI Strip -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">TOTAL ORDERS</span>
+                <div class="stat-card__icon stat-card__icon--primary"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value" id="kpiTotalOrders">4</h3><div class="stat-card__label">Active Ledger</div></div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">PENDING</span>
+                <div class="stat-card__icon stat-card__icon--warning"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value text-warning" id="kpiPendingOrders">1</h3><div class="stat-card__label">Awaiting Action</div></div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">IN FULFILLMENT</span>
+                <div class="stat-card__icon stat-card__icon--cyan"><i class="bi bi-truck" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value text-info" id="kpiProcessingOrders">2</h3><div class="stat-card__label">Processing &amp; Shipped</div></div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">DELIVERED</span>
+                <div class="stat-card__icon stat-card__icon--emerald"><i class="bi bi-check2-circle" aria-hidden="true"></i></div>
+            </div>
+            <div class="stat-card__body"><div class="stat-card__info"><h3 class="stat-card__value text-success" id="kpiDeliveredOrders">1</h3><div class="stat-card__label">Completed</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- Simulated Error State Banner -->
+<div class="alert alert-danger rounded-4 d-none d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" id="ordersErrorBanner" role="alert">
+    <div class="d-flex align-items-center gap-2 small">
+        <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+        <span id="ordersErrorMessage">Failed to load orders.</span>
+    </div>
+    <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold" id="retryOrdersBtn">Retry Query</button>
+</div>
+
+<!-- Order Table Card -->
+<div class="card card-box p-0 border shadow-sm rounded-4 overflow-hidden mb-4">
+    <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="nav nav-pills gap-1.5 flex-wrap" id="orderFilters">
+            <button type="button" class="nav-link active rounded-pill px-3 py-1.5 extra-small fw-bold" data-filter="all">All</button>
+            <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-filter="pending">Pending</button>
+            <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-filter="processing">Processing</button>
+            <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-filter="shipped">Shipped</button>
+            <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold" data-filter="delivered">Delivered</button>
+            <button type="button" class="nav-link rounded-pill px-3 py-1.5 extra-small fw-bold text-danger" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <input type="search" id="orderSearchInput" class="form-control form-control-sm" placeholder="Search order #, customer..." style="width: 210px;" aria-label="Search orders">
+            <select id="orderPageSize" class="form-select form-select-sm" style="width: 78px;" aria-label="Orders per page">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+            </select>
+            <button type="button" id="viewOrdersAuditBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Audit</button>
+            <button type="button" id="simulateOrdersErrorBtn" class="btn btn-sm btn-outline-warning rounded-pill px-3 extra-small fw-bold"><i class="bi bi-bug me-1" aria-hidden="true"></i>Error Test</button>
+            <button type="button" id="exportOrdersBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold"><i class="bi bi-download me-1" aria-hidden="true"></i>CSV</button>
+            <a href="create-order.html" class="btn btn-sm btn-primary rounded-pill px-3.5 extra-small fw-bold text-white"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Create Order</a>
+        </div>
+    </div>
+
+    <!-- Bulk Operations Bar -->
+    <div class="px-4 py-2.5 border-bottom d-none d-flex flex-wrap align-items-center justify-content-between gap-2 bg-primary bg-opacity-10" id="ordersBulkBar">
+        <span class="small fw-bold text-primary" id="ordersSelectedCount">0 selected</span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <select id="bulkOrderStatusSelect" class="form-select form-select-sm" style="width: 150px;" aria-label="Bulk status target">
+                <option value="processing">Mark Processing</option>
+                <option value="shipped">Mark Shipped</option>
+                <option value="delivered">Mark Delivered</option>
+                <option value="cancelled">Cancel Selected</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 extra-small fw-bold" id="bulkOrderStatusBtn">Apply</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 extra-small fw-bold" id="bulkDeleteOrdersBtn">Delete</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="ordersTable">
+            <thead class="text-muted extra-small text-uppercase fw-bold border-bottom">
+                <tr>
+                    <th class="ps-4" style="width: 40px;"><input type="checkbox" class="form-check-input" id="selectAllOrders" aria-label="Select all orders"></th>
+                    <th data-sort="orderNumber">Order ID <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="customerName">Customer <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="createdAt">Placed <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="total">Total <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="status">Status</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="p-3 px-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2" id="ordersPaginationFooter"></div>
+</div>
+
+{{/admin-layout}}

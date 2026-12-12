@@ -1,0 +1,83 @@
+<!-- Shared Dashboard Control Toolbar -->
+<div class="card card-box border-0 shadow-sm rounded-4 p-3 mb-4 dashboard-toolbar" role="region" aria-label="Dashboard controls">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <!-- Left: Date Range & Custom Dates -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex align-items-center gap-1.5">
+                <label for="dashboardDateRange" class="extra-small fw-bold text-muted text-uppercase mb-0">Range</label>
+                <select id="dashboardDateRange" class="form-select form-select-sm rounded-pill fw-semibold" style="width: auto; min-width: 145px;">
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d" selected>Last 30 Days</option>
+                    <option value="90d">Last 90 Days</option>
+                    <option value="ytd">Year to Date</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+
+            <div id="customDateRangeWrap" class="d-none d-flex flex-wrap align-items-center gap-1.5">
+                <label class="visually-hidden" for="dashboardDateStart">Start date</label>
+                <input type="date" id="dashboardDateStart" class="form-control form-control-sm rounded-pill" style="width: auto;">
+                <span class="text-muted extra-small">to</span>
+                <label class="visually-hidden" for="dashboardDateEnd">End date</label>
+                <input type="date" id="dashboardDateEnd" class="form-control form-control-sm rounded-pill" style="width: auto;">
+                <button type="button" id="applyCustomDateBtn" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">Apply</button>
+            </div>
+
+            <div class="d-flex align-items-center gap-1.5 ms-md-2">
+                <label for="dashboardLayoutMode" class="extra-small fw-bold text-muted text-uppercase mb-0">Layout</label>
+                <select id="dashboardLayoutMode" class="form-select form-select-sm rounded-pill fw-semibold" style="width: auto;">
+                    <option value="standard">Standard Grid</option>
+                    <option value="compact">Compact (3-Col)</option>
+                    <option value="focus">Wide Focus (1-Col)</option>
+                </select>
+            </div>
+
+            <div class="dropdown">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill dropdown-toggle fw-semibold px-3" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-layout-wtf me-1" aria-hidden="true"></i> Widgets
+                </button>
+                <div class="dropdown-menu rounded-4 p-2 shadow" style="min-width: 230px;">
+                    <div class="dropdown-header extra-small text-uppercase fw-bold px-2">Show / Hide Cards</div>
+                    <div id="widgetVisibilityMenu"></div>
+                    <hr class="dropdown-divider my-1">
+                    <button type="button" id="resetDashboardLayoutBtn" class="dropdown-item text-danger small fw-semibold rounded-3">
+                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset Layout &amp; Order
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: State Preview, Export, Refresh & Timestamp -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex align-items-center gap-1.5">
+                <label for="dashboardStatePreview" class="extra-small fw-bold text-muted text-uppercase mb-0">State</label>
+                <select id="dashboardStatePreview" class="form-select form-select-sm rounded-pill" aria-label="Preview widget state" style="width: auto;">
+                    <option value="normal" selected>Normal</option>
+                    <option value="empty">Empty</option>
+                    <option value="error">Error</option>
+                </select>
+            </div>
+
+            <div class="dropdown">
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dropdown-toggle fw-semibold" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-download me-1" aria-hidden="true"></i> Export
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow">
+                    <li><button type="button" class="dropdown-item small" id="exportDashboardCsv"><i class="bi bi-filetype-csv me-2 text-primary" aria-hidden="true"></i> Export CSV (.csv)</button></li>
+                    <li><button type="button" class="dropdown-item small" id="exportDashboardExcel"><i class="bi bi-file-earmark-spreadsheet me-2 text-success" aria-hidden="true"></i> Export Excel (.xls)</button></li>
+                    <li><button type="button" class="dropdown-item small" id="exportDashboardPdf"><i class="bi bi-filetype-pdf me-2 text-danger" aria-hidden="true"></i> Export PDF (.pdf)</button></li>
+                </ul>
+            </div>
+
+            <button type="button" id="dashboardRefreshBtn" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1.5">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                <span>Refresh</span>
+            </button>
+
+            <span class="extra-small text-muted d-inline-flex align-items-center gap-1" aria-live="polite">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                Updated: <time id="dashboardLastUpdated" class="fw-semibold text-main">--:--:--</time>
+            </span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+{{#> auth-layout title="Register | Xivig UI" description="Demo registration interface for the Xivig Bootstrap 5 admin template." }}
+
+<div class="text-center">
+    <h2 class="auth-card__title">Create Account</h2>
+    <p class="auth-card__subtitle">Preview registration validation or connect your backend.</p>
+</div>
+
+<div class="social-auth" role="group" aria-label="Demo social sign-up providers">
+    <a href="#" class="social-btn" aria-label="GitHub OAuth (Demo)" title="GitHub OAuth (Demo)"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    <a href="#" class="social-btn text-danger" aria-label="Google OAuth (Demo)" title="Google OAuth (Demo)"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+    <a href="#" class="social-btn text-primary" aria-label="LinkedIn OAuth (Demo)" title="LinkedIn OAuth (Demo)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+</div>
+
+<div class="auth-divider">
+    <span>OR REGISTER WITH EMAIL</span>
+</div>
+
+<div class="alert alert-info py-2 px-3 small border-0 rounded-3 mb-4 d-flex align-items-center" role="note">
+    <i class="bi bi-info-circle me-2 flex-shrink-0" aria-hidden="true"></i>
+    <span><strong>Demo Registration:</strong> Frontend validation preview only — no user record is created. Connect <code>window.XIVIG_AUTH_CONFIG</code> for production sign-up.</span>
+</div>
+
+<form action="#" method="get" id="registerForm" data-auth-mode="demo" novalidate>
+    <div class="mb-4">
+        <label class="visually-hidden" for="regName">Full Name</label>
+        <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+            <input type="text" name="name" id="regName" class="form-control" placeholder="Full Name" autocomplete="name" required>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label class="visually-hidden" for="regEmail">Email Address</label>
+        <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+            <input type="email" name="email" id="regEmail" class="form-control" placeholder="demo@example.com" autocomplete="email" required>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label class="visually-hidden" for="regPassword">Create Password</label>
+        <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+            <input type="password" name="password" id="regPassword" class="form-control" placeholder="Create Password" autocomplete="new-password" minlength="8" required>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label class="visually-hidden" for="regPasswordConfirm">Confirm Password</label>
+        <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+            <input type="password" name="password_confirmation" id="regPasswordConfirm" class="form-control" placeholder="Confirm Password" autocomplete="new-password" minlength="8" required>
+        </div>
+    </div>
+
+    <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" name="terms" id="agreeTerms" required>
+        <label class="form-check-label text-muted small" for="agreeTerms">
+            I agree to the <a href="documentation.html" class="auth-link">Template Terms</a> &amp; <a href="documentation.html" class="auth-link">Demo Notice</a>
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 auth-btn mb-3">
+        Preview Account Creation <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+    </button>
+
+    <p class="text-center small text-muted mb-0">
+        Already have an account? <a href="login.html" class="auth-link">Back to Demo Login</a>
+    </p>
+</form>
+
+{{/auth-layout}}

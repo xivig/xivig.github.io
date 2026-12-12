@@ -1,0 +1,106 @@
+{{#> admin-layout title="List Group" parentTitle="UI Elements" }}
+
+<div class="ui-list-group-module">
+    <!-- Header Hero -->
+    <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 mb-4 bg-body">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h4 class="fw-bold mb-0 text-main fs-18">List Group Architectures & Feeds</h4>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill extra-small fw-bold px-2.5 py-0.5">Bootstrap 5.3 List Groups</span>
+                </div>
+                <p class="text-muted small mb-0">Interactive selectable items, badge counters, avatar list feeds, and checkbox item rows</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- 1. Interactive Selectable List -->
+        <div class="col-lg-6">
+            <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 h-100 bg-body">
+                <h5 class="fw-bold text-main mb-1 fs-16">Interactive Action Items</h5>
+                <p class="text-muted extra-small mb-3">Clickable items with hover elevation and badges</p>
+
+                <div class="list-group list-group-flush rounded-3 border border-secondary border-opacity-15 overflow-hidden">
+                    <a href="javascript:;" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3 active">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="bi bi-inbox-fill fs-5"></i>
+                            <div>
+                                <div class="fw-bold small">Incoming Pull Requests</div>
+                                <div class="extra-small opacity-75">4 branches awaiting architectural review</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-white text-primary rounded-pill fw-bold">4</span>
+                    </a>
+
+                    <a href="javascript:;" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="bi bi-shield-check text-success fs-5"></i>
+                            <div>
+                                <div class="fw-semibold small text-main">Security Vulnerabilities</div>
+                                <div class="text-muted extra-small">Zero critical CVE advisories reported</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill extra-small fw-bold">Passing</span>
+                    </a>
+
+                    <a href="javascript:;" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="bi bi-clock-history text-info fs-5"></i>
+                            <div>
+                                <div class="fw-semibold small text-main">Scheduled Backups</div>
+                                <div class="text-muted extra-small">Next automated snapshot at 02:00 AM</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-body-secondary text-muted rounded-pill extra-small">Queued</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Avatar Team Feed List -->
+        <div class="col-lg-6">
+            <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 h-100 bg-body">
+                <h5 class="fw-bold text-main mb-1 fs-16">Avatar Team Members</h5>
+                <p class="text-muted extra-small mb-3">Dense roster with live status indicator pills</p>
+
+                <div class="list-group list-group-flush rounded-3 border border-secondary border-opacity-15 overflow-hidden">
+                    <div class="list-group-item d-flex align-items-center justify-content-between p-3 bg-body">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="/assets/images/avatar-01.jpg" class="rounded-circle border border-2 border-white" width="36" height="36" alt="Alex">
+                            <div>
+                                <div class="fw-bold text-main small">Alex Rivera</div>
+                                <div class="text-muted extra-small">Chief Technology Officer</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill extra-small fw-bold">Online</span>
+                    </div>
+
+                    <div class="list-group-item d-flex align-items-center justify-content-between p-3 bg-body">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="/assets/images/chat-attachment-01.jpg" class="rounded-circle border border-2 border-white" width="36" height="36" alt="Sarah">
+                            <div>
+                                <div class="fw-bold text-main small">Sarah Connor</div>
+                                <div class="text-muted extra-small">Principal Architect</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill extra-small fw-bold">Online</span>
+                    </div>
+
+                    <div class="list-group-item d-flex align-items-center justify-content-between p-3 bg-body">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="/assets/images/avatar-02.jpg" class="rounded-circle border border-2 border-white" width="36" height="36" alt="Elena">
+                            <div>
+                                <div class="fw-bold text-main small">Elena Rostova</div>
+                                <div class="text-muted extra-small">Site Reliability Lead</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill extra-small fw-bold">Away</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

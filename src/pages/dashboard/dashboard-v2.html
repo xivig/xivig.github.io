@@ -1,0 +1,223 @@
+{{#> admin-layout title="Dashboard v2" parentTitle="Dashboard" actionText="Executive Overview" actionUrl="index.html" description="Advanced analytics dashboard featuring customer segmentation, traffic sources, regional distribution, programming languages, device analytics, and model comparisons." }}
+
+<!-- Demo Data Notice -->
+<div class="alert alert-info border-0 rounded-4 py-2 px-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2 small" role="note">
+    <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
+        <span><strong>Advanced Analytics (Sample Data):</strong> Powered by external JSON feeds (<code>/data/dashboard-v2.json</code>). Configure <code>window.XIVIG_DASHBOARD_CONFIG</code> to bind live analytics APIs.</span>
+    </div>
+    <a href="index.html" class="fw-bold text-decoration-none small">Switch to Executive Overview v1 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+</div>
+
+<!-- Shared Dashboard Controls Toolbar -->
+{{> dashboard-toolbar }}
+
+<div class="dashboard-v2 container-fluid px-0 py-2">
+
+    <!-- Top Summary Gauges (Loaded Dynamically from dashboard-v2.json) -->
+    <div class="row g-4 mb-4" id="dashboardV2Gauges">
+        <div class="col-md-6 col-xl-3">
+            <div class="card-elite">
+                <div class="chart-box" id="gaugeLtv" role="img" aria-label="Customer LTV Index gauge"></div>
+                <div class="stat-label" id="gaugeLtvLabel">Customer LTV Index</div>
+                <div class="stat-meta trend-up" id="gaugeLtvMeta">--</div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card-elite">
+                <div class="chart-box" id="gaugeConversion" role="img" aria-label="Organic Conversion gauge"></div>
+                <div class="stat-label" id="gaugeConversionLabel">Organic Conversion</div>
+                <div class="stat-meta trend-up" id="gaugeConversionMeta">--</div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card-elite">
+                <div class="chart-box" id="gaugeRegional" role="img" aria-label="Global Reach Score gauge"></div>
+                <div class="stat-label" id="gaugeRegionalLabel">Global Reach Score</div>
+                <div class="stat-meta trend-up" id="gaugeRegionalMeta">--</div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card-elite">
+                <div class="chart-box" id="gaugeModel" role="img" aria-label="Model Accuracy gauge"></div>
+                <div class="stat-label" id="gaugeModelLabel">Model Accuracy</div>
+                <div class="stat-meta trend-up" id="gaugeModelMeta">--</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rearrangeable Advanced Analytics Grid -->
+    <div class="row g-4 dashboard-grid" id="dashboardV2Grid">
+
+        <!-- 1. Customer Segmentation -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="customer-segmentation" data-widget-title="Customer Segmentation">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Customer Segmentation">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Customer Segmentation</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Customer Segmentation data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Customer Segmentation up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Customer Segmentation down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="scatterChart" aria-label="Customer segmentation bubble chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. Traffic Sources -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="traffic-sources" data-widget-title="Traffic Sources">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Traffic Sources">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Traffic Sources</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Traffic Sources data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Traffic Sources up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Traffic Sources down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="doughnutChart" aria-label="Traffic sources doughnut chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. Acquisition & Page Views Trend -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="acquisition-trend" data-widget-title="Acquisition & Page Views">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Acquisition and Page Views">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Acquisition &amp; Page Views</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Acquisition data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Acquisition up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Acquisition down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="lineAnalytics" aria-label="Page views and unique visitors line chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 4. Regional Distribution -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="regional-distribution" data-widget-title="Regional Distribution">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Regional Distribution">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Regional Distribution</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Regional Distribution data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Regional Distribution up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Regional Distribution down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="userBar" aria-label="Regional distribution bar chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. Programming Language Statistics -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="programming-languages" data-widget-title="Programming Languages">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Programming Language Statistics">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Programming Language Statistics</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Programming Language Statistics data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Programming Languages up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Programming Languages down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="langBar" aria-label="Programming language adoption horizontal bar chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 6. Device Analytics -->
+        <div class="col-lg-6 dashboard-widget-col" data-widget-id="device-analytics" data-widget-title="Device Analytics">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Device Analytics">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Device Analytics</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Device Analytics data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Device Analytics up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Device Analytics down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container"><canvas id="pieChart" aria-label="Device share pie chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 7. Model Comparisons -->
+        <div class="col-lg-12 dashboard-widget-col" data-widget-id="model-comparisons" data-widget-title="Model Comparisons">
+            <section class="dashboard-card dashboard-widget-card h-100 d-flex flex-column" aria-label="Model Comparisons">
+                <div class="dashboard-header d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="widget-drag-handle" title="Drag to reorder card" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+                        <span>Model Comparisons</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 extra-small widget-table-toggle" aria-expanded="false" aria-label="Toggle Model Comparisons data table">
+                            <i class="bi bi-table me-1" aria-hidden="true"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-up" aria-label="Move Model Comparisons up" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-up extra-small" aria-hidden="true"></i></button>
+                        <button type="button" class="btn btn-sm btn-light border rounded-circle widget-move-down" aria-label="Move Model Comparisons down" style="width: 28px; height: 28px; padding: 0;"><i class="bi bi-arrow-down extra-small" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="widget-state-layer d-none"></div>
+                <div class="widget-body-content p-3 flex-grow-1">
+                    <div class="chart-container" style="height: 320px;"><canvas id="radarChart" aria-label="Model comparisons radar chart"></canvas></div>
+                    <div class="widget-data-table d-none"></div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+</div>
+
+{{/admin-layout}}

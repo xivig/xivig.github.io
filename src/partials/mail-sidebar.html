@@ -1,0 +1,95 @@
+<aside class="col-lg-3">
+    <div class="mail-sidebar">
+        <a href="compose.html"
+            class="btn btn-primary w-100 rounded-pill fw-semibold mb-3 d-inline-flex align-items-center justify-content-center gap-2{{#if isCompose}} disabled{{/if}}"
+            {{#if isCompose}}aria-current="page" tabindex="-1"{{/if}}>
+            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+            <span>Compose Mail</span>
+        </a>
+
+        <div class="card-box p-3 mb-3">
+            <div class="mail-sidebar__heading px-2 mb-2">Folders</div>
+            <nav class="mail-nav nav flex-column gap-1" aria-label="Mailbox folders">
+                <a href="inbox.html?folder=inbox" class="mail-nav__link nav-link{{#if isInbox}} is-active{{/if}}" data-mail-folder="inbox">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-inbox" aria-hidden="true"></i>
+                        <span>Inbox</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill" data-mail-count="inbox">2</span>
+                </a>
+                <a href="inbox.html?folder=starred" class="mail-nav__link nav-link" data-mail-folder="starred">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                        <span>Starred</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill" data-mail-count="starred">2</span>
+                </a>
+                <a href="inbox.html?folder=sent" class="mail-nav__link nav-link" data-mail-folder="sent">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-send" aria-hidden="true"></i>
+                        <span>Sent</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill" data-mail-count="sent">1</span>
+                </a>
+                <a href="inbox.html?folder=drafts" class="mail-nav__link nav-link" data-mail-folder="drafts">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-file-earmark" aria-hidden="true"></i>
+                        <span>Drafts</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill d-none" data-mail-count="drafts">0</span>
+                </a>
+                <a href="inbox.html?folder=archive" class="mail-nav__link nav-link" data-mail-folder="archive">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-archive" aria-hidden="true"></i>
+                        <span>Archive</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill d-none" data-mail-count="archive">0</span>
+                </a>
+                <a href="inbox.html?folder=spam" class="mail-nav__link nav-link" data-mail-folder="spam">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                        <span>Spam</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill d-none" data-mail-count="spam">0</span>
+                </a>
+                <a href="inbox.html?folder=trash" class="mail-nav__link nav-link" data-mail-folder="trash">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                        <span>Trash</span>
+                    </span>
+                    <span class="badge mail-nav__badge rounded-pill d-none" data-mail-count="trash">0</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="card-box p-3">
+            <div class="mail-sidebar__heading px-2 mb-2">Labels</div>
+            <nav class="mail-nav nav flex-column gap-1" aria-label="Mailbox labels">
+                <a href="inbox.html?q=Release" class="mail-nav__link mail-nav__link--compact nav-link" data-mail-label="Release">
+                    <span class="d-flex align-items-center gap-2">
+                        <span class="mail-label-dot bg-primary" aria-hidden="true"></span>
+                        <span>Release</span>
+                    </span>
+                </a>
+                <a href="inbox.html?q=Security" class="mail-nav__link mail-nav__link--compact nav-link" data-mail-label="Security">
+                    <span class="d-flex align-items-center gap-2">
+                        <span class="mail-label-dot bg-success" aria-hidden="true"></span>
+                        <span>Security</span>
+                    </span>
+                </a>
+                <a href="inbox.html?q=Palette" class="mail-nav__link mail-nav__link--compact nav-link" data-mail-label="Palette">
+                    <span class="d-flex align-items-center gap-2">
+                        <span class="mail-label-dot bg-info" aria-hidden="true"></span>
+                        <span>Design Tokens</span>
+                    </span>
+                </a>
+                <a href="inbox.html?q=Roadmap" class="mail-nav__link mail-nav__link--compact nav-link" data-mail-label="Roadmap">
+                    <span class="d-flex align-items-center gap-2">
+                        <span class="mail-label-dot bg-warning" aria-hidden="true"></span>
+                        <span>Roadmap</span>
+                    </span>
+                </a>
+            </nav>
+        </div>
+    </div>
+</aside>

@@ -1,8 +1,14 @@
 # Dependencies
 node_modules/
 
-# Local Production Build Output (ephemeral build artifact, docs/ serves as GitHub Pages release)
+# Ephemeral staging / legacy build / generated Laravel export directories
+.build-stage/
 dist/
+exports/
+laravel-generated/
+standalone-dashboards/
+src/public/assets/
+src/public/laravel-asset-manifest.json
 
 # Workspace & Editor artifacts
 xivig-gulp-vite-bs5-admin-panel.code-workspace

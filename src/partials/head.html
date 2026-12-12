@@ -1,0 +1,123 @@
+<meta charset="UTF-8">
+<title>{{title}}</title>
+{{#if description}}
+<meta name="description" content="{{description}}">
+{{else}}
+<meta name="description" content="Xivig — High-performance, production-ready Bootstrap 5 admin dashboard template, UI design system, and analytics application.">
+{{/if}}
+
+<!-- Site favicon -->
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png" />
+
+<!-- Mobile Specific Metas -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#101B33" />
+
+<!-- Instant Studio Theme, Porcelain Sidebar & Surface Initialization (Prevents FOUC) -->
+<script>
+    (function() {
+        var root = document.documentElement;
+        root.classList.add('xv-no-transitions');
+        setTimeout(function() { root.classList.remove('xv-no-transitions'); }, 1500);
+        try {
+            const rawV3 = localStorage.getItem('xivig_studio_config_v3');
+            const parsedV3 = rawV3 ? JSON.parse(rawV3) : null;
+            const rawV2 = !parsedV3 ? localStorage.getItem('xivig_studio_config_v2') : null;
+            const parsedV2 = rawV2 ? JSON.parse(rawV2) : null;
+            const studio = (parsedV3 && parsedV3.settings) || parsedV2 || null;
+
+            const savedTheme = (studio && studio.atmosphere) || localStorage.getItem('xivig-global-theme') || 'light';
+            const effectiveTheme = savedTheme === 'auto'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : savedTheme;
+            root.setAttribute('data-bs-theme', effectiveTheme);
+
+            const sidebarMode = (studio && studio.sidebarMode) || localStorage.getItem('xivig-sidebar-mode') || 'auto';
+            const effectiveSidebar = sidebarMode === 'auto' ? effectiveTheme : sidebarMode;
+            root.setAttribute('data-sidebar', effectiveSidebar);
+
+            const radius = (studio && studio.radius) || localStorage.getItem('xivig-radius-preset') || 'balanced';
+            root.setAttribute('data-radius', radius);
+
+            const surface = (studio && studio.surface) || localStorage.getItem('xivig-surface-contrast') || 'subtle';
+            root.setAttribute('data-surface', surface);
+
+            const font = (studio && studio.fontFamily) || 'inter';
+            root.setAttribute('data-font', font);
+
+            const density = (studio && studio.density) || 'comfortable';
+            root.setAttribute('data-density', density);
+
+            const rawSidebarLayout = (studio && studio.sidebarLayout) || 'expanded';
+            const sidebarLayout = rawSidebarLayout === 'collapsed' ? 'icon-only' : rawSidebarLayout === 'wide' ? 'expanded' : rawSidebarLayout;
+            root.setAttribute('data-sidebar-layout', sidebarLayout);
+
+            const appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
+            const collapsedKey = appScope ? 'xivig_sidebar_collapsed_v1__' + appScope : 'xivig_sidebar_collapsed_v1';
+            if (window.innerWidth >= 1200 && sidebarLayout !== 'icon-only' && localStorage.getItem(collapsedKey) === 'true') {
+                root.classList.add('sidebar--collapsed');
+            }
+
+            const menuIcon = (studio && studio.menuIcon) || localStorage.getItem('xivig-menu-icon') || 'menu-icon-1';
+            root.setAttribute('data-menu-icon', menuIcon);
+
+            const sidebarPosition = (studio && studio.sidebarPosition) || 'fixed';
+            root.setAttribute('data-sidebar-position', sidebarPosition);
+
+            const headerStyle = (studio && studio.headerStyle) || 'glass';
+            root.setAttribute('data-header', headerStyle);
+
+            const headerPosition = (studio && studio.headerPosition) || 'fixed';
+            root.setAttribute('data-header-position', headerPosition);
+
+            const direction = (studio && studio.direction) === 'rtl' ? 'rtl' : 'ltr';
+            root.setAttribute('dir', direction);
+
+            const cardShadow = (studio && studio.cardShadow) || 'subtle';
+            root.setAttribute('data-card-shadow', cardShadow);
+
+            const componentStyle = (studio && studio.componentStyle) || 'elevated';
+            root.setAttribute('data-component-style', componentStyle);
+
+            const savedAccent = (studio && studio.accentColor) || localStorage.getItem('xivig-accent-color') || '#4059E8';
+            if (savedAccent && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(savedAccent)) {
+                var hex = savedAccent.slice(1);
+                if (hex.length === 3) hex = hex.split('').map(function(x) { return x + x; }).join('');
+                var num = parseInt(hex, 16);
+                var rgb = ((num >> 16) & 255) + ', ' + ((num >> 8) & 255) + ', ' + (num & 255);
+                root.style.setProperty('--xv-brand', savedAccent);
+                root.style.setProperty('--xv-brand-rgb', rgb);
+                root.style.setProperty('--elite-primary-rgb', rgb);
+                root.style.setProperty('--elite-primary', savedAccent);
+                root.style.setProperty('--xivig-primary', savedAccent);
+                root.style.setProperty('--primary-accent', savedAccent);
+                root.style.setProperty('--primary-hover', savedAccent);
+                root.style.setProperty('--bs-primary', savedAccent);
+            }
+
+            const savedScale = (studio && studio.typographyScale) || localStorage.getItem('xivig-typography-scale');
+            if (savedScale && savedScale !== '100' && ['92', '100', '108'].includes(String(savedScale))) {
+                root.style.fontSize = savedScale + '%';
+            }
+        } catch (e) {}
+    })();
+</script>
+
+<!-- Google Fonts Preconnect & Non-Blocking Stylesheets -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+<noscript>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+</noscript>
+
+<!-- Master SCSS Architecture -->
+<link rel="stylesheet" href="/assets/scss/admin-bundle.scss">

@@ -1,0 +1,16 @@
+/* ==========================================================================
+   XIVIG ELITE - AUTH BUNDLE
+   ========================================================================== */
+
+@use "base/tokens";
+@use "base/variables" as vars;
+@use "base/mixins" as *;
+@use "vendors/bootstrap-auth";
+
+@use "base";
+@use "pages/auth/auth-shared";
+@use "pages/auth/auth-page";
+@use "utilities";
+
+// MOBILE OVERRIDES
+@use "mobile-friendly/auth";

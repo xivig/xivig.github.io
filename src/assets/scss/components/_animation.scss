@@ -1,0 +1,43 @@
+ /* --- Animations (Lightweight Replacement for animate.css) --- */
+ .reveal {
+     opacity: 0;
+     transform: translateY(30px);
+     transition: all 0.8s ease-out;
+ }
+
+ .reveal.active {
+     opacity: 1;
+     transform: translateY(0);
+ }
+
+ .animate__animated {
+     animation-duration: 0.35s;
+     animation-fill-mode: both;
+ }
+
+ @keyframes xvFadeIn {
+     from { opacity: 0; }
+     to { opacity: 1; }
+ }
+ @keyframes xvFadeInUp {
+     from { opacity: 0; transform: translate3d(0, 18px, 0); }
+     to { opacity: 1; transform: translate3d(0, 0, 0); }
+ }
+ @keyframes xvFadeOutDown {
+     from { opacity: 1; }
+     to { opacity: 0; transform: translate3d(0, 18px, 0); }
+ }
+ @keyframes xvFadeInLeft {
+     from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+     to { opacity: 1; transform: translate3d(0, 0, 0); }
+ }
+ @keyframes xvFadeInRight {
+     from { opacity: 0; transform: translate3d(24px, 0, 0); }
+     to { opacity: 1; transform: translate3d(0, 0, 0); }
+ }
+
+ .animate__fadeIn { animation-name: xvFadeIn; }
+ .animate__fadeInUp { animation-name: xvFadeInUp; }
+ .animate__fadeOutDown { animation-name: xvFadeOutDown; }
+ .animate__fadeInLeft { animation-name: xvFadeInLeft; }
+ .animate__fadeInRight { animation-name: xvFadeInRight; }

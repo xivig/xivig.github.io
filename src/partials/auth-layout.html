@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {{> auth-head title=title description=description }}
+</head>
+
+<body class="auth-page">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <main id="main-content" tabindex="-1" class="auth-card">
+        {{> @partial-block }}
+    </main>
+
+    {{> auth-scripts }}
+</body>
+
+</html>

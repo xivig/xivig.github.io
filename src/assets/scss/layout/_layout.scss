@@ -1,0 +1,13 @@
+@use "../base/tokens";
+@use "../base/variables" as vars;
+
+body {
+    background-color: var(--bg-body);
+    font-family: var(--xv-font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.main-container {
+    // Managed in main-container.scss
+}

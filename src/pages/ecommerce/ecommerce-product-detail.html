@@ -1,0 +1,101 @@
+{{#> admin-layout title="Product Details" parentTitle="Ecommerce" actionText="Edit product" actionUrl="ecommerce-edit-product.html" }}
+
+<div id="productDetailRoot">
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="card card-box p-0 border shadow-sm rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <!-- Left: Interactive Gallery -->
+                    <div class="col-lg-6 p-4 p-md-5 border-end d-flex flex-column justify-content-between" style="background: var(--bg-subtle, rgba(148,163,184,0.04));">
+                        <div>
+                            <div class="position-relative rounded-4 border p-4 mb-3 d-flex align-items-center justify-content-center shadow-sm" style="min-height: 380px; background: var(--card-bg, #ffffff);">
+                                <img id="mainProductImage" src="/assets/images/product-01.jpg" class="img-fluid rounded-3" alt="Product Preview" style="max-height: 330px; object-fit: contain;">
+                                <span class="badge bg-success-subtle text-success position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold border" id="detailStockBadge">
+                                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> IN STOCK
+                                </span>
+                            </div>
+                            <div class="row g-2 mb-3" id="productThumbnails"></div>
+                        </div>
+                        <div class="row g-2 pt-3 border-top text-center">
+                            <div class="col-4"><span class="text-muted extra-small fw-semibold"><i class="bi bi-shield-check text-primary me-1" aria-hidden="true"></i>2-Yr Warranty</span></div>
+                            <div class="col-4"><span class="text-muted extra-small fw-semibold"><i class="bi bi-truck text-primary me-1" aria-hidden="true"></i>Fast Dispatch</span></div>
+                            <div class="col-4"><span class="text-muted extra-small fw-semibold"><i class="bi bi-arrow-counterclockwise text-primary me-1" aria-hidden="true"></i>30-Day RMA</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Pricing, Variants & Add to Cart -->
+                    <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge bg-primary-subtle text-primary extra-small fw-bold px-2.5 py-1 rounded-pill" id="detailCategoryBadge">Electronics</span>
+                                <span class="text-muted extra-small fw-semibold font-monospace" id="detailSkuLabel">SKU: CP-7740-02</span>
+                            </div>
+                            <h2 class="fw-bold text-main mb-2" id="detailProductTitle">Product Title</h2>
+                            <div class="d-flex align-items-baseline gap-3 mb-4 p-3 rounded-3 border" style="background: var(--bg-subtle, rgba(148,163,184,0.06));">
+                                <h2 class="fw-black mb-0 text-primary" id="detailPrice">$249.99</h2>
+                                <span class="text-decoration-line-through text-muted" id="detailComparePrice">$299.00</span>
+                            </div>
+                            <p class="text-muted small mb-4" id="detailDescription"></p>
+
+                            <div class="mb-4">
+                                <label class="form-label extra-small fw-bold text-uppercase text-muted d-block mb-2">Variant Selection</label>
+                                <div class="d-flex gap-2 flex-wrap" id="detailVariantsPicker"></div>
+                            </div>
+
+                            <div class="p-3 rounded-3 border mb-4" style="background: var(--bg-subtle, rgba(148,163,184,0.05));">
+                                <label class="form-label extra-small fw-bold text-uppercase text-muted mb-1">Order Quantity</label>
+                                <div class="input-group input-group-sm" style="max-width: 130px;">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnQtyMinus"><i class="bi bi-dash"></i></button>
+                                    <input type="text" class="form-control text-center fw-bold" id="inputQuantity" value="1" readonly aria-label="Quantity">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnQtyPlus"><i class="bi bi-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top d-flex align-items-center gap-2.5 flex-wrap">
+                            <button type="button" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold flex-grow-1 shadow-sm" id="btnAddToCart">
+                                <i class="bi bi-cart-plus me-1.5" aria-hidden="true"></i> Add to Cart
+                            </button>
+                            <a href="ecommerce-edit-product.html" id="detailEditProductLink" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">
+                                <i class="bi bi-pencil-square me-1.5" aria-hidden="true"></i> Edit Product
+                            </a>
+                            <a href="ecommerce-cart.html" class="btn btn-outline-secondary rounded-pill px-3 py-2.5 fw-bold">
+                                <i class="bi bi-bag-check me-1" aria-hidden="true"></i> Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attributes & SEO Preview Tabs -->
+        <div class="col-12">
+            <div class="card card-box p-0 border shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-transparent py-3 px-4 border-bottom">
+                    <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active fw-bold small" data-bs-toggle="tab" data-bs-target="#specs-pane" type="button" role="tab">Attributes &amp; Specs</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold small" data-bs-toggle="tab" data-bs-target="#seo-pane" type="button" role="tab">SEO Metadata &amp; Snippet</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="specs-pane" role="tabpanel">
+                            <table class="table table-borderless small mb-0">
+                                <tbody id="detailAttributesBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="seo-pane" role="tabpanel">
+                            <div class="p-3 rounded-3 border" id="detailSeoSummary" style="background: var(--bg-subtle, rgba(148,163,184,0.05));"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

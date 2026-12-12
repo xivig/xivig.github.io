@@ -1,0 +1,1474 @@
+{{#> admin-layout title="Documentation" parentTitle="General" description="Official developer documentation for Xivig Admin Panel: build workflows, 7-1 Sass architecture, and component usage." }}
+
+<div class="doc-progress-track" aria-hidden="true">
+    <div class="doc-progress-bar" id="docReadProgress"></div>
+</div>
+
+<div class="doc-studio">
+    <div class="row g-4 align-items-start">
+        <!-- Left Elite Navigation Rail -->
+        <aside class="col-xl-3 col-lg-4" aria-label="Documentation table of contents">
+            <div class="doc-rail-sticky">
+                <div class="card-box doc-rail-card p-0 overflow-hidden mb-3">
+                    <div class="doc-rail-head">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                            <span class="doc-rail-title">
+                                <i class="bi bi-compass-fill text-primary" aria-hidden="true"></i>
+                                System Manual
+                            </span>
+                            <span class="doc-version-chip">v1.0.1</span>
+                        </div>
+                        <div class="doc-search-box">
+                            <i class="bi bi-search doc-search-icon" aria-hidden="true"></i>
+                            <input type="search" id="docSectionFilter" class="doc-search-input" placeholder="Filter topics..." autocomplete="off" aria-label="Filter documentation sections">
+                            <kbd class="doc-kbd">/</kbd>
+                        </div>
+                    </div>
+
+                    <div class="p-2" id="doc-nav">
+                        <nav class="nav flex-column gap-1 doc-sidebar-nav">
+                            <a href="#introduction" class="nav-link active" data-doc-topic="introduction philosophy vite dom-first performance">
+                                <span class="doc-nav-index">01</span>
+                                <span class="doc-nav-label">Introduction</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#tech-stack" class="nav-link" data-doc-topic="tech stack bootstrap vite rolldown lightningcss node sharp sass handlebars">
+                                <span class="doc-nav-index">02</span>
+                                <span class="doc-nav-label">Tech Stack</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#getting-started" class="nav-link" data-doc-topic="getting started cli commands npm dev build standalone laravel ci preview">
+                                <span class="doc-nav-index">03</span>
+                                <span class="doc-nav-label">CLI &amp; Workflows</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#folder-structure" class="nav-link" data-doc-topic="folder structure workspace src dist docs standalone-dashboards laravel-generated">
+                                <span class="doc-nav-index">04</span>
+                                <span class="doc-nav-label">Folder Structure</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#theme-logic" class="nav-link" data-doc-topic="theme colors tokens porcelain obsidian dark mode hydration zero-fouc settings">
+                                <span class="doc-nav-index">05</span>
+                                <span class="doc-nav-label">Tokens &amp; Hydration</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#component-usage" class="nav-link" data-doc-topic="component usage partials sidebar dom navigation notification badge sweetalert">
+                                <span class="doc-nav-index">06</span>
+                                <span class="doc-nav-label">Components &amp; Shell</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a href="#deployment" class="nav-link" data-doc-topic="deployment production build github pages sitemap robots quality gate webp">
+                                <span class="doc-nav-index">07</span>
+                                <span class="doc-nav-label">Build &amp; Deployment</span>
+                                <i class="bi bi-chevron-right doc-nav-arrow" aria-hidden="true"></i>
+                            </a>
+                        </nav>
+                        <div class="doc-filter-empty d-none" id="docFilterEmpty">
+                            <i class="bi bi-filter-circle me-1" aria-hidden="true"></i> No matching sections
+                        </div>
+                    </div>
+
+                    <div class="doc-rail-foot">
+                        <a href="documentation/index.html" class="doc-quick-link">
+                            <i class="bi bi-book-half text-primary" aria-hidden="true"></i>
+                            <span>Full Docs Portal</span>
+                            <i class="bi bi-arrow-up-right ms-auto" aria-hidden="true"></i>
+                        </a>
+                        <a href="standalone-dashboards/index.html" class="doc-quick-link">
+                            <i class="bi bi-grid-1x2-fill text-info" aria-hidden="true"></i>
+                            <span>Standalone Launcher Hub</span>
+                            <i class="bi bi-arrow-up-right ms-auto" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="doc-quick-link w-100 text-start border-0" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-controls="rightSidebar">
+                            <i class="bi bi-sliders2 text-success" aria-hidden="true"></i>
+                            <span>Open Live Studio</span>
+                            <i class="bi bi-chevron-right ms-auto" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Documentation Canvas -->
+        <div class="col-xl-9 col-lg-8">
+            <!-- Elite Hero Canvas -->
+            <header class="doc-hero mb-4">
+                <div class="doc-hero-grid" aria-hidden="true"></div>
+                <div class="doc-hero-glow" aria-hidden="true"></div>
+                <div class="position-relative" style="z-index: 2;">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                        <span class="doc-eyebrow">
+                            <span class="doc-pulse" aria-hidden="true"></span>
+                            XIVIG ARCHITECT · v1.0.1
+                        </span>
+                        <span class="doc-meta-chip">
+                            <i class="bi bi-lightning-charge-fill me-1" aria-hidden="true"></i> Vite 8 · BS 5.3 · Node + Sharp
+                        </span>
+                    </div>
+
+                    <h1 class="doc-hero-title mb-3">Developer Documentation</h1>
+                    <p class="doc-hero-subtitle mb-4">
+                        Blueprint reference for the Xivig workspace: DOM-first shell navigation, Porcelain &amp; Obsidian token engine, Vite 8 ES2022 + offline classic splitting, and multi-target static/Blade exports.
+                    </p>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                        <a href="#getting-started" class="btn btn-light text-dark fw-bold rounded-pill px-4 shadow-sm">
+                            <i class="bi bi-terminal-fill me-1" aria-hidden="true"></i> Quick Start CLI
+                        </a>
+                        <a href="standalone-dashboards/index.html" class="btn doc-hero-btn-ghost rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i> 7 Standalone Apps
+                        </a>
+                        <a href="documentation/index.html" class="btn doc-hero-btn-ghost rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-journal-richtext me-1" aria-hidden="true"></i> Docs Portal
+                        </a>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6 col-xl-3">
+                            <div class="doc-stat-tile">
+                                <span class="doc-stat-value">Vite 8</span>
+                                <span class="doc-stat-label">Rolldown + LightningCSS</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="doc-stat-tile">
+                                <span class="doc-stat-value">DOM-First</span>
+                                <span class="doc-stat-label">Zero-JSON Sidebar</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="doc-stat-tile">
+                                <span class="doc-stat-value">Zero-FOUC</span>
+                                <span class="doc-stat-label">No Preloader Splash</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="doc-stat-tile">
+                                <span class="doc-stat-value">4 Targets</span>
+                                <span class="doc-stat-label">dist · docs · 7 apps · Blade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. Introduction -->
+            <section id="introduction" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">01 — FOUNDATION</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-primary-subtle text-primary">
+                            <i class="bi bi-compass fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">1. Introduction &amp; Architecture Philosophy</h2>
+                            <p class="text-muted small mb-0">Engineered for predictable performance, zero-splash hydration, and strict static quality gates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <p class="doc-lead mb-4">
+                        Xivig compiles from a single canonical source tree under <code>src/</code> using a <strong>Vite 8 (Rolldown + LightningCSS) + Node.js + Sharp</strong> pipeline (legacy Gulp removed). Heavy chart, alert, lightbox, and editor plugins load dynamically only on pages that invoke them, alongside split <code>*.classic.js</code> fallback bundles so every page also works when double-clicked via <code>file://</code>.
+                    </p>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="doc-pillar-card h-100">
+                                <div class="doc-pillar-icon bg-primary-subtle text-primary">
+                                    <i class="bi bi-diagram-3-fill" aria-hidden="true"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">Modular &amp; DOM-First</h3>
+                                <p class="small text-muted mb-0">Handlebars partials assemble every view, while navigation trees and RBAC metadata are parsed directly from <code>src/partials/sidebar.html</code> with zero JSON config dependency.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="doc-pillar-card h-100">
+                                <div class="doc-pillar-icon bg-success-subtle text-success">
+                                    <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">Blazing First Paint</h3>
+                                <p class="small text-muted mb-0">Preloader removed completely. Head scripts hydrate theme tokens synchronously with <code>xv-no-transitions</code>, eliminating refresh splashes, while heavy vendors load lazily.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="doc-pillar-card h-100">
+                                <div class="doc-pillar-icon bg-info-subtle text-info">
+                                    <i class="bi bi-layers-half" aria-hidden="true"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">Multi-Target Publishing</h3>
+                                <p class="small text-muted mb-0">One build emits flattened <code>dist/</code>, mirrors <code>docs/</code> into <code>dist/documentation/</code>, slices 7 standalone apps under <code>standalone-dashboards/</code>, and exports <code>laravel-generated/</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Tech Stack -->
+            <section id="tech-stack" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">02 — TOOLING MATRIX</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-success-subtle text-success">
+                            <i class="bi bi-stack fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">2. Tech Stack</h2>
+                            <p class="text-muted small mb-0">Lean runtime dependencies tuned for smallest compressed CSS/JS payloads.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box p-0 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 doc-table">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3">Technology</th>
+                                    <th class="py-3">Layer</th>
+                                    <th class="py-3 pe-4">Architectural Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="doc-tech-badge bg-primary-subtle text-primary"><i class="bi bi-bootstrap-fill" aria-hidden="true"></i></span>
+                                            <div>
+                                                <div class="fw-bold">Bootstrap 5.3</div>
+                                                <div class="extra-small text-muted">Bootstrap Icons 1.13 + FA</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-primary-subtle text-primary rounded-pill">UI Core</span></td>
+                                    <td class="small text-muted pe-4">Grid system, accessible modals/offcanvas, and token-mapped theme variables.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="doc-tech-badge bg-warning-subtle text-warning"><i class="bi bi-lightning-fill" aria-hidden="true"></i></span>
+                                            <div>
+                                                <div class="fw-bold">Vite 8.x (Rolldown)</div>
+                                                <div class="extra-small text-muted">+ LightningCSS Minifier</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-warning-subtle text-warning rounded-pill">Bundler</span></td>
+                                    <td class="small text-muted pe-4">Instant HMR, ES2022 code-splitting, slimmed CSS outputs, and split offline IIFE fallbacks.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="doc-tech-badge bg-success-subtle text-success"><i class="bi bi-cpu-fill" aria-hidden="true"></i></span>
+                                            <div>
+                                                <div class="fw-bold">Node.js + Sharp</div>
+                                                <div class="extra-small text-muted">Native ESM Pipeline</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success-subtle text-success rounded-pill">Pipeline</span></td>
+                                    <td class="small text-muted pe-4">WebP optimization, standalone app slicing, Laravel Blade generation, and broken-link quality gates.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="doc-tech-badge bg-danger-subtle text-danger"><i class="bi bi-filetype-scss" aria-hidden="true"></i></span>
+                                            <div>
+                                                <div class="fw-bold">Dart Sass (7-1 Pattern)</div>
+                                                <div class="extra-small text-muted"><code>@use</code> / <code>@forward</code></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-danger-subtle text-danger rounded-pill">Styling</span></td>
+                                    <td class="small text-muted pe-4">Dedicated entry points for <code>main.scss</code>, slim <code>auth.scss</code>, and <code>home.scss</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="doc-tech-badge bg-info-subtle text-info"><i class="bi bi-code-square" aria-hidden="true"></i></span>
+                                            <div>
+                                                <div class="fw-bold">Handlebars</div>
+                                                <div class="extra-small text-muted">vite-plugin-handlebars</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-info-subtle text-info rounded-pill">Templates</span></td>
+                                    <td class="small text-muted pe-4">Composable layouts (<code>admin-layout</code>, <code>auth-layout</code>, <code>home-layout</code>) flattened cleanly to static HTML.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Getting Started & CLI -->
+            <section id="getting-started" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">03 — QUICK START &amp; SCRIPTS</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-warning-subtle text-warning">
+                            <i class="bi bi-terminal fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">3. CLI &amp; Development Workflows</h2>
+                            <p class="text-muted small mb-0">Copy-ready scripts mapped directly from <code>package.json</code>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box mb-3">
+                    <!-- Quick Bootstrap Terminal -->
+                    <div class="doc-code-window mb-4">
+                        <div class="doc-code-bar">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="doc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="doc-code-lang">BASH · QUICK START</span>
+                            </div>
+                            <button type="button" class="doc-copy-btn" data-copy="git clone https://github.com/xivig/xivig.github.io.git&#10;cd xivig.github.io&#10;npm install&#10;npm run dev">
+                                <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre class="doc-pre"><code>git clone https://github.com/xivig/xivig.github.io.git
+cd xivig.github.io
+npm install
+npm run dev</code></pre>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="doc-cli-card h-100">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="badge bg-primary rounded-pill px-2.5">DEV</span>
+                                    <button type="button" class="doc-copy-btn doc-copy-btn--sm" data-copy="npm run dev">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <div class="doc-cli-cmd mb-2"><code>npm run dev</code></div>
+                                <p class="extra-small text-muted mb-0">Boots Vite 8 dev server at <code>localhost:3000</code> with instant HMR across SCSS, JS, and Handlebars partials, plus dev mounts for <code>/documentation/</code> and <code>/standalone-dashboards/</code>.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="doc-cli-card h-100">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="badge bg-success rounded-pill px-2.5">BUILD</span>
+                                    <button type="button" class="doc-copy-btn doc-copy-btn--sm" data-copy="npm run build">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <div class="doc-cli-cmd mb-2"><code>npm run build</code></div>
+                                <p class="extra-small text-muted mb-0">Executes <code>src/tasks/build/index.js</code>: builds Vite ES2022 + split classic bundles, optimizes WebP images, compiles <code>dist/</code>, mirrors <code>docs/</code>, slices 7 standalone apps, and runs the link quality gate. Append <code>:analyze</code> for gzip telemetry.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="doc-cli-card h-100">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="badge bg-info text-dark rounded-pill px-2.5">GENERATORS</span>
+                                    <button type="button" class="doc-copy-btn doc-copy-btn--sm" data-copy="npm run standalone:generate">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <div class="doc-cli-cmd mb-2"><code>npm run standalone:generate</code></div>
+                                <p class="extra-small text-muted mb-0">Slices <code>dist/</code> into 7 offline-ready standalone dashboard packages inside <code>standalone-dashboards/</code>. Use <code>npm run laravel:generate</code> or <code>npm run build:all</code> to export Blade views into <code>laravel-generated/</code>.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="doc-cli-card h-100">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="badge bg-warning text-dark rounded-pill px-2.5">CI &amp; VERIFY</span>
+                                    <button type="button" class="doc-copy-btn doc-copy-btn--sm" data-copy="npm run ci">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <div class="doc-cli-cmd mb-2"><code>npm run ci</code></div>
+                                <p class="extra-small text-muted mb-0">Runs the complete build, 45 Node tests (<code>npm test</code> across <code>src/tasks/tests/*.test.js</code>), and link audit (<code>npm run lint:links</code>). Use <code>npm run preview</code> or <code>npm run docs:preview</code> to serve built directories locally.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doc-callout doc-callout--warning">
+                        <i class="bi bi-exclamation-triangle-fill fs-5" aria-hidden="true"></i>
+                        <div>
+                            <div class="fw-bold small mb-1">Environment &amp; Sequence Prerequisite</div>
+                            <p class="small mb-0">Require <strong>Node.js v20+ LTS</strong> (CI tests run on Node 22 LTS). Always run <code>npm run build</code> before invoking <code>npm run standalone:generate</code> or <code>npm run laravel:generate</code> directly, because both extract assets and views from <code>dist/</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Folder Structure -->
+            <section id="folder-structure" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">04 — REPOSITORY TOPOLOGY</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-info-subtle text-info">
+                            <i class="bi bi-folder2-open fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">4. Workspace &amp; Output Structure</h2>
+                            <p class="text-muted small mb-0">Clean separation between editable source (<code>src/</code>) and compiled publish targets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="row g-4 align-items-stretch">
+                        <div class="col-lg-6">
+                            <div class="doc-tree h-100">
+                                <div class="doc-tree-head">
+                                    <span class="extra-small fw-bold text-uppercase">WORKSPACE EXPLORER</span>
+                                    <span class="extra-small text-muted">xivig.github.io/</span>
+                                </div>
+                                <div class="doc-tree-body">
+                                    <div class="doc-tree-row"><i class="bi bi-folder-fill text-warning me-2"></i><strong>src/</strong> <span class="doc-tree-comment">// Canonical Source Root</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>pages/ &amp; index.html <span class="doc-tree-comment">// Handlebars Views</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>partials/ <span class="doc-tree-comment">// Layouts, Head &amp; HTML Sidebar</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>assets/scss/ <span class="doc-tree-comment">// 7-1 Dart Sass Bundles</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>assets/js/ <span class="doc-tree-comment">// Modular ES6 Runtime</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>public/data/ <span class="doc-tree-comment">// Static JSON Feeds</span></div>
+                                    <div class="doc-tree-row doc-tree-indent"><i class="bi bi-folder2 text-warning me-2"></i>tasks/ <span class="doc-tree-comment">// Build, Standalone, Laravel, Tests</span></div>
+                                    <div class="doc-tree-row"><i class="bi bi-box-seam-fill text-success me-2"></i><strong>dist/</strong> <span class="doc-tree-comment">// Admin App (gh-pages deploy)</span></div>
+                                    <div class="doc-tree-row"><i class="bi bi-book-fill text-primary me-2"></i><strong>docs/</strong> <span class="doc-tree-comment">// Documentation Portal + guides/</span></div>
+                                    <div class="doc-tree-row"><i class="bi bi-grid-1x2-fill text-info me-2"></i><strong>standalone-dashboards/</strong> <span class="doc-tree-comment">// 7 Focused Dashboards</span></div>
+                                    <div class="doc-tree-row"><i class="bi bi-filetype-php text-danger me-2"></i><strong>laravel-generated/</strong> <span class="doc-tree-comment">// Blade, Controller &amp; Routes</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="d-flex flex-column gap-2.5 h-100 justify-content-between">
+                                <div class="doc-target-item">
+                                    <div class="fw-bold small mb-1"><i class="bi bi-code-slash text-warning me-2"></i><code>src/partials/</code> &amp; <code>src/assets/</code></div>
+                                    <p class="extra-small text-muted mb-0">Layouts (<code>admin-layout</code>, <code>auth-layout</code>, <code>home-layout</code>), head hydrator (<code>head.html</code>), DOM-first navigation (<code>sidebar.html</code>), and lazy-loaded ES6 + SCSS bundles.</p>
+                                </div>
+                                <div class="doc-target-item">
+                                    <div class="fw-bold small mb-1"><i class="bi bi-window-stack text-success me-2"></i><code>dist/</code> (Flattened Production App)</div>
+                                    <p class="extra-small text-muted mb-0">Published artifact for GitHub Pages with flattened HTML URLs, cache-busted assets, split offline classic chunks, WebP images, and <code>dist/documentation/</code> + <code>dist/standalone-dashboards/</code> mirrors.</p>
+                                </div>
+                                <div class="doc-target-item">
+                                    <div class="fw-bold small mb-1"><i class="bi bi-journal-code text-primary me-2"></i><code>docs/</code> (<a href="documentation/index.html" class="fw-semibold">Portal Link</a>)</div>
+                                    <p class="extra-small text-muted mb-0">Dedicated Markdown-driven developer manual and <code>guides/*.md</code> library, mirrored straight into <code>dist/documentation/index.html</code>.</p>
+                                </div>
+                                <div class="doc-target-item">
+                                    <div class="fw-bold small mb-1"><i class="bi bi-grid-fill text-info me-2"></i><code>standalone-dashboards/</code> (<a href="standalone-dashboards/index.html" class="fw-semibold">Launcher Hub</a>)</div>
+                                    <p class="extra-small text-muted mb-0">7 self-contained vertical dashboard apps (<code>01-general</code> through <code>07-analytics</code>) with shared Forms, Tables, UI Elements, Icons, Error Pages, Extras, Settings, and Docs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Theme & Design Tokens -->
+            <section id="theme-logic" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">05 — VISUAL SYSTEM</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-danger-subtle text-danger">
+                            <i class="bi bi-palette fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">5. Theme Tokens &amp; Zero-FOUC Hydration</h2>
+                            <p class="text-muted small mb-0">Porcelain Light &amp; Obsidian Dark CSS variables defined in <code>src/assets/scss/base/_tokens.scss</code>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="doc-palette-box h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="fw-bold small"><i class="bi bi-brightness-high-fill text-warning me-1"></i> Porcelain Light</span>
+                                    <span class="extra-small text-muted">Default Canvas</span>
+                                </div>
+                                <div class="doc-swatch-grid">
+                                    <div class="doc-swatch"><span style="background:#4059E8"></span><div><strong>Brand</strong><code>#4059E8</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#F6F8FC"></span><div><strong>Canvas</strong><code>#F6F8FC</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#FFFFFF"></span><div><strong>Surface</strong><code>#FFFFFF</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#101B33"></span><div><strong>Sidebar</strong><code>#101B33</code></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="doc-palette-box h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="fw-bold small"><i class="bi bi-moon-stars-fill text-info me-1"></i> Obsidian Dark</span>
+                                    <span class="extra-small text-muted"><code>[data-bs-theme="dark"]</code></span>
+                                </div>
+                                <div class="doc-swatch-grid">
+                                    <div class="doc-swatch"><span style="background:#4059E8"></span><div><strong>Brand</strong><code>#4059E8</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#0A0B0F"></span><div><strong>Canvas</strong><code>#0A0B0F</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#14161D"></span><div><strong>Surface</strong><code>#14161D</code></div></div>
+                                    <div class="doc-swatch"><span style="background:#0E0F14"></span><div><strong>Sidebar</strong><code>#0E0F14</code></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doc-code-window mb-4">
+                        <div class="doc-code-bar">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="doc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="doc-code-lang">SCSS · src/assets/scss/base/_tokens.scss</span>
+                            </div>
+                            <button type="button" class="doc-copy-btn" data-copy=":root {&#10;  --xv-brand: #4059E8;&#10;  --xv-canvas: #F6F8FC;&#10;  --xv-surface: #FFFFFF;&#10;  --xv-sidebar: #101B33;&#10;}&#10;&#10;[data-bs-theme=&quot;dark&quot;] {&#10;  --xv-canvas: #0A0B0F;&#10;  --xv-surface: #14161D;&#10;  --xv-sidebar: #0E0F14;&#10;}">
+                                <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre class="doc-pre"><code><span class="doc-tok-comment">// Porcelain Light Tokens (src/assets/scss/base/_tokens.scss)</span>
+:root {
+  --xv-brand: #4059E8;
+  --xv-canvas: #F6F8FC;
+  --xv-surface: #FFFFFF;
+  --xv-sidebar: #101B33;
+}
+
+<span class="doc-tok-comment">// Obsidian Dark Token Overrides</span>
+[data-bs-theme="dark"] {
+  --xv-canvas: #0A0B0F;
+  --xv-surface: #14161D;
+  --xv-sidebar: #0E0F14;
+}</code></pre>
+                    </div>
+
+                    <div class="doc-callout doc-callout--info">
+                        <i class="bi bi-lightning-charge-fill fs-5" aria-hidden="true"></i>
+                        <div>
+                            <div class="fw-bold small mb-1">Zero-Splash Studio Hydration (<code>xivig_studio_config_v3</code>)</div>
+                            <p class="small mb-0">Color mode, sidebar mode, accent RGB, card density, border widths, and font scale restore synchronously inside <code>src/partials/head.html</code> before first paint (with <code>xv-no-transitions</code> suppressing CSS transition splashes on reload), controlled live via <code>src/assets/js/core/settings.js</code> and <code>studio-schema.js</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Component Usage -->
+            <section id="component-usage" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">06 — COMPOSABILITY</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-primary-subtle text-primary">
+                            <i class="bi bi-box-seam fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">6. Component Usage &amp; DOM-First Sidebar</h2>
+                            <p class="text-muted small mb-0">Handlebars partials, zero-JSON HTML sidebar parsing, and on-demand vendor imports.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <ul class="nav nav-pills xivig-pills-elite gap-2 mb-3" id="docComponentTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active py-2 px-3 small" id="tab-hbs-btn" data-bs-toggle="pill" data-bs-target="#tab-hbs" type="button" role="tab" aria-selected="true">
+                                <i class="bi bi-code-square me-1" aria-hidden="true"></i> Handlebars Partial
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-2 px-3 small" id="tab-js-btn" data-bs-toggle="pill" data-bs-target="#tab-js" type="button" role="tab" aria-selected="false">
+                                <i class="bi bi-filetype-js me-1" aria-hidden="true"></i> Lazy ES6 Services
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-2 px-3 small" id="tab-sidebar-btn" data-bs-toggle="pill" data-bs-target="#tab-sidebar" type="button" role="tab" aria-selected="false">
+                                <i class="bi bi-layout-sidebar me-1" aria-hidden="true"></i> DOM-First Sidebar
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="tab-hbs" role="tabpanel" aria-labelledby="tab-hbs-btn">
+                            <div class="doc-code-window">
+                                <div class="doc-code-bar">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="doc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                        <span class="doc-code-lang">HANDLEBARS · PAGE VIEW</span>
+                                    </div>
+                                    <button type="button" class="doc-copy-btn" data-copy="&#123;{~> notification-badge id=&quot;my-badge&quot; count=&quot;5&quot; color=&quot;danger&quot; class=&quot;ms-2&quot; ~}&#125;">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre class="doc-pre"><code><span class="doc-tok-comment">&#123;&#123;!-- Insert reusable header/status badges anywhere inside admin views --&#125;&#125;</span>
+&#123;&#123;~&gt; notification-badge id="my-badge" count="5" color="danger" class="ms-2" ~&#125;&#125;</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-js" role="tabpanel" aria-labelledby="tab-js-btn">
+                            <div class="doc-code-window">
+                                <div class="doc-code-bar">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="doc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                        <span class="doc-code-lang">JAVASCRIPT · LAZY PLUGIN LOADING</span>
+                                    </div>
+                                    <button type="button" class="doc-copy-btn" data-copy="import { NotificationBadge } from './components/notification-badge.js';&#10;import NotificationService from './components/sweet-alert.js';&#10;&#10;const myBadge = new NotificationBadge('my-badge');&#10;myBadge.setCount(10);&#10;await NotificationService.success('Saved', 'Configuration updated.');">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre class="doc-pre"><code>import { NotificationBadge } from './components/notification-badge.js';
+import NotificationService from './components/sweet-alert.js';
+
+<span class="doc-tok-comment">// Update badge &amp; dynamically import SweetAlert2 only when invoked</span>
+const myBadge = new NotificationBadge('my-badge');
+myBadge.setCount(10);
+await NotificationService.success('Saved', 'Configuration updated.');</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-sidebar" role="tabpanel" aria-labelledby="tab-sidebar-btn">
+                            <div class="doc-code-window">
+                                <div class="doc-code-bar">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="doc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                        <span class="doc-code-lang">HTML · src/partials/sidebar.html</span>
+                                    </div>
+                                    <button type="button" class="doc-copy-btn" data-copy="&lt;li class=&quot;nav-item&quot; data-role=&quot;admin&quot;&gt;&#10;  &lt;a class=&quot;nav-link&quot; href=&quot;documentation.html&quot;&gt;&#10;    &lt;i class=&quot;bi bi-file-earmark-medical&quot;&gt;&lt;/i&gt;&#10;    &lt;span&gt;Documentation&lt;/span&gt;&#10;  &lt;/a&gt;&#10;&lt;/li&gt;">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre class="doc-pre"><code><span class="doc-tok-comment">&lt;!-- Parsed cleanly in-place by parseSidebarDom() inside navigation-state.js --&gt;</span>
+&lt;li class="nav-item" data-role="admin"&gt;
+  &lt;a class="nav-link" href="documentation.html"&gt;
+    &lt;i class="bi bi-file-earmark-medical"&gt;&lt;/i&gt;
+    &lt;span&gt;Documentation&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/li&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Build & Deployment -->
+            <section id="deployment" class="doc-section mb-4">
+                <div class="doc-section-head">
+                    <span class="doc-section-kicker">07 — SHIPPING &amp; QUALITY GATE</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="doc-section-icon bg-dark text-white">
+                            <i class="bi bi-cloud-arrow-up fs-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-bold mb-0">7. Production Build &amp; Deployment</h2>
+                            <p class="text-muted small mb-0">Automated GitHub Pages publishing via <code>.github/workflows/deploy.yml</code>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="doc-step-tile h-100">
+                                <span class="doc-step-num">1</span>
+                                <h3 class="h6 fw-bold mb-1">Compile &amp; Split</h3>
+                                <p class="extra-small text-muted mb-0">Vite 8 bundles ES2022 chunks, LightningCSS slims stylesheets, and offline <code>*.classic.js</code> fallback bundles split heavy features.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="doc-step-tile h-100">
+                                <span class="doc-step-num">2</span>
+                                <h3 class="h6 fw-bold mb-1">Optimize &amp; Slice</h3>
+                                <p class="extra-small text-muted mb-0">Sharp converts imagery to WebP (<code>optimize-images.js</code>), HTML views flatten &amp; minify into <code>dist/</code>, and 7 standalone apps are generated.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="doc-step-tile h-100">
+                                <span class="doc-step-num">3</span>
+                                <h3 class="h6 fw-bold mb-1">Audit Quality Gate</h3>
+                                <p class="extra-small text-muted mb-0"><code>validateDirectory</code> (<code>npm run lint:links</code>) enforces zero broken links or missing assets across <code>dist/</code>, <code>docs/</code>, and all 7 standalone apps.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doc-deploy-banner">
+                        <div>
+                            <div class="fw-bold mb-1">Ready for Static Hosts &amp; GitHub Pages</div>
+                            <p class="small text-muted mb-0"><code>.nojekyll</code>, <code>sitemap.xml</code>, and <code>robots.txt</code> are emitted automatically into <code>dist/</code>, <code>docs/</code>, and every standalone package during <code>npm run build</code>.</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="doc-artifact-pill">.nojekyll</span>
+                            <span class="doc-artifact-pill">sitemap.xml</span>
+                            <span class="doc-artifact-pill">robots.txt</span>
+                            <span class="doc-artifact-pill">0 broken links</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="text-center py-4">
+                <p class="text-muted extra-small mb-0">&copy; 2026 Xivig Ecosystem · Elite Architect Edition</p>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<style>
+    .doc-progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 1080;
+        background: transparent;
+        pointer-events: none;
+    }
+
+    .doc-progress-bar {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--elite-primary), var(--xv-accent, #20C5D7));
+        transition: width 0.08s linear;
+    }
+
+    .doc-rail-sticky {
+        position: sticky;
+        top: 90px;
+        z-index: 10;
+    }
+
+    .doc-rail-head {
+        padding: 1.15rem 1.15rem 1rem;
+        border-bottom: 1px solid var(--card-border);
+        background: linear-gradient(180deg, rgba(var(--elite-primary-rgb), 0.06), transparent);
+    }
+
+    .doc-rail-title {
+        font-size: 0.875rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .doc-version-chip {
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+        border: 1px solid rgba(var(--elite-primary-rgb), 0.22);
+    }
+
+    .doc-search-box {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.7rem;
+        border-radius: 10px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.06));
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .doc-search-box:focus-within {
+        border-color: var(--elite-primary);
+        box-shadow: 0 0 0 3px rgba(var(--elite-primary-rgb), 0.14);
+    }
+
+    .doc-search-icon {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .doc-search-input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 0.82rem;
+        outline: none;
+    }
+
+    .doc-kbd {
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.7rem;
+        padding: 0.1rem 0.38rem;
+        border-radius: 6px;
+        border: 1px solid var(--card-border);
+        color: var(--text-muted);
+        background: var(--card-bg);
+    }
+
+    .doc-sidebar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.62rem 0.85rem;
+        border-radius: 10px;
+        color: var(--text-muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        transition: var(--transition-elite);
+    }
+
+    .doc-nav-index {
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        opacity: 0.75;
+    }
+
+    .doc-nav-arrow {
+        margin-left: auto;
+        font-size: 0.72rem;
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: all 0.2s ease;
+    }
+
+    .doc-sidebar-nav .nav-link:hover {
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+    }
+
+    .doc-sidebar-nav .nav-link.active {
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+        font-weight: 700;
+    }
+
+    .doc-sidebar-nav .nav-link.active .doc-nav-index {
+        color: var(--elite-primary);
+        opacity: 1;
+    }
+
+    .doc-sidebar-nav .nav-link.active .doc-nav-arrow,
+    .doc-sidebar-nav .nav-link:hover .doc-nav-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .doc-filter-empty {
+        padding: 0.9rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .doc-rail-foot {
+        padding: 0.75rem;
+        border-top: 1px solid var(--card-border);
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .doc-quick-link {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.5rem 0.65rem;
+        border-radius: 9px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-main);
+        background: transparent;
+        text-decoration: none;
+        transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .doc-quick-link:hover {
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+    }
+
+    .doc-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 2.25rem;
+        border-radius: 20px;
+        color: #F8FAFC;
+        background: linear-gradient(135deg, #101B33 0%, #1D2C59 54%, #284199 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 20px 44px -18px rgba(16, 27, 51, 0.55);
+    }
+
+    .doc-hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 92%);
+        pointer-events: none;
+    }
+
+    .doc-hero-glow {
+        position: absolute;
+        top: -90px;
+        right: -60px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(32, 197, 215, 0.34), transparent 68%);
+        pointer-events: none;
+    }
+
+    .doc-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.32rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #FFFFFF;
+    }
+
+    .doc-pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #34D399;
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    .doc-meta-chip {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: rgba(248, 250, 252, 0.85);
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .doc-hero-title {
+        font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #FFFFFF;
+    }
+
+    .doc-hero-subtitle {
+        max-width: 680px;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: rgba(241, 245, 249, 0.86);
+    }
+
+    .doc-hero-btn-ghost {
+        background: rgba(255, 255, 255, 0.11);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #FFFFFF;
+    }
+
+    .doc-hero-btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.35);
+        color: #FFFFFF;
+    }
+
+    .doc-stat-tile {
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+    }
+
+    .doc-stat-value {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    .doc-stat-label {
+        display: block;
+        font-size: 0.72rem;
+        color: rgba(226, 232, 240, 0.78);
+    }
+
+    .doc-section {
+        scroll-margin-top: 96px;
+    }
+
+    .doc-section-head {
+        margin-bottom: 1rem;
+    }
+
+    .doc-section-kicker {
+        display: inline-block;
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--elite-primary);
+        margin-bottom: 0.45rem;
+    }
+
+    .doc-section-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .doc-lead {
+        font-size: 0.96rem;
+        line-height: 1.75;
+        color: var(--text-main);
+    }
+
+    .doc-pillar-card {
+        padding: 1.15rem;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+        transition: var(--transition-elite);
+    }
+
+    .doc-pillar-card:hover {
+        border-color: rgba(var(--elite-primary-rgb), 0.35);
+        transform: translateY(-2px);
+    }
+
+    .doc-pillar-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .doc-table thead th {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+    }
+
+    .doc-table tbody td {
+        border-color: var(--card-border);
+        color: var(--text-main);
+    }
+
+    .doc-tech-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+    }
+
+    .doc-code-window {
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0B1120;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .doc-code-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 1rem;
+        background: #121B31;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .doc-win-dots {
+        display: inline-flex;
+        gap: 5px;
+    }
+
+    .doc-win-dots i {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(148, 163, 184, 0.45);
+    }
+
+    .doc-code-lang {
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #94A3B8;
+        letter-spacing: 0.04em;
+    }
+
+    .doc-pre {
+        margin: 0;
+        padding: 1rem 1.15rem;
+        color: #E2E8F0;
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.8rem;
+        line-height: 1.65;
+        overflow-x: auto;
+    }
+
+    .doc-pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+    }
+
+    .doc-tok-comment {
+        color: #64748B;
+    }
+
+    .doc-copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        background: rgba(255, 255, 255, 0.06);
+        color: #E2E8F0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .doc-copy-btn:hover {
+        background: var(--elite-primary);
+        border-color: var(--elite-primary);
+        color: #FFFFFF;
+    }
+
+    .doc-copy-btn--sm {
+        color: var(--text-muted);
+        background: var(--card-bg);
+        border-color: var(--card-border);
+    }
+
+    .doc-copy-btn.is-copied {
+        background: #10B981;
+        border-color: #10B981;
+        color: #FFFFFF;
+    }
+
+    .doc-cli-card {
+        padding: 1.1rem;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+        transition: var(--transition-elite);
+    }
+
+    .doc-cli-card:hover {
+        border-color: rgba(var(--elite-primary-rgb), 0.35);
+    }
+
+    .doc-cli-cmd code {
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 0.2rem 0.55rem;
+    }
+
+    .doc-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 1rem 1.15rem;
+        border-radius: 14px;
+        border: 1px solid transparent;
+    }
+
+    .doc-callout--warning {
+        background: rgba(245, 165, 36, 0.1);
+        border-color: rgba(245, 165, 36, 0.28);
+        color: var(--text-main);
+    }
+
+    .doc-callout--warning > i {
+        color: #F59E0B;
+    }
+
+    .doc-callout--info {
+        background: rgba(var(--elite-primary-rgb), 0.09);
+        border-color: rgba(var(--elite-primary-rgb), 0.25);
+        color: var(--text-main);
+    }
+
+    .doc-callout--info > i {
+        color: var(--elite-primary);
+    }
+
+    .doc-tree {
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+        overflow: hidden;
+    }
+
+    .doc-tree-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.7rem 1rem;
+        border-bottom: 1px solid var(--card-border);
+    }
+
+    .doc-tree-body {
+        padding: 0.65rem 1rem;
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.8rem;
+    }
+
+    .doc-tree-row {
+        padding: 0.42rem 0;
+        border-bottom: 1px dashed var(--card-border);
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .doc-tree-row:last-child {
+        border-bottom: 0;
+    }
+
+    .doc-tree-indent {
+        padding-left: 1.25rem;
+    }
+
+    .doc-tree-comment {
+        margin-left: auto;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+    }
+
+    .doc-target-item {
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+    }
+
+    .doc-palette-box {
+        padding: 1rem;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+    }
+
+    .doc-swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .doc-swatch {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem;
+        border-radius: 10px;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+    }
+
+    .doc-swatch > span {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        flex-shrink: 0;
+    }
+
+    .doc-swatch strong {
+        display: block;
+        font-size: 0.75rem;
+    }
+
+    .doc-step-tile {
+        padding: 1.15rem;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.04));
+    }
+
+    .doc-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--elite-primary);
+        color: #FFFFFF;
+        font-size: 0.78rem;
+        font-weight: 800;
+        margin-bottom: 0.7rem;
+    }
+
+    .doc-deploy-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.25rem;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-subtle, rgba(148, 163, 184, 0.06));
+    }
+
+    .doc-artifact-pill {
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.73rem;
+        font-weight: 600;
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        color: var(--text-main);
+    }
+
+    .extra-small {
+        font-size: 0.78rem;
+    }
+
+    .doc-studio code:not(.doc-pre code) {
+        font-family: var(--xv-font-mono, monospace);
+        font-size: 0.83em;
+        padding: 0.14rem 0.42rem;
+        border-radius: 6px;
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+    }
+
+    [data-bs-theme="dark"] .doc-rail-card,
+    [data-bs-theme="dark"] .doc-pillar-card,
+    [data-bs-theme="dark"] .doc-cli-card,
+    [data-bs-theme="dark"] .doc-tree,
+    [data-bs-theme="dark"] .doc-target-item,
+    [data-bs-theme="dark"] .doc-palette-box,
+    [data-bs-theme="dark"] .doc-step-tile,
+    [data-bs-theme="dark"] .doc-deploy-banner,
+    [data-bs-theme="dark"] .doc-search-box {
+        background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    @media (max-width: 991.98px) {
+        .doc-rail-sticky {
+            position: static;
+        }
+        .doc-hero {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const navLinks = Array.from(document.querySelectorAll('.doc-sidebar-nav a[href^="#"]'));
+        const filterInput = document.getElementById('docSectionFilter');
+        const filterEmpty = document.getElementById('docFilterEmpty');
+        const progressBar = document.getElementById('docReadProgress');
+
+        // Scroll Spy
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                });
+            });
+        }, { threshold: 0.25, rootMargin: '-18% 0px -62% 0px' });
+
+        document.querySelectorAll('.doc-section[id]').forEach((section) => observer.observe(section));
+
+        // Reading Progress Indicator
+        const updateProgress = () => {
+            if (!progressBar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            progressBar.style.width = `${pct.toFixed(1)}%`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+
+        // Sidebar Section Filter + '/' Shortcut
+        if (filterInput) {
+            filterInput.addEventListener('input', () => {
+                const q = filterInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+                navLinks.forEach((link) => {
+                    const text = `${link.textContent} ${link.dataset.docTopic || ''}`.toLowerCase();
+                    const match = !q || text.includes(q);
+                    link.classList.toggle('d-none', !match);
+                    if (match) visibleCount += 1;
+                });
+                if (filterEmpty) {
+                    filterEmpty.classList.toggle('d-none', visibleCount > 0);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+                const activeTag = document.activeElement?.tagName;
+                if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+                e.preventDefault();
+                filterInput.focus();
+            });
+        }
+
+        // Copy-to-Clipboard Controls
+        document.querySelectorAll('.doc-copy-btn[data-copy]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const payload = btn.getAttribute('data-copy') || '';
+                const label = btn.querySelector('span');
+                const icon = btn.querySelector('i');
+                try {
+                    if (navigator.clipboard?.writeText) {
+                        await navigator.clipboard.writeText(payload);
+                    } else {
+                        const tmp = document.createElement('textarea');
+                        tmp.value = payload;
+                        tmp.style.position = 'fixed';
+                        tmp.style.opacity = '0';
+                        document.body.appendChild(tmp);
+                        tmp.select();
+                        document.execCommand('copy');
+                        tmp.remove();
+                    }
+                    btn.classList.add('is-copied');
+                    if (label) label.textContent = 'Copied';
+                    if (icon) icon.className = 'bi bi-check2';
+                    window.setTimeout(() => {
+                        btn.classList.remove('is-copied');
+                        if (label) label.textContent = 'Copy';
+                        if (icon) icon.className = 'bi bi-clipboard';
+                    }, 1600);
+                } catch {
+                    if (label) label.textContent = 'Failed';
+                }
+            });
+        });
+    });
+</script>
+
+{{/admin-layout}}

@@ -1,0 +1,80 @@
+{{#> admin-layout title="Read Mail" parentTitle="Apps" actionText="Compose Email" actionUrl="compose.html" }}
+
+<div class="mail-module pb-4" id="mailReaderRoot">
+    <div class="row g-4 align-items-start">
+        {{> mail-sidebar isRead=true }}
+
+        <main class="col-lg-9" id="mailReaderWorkspace">
+            <article class="card-box mail-pane">
+                <div class="mail-pane__header">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1" id="readFolderBadge">INBOX</span>
+                        <h2 class="h5 mb-0 fw-bold text-main" id="readSubjectTitle">v2.4 Release Gate &mdash; All Views Passed</h2>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="readStarBtn" aria-label="Toggle star">
+                            <i class="bi bi-star me-1" aria-hidden="true"></i>Star
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="readToggleUnreadBtn">
+                            <i class="bi bi-envelope-open me-1" aria-hidden="true"></i>Mark Unread
+                        </button>
+                        <a href="inbox.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Inbox
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mail-pane__body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="mail-avatar-badge" id="readAvatarInitials">RC</div>
+                            <div>
+                                <div class="fw-bold text-main" id="readSenderName">Rachel Curtis</div>
+                                <div class="fs-12 text-muted">
+                                    From <strong class="text-main" id="readSenderEmail">rachel@xivig.dev</strong>
+                                    &rarr; To <span id="readRecipient">architect@xivig.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="badge bg-secondary-subtle text-main rounded-pill px-3 py-1 fw-semibold" id="readDateLabel">10:18 AM</span>
+                    </div>
+
+                    <div class="mail-pane__message-box mb-4" id="readMessageBody">Hello Team,
+
+All HTML views passed automated link integrity and responsive verification across mobile, tablet, and desktop viewports.
+
+Ready for final sign-off.</div>
+
+                    <div id="readAttachmentsWrap">
+                        <div class="mail-sidebar__heading mb-2">
+                            <i class="bi bi-paperclip me-1" aria-hidden="true"></i>Attachments (<span id="readAttachCount">1</span>)
+                        </div>
+                        <div class="d-flex flex-wrap gap-2" id="readAttachmentsList">
+                            <span class="mail-attachment-pill">
+                                <i class="bi bi-file-earmark-text text-primary" aria-hidden="true"></i>
+                                <span>qa-report-v2.4.txt</span>
+                                <span class="text-muted">(12 KB)</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mail-pane__footer">
+                    <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" id="readTrashBtn">
+                        <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Move to Trash
+                    </button>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="compose.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="readForwardLink">
+                            <i class="bi bi-forward me-1" aria-hidden="true"></i>Forward
+                        </a>
+                        <a href="compose.html" class="btn btn-primary btn-sm rounded-pill px-4" id="readReplyLink">
+                            <i class="bi bi-reply-fill me-1" aria-hidden="true"></i>Reply
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+</div>
+
+{{/admin-layout}}

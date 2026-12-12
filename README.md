@@ -1,22 +1,39 @@
-# 🚀 XIVIG Admin Panel - Elite Architect Edition
+# 🚀 XIVIG Admin Panel - Elite Architect Edition (`v1.0.1`)
 
-[![Vite](https://img.shields.io/badge/bundler-Vite%205-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
-[![Gulp](https://img.shields.io/badge/task%20runner-Gulp%205-CF4647?style=flat&logo=gulp)](https://gulpjs.com/)
+[![Release](https://img.shields.io/badge/release-v1.0.1-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
+[![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
 [![Handlebars](https://img.shields.io/badge/template-Handlebars-f0772b?style=flat&logo=handlebars.js)](https://handlebarsjs.com/)
 [![Sass](https://img.shields.io/badge/styles-Sass%207--1-CC6699?style=flat&logo=sass)](https://sass-lang.com/)
 
-**XIVIG Elite** is a premium, high-performance administrative dashboard designed for modern web applications. It leverages a unique hybrid workflow combining **Vite** for lightning-fast development (HMR with flat URL routing) and **Gulp** for robust asset orchestration, WebP optimization, path normalization, and flattened GitHub Pages deployment.
+**XIVIG** is a responsive Bootstrap 5.3 administrative UI template built around a clean **single `src/` source tree** and a canonical **`docs/` output** powered by **Vite 8 + Node + Sharp** (legacy Gulp removed).
+
+- **`src/`** holds all application views (`pages/`, `index.html`), assets (`assets/{images,js,scss}`), static JSON/data (`public/`), and build/verification tasks (`tasks/`).
+- **`dist/`** is the compiled, standalone Admin App static distribution generated cleanly by `npm run build` (`dist/*.html`, `dist/documentation/`, HTTP & `file://` compatible). `.github/workflows/deploy.yml` builds `src/` → `dist/` and deploys it automatically to the `gh-pages` branch, and `dist/` also serves as the source for `laravel-generated/`.
+- **`docs/`** holds the canonical documentation portal and Markdown guides (**GitHub Pages Documentation Site**: `docs/index.html` + `docs/guides/*.md`), ready for GitHub Pages deployment via `.github/workflows/deploy.yml`.
+
+> **Frontend UI Template Notice:** Static pages use simulated demo data and demo authentication flows. Connect `window.XIVIG_API_BASE_URL`, `window.XIVIG_AUTH_CONFIG`, and `window.XIVIG_UPLOAD_URL` (or deploy with `npm run laravel:generate` into `laravel-generated/`) for production authentication, authorization, and persistence.
+
+---
+
+## ✨ What's New in v1.0.1 (from v1.0.0)
+
+- **DOM-First Zero-JSON Navigation**: Removed `sidebar-config.json`; `src/partials/sidebar.html` is parsed directly from HTML (`parseSidebarDom`), including **Read Mail** (`read.html`) and direct submenu links to all **7 Standalone Dashboards**.
+- **Zero-Preloader & Blazing First Paint**: Removed preloader overlays completely, enabled synchronous zero-splash head hydration (`xv-no-transitions`), split offline `*.classic.js` bundles, slimmed `auth.scss` / `home.scss`, and pruned unused dependencies.
+- **Unified Mail Suite Grammar (`inbox.html`, `compose.html`, `read.html`)**: Standardized shared `mail-sidebar` navigation, card headers/footers, live store counts, and Porcelain/Obsidian dark tokens across all three mail views.
+- **Upgraded Elite Documentation**: Rebuilt `src/pages/documentation.html` as a filterable Elite Architect manual (`v1.0.1`) synchronized with `docs/` and `README.md`.
+- **Security & Build Hardening**: Fixed dynamic tag XSS in `form-extras.html`, resolved deterministic mirroring into `dist/standalone-dashboards/`, and upgraded `vite`, `sharp`, `echarts`, `highcharts`, and transitive packages to `0` npm audit vulnerabilities.
 
 ---
 
 ## 📚 Documentation
 
-The project documentation is published with the GitHub Pages site:
+The documentation portal renders live directly inside GitHub Pages (`docs/`):
 
-**[Open XIVIG Documentation](https://xivig.github.io/documentation/)**
+**[Open XIVIG Documentation](https://xivig.github.io/)**
 
-Documentation source files are maintained in `documentation/`. The production build copies them into `docs/documentation/`, so they are deployed automatically by the existing GitHub Actions workflow. To preview the deployed output locally, run:
+All Markdown guides live directly under `docs/guides/` (`docs/index.html` renders both `docs/guides/*.md` and root `README.md`). Running `npm run build` refreshes `docs/` indexes (`guides-data.js`, `guides-index.json`, `sitemap.xml`), builds the Admin App into `dist/`, and mirrors the documentation portal into `dist/documentation/`. Preview locally with:
 
 ```bash
 npm run build
@@ -27,26 +44,14 @@ npm run docs:preview
 
 ## ✨ Key Features
 
--   **Elite Aesthetics**: Modern UI featuring Glassmorphism, advanced mesh gradients, and the "Elite Blue" color system.
--   **Elite Analytics v2**: Advanced, modular dashboard featuring deep data visualization with ApexCharts and Chart.js.
--   **Hybrid Build Pipeline**: The speed of Vite paired with the versatility of Gulp.
--   **Modular SCSS (7-1 Pattern)**: A professional stylesheet architecture designed for scalability and ease of maintenance.
--   **Handlebars Templating**: Clean separation of UI components using Handlebars layouts and partials.
--   **Flattened GitHub Pages Architecture**: All 85 pages deployed flat directly under `docs/` (`docs/*.html`) with zero broken links.
--   **Performance Optimized**: Automated WebP conversion, intelligent vendor chunking, and aggressive tree-shaking.
--   **Mobile Elite**: Responsive media queries, categorized CSS bundles, and a dedicated mobile bottom navigation for a native app-like experience.
--   **Theme Aware**: Comprehensive dark mode support using CSS Design Tokens (Variables).
-
----
-
-## 🛠 Technology Stack
-
--   **Bundler**: [Vite](https://vitejs.dev/) (Primary engine for JS/SCSS and Dev Server)
--   **Task Runner**: [Gulp](https://gulpjs.com/) (Asset orchestration, image optimization, path normalization, and export)
--   **Framework**: [Bootstrap 5.3](https://getbootstrap.com/)
--   **Templating**: [Handlebars](https://handlebarsjs.com/) (Integrated via `vite-plugin-handlebars`)
--   **Styles**: [Sass/Dart Sass](https://sass-lang.com/)
--   **Iconography**: Bootstrap Icons & FontAwesome 6/7
+-   **Clean `src/` + `docs/` Root Architecture**: All application source code, assets, and build/test tasks live cleanly inside `src/`, rendered documentation + GitHub Pages live in `docs/`, compiled Admin App assets live in `dist/`, and Laravel scaffolds generate into `laravel-generated/`.
+-   **Modern Zero-Gulp Pipeline**: Pure Vite 8 bundling + native Node/Sharp task modules organized cleanly under `src/tasks/`.
+-   **Elite Aesthetics**: Porcelain Light & Obsidian Dark visual systems unified through **XIVIG Studio** (`admin-settings.html` + offcanvas configurator) with versioned schema preferences.
+-   **Elite Analytics v1 & v2**: Separated Executive Overview (`index.html`) and Advanced Analytics (`dashboard-v2.html`) backed by external JSON feeds, widget rearrangement, date filtering, and exports.
+-   **Modular SCSS (7-1 Pattern)**: Token-driven styling using Dart Sass `@use` / `@forward`.
+-   **Flattened & Double-Click Ready `dist/`**: All compiled Admin App HTML pages live flat under `dist/` (`dist/*.html`) and render both over HTTP(S) and locally via double-click (`file://`).
+-   **Automated Laravel Scaffold (`laravel-generated/`)**: Generate complete Laravel Blade layouts, partials, categorized views, `XivigPageController`, `routes/web.php`, config maps, and public assets directly from `dist/`.
+-   **Accessibility & Quality Gate**: Automated unit tests (`npm test`), broken link/asset gate (`npm run lint:links`), and headless Edge responsive + `file://` verification (`npm run test:browser`).
 
 ---
 
@@ -54,22 +59,29 @@ npm run docs:preview
 
 ```text
 xivig.github.io/
-├── app/
-│   ├── pages/         # Source HTML views grouped by category
-│   └── src/           # Primary source code
-│       ├── partials/  # Handlebars components (header, sidebar, layouts)
-│       ├── scss/      # Modular Sass architecture (7-1 pattern)
-│       ├── scripts/   # Modular JavaScript logic and app controllers
-│       ├── images/    # Source images and UI assets
-│       └── plugins/   # Local vendor plugins
-├── public/            # Static assets served as-is (data, fonts)
-├── tasks/             # Specialized build scripts and utilities
-├── docs/              # GitHub Pages deployment folder (flattened HTML & assets)
-├── dist/              # Local production build output
-├── index.html         # Main dashboard entry point
-├── gulpfile.js        # Gulp orchestration script
-├── vite.config.js     # Primary build & dev server configuration
-└── developer-docs/    # In-depth technical guides
+├── src/                        # Single source directory containing all authored files
+│   ├── index.html              # Dashboard v1 entry view
+│   ├── assets/
+│   │   ├── images/             # Source images and UI graphics
+│   │   ├── js/                 # Entry scripts (`main.js`, `auth.js`, `home.js`) & modules (`apps/`, `components/`, `core/`, `pages/`)
+│   │   └── scss/               # Modular 7-1 Sass architecture
+│   ├── pages/                  # Source HTML views grouped by domain
+│   ├── partials/               # Handlebars layouts, header, sidebar, footer
+│   ├── public/                 # Static runtime JSON feeds (`data/`) & images (`images/`)
+│   └── tasks/                  # Organized Vite/Node automation modules
+│       ├── build/              # index.js (-> dist/ & docs/), optimize-images.js, replace-links.js
+│       ├── laravel/            # generate.js (dist/ -> laravel-generated/), export-assets.js
+│       ├── standalone/         # generate.js (dist/ -> standalone-dashboards/)
+│       ├── verify/             # check-links.js, browser-verify.js
+│       └── tests/              # Automated Node test suite (45 tests across *.test.js)
+├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
+├── docs/                       # Canonical GitHub Pages Documentation Site (README + all 11 guides rendered)
+│   ├── index.html              # Interactive documentation portal & live Markdown reader
+│   ├── guides/                 # Rendered README.md & all architecture guides
+│   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
+├── laravel-generated/          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
+├── package.json
+└── vite.config.js              # Configured with root: src/ -> outDir: dist/
 ```
 
 ---
@@ -77,107 +89,108 @@ xivig.github.io/
 ## 🚀 Getting Started
 
 ### 1. Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **npm**: v9.0.0 or higher
+- **Node.js**: v20.0.0 or higher (Node 22 LTS recommended)
+- **npm**: v10.0.0 or higher
 
 ### 2. Installation
 ```bash
-# Clone the repository
 git clone https://github.com/xivig/xivig.github.io.git
-
-# Navigate to directory
 cd xivig.github.io
-
-# Install dependencies
 npm install
 ```
 
 ### 3. Development
-Start the Vite development server with Hot Module Replacement (HMR) and dynamic flat routing:
+Start Vite 8 HMR dev server serving from `src/` with automatic flat URL resolution:
 ```bash
 npm run dev
 ```
-Navigate to `http://localhost:3000` to view your dashboard. Any flat page (e.g. `http://localhost:3000/calendar.html`) resolves automatically.
+Navigate to `http://localhost:3000`. Any flat route (e.g. `http://localhost:3000/calendar.html`) resolves seamlessly.
 
-### 4. Production Build
-Generate an optimized, production-ready bundle flattened into `dist/` and `docs/`:
+### 4. Production Build (`dist/` & `docs/`)
+Compile optimized ES2022 chunks, classic `file://` IIFE fallback bundles, WebP images, flat HTML views, static JSON bundles, and sitemap into `dist/`, while updating `docs/` indexes (`guides-data.js`, `guides-index.json`) and mirroring documentation into `dist/documentation/`:
 ```bash
 npm run build
 ```
+Any built `dist/*.html` page or `docs/index.html` file can be previewed via `npm run preview` / `npm run docs:preview` or opened by double-clicking directly in your browser.
 
 ---
 
-## 🐘 Laravel Integration
+## 🐘 Laravel Generator (`laravel-generated/` from `dist/`)
 
-This repository includes a comprehensive workflow for migrating the frontend template into **Laravel**.
+Generate the compiled `dist/` distribution first and then generate the complete, ready-to-integrate Laravel scaffold from `dist/` into `laravel-generated/`:
 
-- **[Laravel Implementation Guide](./developer-docs/LARAVEL_IMPLEMENTATION.md)**: How to move assets to a *fresh* Laravel project.
-- **[Laravel Template Process](./developer-docs/LARAVEL_TEMPLATE_CREATION.md)**: Details on the existing Blade implementation and directory mapping.
-- **Sample Routes**: A ready-to-use `web.php` is available at `resources/laravel/web.php`.
+```bash
+npm run build            # Generates dist/ & docs/
+npm run laravel:generate # Generates laravel-generated/ from dist/
+# or run both in one step:
+npm run build:all
+```
+
+Generated output includes:
+- `laravel-generated/resources/views/layouts/` (`admin.blade.php`, `auth.blade.php`, `home.blade.php`)
+- `laravel-generated/resources/views/partials/` (`header`, `sidebar`, `right-sidebar`, `footer`)
+- `laravel-generated/resources/views/pages/` (111 categorized `.blade.php` views with Blade-safe syntax and `asset()` / `url()` helpers)
+- `laravel-generated/app/Http/Controllers/XivigPageController.php` & `config/xivig_views.php`
+- `laravel-generated/routes/web.php` (named routes `xivig.*`, 301 legacy redirect, `.html` compatibility bridge, and 404 fallback)
+- `laravel-generated/public/` (`assets/`, `images/`, and Laravel-routed JSON data feeds under `data/`)
+
+*(Note: `laravel-generated/` is generated on demand and ignored in `.gitignore` so the committed repository keeps strictly `src/` and `docs/` at top level.)*
+
+---
+
+## 🧩 7 Standalone Dashboard Packages (`standalone-dashboards/` from `dist/`)
+
+Generate 7 independent, self-contained dashboard applications (with scoped sidebars, isolated storage namespaces, `file://` fallback bundles, `.nojekyll`, `package.json`, and zero broken links) directly from `dist/`:
+
+```bash
+npm run build
+npm run standalone:generate # or: npm run dashboards:generate
+```
+
+Generated standalone directories:
+- `standalone-dashboards/01-general-dashboard/` — Executive overview, calendar, Kanban, tasks, inbox, compose & read mail (`60` pages)
+- `standalone-dashboards/02-ecommerce-dashboard/` — Commerce analytics, catalog CRUD, orders, cart, checkout & invoices (`68` pages)
+- `standalone-dashboards/03-blog-dashboard/` — Editorial CMS, Blog Studio, Quill editor & media uploader (`56` pages)
+- `standalone-dashboards/04-course-dashboard/` — LMS academy overview, course player, curriculum studio & video player (`56` pages)
+- `standalone-dashboards/05-projects-dashboard/` — Projects, milestones, Kanban, sprint tasks & team directory (`63` pages)
+- `standalone-dashboards/06-pipeline-dashboard/` — CI/CD deployments, live logs, build history, releases & metrics (`57` pages)
+- `standalone-dashboards/07-analytics-dashboard/` — Advanced analytics, system telemetry & ApexCharts/Chart.js/ECharts/Highcharts (`59` pages)
+- `standalone-dashboards/index.html` — Hub launcher for all 7 modules (mirrored to `dist/standalone-dashboards/`)
 
 ---
 
 ## 📚 Technical Documentation
 
-Explore our in-depth guides to master the Xivig architecture:
-
 ### Build & Automation
-- **[Build System Guide](./developer-docs/BUILD_SYSTEM_GUIDE.md)**: Deep dive into Vite, Gulp, and GitHub Pages deployment.
-- **[Utility Scripts](./developer-docs/UTILITY_SCRIPTS.md)**: Documentation for all automation scripts in `tasks/utils/`.
-- **[Gulp Workflow](./developer-docs/GULP_WORKFLOW_GUIDE.md)**: How to write and extend Gulp tasks.
+- **[Build System Guide](./docs/guides/BUILD_SYSTEM_GUIDE.md)**: Vite 8 bundling, image optimization, and `dist/` + `docs/` export.
+- **[Utility Scripts](./docs/guides/UTILITY_SCRIPTS.md)**: Reference for scripts under `src/tasks/`.
+- **[Root Directory Map](./docs/guides/ROOT_DIRECTORY.md)**: Project folder layout and conventions.
 
-### Frontend Architecture
-- **[Template Creation Guide](./developer-docs/TEMPLATE_CREATION.md)**: How to build new pages and components.
-- **[SCSS Architecture](./developer-docs/SCSS_ARCHITECTURE.md)**: Mastering the 7-1 pattern.
-- **[JS Architecture](./developer-docs/JS_ARCHITECTURE.md)**: Modular ES6 and initialization patterns.
-
----
-
-## 🎨 Styling & Customization
-
-The project uses a highly structured **7-1 Sass Pattern**. For a deep dive into how to modify colors, tokens, and components, please refer to the [SCSS_ARCHITECTURE.md](./developer-docs/SCSS_ARCHITECTURE.md) file.
-
-### Quick Theme Change:
-Update primary design tokens in `app/src/scss/base/_tokens.scss`:
-```scss
-:root {
-  --elite-primary: #6366f1; /* Update your primary brand color */
-  --elite-radius: 24px;    /* Global border radius */
-}
-```
+### Frontend Architecture & Laravel
+- **[Template Creation Guide](./docs/guides/TEMPLATE_CREATION.md)**
+- **[SCSS Architecture](./docs/guides/SCSS_ARCHITECTURE.md)**
+- **[JS Architecture](./docs/guides/JS_ARCHITECTURE.md)**
+- **[Laravel Implementation Guide](./docs/guides/LARAVEL_IMPLEMENTATION.md)**
+- **[Laravel Template Process](./docs/guides/LARAVEL_TEMPLATE_CREATION.md)**
 
 ---
 
-## 📝 Templating Workflow
-
-This project uses **Handlebars** for modular HTML construction.
-- **Entry Points**: `index.html` in the root and all `.html` files in `app/pages/`.
-- **Partials**: Located in `app/src/partials/`, these can be included in any page using:
-  ```handlebars
-  {{> sidebar }}
-  ```
-
----
-
-## 📦 Build Commands
+## 📦 Build & Quality Commands
 
 | Command | Action |
 | :--- | :--- |
-| `npm run dev` | Starts the Vite dev server with HMR and dynamic flat routing |
-| `npm run build` | Compiles assets, creates WebP images, flattens HTML, and exports to `dist/` & `docs/` |
-| `npm run production` | Runs full production build and opens local preview |
-| `npm run preview` | Locally previews the production build (`dist/`) |
-| `npm run gulp:images` | Standalone Gulp image & WebP optimization pipeline |
-
----
-
-## 🤝 Contributing
-
-1. **Fork** the repository.
-2. Create a **Feature Branch** (`git checkout -b feature/AmazingFeature`).
-3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`).
-4. **Push** to the branch (`git push origin feature/AmazingFeature`).
-5. Open a **Pull Request**.
+| `npm run dev` | Starts Vite 8 dev server (`root: src/`) with HMR and flat route resolution |
+| `npm run build` | Builds ES2022 + classic `file://` bundles, WebP images, flat HTML into `dist/` & `docs/` (with docs portal) |
+| `npm run build:all` | Builds `dist/` + `docs/` and then generates `laravel-generated/` from `dist/` |
+| `npm run build:analyze` | Same as `npm run build` plus raw/gzip bundle telemetry table |
+| `npm run laravel:generate` | Generates full Laravel Blade/Controller/Routes scaffold into `laravel-generated/` from `dist/` |
+| `npm run standalone:generate` | Generates 7 self-contained standalone dashboard packages inside `standalone-dashboards/` from `dist/` |
+| `npm run build:laravel` | Exports categorized assets into `laravel-generated/public/` |
+| `npm run images` | Runs standalone Sharp image synchronization & WebP conversion into `dist/assets/` |
+| `npm test` | Runs automated unit, security, architecture, and Laravel generator tests |
+| `npm run lint:links` | Validates internal links, assets, `img[alt]`, and `target="_blank"` security across `dist/` & `docs/` |
+| `npm run test:browser` | Runs headless Edge HTTP & `file://` responsive + interactive verification |
+| `npm run preview` | Locally previews the compiled `dist/` Admin App build |
 
 ---
 

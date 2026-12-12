@@ -1,0 +1,77 @@
+{{#> admin-layout title="Checkout" parentTitle="Ecommerce" actionText="Back to Cart" actionUrl="ecommerce-cart.html" }}
+
+<form id="checkoutOrderForm" data-unsaved-guard="true">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card card-box border shadow-sm rounded-4 mb-4">
+                <div class="p-4 border-bottom d-flex align-items-center justify-content-between">
+                    <h6 class="fw-bold mb-0 text-main"><span class="badge bg-primary text-white rounded-circle me-2 px-2 py-1">1</span> Shipping &amp; Contact Details</h6>
+                    <span class="badge bg-primary-subtle text-primary extra-small fw-bold">VALIDATED FORM</span>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutFirstName">First Name</label>
+                            <input type="text" class="form-control" id="checkoutFirstName" value="Emma" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutLastName">Last Name</label>
+                            <input type="text" class="form-control" id="checkoutLastName" value="Wilson" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutEmail">Email Address</label>
+                            <input type="email" class="form-control" id="checkoutEmail" value="emma.w@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutPhone">Phone Number</label>
+                            <input type="tel" class="form-control" id="checkoutPhone" value="+1 (555) 234-8901">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutStreet">Street Address</label>
+                            <input type="text" class="form-control" id="checkoutStreet" value="742 Evergreen Terrace" required>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutCity">City</label>
+                            <input type="text" class="form-control" id="checkoutCity" value="Springfield" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutState">State</label>
+                            <input type="text" class="form-control" id="checkoutState" value="Oregon">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label extra-small fw-bold text-muted text-uppercase" for="checkoutZip">ZIP Code</label>
+                            <input type="text" class="form-control" id="checkoutZip" value="97477" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-box border shadow-sm rounded-4 mb-4">
+                <div class="p-4 border-bottom d-flex align-items-center justify-content-between">
+                    <h6 class="fw-bold mb-0 text-main"><span class="badge bg-primary text-white rounded-circle me-2 px-2 py-1">2</span> Payment Authorization (Demo)</h6>
+                    <span class="badge bg-success-subtle text-success extra-small fw-bold"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>DEMO CHECKOUT</span>
+                </div>
+                <div class="card-body p-4">
+                    <p class="small text-muted mb-0">Simulated checkout creates a real order record in local workspace state, decrements SKU inventory, logs an audit entry, and creates a shipment tracking item.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card card-box border shadow-sm rounded-4 sticky-top" style="top: 90px;">
+                <div class="p-4 border-bottom">
+                    <h6 class="fw-bold mb-0 text-main">Complete Order</h6>
+                </div>
+                <div class="card-body p-4">
+                    <p class="small text-muted mb-4">Submit to convert your active cart basket into a fulfilled order.</p>
+                    <button type="submit" class="btn btn-primary w-100 py-2.5 rounded-pill fw-bold shadow-sm mb-2" id="completePaymentBtn">
+                        <i class="bi bi-shield-check me-1" aria-hidden="true"></i> Complete &amp; Place Order
+                    </button>
+                    <a href="ecommerce-cart.html" class="btn btn-outline-secondary w-100 py-2 rounded-pill fw-semibold">Edit Basket</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{{/admin-layout}}

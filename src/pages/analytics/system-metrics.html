@@ -1,0 +1,213 @@
+{{#> admin-layout title="System Metrics" parentTitle="Analytics" actionText="Analytics Overview" actionUrl="overview.html" }}
+
+<div class="system-metrics-container">
+    <!-- Simulated Telemetry Notice -->
+    <div class="card card-box p-3 mb-4 d-flex flex-wrap flex-row align-items-center justify-content-between gap-2" role="note">
+        <div class="d-flex align-items-center gap-2.5 small">
+            <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 fw-bold extra-small">DEMO STREAM</span>
+            <span class="text-muted">Hardware gauges and throughput series below use simulated client-side intervals for Light &amp; Dark UI inspection.</span>
+        </div>
+        <span class="extra-small text-muted font-monospace">Interval: 1,000ms</span>
+    </div>
+
+    <!-- Top System Telemetry Gauges -->
+    <div class="row g-4 mb-4">
+        <!-- CPU Load -->
+        <div class="col-sm-6 col-xl-3">
+            <section class="card card-box p-4 text-center h-100" aria-label="CPU Load">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">CPU Core Load</span>
+                    <i class="bi bi-cpu text-muted" aria-hidden="true"></i>
+                </div>
+                <div id="cpuChart" class="my-2" style="min-height: 160px;" role="img" aria-label="CPU load gauge"></div>
+                <h4 class="fw-black mb-1 text-main">24.5%</h4>
+                <div class="extra-small text-muted">16 Cores Xeon &bull; <span class="text-success fw-bold">Optimal</span></div>
+            </section>
+        </div>
+
+        <!-- RAM Memory Allocation -->
+        <div class="col-sm-6 col-xl-3">
+            <section class="card card-box p-4 text-center h-100" aria-label="RAM Allocation">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-warning-subtle text-warning rounded-pill px-2.5 py-1 extra-small fw-bold">RAM Memory</span>
+                    <i class="bi bi-memory text-muted" aria-hidden="true"></i>
+                </div>
+                <div id="ramChart" class="my-2" style="min-height: 160px;" role="img" aria-label="Memory allocation gauge"></div>
+                <h4 class="fw-black mb-1 text-main">6.1 GB</h4>
+                <div class="extra-small text-muted">of 16.0 GB DDR5 &bull; <span class="text-warning fw-bold">Healthy</span></div>
+            </section>
+        </div>
+
+        <!-- Network Latency -->
+        <div class="col-sm-6 col-xl-3">
+            <section class="card card-box p-4 text-center h-100" aria-label="Network Ping">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold">Network Ping</span>
+                    <i class="bi bi-activity text-muted" aria-hidden="true"></i>
+                </div>
+                <div id="netChart" class="my-2" style="min-height: 160px;" role="img" aria-label="Network ping gauge"></div>
+                <h4 class="fw-black mb-1 text-main">12 ms</h4>
+                <div class="extra-small text-muted">Global Ingress Avg &bull; <span class="text-success fw-bold">A+ Grade</span></div>
+            </section>
+        </div>
+
+        <!-- Storage & I/O -->
+        <div class="col-sm-6 col-xl-3">
+            <section class="card card-box p-4 text-center h-100" aria-label="NVMe Storage">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 extra-small fw-bold">NVMe Storage</span>
+                    <i class="bi bi-hdd-network text-muted" aria-hidden="true"></i>
+                </div>
+                <div id="diskChart" class="my-2" style="min-height: 160px;" role="img" aria-label="Storage utilization gauge"></div>
+                <h4 class="fw-black mb-1 text-main">920 GB</h4>
+                <div class="extra-small text-muted">of 2.0 TB Gen4 &bull; <span class="text-primary fw-bold">46% Used</span></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Real-time Simulated Performance Stream -->
+    <section class="card card-box p-0 mb-4 overflow-hidden" aria-label="Simulated Performance Telemetry">
+        <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5 extra-small fw-bold">LIVE DEMO</span>
+                    <h5 class="fw-black mb-0 text-main">Simulated Performance Telemetry</h5>
+                </div>
+                <p class="text-muted extra-small mb-0">Client-side simulated throughput series (updates automatically with Light &amp; Dark theme switches)</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold" id="toggleTelemetryStreamBtn" aria-pressed="false">
+                    <i class="bi bi-pause-fill me-1" aria-hidden="true"></i> Pause Stream
+                </button>
+            </div>
+        </div>
+        <div class="p-4">
+            <div id="realtimeChart" style="min-height: 340px;" role="img" aria-label="Area chart of simulated throughput over time"></div>
+        </div>
+    </section>
+
+    <!-- Cluster Nodes & Active Workloads Row -->
+    <div class="row g-4 mb-4">
+        <!-- Edge Clusters -->
+        <div class="col-lg-5">
+            <section class="card card-box h-100 p-4" aria-label="Edge Cluster Telemetry">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-main mb-0">Edge Cluster Telemetry</h6>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">3 Regions</span>
+                </div>
+
+                <div class="vstack gap-3">
+                    <!-- Node 1 -->
+                    <div class="p-3 rounded-4 border bg-body-tertiary d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-3 min-width-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
+                                <i class="bi bi-hdd-rack" aria-hidden="true"></i>
+                            </div>
+                            <div class="min-width-0">
+                                <h6 class="mb-0 fw-bold text-main small text-truncate">us-east-1 (Sample Region)</h6>
+                                <span class="extra-small text-muted">Sample Edge Nodes &bull; Demo Load</span>
+                            </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold">Optimal</span>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="p-3 rounded-4 border bg-body-tertiary d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-3 min-width-0">
+                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
+                                <i class="bi bi-hdd-rack" aria-hidden="true"></i>
+                            </div>
+                            <div class="min-width-0">
+                                <h6 class="mb-0 fw-bold text-main small text-truncate">eu-west-1 (Sample Region)</h6>
+                                <span class="extra-small text-muted">Sample Edge Nodes &bull; Demo Load</span>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">Active</span>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="p-3 rounded-4 border bg-body-tertiary d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-3 min-width-0">
+                            <div class="rounded-circle bg-info bg-opacity-10 text-info d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;">
+                                <i class="bi bi-hdd-rack" aria-hidden="true"></i>
+                            </div>
+                            <div class="min-width-0">
+                                <h6 class="mb-0 fw-bold text-main small text-truncate">ap-northeast-1 (Sample Region)</h6>
+                                <span class="extra-small text-muted">Sample Edge Nodes &bull; Demo Load</span>
+                            </div>
+                        </div>
+                        <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 extra-small fw-bold">Balanced</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Active Daemon Processes -->
+        <div class="col-lg-7">
+            <section class="card card-box h-100 p-4" aria-label="System Daemon Workloads">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-main mb-0">System Daemon Workloads</h6>
+                    <span class="badge bg-secondary-subtle text-muted rounded-pill px-2.5 py-1 extra-small fw-bold">Top 4 Processes</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle extra-small mb-0">
+                        <thead>
+                            <tr class="text-muted border-bottom">
+                                <th scope="col">PROCESS</th>
+                                <th scope="col">PID</th>
+                                <th scope="col">CPU LOAD</th>
+                                <th scope="col">MEMORY</th>
+                                <th scope="col">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-main">xivig-ingress-gw</div>
+                                    <span class="text-muted" style="font-size: 11px;">HTTP/3 Envoy Proxy</span>
+                                </td>
+                                <td><code>1042</code></td>
+                                <td><span class="fw-bold text-primary">8.4%</span></td>
+                                <td class="text-main fw-medium">380 MB</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Running</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-main">xivig-telemetry-agent</div>
+                                    <span class="text-muted" style="font-size: 11px;">Prometheus Scraper</span>
+                                </td>
+                                <td><code>1088</code></td>
+                                <td><span class="fw-bold text-primary">3.2%</span></td>
+                                <td class="text-main fw-medium">145 MB</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Running</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-main">xivig-cache-sync</div>
+                                    <span class="text-muted" style="font-size: 11px;">Redis Cluster Node</span>
+                                </td>
+                                <td><code>1140</code></td>
+                                <td><span class="fw-bold text-primary">5.1%</span></td>
+                                <td class="text-main fw-medium">820 MB</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Running</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-main">xivig-worker-cron</div>
+                                    <span class="text-muted" style="font-size: 11px;">Queue Processor</span>
+                                </td>
+                                <td><code>1205</code></td>
+                                <td><span class="fw-bold text-primary">1.8%</span></td>
+                                <td class="text-main fw-medium">95 MB</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Running</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

@@ -1,0 +1,123 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+/* ==========================================================================
+   PAGE HEADER ARCHITECTURE (PER BLUEPRINT)
+   ========================================================================== */
+
+.page-header {
+    position: relative !important;
+    border-radius: 1rem !important;
+    overflow: hidden !important;
+
+    &::before {
+        display: none !important;
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    &__left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    /* Breadcrumbs Architecture */
+    .breadcrumb {
+        display: inline-flex;
+        align-items: center;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        gap: 0.5rem;
+        font-size: 0.8125rem; /* 13px */
+        font-weight: 500;
+
+        .breadcrumb-item {
+            display: inline-flex;
+            align-items: center;
+            color: var(--xv-muted, #667085);
+
+            & + .breadcrumb-item::before {
+                content: "/";
+                padding: 0 0.4rem;
+                color: #CBD5E1;
+            }
+
+            a,
+            .breadcrumb-group-btn {
+                color: var(--xv-muted, #667085);
+                text-decoration: none;
+                font-size: inherit;
+                font-weight: inherit;
+                transition: color 0.15s ease;
+
+                &:hover {
+                    color: var(--xv-brand, #4059E8);
+                }
+            }
+
+            &.active, 
+            &.breadcrumb__item--active {
+                color: var(--xv-text, #111827);
+                font-weight: 600;
+            }
+        }
+    }
+
+    &__title {
+        color: var(--xv-text, #111827) !important;
+        font-weight: 700 !important;
+        font-size: 1.75rem !important; /* 28px */
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+        margin-bottom: 0 !important;
+
+        [data-bs-theme="dark"] & {
+            color: var(--xv-text, #F2F5FA) !important;
+        }
+    }
+
+    &__desc {
+        color: var(--xv-muted, #667085);
+        font-size: 0.875rem; /* 14px */
+        margin-top: 0.25rem;
+        margin-bottom: 0;
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+
+        .btn-primary,
+        .btn-page-primary {
+            height: 40px;
+            padding: 8px 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--xv-radius-control, 9px);
+            background-color: var(--xv-brand, #4059E8);
+            border-color: var(--xv-brand, #4059E8);
+            color: #FFFFFF;
+            box-shadow: 0 1px 2px rgba(16, 27, 51, 0.05);
+
+            &:hover {
+                background-color: var(--xv-brand-hover, #3548D4);
+                border-color: var(--xv-brand-hover, #3548D4);
+                transform: translateY(-1px);
+            }
+        }
+    }
+}

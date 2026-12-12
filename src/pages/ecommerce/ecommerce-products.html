@@ -1,0 +1,202 @@
+{{#> admin-layout title="Product List" parentTitle="Ecommerce" actionText="Add Product" actionUrl="ecommerce-add-product.html" }}
+
+<!-- Top Inventory Telemetry Pods -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">INVENTORY VALUE</span>
+                <div class="stat-card__icon stat-card__icon--primary">
+                    <i class="bi bi-wallet2" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiCatalogValue">$0.00</h3>
+                    <div class="stat-card__label">Retail Valuation (Demo)</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up">
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i> Synced
+                </span>
+                <span class="stat-card__context">live catalog state</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">ACTIVE SKUS</span>
+                <div class="stat-card__icon stat-card__icon--info">
+                    <i class="bi bi-tags" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiTotalSkus">7</h3>
+                    <div class="stat-card__label">Catalog Entries</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up">
+                    <i class="bi bi-layers" aria-hidden="true"></i> Multi-variant
+                </span>
+                <span class="stat-card__context">paginated API</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">INVENTORY UNITS</span>
+                <div class="stat-card__icon stat-card__icon--success">
+                    <i class="bi bi-boxes" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiInventoryUnits">452</h3>
+                    <div class="stat-card__label">Available Units</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <span class="stat-card__trend stat-card__trend--up">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Tracked
+                </span>
+                <span class="stat-card__context">across hubs</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card-box">
+            <div class="stat-card__header">
+                <span class="stat-card__tag">LOW STOCK WATCH</span>
+                <div class="stat-card__icon stat-card__icon--warning">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="stat-card__body">
+                <div class="stat-card__info">
+                    <h3 class="stat-card__value" id="kpiLowStockCount">3 Items</h3>
+                    <div class="stat-card__label">Below Threshold</div>
+                </div>
+            </div>
+            <div class="stat-card__footer">
+                <a href="ecommerce-operations.html?tab=inventory" class="extra-small fw-bold text-warning text-decoration-none">Open Inventory Hub &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error State Banner (Hidden until triggered) -->
+<div class="alert alert-danger rounded-4 d-none d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" id="productsErrorBanner" role="alert">
+    <div class="d-flex align-items-center gap-2 small">
+        <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+        <span id="productsErrorMessage">Unable to load catalog records.</span>
+    </div>
+    <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold" id="retryProductsBtn">Retry Request</button>
+</div>
+
+<!-- Product Inventory Table Card -->
+<div class="card-box p-0 border shadow-sm rounded-4 overflow-hidden mb-4">
+    <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h5 class="fw-bold mb-1 text-main d-flex align-items-center gap-2">
+                Product Inventory
+                <span class="badge rounded-pill bg-primary-subtle text-primary px-2.5 py-0.5 extra-small fw-bold" id="productsCountBadge">7 Active SKUs</span>
+            </h5>
+            <p class="text-muted extra-small mb-0">Server-side paginated catalog with multi-variant CRUD, bulk stock updates, and import/export.</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" id="viewProductsAuditBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold">
+                <i class="bi bi-journal-text me-1" aria-hidden="true"></i> Audit Log
+            </button>
+            <button type="button" id="simulateProductsErrorBtn" class="btn btn-sm btn-outline-warning rounded-pill px-3 extra-small fw-bold" title="Test error boundary & retry recovery">
+                <i class="bi bi-bug me-1" aria-hidden="true"></i> Test Error State
+            </button>
+            <button type="button" id="importProductsTrigger" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold">
+                <i class="bi bi-upload me-1" aria-hidden="true"></i> Import JSON
+            </button>
+            <input type="file" id="importProductsInput" class="d-none" accept=".json">
+            <button type="button" id="exportProductsBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold">
+                <i class="bi bi-download me-1" aria-hidden="true"></i> Export CSV
+            </button>
+            <button type="button" id="exportProductsJsonBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-bold">
+                JSON
+            </button>
+            <a href="ecommerce-add-product.html" class="btn btn-sm btn-primary rounded-pill px-3.5 extra-small fw-bold text-white shadow-sm">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Add Product
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters & Page Size Row -->
+    <div class="p-3 px-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: var(--bg-subtle, rgba(148,163,184,0.04));">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <input type="search" id="productSearchInput" class="form-control form-control-sm" placeholder="Search name, SKU, brand..." style="width: 220px;" aria-label="Search catalog">
+            <select id="productCategoryFilter" class="form-select form-select-sm" style="width: 155px;" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Peripherals">Peripherals</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Apparel">Apparel</option>
+            </select>
+            <select id="productStatusFilter" class="form-select form-select-sm" style="width: 150px;" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="low_stock">Low Stock</option>
+                <option value="restocking">Restocking</option>
+                <option value="out_of_stock">Out of Stock</option>
+                <option value="draft">Draft</option>
+            </select>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="extra-small text-muted fw-semibold">Rows / Page:</span>
+            <select id="productPageSize" class="form-select form-select-sm" style="width: 80px;" aria-label="Products per page">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Contextual Bulk Action Bar -->
+    <div class="px-4 py-2.5 border-bottom d-none d-flex flex-wrap align-items-center justify-content-between gap-2 bg-primary bg-opacity-10" id="productsBulkBar">
+        <span class="small fw-bold text-primary" id="productsSelectedCount">0 selected</span>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 extra-small fw-bold" id="bulkRestockProductsBtn">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Bulk Restock (+10)
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 extra-small fw-bold" id="bulkDeleteProductsBtn">
+                <i class="bi bi-trash3 me-1" aria-hidden="true"></i> Delete Selected
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive p-0">
+        <table class="table table-hover align-middle mb-0" id="productsTable">
+            <thead class="text-muted extra-small text-uppercase fw-bold border-bottom">
+                <tr>
+                    <th class="ps-4" style="width: 40px;"><input type="checkbox" class="form-check-input" id="selectAllProducts" aria-label="Select all products on page"></th>
+                    <th data-sort="name">Product Details <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="category">Category <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="stock">Inventory Stock <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="price">Base Price <i class="bi bi-arrow-down-up extra-small opacity-50" aria-hidden="true"></i></th>
+                    <th data-sort="status">Status</th>
+                    <th class="text-end pe-4" style="min-width: 80px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="p-3 px-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2" id="productsPaginationFooter"></div>
+</div>
+
+{{/admin-layout}}

@@ -1,0 +1,129 @@
+@use "tokens";
+
+/* 1. CORE & RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-y: auto; // Let HTML be the primary scroller
+}
+
+html.xv-no-transitions,
+html.xv-no-transitions *,
+html.xv-no-transitions *::before,
+html.xv-no-transitions *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+body {
+    min-height: 100%;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    overflow-y: visible; // Prevent body from scrolling independently of HTML
+}
+
+/* --- WCAG 2.2 AA SKIP LINK & FOCUS APPEARANCE --- */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    padding: 10px 18px;
+    border-radius: var(--xv-radius-pill, 999px);
+    background: var(--xv-brand, #4059E8);
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    box-shadow: var(--xv-shadow-overlay);
+    transition: top 0.15s ease;
+
+    &:focus,
+    &:focus-visible {
+        top: 16px;
+        outline: 2px solid #FFFFFF;
+        outline-offset: 2px;
+    }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--xv-focus-outline, #4059E8);
+    outline-offset: 2px;
+    box-shadow: var(--xv-focus-ring, 0 0 0 3px rgba(64, 89, 232, 0.3));
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* --- ELITE GLOBAL SCROLLBAR --- */
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+    background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.18);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.42);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.22) transparent;
+}
+
+// Root variables for glass surfaces
+:root {
+    --glass: rgba(255, 255, 255, 0.7);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-white: rgba(255, 255, 255, 0.8);
+}
+
+// Global Dark Mode Theme Overrides
+[data-bs-theme="dark"] {
+    .main-container, .main {
+        background: var(--bg-body);
+    }
+}

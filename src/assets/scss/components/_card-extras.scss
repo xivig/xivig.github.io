@@ -1,0 +1,25 @@
+@use "../base/mixins" as *;
+
+.card-box {
+    background: var(--card-bg);
+    padding: var(--xv-card-padding, 1.5rem);
+    border-radius: var(--xv-radius-card, 16px);
+    border: var(--xv-border-width, 1px) solid var(--card-border);
+    color: var(--text-main);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, padding 0.2s ease, border-radius 0.2s ease;
+
+    &:hover {
+        @include elite-shadow(0.05);
+    }
+}
+
+[data-bs-theme="dark"] .card-box {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+.glass-card {
+    @include glass-effect(15px, 0.7);
+    border-radius: 1.5rem;
+}

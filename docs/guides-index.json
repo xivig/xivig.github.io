@@ -1,0 +1,74 @@
+[
+  {
+    "file": "README.md",
+    "path": "./guides/README.md",
+    "title": "Project Overview (README)",
+    "sizeBytes": 13549
+  },
+  {
+    "file": "BUILD_SYSTEM_GUIDE.md",
+    "path": "./guides/BUILD_SYSTEM_GUIDE.md",
+    "title": "Build System & Workflow Guide",
+    "sizeBytes": 6648
+  },
+  {
+    "file": "GEMINI.md",
+    "path": "./guides/GEMINI.md",
+    "title": "Xivig Admin Template - AI Assistant Guide",
+    "sizeBytes": 3076
+  },
+  {
+    "file": "GULP_WORKFLOW_GUIDE.md",
+    "path": "./guides/GULP_WORKFLOW_GUIDE.md",
+    "title": "Modern Task Workflow Guide (Vite 8 + Node ESM)",
+    "sizeBytes": 1818
+  },
+  {
+    "file": "HTML_STRUCTURE.md",
+    "path": "./guides/HTML_STRUCTURE.md",
+    "title": "HTML Directory Structure & Navigation Guide",
+    "sizeBytes": 2457
+  },
+  {
+    "file": "JS_ARCHITECTURE.md",
+    "path": "./guides/JS_ARCHITECTURE.md",
+    "title": "JavaScript Architecture & Modularization Guide",
+    "sizeBytes": 4193
+  },
+  {
+    "file": "LARAVEL_IMPLEMENTATION.md",
+    "path": "./guides/LARAVEL_IMPLEMENTATION.md",
+    "title": "Laravel Implementation Guide: Xivig Admin Template",
+    "sizeBytes": 3901
+  },
+  {
+    "file": "LARAVEL_TEMPLATE_CREATION.md",
+    "path": "./guides/LARAVEL_TEMPLATE_CREATION.md",
+    "title": "Laravel Template Creation Process",
+    "sizeBytes": 9690
+  },
+  {
+    "file": "ROOT_DIRECTORY.md",
+    "path": "./guides/ROOT_DIRECTORY.md",
+    "title": "Root Directory Organization Guide",
+    "sizeBytes": 1472
+  },
+  {
+    "file": "SCSS_ARCHITECTURE.md",
+    "path": "./guides/SCSS_ARCHITECTURE.md",
+    "title": "SCSS Architecture & Indexing Guide",
+    "sizeBytes": 3013
+  },
+  {
+    "file": "TEMPLATE_CREATION.md",
+    "path": "./guides/TEMPLATE_CREATION.md",
+    "title": "Template Creation & Development Guide",
+    "sizeBytes": 5304
+  },
+  {
+    "file": "UTILITY_SCRIPTS.md",
+    "path": "./guides/UTILITY_SCRIPTS.md",
+    "title": "Tasks & Utility Scripts Documentation",
+    "sizeBytes": 2637
+  }
+]
