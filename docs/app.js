@@ -22,37 +22,90 @@
   const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
+  const CURRENT_DOC_VERSION = 'v1.1.1';
+  const sidebarVerPill = document.querySelector('#sidebar-ver-pill');
+  const snapshotKicker = document.querySelector('#doc-snapshot-kicker');
+  const snapshotTitle = document.querySelector('#doc-snapshot-title');
+  const snapshotPipeline = document.querySelector('#doc-snapshot-pipeline');
+  const snapshotCi = document.querySelector('#doc-snapshot-ci');
+  const snapshotSummary = document.querySelector('#doc-snapshot-summary');
+  const snapshotChanges = document.querySelector('#doc-snapshot-changes');
+
   const VERSION_META = {
-    'v1.1.0': {
+    'v1.1.1': {
       current: true,
-      label: 'v1.1.0 (Current)',
+      label: 'v1.1.1 (Current)',
+      title: 'XIVIG v1.1.1 — Continuous Release Hardening',
+      pipeline: 'Vite 8 · Node 22 · Sharp',
+      ciCommand: 'npm run ci + verify:reproducible',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.1',
+      summary: 'Unified npm run ci deployment gate, Extension permission scopes, PWA stale-cache recovery, real Laravel Blade/controller integration verification, and complete feed/form/report/playground coverage.',
+      changes: [
+        'CI/CD deploy workflow directly executes npm run ci + npm run verify:reproducible.',
+        'ExtensionRegistry enforces least-privilege scopes (hooks:status, ui:shortcuts, a11y:announce, sw:cache, i18n:direction) and isolated contexts.',
+        'PWA sw.js upgrades to xivig-shell-v1.1.1 with SKIP_WAITING & PURGE_STALE_CACHES recovery handlers.',
+        'Verified external JSON feed loading/error recovery, Theme Studio migrations, all 25 Playground components, and real Laravel artisan compilation.',
+      ],
+    },
+    'v1.1.0': {
+      current: false,
+      label: 'v1.1.0 Archive',
+      title: 'XIVIG v1.1.0 — Production Quality & Enterprise Hardening',
+      pipeline: 'Vite 8 · Node 22 · Sharp',
+      ciCommand: 'audit:dist + verify:reproducible + CodeQL',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.0',
-      summary: 'Production Quality & Enterprise Hardening release: reproducible builds (SOURCE_DATE_EPOCH), full 134-page WCAG 2.2 AA & responsive E2E matrix, 7 isolated standalone packages, and automated SPDX license checks.',
+      summary: 'Production Quality & Enterprise Hardening release: full-binary reproducible builds (SOURCE_DATE_EPOCH), 134-page WCAG 2.2 AA & responsive E2E matrix, 7 isolated standalone packages, CodeQL, SPDX SBOM, and THIRD_PARTY_NOTICES.md.',
+      changes: [
+        'Verified 4,342 binary & text artifacts via exports/reproducibility-manifest.json.',
+        'Added THIRD_PARTY_NOTICES.md separating GPL-3.0-only code vs permissive & commercial licenses.',
+        'Added CodeQL SAST analysis, PR Dependency Review, SPDX SBOM, and Dependabot alerts.',
+      ],
     },
     'v1.0.2': {
       current: false,
       label: 'v1.0.2 Archive',
+      title: 'XIVIG v1.0.2 — Unified Design System, Playground & Builders',
+      pipeline: 'Vite 8 · BS 5.3 · Sass',
+      ciCommand: 'test:e2e + test:browser + audit:license',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.2',
       summary: 'Unified Indigo & Slate design system, 25 reusable components, Component Playground, Form/Report Builders, shared Vite page router, and GPL-3.0 metadata alignment.',
+      changes: [
+        'Standardized 4px spacing, 6px/10px/14px radii, and Porcelain/Obsidian dark tokens.',
+        'Launched interactive Component Playground, visual Form Builder, and Custom Report Builder.',
+      ],
     },
     'v1.0.1': {
       current: false,
       label: 'v1.0.1 Archive',
+      title: 'XIVIG v1.0.1 — DOM-First Navigation & Zero Preloader',
+      pipeline: 'Vite 8 · Split IIFE',
+      ciCommand: 'npm run build + lint:links',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.1',
       summary: 'Maintenance release featuring DOM-first navigation, zero-preloader first paint, 7 standalone dashboards, and unified Mail grammar.',
+      changes: [
+        'Removed sidebar-config.json in favor of synchronous parseSidebarDom.',
+        'Split classic IIFE bundles for zero-server file:// execution.',
+      ],
     },
     'v1.0.0': {
       current: false,
       label: 'v1.0.0 Baseline',
+      title: 'XIVIG v1.0.0 — Initial Baseline Release',
+      pipeline: 'Bootstrap 5 · Handlebars',
+      ciCommand: 'Legacy build baseline',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.0',
       summary: 'Initial public baseline prior to the Vite 8 / Unified Design System overhaul. Open GitHub Release v1.0.0 for historical artifacts.',
+      changes: [
+        'Initial multi-module Bootstrap 5 template release.',
+      ],
     },
   };
 
   const applyVersion = (ver, syncUrl = true) => {
-    const selected = VERSION_META[ver] ? ver : 'v1.1.0';
+    const selected = VERSION_META[ver] ? ver : CURRENT_DOC_VERSION;
     const meta = VERSION_META[selected];
     if (versionSelect && versionSelect.value !== selected) versionSelect.value = selected;
+    if (sidebarVerPill) sidebarVerPill.textContent = selected;
     if (versionBanner) {
       versionBanner.hidden = Boolean(meta.current);
       if (!meta.current) {
@@ -61,10 +114,24 @@
         if (versionReleaseLink) versionReleaseLink.href = meta.url;
       }
     }
+    if (snapshotKicker) snapshotKicker.textContent = `RELEASE SNAPSHOT · ${selected.toUpperCase()}${meta.current ? ' (CURRENT)' : ' (ARCHIVE)'}`;
+    if (snapshotTitle) snapshotTitle.textContent = meta.title;
+    if (snapshotPipeline) snapshotPipeline.textContent = meta.pipeline;
+    if (snapshotCi) snapshotCi.textContent = meta.ciCommand;
+    if (snapshotSummary) snapshotSummary.textContent = meta.summary;
+    if (snapshotChanges) {
+      snapshotChanges.replaceChildren(
+        ...(meta.changes || []).map((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          return li;
+        })
+      );
+    }
     if (syncUrl && window.location.protocol !== 'file:') {
       try {
         const u = new URL(window.location.href);
-        if (selected === 'v1.1.0') u.searchParams.delete('version');
+        if (selected === CURRENT_DOC_VERSION) u.searchParams.delete('version');
         else u.searchParams.set('version', selected);
         window.history.replaceState(null, '', u.toString());
       } catch {}
@@ -72,7 +139,7 @@
   };
 
   if (versionSelect) {
-    let initialVer = 'v1.1.0';
+    let initialVer = CURRENT_DOC_VERSION;
     try {
       const pVer = new URLSearchParams(window.location.search).get('version');
       if (pVer && VERSION_META[pVer]) initialVer = pVer;
@@ -81,8 +148,14 @@
     versionSelect.addEventListener('change', () => applyVersion(versionSelect.value, true));
   }
   if (versionResetBtn) {
-    versionResetBtn.addEventListener('click', () => applyVersion('v1.1.0', true));
+    versionResetBtn.addEventListener('click', () => applyVersion(CURRENT_DOC_VERSION, true));
   }
+  document.querySelectorAll('[data-select-version]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyVersion(btn.dataset.selectVersion, true);
+      document.querySelector('#doc-version-snapshot')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 
   const applyTheme = (theme) => {
     const mode = theme === 'light' ? 'light' : 'dark';

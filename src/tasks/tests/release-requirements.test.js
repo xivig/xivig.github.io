@@ -131,6 +131,6 @@ test('Component Playground Studio helpers: schema, CSS export, framework snippet
     assert.match(studio.buildFrameworkExample(sampleSpec, sampleProps, 'handlebars'), /\{\{#> xv-button-system/);
     assert.match(studio.buildFrameworkExample(sampleSpec, sampleProps, 'vanilla'), /XivigUI/);
 
-    assert.ok(studio.getComponentVersionHistory(1).some((v) => v.version === 'v1.1.0'));
+    assert.ok(studio.getComponentVersionHistory(1).some((v) => v.version === 'v1.1.1'));
     assert.equal(studio.computeContrastRatio([0, 0, 0], [255, 255, 255]), 21);
 });

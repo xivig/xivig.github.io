@@ -1,11 +1,31 @@
-const CACHE_NAME = 'xivig-shell-v1';
+const CACHE_PREFIX = 'xivig-shell-';
+const CACHE_VERSION = 'v1.1.1';
+const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const PRECACHE_URLS = [
     './index.html',
+    './404.html',
     './assets/main.css',
     './manifest.webmanifest',
     './assets/logo.png',
     './assets/apple-touch-icon.png',
 ];
+
+function isCacheableResponse(res) {
+    return Boolean(res && res.ok && (res.type === 'basic' || res.type === 'default'));
+}
+
+async function purgeStaleCaches({ includeActive = false } = {}) {
+    const keys = await caches.keys();
+    const deleted = [];
+    for (const key of keys) {
+        if (!key.startsWith(CACHE_PREFIX)) continue;
+        if (includeActive || key !== CACHE_NAME) {
+            const removed = await caches.delete(key);
+            if (removed) deleted.push(key);
+        }
+    }
+    return deleted;
+}
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -18,17 +38,36 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches
-            .keys()
-            .then((keys) =>
-                Promise.all(
-                    keys
-                        .filter((key) => key !== CACHE_NAME)
-                        .map((oldKey) => caches.delete(oldKey))
-                )
-            )
-            .then(() => self.clients.claim())
+        purgeStaleCaches({ includeActive: false }).then(() => self.clients.claim())
     );
+});
+
+self.addEventListener('message', (event) => {
+    const data = event.data && typeof event.data === 'object' ? event.data : {};
+    if (data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+        return;
+    }
+
+    if (data.type === 'PURGE_STALE_CACHES') {
+        event.waitUntil(
+            purgeStaleCaches({ includeActive: Boolean(data.purgeAll) })
+                .then(async (deleted) => {
+                    if (data.purgeAll) {
+                        const cache = await caches.open(CACHE_NAME);
+                        await cache.addAll(PRECACHE_URLS).catch(() => undefined);
+                    }
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ ok: true, activeCache: CACHE_NAME, deleted });
+                    }
+                })
+                .catch((err) => {
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ ok: false, error: err?.message || 'Cache purge failed' });
+                    }
+                })
+        );
+    }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -38,18 +77,27 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
 
-    // Network-first for HTML navigation so edits appear immediately when online
+    // Network-first for HTML navigation so fresh deploys appear immediately when online, with resilient offline recovery
     if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
         event.respondWith(
             fetch(req)
                 .then((res) => {
-                    if (res && res.ok) {
+                    if (isCacheableResponse(res)) {
                         const clone = res.clone();
                         caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
                     }
                     return res;
                 })
-                .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+                .catch(async () => {
+                    const cached = await caches.match(req);
+                    if (cached) return cached;
+                    const shellFallback = await caches.match('./index.html');
+                    if (shellFallback) return shellFallback;
+                    return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Offline | XIVIG</title></head><body><main><h1>Offline Mode</h1><p>This route is unavailable offline without a cached snapshot.</p></main></body></html>', {
+                        status: 503,
+                        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+                    });
+                })
         );
         return;
     }
@@ -59,13 +107,13 @@ self.addEventListener('fetch', (event) => {
         caches.match(req).then((cached) => {
             const networkFetch = fetch(req)
                 .then((res) => {
-                    if (res && res.ok) {
+                    if (isCacheableResponse(res)) {
                         const clone = res.clone();
                         caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
                     }
                     return res;
                 })
-                .catch(() => cached);
+                .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
             return cached || networkFetch;
         })
     );

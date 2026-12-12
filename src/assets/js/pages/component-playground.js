@@ -98,10 +98,10 @@ function buildComponentArtifacts(specId, props) {
     ${iconHtml}${label}
   </button>
   <ul class="dropdown-menu shadow-sm border-0">
-    <li><a class="dropdown-item" href="javascript:;">View Details</a></li>
-    <li><a class="dropdown-item" href="javascript:;">Duplicate Config</a></li>
+    <li><a class="dropdown-item" href="#">View Details</a></li>
+    <li><a class="dropdown-item" href="#">Duplicate Config</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item text-danger" href="javascript:;">Archive</a></li>
+    <li><a class="dropdown-item text-danger" href="#">Archive</a></li>
   </ul>
 </div>`;
             js = `// Bootstrap 5 dropdown syncs aria-expanded automatically`;

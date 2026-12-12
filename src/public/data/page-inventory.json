@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "generatedAt": "2026-12-12T17:35:33.000Z",
+  "version": "1.1.1",
+  "generatedAt": "2026-12-12T18:26:40.000Z",
   "totalSourcePages": 134,
   "compiledPagesMatched": 134,
   "domains": [
@@ -1226,7 +1226,7 @@
       "route": "xivig.html",
       "sourcePath": "src/pages/showcase/xivig.html",
       "domain": "showcase",
-      "title": "XIVIG v1.1.0 // Bootstrap 5.3 Admin UI Suite",
+      "title": "XIVIG v1.1.1 // Bootstrap 5.3 Admin UI Suite",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true

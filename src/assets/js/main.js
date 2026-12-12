@@ -59,9 +59,56 @@ const App = {
         }
 
         releaseInitialTransitionLock();
+        const pwaRuntime = {
+            registration: null,
+            async purgeStaleCaches({ purgeAll = false } = {}) {
+                const keys = typeof caches !== 'undefined' ? await caches.keys() : [];
+                const activeWorker = navigator.serviceWorker?.controller || this.registration?.active;
+                if (activeWorker) {
+                    return new Promise((resolve) => {
+                        const ch = new MessageChannel();
+                        const timer = setTimeout(() => resolve({ ok: false, keys }), 2500);
+                        ch.port1.onmessage = (e) => {
+                            clearTimeout(timer);
+                            resolve(e.data || { ok: true, keys });
+                        };
+                        activeWorker.postMessage({ type: 'PURGE_STALE_CACHES', purgeAll }, [ch.port2]);
+                    });
+                }
+                return { ok: true, deleted: [], keys };
+            },
+            async checkForUpdates() {
+                if (this.registration && typeof this.registration.update === 'function') {
+                    await this.registration.update();
+                    if (this.registration.waiting) {
+                        this.registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                        return true;
+                    }
+                }
+                return false;
+            },
+        };
+        if (typeof window !== 'undefined') {
+            window.XivigPWA = pwaRuntime;
+        }
         scheduleIdle(() => {
             if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+                navigator.serviceWorker
+                    .register('./sw.js', { scope: './' })
+                    .then((reg) => {
+                        pwaRuntime.registration = reg;
+                        reg.addEventListener('updatefound', () => {
+                            const worker = reg.installing;
+                            if (!worker) return;
+                            worker.addEventListener('statechange', () => {
+                                if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    worker.postMessage({ type: 'SKIP_WAITING' });
+                                    window.dispatchEvent(new CustomEvent('xivig:pwa-update-ready'));
+                                }
+                            });
+                        });
+                    })
+                    .catch(() => {});
             }
         });
         await conditionalMountPromise;

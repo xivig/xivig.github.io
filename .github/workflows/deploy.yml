@@ -32,20 +32,14 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Dependency Security & SPDX License Audit
-        run: npm run audit:security && npm run audit:license
+      - name: Install Playwright Chromium Browser
+        run: npx playwright install --with-deps chromium
 
-      - name: Build Production Output & Scan Compiled Artifacts
-        run: npm run build && npm run audit:dist
+      - name: Run Complete Quality Gates
+        run: npm run ci
 
-      - name: Verify Bitwise Reproducible Builds (All Artifacts)
+      - name: Verify Reproducible Builds
         run: npm run verify:reproducible
-
-      - name: Run Unit, Inventory & Link Integrity Gates
-        run: npm test && npm run lint:links
-
-      - name: Install Playwright Chromium & Run E2E + Browser Matrix Suites
-        run: npx playwright install --with-deps chromium && npm run test:e2e && npm run test:browser
 
       - name: Package & Attest Release Artifact Provenance
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -69,7 +63,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: rm -f xivig-dist.tar.gz
 
-      - name: Deploy dist/ to gh-pages branch
+      - name: Deploy Production Build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:

@@ -971,12 +971,18 @@ async function copyStaticAssets(distDir, targetDir, spec) {
     const srcSw = path.join(distDir, 'sw.js');
     if (fs.existsSync(srcSw)) {
         const cachePrefix = `xivig-standalone-${spec.id}-shell-`;
-        const cacheName = `${cachePrefix}v1`;
+        const cacheName = `${cachePrefix}v1.1.1`;
         let swCode = await fsp.readFile(srcSw, 'utf8');
-        swCode = swCode.replace(/const CACHE_NAME\s*=\s*['"][^'"]+['"];/, `const CACHE_NAME = '${cacheName}';`);
+        swCode = swCode.replace(/const CACHE_PREFIX\s*=\s*['"][^'"]+['"];/, `const CACHE_PREFIX = '${cachePrefix}';`);
+        swCode = swCode.replace(/const CACHE_VERSION\s*=\s*['"][^'"]+['"];/, `const CACHE_VERSION = 'v1.1.1';`);
+        swCode = swCode.replace(/const CACHE_NAME\s*=\s*[^;]+;/, `const CACHE_NAME = '${cacheName}';`);
         swCode = swCode.replace(
             /\.filter\(\(key\)\s*=>\s*key\s*!==\s*CACHE_NAME\)/,
             `.filter((key) => key.startsWith('${cachePrefix}') && key !== CACHE_NAME)`
+        );
+        swCode = swCode.replace(
+            /!key\.startsWith\(CACHE_PREFIX\)/,
+            `!key.startsWith('${cachePrefix}')`
         );
         await fsp.writeFile(path.join(targetDir, 'sw.js'), swCode, 'utf8');
     }
@@ -1577,7 +1583,7 @@ function buildLauncherHtml(manifest) {
       <a class="brand-lockup" href="./01-general-dashboard/index.html">
         <span class="brand-mark" aria-hidden="true">X</span>
         <span>XIVIG Standalone Suite</span>
-        <span class="brand-ver">${manifest.version ? `v${manifest.version}` : 'v1.1.0'}</span>
+        <span class="brand-ver">${manifest.version ? `v${manifest.version}` : 'v1.1.1'}</span>
       </a>
       <div class="topbar-tools">
         <div class="search-box">

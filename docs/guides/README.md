@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.0`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.1`)
 
-[![Release](https://img.shields.io/badge/release-v1.1.0-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.1-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,19 +17,21 @@
 
 ---
 
-## ✨ What's New in v1.1.0 — Production Quality & Enterprise Hardening
+## ✨ What's New in v1.1.1 — Continuous Release Hardening
 
-- **Zero Documentation & Count Drift**: Canonical build metadata reads version dynamically from `package.json` (`1.1.0`), auto-syncs `README.md` inventory blocks (`<!-- PAGE_INVENTORY:START/END -->`, `<!-- STANDALONE_INVENTORY:START/END -->`), and updates `docs/` (`v1.1.0` selector) + `dist/documentation/` cleanly during every build.
-- **Reproducible Builds (`SOURCE_DATE_EPOCH`) & Zero Drift**: Canonical metadata reads version from `package.json` (`1.1.0`), deterministic timestamps (`src/tasks/lib/build-meta.js`) + SHA-256 verification (`npm run verify:reproducible`), and auto-generated `README.md` inventory tables (`npm run audit:license` checks all `132` dependencies).
-- **Full 134-Page UI & WCAG 2.2 AA Verification**: Playwright CI quality gates (`ci-quality-gates.spec.js`) sweep all `134` routes in `page-inventory.json` plus a `5`-viewport responsive matrix (`320px`–`1440px`), WAI-ARIA landmarks/labels/contrast/reduced-motion audits across Light & Dark themes, and component regression checks.
-- **Seven Independently Verified Standalone Dashboards**: Each of the `7` standalone packages owns isolated `localStorage`, `BroadcastChannel`, `manifest.webmanifest`, `sw.js` cache scope, verified links/assets, and dual HTTP + `file://` offline bundles verified individually in CI.
-- **Security, License & Deployment Parity**: `npm run audit:license` checks `GPL-3.0-only` parity and `132` dependencies alongside `npm run audit:security` (`npm audit --audit-level=high`), gated in `.github/workflows/security.yml` and `.github/workflows/deploy.yml` for GitHub Pages deployment.
+- **Unified CI/CD Release Gate (`.github/workflows/deploy.yml`)**: Deployment workflow reuses `npm run ci` (`build`, `audit:dist`, `test`, `lint:links`, `audit:security`, `audit:license`, `verify:reproducible`, `test:e2e`, `test:browser`) + `npm run verify:reproducible` before attesting provenance and publishing to `gh-pages`.
+- **Dashboard Feeds, Builders, Playground & Studio Hardening (`src/tasks/e2e/v1-1-1-verification.spec.js`)**: Verified external JSON feed loading/HTTP-500 failure/Retry/empty-state recovery on Dashboards v1 & v2, Theme Studio v2→v3 schema migrations and malformed/injection import rejection, all `25` interactive Component Playground controls, Form Builder generated HTML/JSON/ARIA validation, and Report Builder multi-chart rendering + real CSV downloads.
+- **Extension Permission Boundaries & PWA Cache Recovery**: `ExtensionRegistry` enforces explicit capability scopes (`hooks:status`, `ui:shortcuts`, `a11y:announce`, `sw:cache`, `i18n:direction`) and frozen isolated hook contexts; Service Worker (`xivig-shell-v1.1.1`) supports `SKIP_WAITING` & `PURGE_STALE_CACHES` recovery (`window.XivigPWA`) with isolated standalone prefixes.
+- **Release-Specific Docs Versioning, RTL Parity & Real Laravel Testing**: Added dynamic version snapshots & release history (`docs/guides/RELEASES.md`), keyboard & screen-reader verification checklist (`docs/guides/ACCESSIBILITY_VERIFICATION.md`), 100% i18n/RTL key coverage (`en`/`es`/`fr`/`ar`), and live Laravel Framework 13.46.0 Blade compilation + HTTP route smoke checks.
+- **Automated Drift Prevention, Provenance & Standalone Isolation**: Deterministic timestamps (`SOURCE_DATE_EPOCH`), full-binary SHA-256 reproducibility (`npm run verify:reproducible`), compiled bundle security scans (`npm run audit:dist`), third-party attribution (`THIRD_PARTY_NOTICES.md`), and `7` independently isolated standalone packages.
 <!-- PAGE_INVENTORY:START -->
 - **Automated Quality, A11y & Inventory Matrix**: Verified `134/134` compiled HTML views across `19` domains (`page-inventory.json`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (`npm run test:e2e`), unit & license checks (`npm test`, `npm run audit:license`), and GitHub Actions CI/CD (`.github/workflows/deploy.yml`, `.github/workflows/security.yml`).
 <!-- PAGE_INVENTORY:END -->
 
 <details>
-<summary>Previous Releases: v1.0.2 & v1.0.1 Summary</summary>
+<summary>Previous Releases: v1.1.0, v1.0.2 & v1.0.1 Summary</summary>
+
+- **v1.1.0 (Production Quality & Enterprise Hardening)**: Full-binary reproducibility (`4,342` artifacts + `exports/reproducibility-manifest.json`), `audit:dist` bundle security scanner, `THIRD_PARTY_NOTICES.md`, CodeQL + SPDX SBOM provenance, and unified footer/error branding.
 
 - **v1.0.2 (Unified Design System, Playground & Builders)**: Standardized Indigo/Slate tokens across `25` reusable components, interactive `component-playground.html`, visual `form-builder.html` & `report-builder.html`, PWA, `en`/`es`/`fr`/`ar` localization, and redesigned `standalone-dashboards/index.html`.
 - **v1.0.1 (DOM-First Zero-JSON Navigation)**: Removed `sidebar-config.json` in favor of `parseSidebarDom`, added Read Mail (`read.html`), and linked all `7` standalone dashboards directly.
@@ -192,6 +194,8 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 - **[API Reference](./API_REFERENCE.md)**: Runtime globals, `apiClient`, `auth-demo`, `security.js`, `i18n.js`, `XivigExtensions`, and Studio Schema v3.
 - **[Component API Reference](./COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
+- **[Accessibility Verification Guide](./ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
+- **[Release History & Version Notes](./RELEASES.md)**: Structured release matrix (`v1.1.1` through `v1.0.0`) synced with the interactive documentation portal selector.
 - **[Troubleshooting FAQ](./TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 
 ### Build & Automation
@@ -220,7 +224,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 | `npm run dev` | Starts Vite 8 dev server (`root: src/`) with HMR and flat route resolution |
 | `npm run build` | Supported production build: compiles ES2022 + classic `file://` bundles, WebP images, flat HTML into `dist/` & `docs/` |
 | `npm run build:vite` | Diagnostic raw Vite bundle compile check only (unflattened output; use `npm run build` for production deployment) |
-| `npm run ci` | Full verification suite: `build` + `test` + `lint:links` + `audit:security` + `test:e2e` + `test:browser` |
+| `npm run ci` | Full verification suite: `build` + `audit:dist` + `test` + `lint:links` + `audit:security` + `audit:license` + `verify:reproducible` + `test:e2e` + `test:browser` |
 | `npm run build:all` | Builds `dist/` + `docs/` and then generates `laravel-generated/` from `dist/` |
 | `npm run build:analyze` | Same as `npm run build` plus raw/gzip bundle telemetry table |
 | `npm run laravel:generate` | Generates full Laravel Blade/Controller/Routes scaffold into `laravel-generated/` from `dist/` |

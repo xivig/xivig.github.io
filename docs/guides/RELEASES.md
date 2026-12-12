@@ -1,0 +1,50 @@
+# XIVIG Release History & Versioned Notes
+
+Canonical changelog and build matrix across XIVIG releases. Select any release in the header switcher on `docs/index.html` (or append `?version=v1.1.0`) to inspect release-specific build pipelines, CI gates, and API notes.
+
+---
+
+## v1.1.1 — Continuous Release Hardening (Current)
+
+- **CI/CD Workflow Parity (`.github/workflows/deploy.yml`)**: Unified deployment verification around `npm run ci` and `npm run verify:reproducible`, gating production GitHub Pages rollout cleanly behind every unit, link, security, license, E2E, browser matrix, and reproducibility check.
+- **Dashboard Feed & Loading State Verification**: Playwright acceptance tests intercept external feeds (`dashboard-v1.json`, `dashboard-v2.json`), verifying explicit skeleton loading transitions, HTTP 500 error recovery (`Retry`), and empty-state reset flows.
+- **Theme Studio v3 Migration & Import Security**: Verified automatic `xivig_studio_config_v2` / flat-key migrations alongside strict rejection of prototype-polluting, oversized (`>16KB`), malformed JSON, invalid hex/enum, and HTML/CSS injection payloads.
+- **Full 25-Component Playground Coverage**: Verified interactive property editing, state switching, code export tabs (`HTML`/`CSS`/`JS`), framework examples, live CSS tokens, responsive widths, and keyboard testers across all `25` reusable components.
+- **Form & Report Builder End-to-End Verification**: Automated form construction (`textarea`/`checkbox`), WCAG validation binding (`aria-invalid` + `.invalid-feedback`), multi-chart ApexCharts rendering (`bar`/`line`/`area`/`donut`), and live CSV download + JSON query export verification.
+- **Extension Permission Boundaries & Isolation (`src/assets/js/core/extensions.js`)**: Enforced declarative capability scopes (`hooks:status`, `ui:shortcuts`, `a11y:announce`, `sw:cache`, `i18n:direction`), read-only frozen hook execution contexts, runtime permission revocation/granting, and error-contained `runHook()` execution.
+- **PWA Stale-Cache Recovery (`src/public/sw.js`)**: Versioned shell cache (`xivig-shell-v1.1.1`), automatic scoped pruning of stale caches (`xivig-shell-*`), `SKIP_WAITING` / `PURGE_STALE_CACHES` message protocol, `window.XivigPWA` runtime API, and offline navigation fallback.
+- **Localization & RTL Geometry (`src/assets/js/core/i18n.js`)**: Verified 100% key parity across `en`, `es`, `fr`, and Arabic (`ar` RTL) dictionaries plus zero horizontal overflow across RTL layouts.
+- **Real Laravel Installation Verification**: Validated `laravel-generated/` output (`php -l`, `artisan route:list`, `artisan view:cache`, HTTP smoke tests) inside a live Laravel skeleton with Composer & PHP 8.3+.
+- **Documentation Versioning & Accessibility Manual**: Release-specific version matrix + snapshots in `docs/index.html` and formal keyboard & screen-reader verification checklist in [`ACCESSIBILITY_VERIFICATION.md`](./ACCESSIBILITY_VERIFICATION.md).
+
+---
+
+## v1.1.0 — Production Quality & Enterprise Hardening
+
+- **Full-Binary Reproducibility (`verify:reproducible`)**: Extended SHA-256 verification to all `4,342` binary & text artifacts across `dist/`, `docs/`, and `standalone-dashboards/`, emitting `exports/reproducibility-manifest.json`.
+- **Compiled Bundle Security Scan (`audit:dist`)**: Scanned compiled artifacts for `javascript:` URI leaks, unpkg CDNs, and secret patterns.
+- **Third-Party Attribution (`THIRD_PARTY_NOTICES.md`)**: Automated license verification (`GPL-3.0-only` parity, `132` npm dependencies, `5` bundled asset/icon packs, commercial notices for Highcharts/ApexCharts/Fancyapps).
+- **Security & Provenance Workflows**: Added CodeQL SAST analysis, PR Dependency Review, SPDX SBOM attestation, GitHub secret scanning, and Dependabot alerts.
+- **Footer & Error Page Branding Alignment**: Unified live footer copyright (`© 2026 XIVIG. Enterprise Admin Dashboard & UI Framework`) and `| XIVIG` page titles.
+
+---
+
+## v1.0.2 — Unified Design System, Playground & Builders
+
+- Standardized Indigo & Slate tokens (`4px` spacing, `6px`/`10px`/`14px` radii, Porcelain Light & Obsidian Dark).
+- Introduced `25` reusable components, interactive **Component Playground**, **Form Builder**, **Report Builder**, PWA manifest/SW shell, `en`/`es`/`fr`/`ar` localization, and `standalone-dashboards/` launcher (`559` compiled views across `7` isolated apps).
+- Resolved `GPL-3.0-only` license metadata and removed legacy Gulp references.
+
+---
+
+## v1.0.1 — DOM-First Navigation & Zero-Preloader First Paint
+
+- Removed `sidebar-config.json` in favor of synchronous DOM parsing (`parseSidebarDom`).
+- Removed blocking preloader overlays completely and introduced split `*.classic.js` bundles for zero-server `file://` execution.
+- Unified Mail suite (`inbox.html`, `compose.html`, `read.html`), added Read Mail sidebar entry, and linked all `7` standalone dashboards directly.
+
+---
+
+## v1.0.0 — Initial Baseline Release
+
+- Initial Bootstrap 5, Sass 7-1, and Handlebars admin template release prior to the Vite 8 Zero-Gulp architecture and Unified Design System.

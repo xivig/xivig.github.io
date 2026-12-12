@@ -26,7 +26,8 @@
       <div class="version-switch-wrap">
         <label class="sr-only" for="doc-version-select">Documentation version</label>
         <select id="doc-version-select" class="version-select" aria-label="Documentation version">
-          <option value="v1.1.0" selected>v1.1.0 (Current) · Vite 8</option>
+          <option value="v1.1.1" selected>v1.1.1 (Current) · Vite 8</option>
+          <option value="v1.1.0">v1.1.0 (Release Archive)</option>
           <option value="v1.0.2">v1.0.2 (Release Archive)</option>
           <option value="v1.0.1">v1.0.1 (Release Archive)</option>
           <option value="v1.0.0">v1.0.0 (Baseline)</option>
@@ -44,7 +45,7 @@
       <div class="sidebar-top-meta">
         <span class="sidebar-status-dot" aria-hidden="true"></span>
         <span>Enterprise Docs</span>
-        <span class="sidebar-ver-pill">v1.1.0</span>
+        <span class="sidebar-ver-pill" id="sidebar-ver-pill">v1.1.1</span>
       </div>
 
       <label class="search-label" for="doc-search">COMMAND SEARCH</label>
@@ -99,6 +100,7 @@
             <a class="nav-link" href="#api-reference">API reference</a>
             <a class="nav-link" href="#component-api">Component API</a>
             <a class="nav-link" href="#browser-compatibility">Browser matrix</a>
+            <a class="nav-link" href="#release-versions">Release versions</a>
             <a class="nav-link" href="#troubleshooting">Troubleshooting FAQ</a>
             <a class="nav-link" href="#contributing">Contributing</a>
             <a class="nav-link" href="#architecture-guides">All Documentation Guides</a>
@@ -106,7 +108,7 @@
         </details>
 
         <details class="nav-group" open>
-          <summary class="nav-heading"><span>06 · Markdown Manuals</span><span class="nav-group-right"><span class="nav-group-count" id="sidebar-guides-count">17</span><span class="nav-chevron" aria-hidden="true">⌄</span></span></summary>
+          <summary class="nav-heading"><span>06 · Markdown Manuals</span><span class="nav-group-right"><span class="nav-group-count" id="sidebar-guides-count">19</span><span class="nav-chevron" aria-hidden="true">⌄</span></span></summary>
           <div id="sidebar-guides-nav" class="nav-group-links"></div>
         </details>
       </nav>
@@ -134,9 +136,24 @@
         </div>
         <div class="version-banner__actions">
           <a id="doc-version-release-link" class="github-link" href="https://github.com/xivig/xivig.github.io/releases" target="_blank" rel="noopener noreferrer">Release Notes ↗</a>
-          <button type="button" id="doc-version-reset" class="copy">Switch to v1.1.0</button>
+          <button type="button" id="doc-version-reset" class="copy">Switch to v1.1.1</button>
         </div>
       </div>
+
+      <section id="doc-version-snapshot" class="version-snapshot" aria-live="polite" aria-label="Selected release documentation profile">
+        <div class="version-snapshot__head">
+          <div>
+            <span class="section-kicker" id="doc-snapshot-kicker">RELEASE SNAPSHOT · V1.1.1 (CURRENT)</span>
+            <h2 id="doc-snapshot-title">XIVIG v1.1.1 — Continuous Release Hardening</h2>
+          </div>
+          <div class="version-snapshot__badges">
+            <span class="version-pill" id="doc-snapshot-pipeline">Vite 8 · Node 22 · Sharp</span>
+            <span class="version-pill" id="doc-snapshot-ci">npm run ci + verify:reproducible</span>
+          </div>
+        </div>
+        <p id="doc-snapshot-summary">Unified npm run ci deployment gate, Extension permission scopes, PWA stale-cache recovery, real Laravel Blade/controller integration verification, and complete feed/form/report/playground coverage.</p>
+        <ul id="doc-snapshot-changes" class="version-snapshot__list"></ul>
+      </section>
 
       <section class="hero" id="overview" data-title="Overview">
         <div class="eyebrow"><span class="pulse"></span> ELITE ARCHITECT EDITION</div>
@@ -144,7 +161,7 @@
         <p class="hero-copy">Architecture, Porcelain Light &amp; Obsidian Dark design systems, Vite 8 build pipeline, Laravel Blade generation, and automated GitHub Pages CI — documented cleanly in one fast, offline-ready portal.</p>
         <div class="hero-actions">
           <a class="button primary" href="#quick-start">Get started <span>→</span></a>
-          <a class="button secondary" href="#architecture-guides">Browse <span id="hero-guides-count">17</span> Guides</a>
+          <a class="button secondary" href="#architecture-guides">Browse <span id="hero-guides-count">19</span> Guides</a>
           <a class="button secondary" href="#api-reference">API Reference</a>
           <a class="button secondary" href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </div>
@@ -152,7 +169,7 @@
           <div class="stat-card"><strong>134 Views</strong><span>FLATTENED HTTP + FILE://</span></div>
           <div class="stat-card"><strong>Vite 8 + Sharp</strong><span>ZERO-GULP PIPELINE</span></div>
           <div class="stat-card"><strong>25 Components</strong><span>WCAG 2.2 AA &amp; STUDIO v3</span></div>
-          <div class="stat-card"><strong>62 Unit + 15 E2E</strong><span>AUTOMATED QUALITY GATE</span></div>
+          <div class="stat-card"><strong>Unit + E2E CI</strong><span>AUTOMATED QUALITY GATE</span></div>
         </div>
       </section>
 
@@ -344,7 +361,7 @@ npm run dev</code></pre>
       <section class="doc-section" id="github-pages" data-title="GitHub Pages CI">
         <div class="section-kicker">10 — DEPLOYMENT</div>
         <h2>GitHub Pages deployment</h2>
-        <p>The repository includes <code>.github/workflows/deploy.yml</code>. On pushes to <code>main</code> or <code>master</code>, GitHub Actions installs dependencies, builds <code>src/</code> into <code>dist/</code> (including <code>dist/documentation/</code>), runs all unit and link tests, and publishes <code>./dist</code> to the <code>gh-pages</code> branch.</p>
+        <p>The repository includes <code>.github/workflows/deploy.yml</code>. On pushes or pull requests against <code>main</code>, GitHub Actions executes <code>npm run ci</code> and <code>npm run verify:reproducible</code>, attests build provenance on <code>main</code> pushes, and deploys <code>./dist</code> to the <code>gh-pages</code> branch.</p>
         <ol>
           <li>In GitHub, open <strong>Settings → Pages</strong>.</li>
           <li>Set <strong>Source</strong> to <strong>Deploy from a branch</strong> → <code>gh-pages</code> → <code>/ (root)</code>.</li>
@@ -360,10 +377,32 @@ npm run dev</code></pre>
         <div class="section-kicker">11 — QUALITY GATE</div>
         <h2>Quality &amp; testing</h2>
         <div class="info-grid">
-          <article><h3>Unit, License &amp; Security (<code>npm test</code>)</h3><p>62 Node tests covering XSS sanitization, Vite routing parity, Studio v3 schema validation, Design System specs, SPDX license compliance, reproducible builds, and Laravel output.</p></article>
-          <article><h3>Playwright &amp; Edge E2E (<code>npm run test:e2e</code>)</h3><p>Verifies Theme Studio persistence, Command Palette, Component Playground, Form/Report Builders, modal focus trapping, and full 134-route browser sweep.</p></article>
+          <article><h3>Unit, License &amp; Security (<code>npm test</code>)</h3><p>Node unit tests covering XSS sanitization, Extension permission boundaries, PWA cache pruning, Vite routing parity, Studio v3 migrations, SPDX licenses, reproducible builds, and Laravel output.</p></article>
+          <article><h3>Playwright &amp; Edge E2E (<code>npm run test:e2e</code>)</h3><p>Verifies feed loading/error states, Theme Studio imports, all 25 Playground components, Form/Report Builders, PWA offline recovery, RTL mirroring, and full 134-route WCAG sweeps.</p></article>
           <article><h3>Link Audit (<code>npm run lint:links</code>)</h3><p>Validates internal anchors, image/script/style asset references, <code>img[alt]</code>, and <code>rel="noopener"</code> across every compiled page.</p></article>
         </div>
+        <p style="margin-top:16px;"><button type="button" class="button secondary" data-open-guide="ACCESSIBILITY_VERIFICATION.md">Open WCAG 2.2 AA Keyboard &amp; Screen-Reader Matrix →</button></p>
+      </section>
+
+      <section class="doc-section" id="release-versions" data-title="Release versions">
+        <div class="section-kicker">16B — VERSION ARCHIVES</div>
+        <h2>Release-specific documentation versions</h2>
+        <p>Use the header selector or query string (e.g. <code>?version=v1.1.0</code>) to inspect release-specific build pipelines, quality gates, and API changes.</p>
+        <div class="md-table-wrap">
+          <table class="md-table">
+            <thead>
+              <tr><th>Version</th><th>Build Stack</th><th>CI &amp; Verification Scope</th><th>Switch Profile</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>v1.1.1</code> (Current)</td><td>Vite 8 · Node 22 · Sharp</td><td>Unified <code>npm run ci</code> workflow, Extension sandboxes, PWA recovery, real Laravel check</td><td><button type="button" class="copy" data-select-version="v1.1.1">Load v1.1.1</button></td></tr>
+              <tr><td><code>v1.1.0</code></td><td>Vite 8 · Node 22 · Sharp</td><td>Full-binary reproducibility manifest, CodeQL, SPDX SBOM &amp; notices</td><td><button type="button" class="copy" data-select-version="v1.1.0">Load v1.1.0</button></td></tr>
+              <tr><td><code>v1.0.2</code></td><td>Vite 8 · BS 5.3 · Sass</td><td>Unified Design System (25 primitives), Playground &amp; Form/Report Builders</td><td><button type="button" class="copy" data-select-version="v1.0.2">Load v1.0.2</button></td></tr>
+              <tr><td><code>v1.0.1</code></td><td>Vite 8 · Split Classic</td><td>DOM-first sidebar, zero preloader, unified Mail &amp; 7 standalone bundles</td><td><button type="button" class="copy" data-select-version="v1.0.1">Load v1.0.1</button></td></tr>
+              <tr><td><code>v1.0.0</code></td><td>Legacy Hybrid Baseline</td><td>Initial public Bootstrap 5 template baseline</td><td><button type="button" class="copy" data-select-version="v1.0.0">Load v1.0.0</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><button type="button" class="button secondary" data-open-guide="RELEASES.md">Open Full Release History &amp; Changelog →</button></p>
       </section>
 
       <section class="doc-section" id="laravel" data-title="Laravel scaffold">
