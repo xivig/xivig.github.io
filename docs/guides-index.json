@@ -4,7 +4,7 @@
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
     "sizeBytes": 18188,
-    "lastUpdated": "2026-12-12T20:15:59+05:30",
+    "lastUpdated": "2026-12-12T20:29:57+05:30",
     "version": "v1.0.2"
   },
   {
@@ -12,7 +12,7 @@
     "path": "./guides/API_REFERENCE.md",
     "title": "XIVIG JavaScript & Runtime API Reference",
     "sizeBytes": 6973,
-    "lastUpdated": "2026-12-12T14:50:43.520Z",
+    "lastUpdated": "2026-12-12T20:29:57+05:30",
     "version": "v1.0.2"
   },
   {
@@ -20,7 +20,7 @@
     "path": "./guides/BROWSER_COMPATIBILITY.md",
     "title": "Browser Compatibility & Runtime Matrix",
     "sizeBytes": 3693,
-    "lastUpdated": "2026-12-12T14:50:43.563Z",
+    "lastUpdated": "2026-12-12T20:29:57+05:30",
     "version": "v1.0.2"
   },
   {
@@ -36,7 +36,7 @@
     "path": "./guides/COMPONENT_API.md",
     "title": "XIVIG Component API Documentation",
     "sizeBytes": 7996,
-    "lastUpdated": "2026-12-12T14:50:43.539Z",
+    "lastUpdated": "2026-12-12T20:29:57+05:30",
     "version": "v1.0.2"
   },
   {
@@ -124,7 +124,7 @@
     "path": "./guides/TROUBLESHOOTING.md",
     "title": "XIVIG Troubleshooting FAQ",
     "sizeBytes": 3948,
-    "lastUpdated": "2026-12-12T14:50:43.588Z",
+    "lastUpdated": "2026-12-12T20:29:57+05:30",
     "version": "v1.0.2"
   },
   {

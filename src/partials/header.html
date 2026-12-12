@@ -21,26 +21,26 @@
 
         <div class="header__right">
             <!-- Unsaved Changes Status Indicator -->
-            <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning border-opacity-25 px-2.5 py-1 extra-small fw-bold d-none d-md-inline-flex align-items-center gap-1.5" data-unsaved-indicator role="status" aria-live="polite" title="You have unsaved form changes on this page">
+            <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning border-opacity-25 px-2.5 py-1 extra-small fw-bold d-none align-items-center gap-1.5 flex-shrink-0 text-nowrap" data-unsaved-indicator hidden role="status" aria-live="polite" title="You have unsaved form changes on this page">
                 <i class="bi bi-dot fs-6 lh-1" aria-hidden="true"></i>
                 <span>Unsaved Edits</span>
             </span>
 
             <!-- Demo Environment Indicator -->
-            <div class="header__cluster-pill d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill" title="Static frontend template using sample demo data" style="background: rgba(64, 89, 232, 0.08); border: 1px solid rgba(64, 89, 232, 0.25);">
+            <div class="header__cluster-pill d-none d-xl-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill flex-shrink-0 text-nowrap" title="Static frontend template using sample demo data" style="background: rgba(64, 89, 232, 0.08); border: 1px solid rgba(64, 89, 232, 0.25);">
                 <span class="pulse-beacon-emerald" aria-hidden="true"></span>
                 <span class="extra-small fw-bold text-primary" style="letter-spacing: 0.04em;">DEMO DATA</span>
             </div>
 
             <!-- Theme Toggle Quick Button -->
-            <button type="button" class="header__action-btn header__theme-toggle me-1" id="header-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+            <button type="button" class="header__action-btn header__theme-toggle flex-shrink-0" id="header-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
                 <i class="bi bi-moon-stars theme-icon-dark" aria-hidden="true"></i>
                 <i class="bi bi-sun theme-icon-light d-none" aria-hidden="true"></i>
             </button>
 
-            <div class="header__actions">
-                <div class="dropdown header__dropdown">
-                    <button type="button" class="header__action-btn me-2" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-label="Open Layout Settings" title="Layout Settings">
+            <div class="header__actions flex-shrink-0">
+                <div class="dropdown header__dropdown d-flex align-items-center gap-2 flex-nowrap">
+                    <button type="button" class="header__action-btn" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-label="Open Layout Settings" title="Layout Settings">
                         <i class="bi bi-gear" aria-hidden="true"></i>
                     </button>
                     <button type="button" class="header__action-btn header__action-btn--badge" data-bs-toggle="dropdown" aria-label="Notifications" aria-expanded="false">

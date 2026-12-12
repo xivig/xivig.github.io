@@ -12,7 +12,7 @@
     left: var(--xv-sidebar-width, 256px);
     right: 0;
     height: var(--xv-topbar-height, 68px);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--xv-border, #E6EBF3);
@@ -160,10 +160,10 @@
             align-items: center;
             gap: 8px;
             transition: var(--transition-elite);
-            min-width: 240px;
+            min-width: 210px;
 
-            @media (min-width: 992px) {
-                min-width: 300px;
+            @media (min-width: 1400px) {
+                min-width: 280px;
             }
 
             &:focus-within {

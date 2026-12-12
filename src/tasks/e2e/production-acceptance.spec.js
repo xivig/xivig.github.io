@@ -41,7 +41,7 @@ test.describe('XIVIG Production Acceptance Suite', () => {
         await expect(page.locator('#commandPaletteList')).toContainText('Component Playground');
     });
 
-    test('Component Playground live props & code generation', async ({ page }) => {
+    test('Component Playground live props, schema, CSS vars, a11y, keyboard, responsive, frameworks & screenshot comparison', async ({ page }) => {
         await page.goto('/component-playground.html', { waitUntil: 'load' });
         await page.locator('[data-pg-id="8"]').click();
         await expect(page.locator('#pgActiveTitle')).toContainText('Toast notification');
@@ -49,9 +49,35 @@ test.describe('XIVIG Production Acceptance Suite', () => {
         const labelInput = page.locator('#pgPropLabel');
         await labelInput.fill('Acceptance Verified');
         await expect(page.locator('#pgCodeOutput')).toContainText('Acceptance Verified');
+        await expect(page.locator('#pgSchemaTableBody')).toContainText('Acceptance Verified');
 
+        // Separate HTML, CSS and JS exports + Framework selector
+        await page.locator('[data-pg-code-tab="css"]').click();
+        await expect(page.locator('#pgCodeOutput')).toContainText('--bs-primary');
         await page.locator('[data-pg-code-tab="js"]').click();
         await expect(page.locator('#pgCodeOutput')).toContainText('showToast');
+
+        await page.locator('[data-pg-framework="blade"]').click();
+        await expect(page.locator('#pgFrameworkOutput')).toContainText('<x-xivig::toast-notification');
+
+        // Responsive preview + automated Light vs Dark & Mobile screenshot comparison
+        const stage = page.locator('#pgStageCanvas');
+        const lightShot = await stage.screenshot();
+        await page.locator('[data-pg-surface="dark"]').click();
+        const darkShot = await stage.screenshot();
+        expect(Buffer.compare(lightShot, darkShot)).not.toBe(0);
+
+        await page.locator('[data-pg-width="320px"]').click();
+        await expect(page.locator('#pgViewportBadge')).toHaveText('320px');
+
+        // Keyboard tester + A11y audit + Snapshot baseline + Reset all
+        await page.locator('button[data-bs-target="#pgPanelKeyboard"]').click();
+        await page.locator('[data-pg-key-sim="FocusFirst"]').click();
+        await expect(page.locator('#pgKeyboardLog')).toContainText('focus()');
+
+        await page.locator('#pgResetAllBtn').click();
+        await expect(page.locator('#pgViewportBadge')).toHaveText('100%');
+        await expect(labelInput).toHaveValue('Deploy Release');
     });
 
     test('Form Builder required validation & WCAG error binding', async ({ page }) => {

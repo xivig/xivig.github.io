@@ -54,7 +54,9 @@ class UnsavedChangesController {
         const isDirty = this.hasUnsavedChanges();
         document.body?.classList.toggle('xivig-has-unsaved-changes', isDirty);
         document.querySelectorAll('[data-unsaved-indicator]').forEach((el) => {
+            el.hidden = !isDirty;
             el.classList.toggle('d-none', !isDirty);
+            el.classList.toggle('d-inline-flex', isDirty);
         });
     }
 

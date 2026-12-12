@@ -11,6 +11,15 @@ import {
     initMultiSelect,
     mountPagination,
 } from '../components/ui-kit.js';
+import {
+    DEFAULT_CSS_VARS,
+    COMPONENT_PROPERTY_SCHEMA,
+    getComponentVersionHistory,
+    buildCssExportSnippet,
+    buildFrameworkExample,
+    auditStageAccessibility,
+    buildSnapshotFingerprint,
+} from '../components/playground-studio.js';
 
 const DEFAULT_PROPS = {
     variant: 'primary',
@@ -71,7 +80,7 @@ function buildComponentArtifacts(specId, props) {
   <label class="form-label small fw-semibold">${label} (MultiSelect)</label>
   <div id="pgMultiSelectMount"></div>
 </div>`;
-            js = `import { initMultiSelect } from './components/ui-kit.js';\ninitMultiSelect(document.getElementById('pgMultiSelectMount'), {\n  placeholder: 'Choose roles...',\n  options: ['Admin', 'Architect', 'Reviewer', 'Viewer'],\n  selected: ['Admin', 'Architect'],\n});`;
+            js = `import { initMultiSelect } from './components/ui-kit.js';\ninitMultiSelect(document.getElementById('pgMultiSelectMount'), {\n  placeholder: 'Choose roles...',\n  options: [{ value: 'admin', label: 'Admin' }, { value: 'architect', label: 'Architect' }, { value: 'viewer', label: 'Viewer' }],\n  selected: ['admin', 'architect'],\n});`;
             break;
         case 4:
             html = `<div class="w-100" style="max-width: 340px;">
@@ -200,7 +209,7 @@ function buildComponentArtifacts(specId, props) {
   <div id="pgPaginationMount" class="w-100 d-flex justify-content-center"></div>
   <small class="text-muted extra-small" id="pgPaginationStatus">Page 2 of 8 — click any page control</small>
 </div>`;
-            js = `import { mountPagination } from './components/ui-kit.js';\nmountPagination(containerEl, { currentPage: 2, totalPages: 8, variant: 'full' }, (page) => {\n  console.log('Selected page:', page);\n});`;
+            js = `import { mountPagination } from './components/ui-kit.js';\nmountPagination(containerEl, { page: 2, totalPages: 8, total: 80, startIndex: 11, endIndex: 20, variant: 'pill' }, (page) => {\n  console.log('Selected page:', page);\n});`;
             break;
         case 18:
             html = `<div class="table-responsive w-100 bg-body rounded-3 border">
@@ -286,6 +295,8 @@ export function initComponentPlayground() {
     const catPills = document.getElementById('pgCategoryPills');
     const previewEl = document.getElementById('pgStagePreview');
     const canvasEl = document.getElementById('pgStageCanvas');
+    const frameEl = document.getElementById('pgResponsiveFrame');
+    const viewportBadgeEl = document.getElementById('pgViewportBadge');
     const titleEl = document.getElementById('pgActiveTitle');
     const badgeEl = document.getElementById('pgActiveBadge');
     const catEl = document.getElementById('pgActiveCategory');
@@ -294,6 +305,14 @@ export function initComponentPlayground() {
     const statesEl = document.getElementById('pgActiveStates');
     const docLinkEl = document.getElementById('pgDocPageLink');
     const codeEl = document.getElementById('pgCodeOutput');
+    const frameworkCodeEl = document.getElementById('pgFrameworkOutput');
+    const schemaTableBody = document.getElementById('pgSchemaTableBody');
+    const showDefaultsSwitch = document.getElementById('pgShowDefaultsSwitch');
+    const a11yScoreEl = document.getElementById('pgA11yScore');
+    const a11yListEl = document.getElementById('pgA11yResultsList');
+    const keyboardLogEl = document.getElementById('pgKeyboardLog');
+    const versionHistoryList = document.getElementById('pgVersionHistoryList');
+    const snapshotDiffEl = document.getElementById('pgSnapshotDiffOutput');
 
     const propVariant = document.getElementById('pgPropVariant');
     const propSize = document.getElementById('pgPropSize');
@@ -303,11 +322,20 @@ export function initComponentPlayground() {
     const propIcon = document.getElementById('pgPropIcon');
     const propInteractive = document.getElementById('pgPropInteractive');
 
+    const cssPrimary = document.getElementById('pgCssPrimary');
+    const cssBg = document.getElementById('pgCssBg');
+    const cssBorder = document.getElementById('pgCssBorder');
+    const cssFontSize = document.getElementById('pgCssFontSize');
+
     let selectedId = 1;
     let activeCategory = 'all';
     let searchQuery = '';
     let activeCodeTab = 'html';
+    let activeFramework = 'vanilla';
+    let activeSurface = 'light';
+    let responsiveWidth = '100%';
     let demoPage = 2;
+    let capturedBaseline = null;
 
     const readProps = () => ({
         variant: propVariant?.value || 'primary',
@@ -318,6 +346,106 @@ export function initComponentPlayground() {
         showIcon: propIcon ? propIcon.checked : true,
         interactive: propInteractive ? propInteractive.checked : true,
     });
+
+    const readCssVars = () => ({
+        '--bs-primary': cssPrimary?.value || DEFAULT_CSS_VARS['--bs-primary'],
+        '--xv-radius-md': propRadius?.value || DEFAULT_CSS_VARS['--xv-radius-md'],
+        '--xv-bg-surface': cssBg?.value || DEFAULT_CSS_VARS['--xv-bg-surface'],
+        '--xv-border-color': cssBorder?.value || DEFAULT_CSS_VARS['--xv-border-color'],
+        '--bs-body-font-size': cssFontSize?.value || DEFAULT_CSS_VARS['--bs-body-font-size'],
+    });
+
+    const syncCssVarReadoutsAndFrame = (vars) => {
+        const setVal = (id, v) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = v;
+        };
+        setVal('pgCssPrimaryVal', vars['--bs-primary']);
+        setVal('pgCssBgVal', vars['--xv-bg-surface']);
+        setVal('pgCssBorderVal', vars['--xv-border-color']);
+
+        if (frameEl) {
+            Object.entries(vars).forEach(([k, v]) => frameEl.style.setProperty(k, v));
+            frameEl.style.fontSize = vars['--bs-body-font-size'];
+            if (activeSurface === 'light') {
+                frameEl.style.backgroundColor = vars['--xv-bg-surface'];
+            } else {
+                frameEl.style.backgroundColor = '';
+            }
+            frameEl.style.borderColor = vars['--xv-border-color'];
+        }
+    };
+
+    const renderPropertySchema = (props) => {
+        if (!schemaTableBody) return;
+        const showDefaults = showDefaultsSwitch ? showDefaultsSwitch.checked : true;
+        document.querySelectorAll('#pgSchemaTable .pg-col-default').forEach((el) => {
+            el.classList.toggle('d-none', !showDefaults);
+        });
+        const liveMap = {
+            variant: props.variant,
+            size: props.size,
+            state: props.state,
+            borderRadius: props.radius,
+            label: props.label,
+            showIcon: String(props.showIcon),
+            interactive: String(props.interactive),
+        };
+        schemaTableBody.innerHTML = COMPONENT_PROPERTY_SCHEMA.map((row) => `
+            <tr>
+                <td class="font-monospace fw-semibold text-main">${escapeHtml(row.name)}</td>
+                <td><span class="badge bg-secondary-subtle text-main">${escapeHtml(row.type)}</span></td>
+                <td class="font-monospace text-muted ${showDefaults ? '' : 'd-none'}">${escapeHtml(row.defaultValue)}</td>
+                <td class="font-monospace text-primary fw-semibold">${escapeHtml(liveMap[row.name] || '-')}</td>
+                <td class="text-muted">${escapeHtml(row.description)}</td>
+            </tr>
+        `).join('');
+    };
+
+    const runA11yAudit = () => {
+        const audit = auditStageAccessibility(previewEl, canvasEl);
+        if (a11yScoreEl) {
+            a11yScoreEl.textContent = audit.score;
+            a11yScoreEl.className = `badge rounded-pill extra-small ${audit.passed === audit.total ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'}`;
+        }
+        if (a11yListEl) {
+            a11yListEl.innerHTML = audit.checks.map((chk) => `
+                <li class="list-group-item d-flex align-items-start justify-content-between gap-2 px-3 py-2 bg-transparent">
+                    <div>
+                        <div class="extra-small fw-semibold text-main">${escapeHtml(chk.rule)}</div>
+                        <div class="extra-small text-muted">${escapeHtml(chk.detail)}</div>
+                    </div>
+                    <span class="badge ${chk.status === 'pass' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'} rounded-pill text-uppercase">${escapeHtml(chk.status)}</span>
+                </li>
+            `).join('');
+        }
+    };
+
+    const renderVersionHistory = (specId) => {
+        if (!versionHistoryList) return;
+        const items = getComponentVersionHistory(specId);
+        versionHistoryList.innerHTML = items.map((item) => `
+            <li class="list-group-item px-3 py-2 bg-transparent">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill extra-small font-monospace">${escapeHtml(item.version)}</span>
+                    <span class="extra-small text-muted font-monospace">${escapeHtml(item.date)}</span>
+                </div>
+                <p class="extra-small text-main mb-0">${escapeHtml(item.notes)}</p>
+            </li>
+        `).join('');
+    };
+
+    const logKeyboardEvent = (eventName, el) => {
+        if (!keyboardLogEl) return;
+        const tag = el ? el.tagName.toLowerCase() : 'stage';
+        const role = el?.getAttribute?.('role') || tag;
+        const expanded = el?.getAttribute?.('aria-expanded');
+        const detail = `[${new Date().toISOString().slice(11, 19)}] ${eventName} -> <${tag}> role="${role}"${expanded !== null && expanded !== undefined ? ` aria-expanded="${expanded}"` : ''}`;
+        const prevLines = (keyboardLogEl.textContent || '')
+            .split('\n')
+            .filter((line) => line && !line.startsWith('Waiting for keyboard'));
+        keyboardLogEl.textContent = [detail, ...prevLines].slice(0, 6).join('\n');
+    };
 
     const renderList = () => {
         if (!listEl) return;
@@ -348,7 +476,9 @@ export function initComponentPlayground() {
     const renderStage = () => {
         const spec = XIVIG_COMPONENT_SPECS.find((s) => s.id === selectedId) || XIVIG_COMPONENT_SPECS[0];
         const props = readProps();
+        const cssVars = readCssVars();
         const { html, js } = buildComponentArtifacts(spec.id, props);
+        const cssCode = buildCssExportSnippet(spec, props, cssVars);
 
         if (badgeEl) badgeEl.textContent = `#${String(spec.id).padStart(2, '0')}`;
         if (titleEl) titleEl.textContent = spec.name;
@@ -358,6 +488,8 @@ export function initComponentPlayground() {
         if (statesEl) statesEl.textContent = spec.states;
         if (docLinkEl) docLinkEl.href = spec.page;
 
+        syncCssVarReadoutsAndFrame(cssVars);
+
         if (previewEl) {
             previewEl.innerHTML = html;
 
@@ -366,8 +498,13 @@ export function initComponentPlayground() {
                 if (mount) {
                     initMultiSelect(mount, {
                         placeholder: 'Choose roles...',
-                        options: ['Admin', 'Architect', 'Reviewer', 'Viewer'],
-                        selected: ['Admin', 'Architect'],
+                        options: [
+                            { value: 'admin', label: 'Admin' },
+                            { value: 'architect', label: 'Architect' },
+                            { value: 'reviewer', label: 'Reviewer' },
+                            { value: 'viewer', label: 'Viewer' },
+                        ],
+                        selected: ['admin', 'architect'],
                     });
                 }
             } else if (spec.id === 8) {
@@ -388,7 +525,11 @@ export function initComponentPlayground() {
                     const renderDemoPager = (page) => {
                         demoPage = page;
                         if (statusEl) statusEl.textContent = `Page ${demoPage} of 8 — click any page control`;
-                        mountPagination(mount, { currentPage: demoPage, totalPages: 8, variant: 'full' }, renderDemoPager);
+                        mountPagination(
+                            mount,
+                            { page: demoPage, totalPages: 8, total: 80, startIndex: (demoPage - 1) * 10 + 1, endIndex: demoPage * 10, variant: 'pill' },
+                            renderDemoPager
+                        );
                     };
                     renderDemoPager(demoPage);
                 }
@@ -409,7 +550,41 @@ export function initComponentPlayground() {
         }
 
         if (codeEl) {
-            codeEl.textContent = activeCodeTab === 'js' ? js : html;
+            codeEl.textContent = activeCodeTab === 'js' ? js : activeCodeTab === 'css' ? cssCode : html;
+        }
+        if (frameworkCodeEl) {
+            frameworkCodeEl.textContent = buildFrameworkExample(spec, props, activeFramework);
+        }
+
+        renderPropertySchema(props);
+        renderVersionHistory(spec.id);
+        runA11yAudit();
+    };
+
+    const resetProps = () => {
+        if (propVariant) propVariant.value = DEFAULT_PROPS.variant;
+        if (propSize) propSize.value = DEFAULT_PROPS.size;
+        if (propState) propState.value = DEFAULT_PROPS.state;
+        if (propRadius) propRadius.value = DEFAULT_PROPS.radius;
+        if (propLabel) propLabel.value = DEFAULT_PROPS.label;
+        if (propIcon) propIcon.checked = DEFAULT_PROPS.showIcon;
+        if (propInteractive) propInteractive.checked = DEFAULT_PROPS.interactive;
+    };
+
+    const resetCssVars = () => {
+        if (cssPrimary) cssPrimary.value = DEFAULT_CSS_VARS['--bs-primary'];
+        if (cssBg) cssBg.value = DEFAULT_CSS_VARS['--xv-bg-surface'];
+        if (cssBorder) cssBorder.value = DEFAULT_CSS_VARS['--xv-border-color'];
+        if (cssFontSize) cssFontSize.value = DEFAULT_CSS_VARS['--bs-body-font-size'];
+    };
+
+    const applyViewportWidth = (widthVal) => {
+        responsiveWidth = widthVal || '100%';
+        if (viewportBadgeEl) viewportBadgeEl.textContent = responsiveWidth;
+        document.querySelectorAll('[data-pg-width]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-pg-width') === responsiveWidth));
+        if (frameEl) {
+            frameEl.style.width = responsiveWidth;
+            frameEl.style.minWidth = responsiveWidth === '100%' ? '0' : responsiveWidth;
         }
     };
 
@@ -442,12 +617,19 @@ export function initComponentPlayground() {
 
     document.querySelectorAll('[data-pg-surface]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-pg-surface');
+            activeSurface = btn.getAttribute('data-pg-surface') || 'light';
             document.querySelectorAll('[data-pg-surface]').forEach((b) => b.classList.toggle('active', b === btn));
             if (canvasEl) {
-                canvasEl.style.background = mode === 'dark' ? '#0F172A' : 'var(--bs-tertiary-bg)';
-                canvasEl.setAttribute('data-bs-theme', mode === 'dark' ? 'dark' : 'light');
+                canvasEl.style.background = activeSurface === 'dark' ? '#0F172A' : 'var(--bs-tertiary-bg)';
+                canvasEl.setAttribute('data-bs-theme', activeSurface === 'dark' ? 'dark' : 'light');
             }
+            renderStage();
+        });
+    });
+
+    document.querySelectorAll('[data-pg-width]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            applyViewportWidth(btn.getAttribute('data-pg-width'));
         });
     });
 
@@ -464,21 +646,123 @@ export function initComponentPlayground() {
         });
     });
 
+    document.querySelectorAll('[data-pg-framework]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            activeFramework = btn.getAttribute('data-pg-framework') || 'vanilla';
+            document.querySelectorAll('[data-pg-framework]').forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('btn-primary', on);
+                b.classList.toggle('btn-outline-secondary', !on);
+                b.classList.toggle('active', on);
+            });
+            renderStage();
+        });
+    });
+
+    showDefaultsSwitch?.addEventListener('change', () => renderPropertySchema(readProps()));
+
     [propVariant, propSize, propState, propRadius, propLabel, propIcon, propInteractive].forEach((ctrl) => {
         ctrl?.addEventListener('input', renderStage);
         ctrl?.addEventListener('change', renderStage);
     });
 
+    [cssPrimary, cssBg, cssBorder, cssFontSize].forEach((ctrl) => {
+        ctrl?.addEventListener('input', renderStage);
+        ctrl?.addEventListener('change', renderStage);
+    });
+
+    previewEl?.addEventListener('keydown', (e) => {
+        logKeyboardEvent(`keydown(${e.key})`, e.target);
+    });
+
+    document.querySelectorAll('[data-pg-key-sim]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-pg-key-sim');
+            const focusables = [...(previewEl?.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), [tabindex="0"], [contenteditable="true"]') || [])];
+            if (!focusables.length) {
+                logKeyboardEvent(`sim(${action}:no-focusables)`, previewEl);
+                return;
+            }
+            const activeIdx = focusables.indexOf(document.activeElement);
+            if (action === 'FocusFirst') {
+                focusables[0].focus();
+                logKeyboardEvent('focus()', focusables[0]);
+            } else if (action === 'Tab') {
+                const next = focusables[(activeIdx + 1) % focusables.length];
+                next.focus();
+                logKeyboardEvent('Tab -> focus()', next);
+            } else if (action === 'Enter' || action === 'Space') {
+                const target = activeIdx >= 0 ? focusables[activeIdx] : focusables[0];
+                target.focus();
+                target.dispatchEvent(new KeyboardEvent('keydown', { key: action === 'Space' ? ' ' : 'Enter', bubbles: true }));
+                target.click();
+                logKeyboardEvent(`${action} -> click()`, target);
+            } else if (action === 'Escape') {
+                const target = activeIdx >= 0 ? focusables[activeIdx] : focusables[0];
+                target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+                logKeyboardEvent('Escape', target);
+            }
+        });
+    });
+
+    document.getElementById('pgA11yRunBtn')?.addEventListener('click', () => {
+        runA11yAudit();
+        showToast('Accessibility DOM audit refreshed.', { variant: 'info' });
+    });
+
+    document.getElementById('pgCaptureBaselineBtn')?.addEventListener('click', () => {
+        const spec = XIVIG_COMPONENT_SPECS.find((s) => s.id === selectedId) || XIVIG_COMPONENT_SPECS[0];
+        capturedBaseline = buildSnapshotFingerprint(spec, previewEl, responsiveWidth, activeSurface);
+        if (snapshotDiffEl) {
+            snapshotDiffEl.textContent = `BASELINE [${capturedBaseline.name} @ ${capturedBaseline.viewport} ${capturedBaseline.surface}] width=${capturedBaseline.width}px height=${capturedBaseline.height}px nodes=${capturedBaseline.nodeCount} html=${capturedBaseline.htmlLen}B (${capturedBaseline.timestamp})`;
+        }
+        showToast('Visual baseline snapshot captured.', { variant: 'success' });
+    });
+
+    document.getElementById('pgCompareBaselineBtn')?.addEventListener('click', () => {
+        if (!snapshotDiffEl) return;
+        const spec = XIVIG_COMPONENT_SPECS.find((s) => s.id === selectedId) || XIVIG_COMPONENT_SPECS[0];
+        const current = buildSnapshotFingerprint(spec, previewEl, responsiveWidth, activeSurface);
+        if (!capturedBaseline) {
+            snapshotDiffEl.textContent = 'No baseline captured yet. Click "Capture Baseline" first.';
+            return;
+        }
+        const diffs = [];
+        if (capturedBaseline.specId !== current.specId) diffs.push(`component: #${capturedBaseline.specId} -> #${current.specId}`);
+        if (capturedBaseline.surface !== current.surface) diffs.push(`surface: ${capturedBaseline.surface} -> ${current.surface}`);
+        if (capturedBaseline.viewport !== current.viewport) diffs.push(`viewport: ${capturedBaseline.viewport} -> ${current.viewport}`);
+        if (capturedBaseline.width !== current.width) diffs.push(`width: ${capturedBaseline.width}px -> ${current.width}px`);
+        if (capturedBaseline.height !== current.height) diffs.push(`height: ${capturedBaseline.height}px -> ${current.height}px`);
+        if (capturedBaseline.htmlLen !== current.htmlLen) diffs.push(`markup: ${capturedBaseline.htmlLen}B -> ${current.htmlLen}B`);
+        snapshotDiffEl.textContent = diffs.length
+            ? `DELTA DETECTED:\n- ${diffs.join('\n- ')}`
+            : `MATCH (0 delta) vs baseline captured at ${capturedBaseline.timestamp} (${current.width}x${current.height}px, ${current.nodeCount} nodes)`;
+    });
+
     document.getElementById('pgResetPropsBtn')?.addEventListener('click', () => {
-        if (propVariant) propVariant.value = DEFAULT_PROPS.variant;
-        if (propSize) propSize.value = DEFAULT_PROPS.size;
-        if (propState) propState.value = DEFAULT_PROPS.state;
-        if (propRadius) propRadius.value = DEFAULT_PROPS.radius;
-        if (propLabel) propLabel.value = DEFAULT_PROPS.label;
-        if (propIcon) propIcon.checked = DEFAULT_PROPS.showIcon;
-        if (propInteractive) propInteractive.checked = DEFAULT_PROPS.interactive;
+        resetProps();
         renderStage();
         showToast('Component properties reset to defaults.', { variant: 'info' });
+    });
+
+    document.getElementById('pgResetCssVarsBtn')?.addEventListener('click', () => {
+        resetCssVars();
+        renderStage();
+        showToast('CSS custom property overrides reset.', { variant: 'info' });
+    });
+
+    document.getElementById('pgResetAllBtn')?.addEventListener('click', () => {
+        resetProps();
+        resetCssVars();
+        applyViewportWidth('100%');
+        activeSurface = 'light';
+        document.querySelectorAll('[data-pg-surface]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-pg-surface') === 'light'));
+        if (canvasEl) {
+            canvasEl.style.background = 'var(--bs-tertiary-bg)';
+            canvasEl.setAttribute('data-bs-theme', 'light');
+        }
+        renderStage();
+        showToast('All playground properties, tokens, and viewport reset to defaults.', { variant: 'info' });
     });
 
     document.getElementById('pgRandomComponentBtn')?.addEventListener('click', () => {
@@ -488,15 +772,22 @@ export function initComponentPlayground() {
         renderStage();
     });
 
-    document.getElementById('pgCopyCodeBtn')?.addEventListener('click', async () => {
-        const snippet = codeEl?.textContent || '';
-        if (!snippet) return;
+    const copyText = async (text, label) => {
+        if (!text) return;
         try {
-            await navigator.clipboard.writeText(snippet);
-            showToast('Working snippet copied to clipboard.', { title: 'Copied', variant: 'success' });
+            await navigator.clipboard.writeText(text);
+            showToast(`${label} copied to clipboard.`, { title: 'Copied', variant: 'success' });
         } catch {
             showToast('Clipboard blocked — select code manually.', { variant: 'warning' });
         }
+    };
+
+    document.getElementById('pgCopyCodeBtn')?.addEventListener('click', () => {
+        copyText(codeEl?.textContent || '', `${activeCodeTab.toUpperCase()} snippet`);
+    });
+
+    document.getElementById('pgCopyFrameworkBtn')?.addEventListener('click', () => {
+        copyText(frameworkCodeEl?.textContent || '', `${activeFramework} example`);
     });
 
     renderList();

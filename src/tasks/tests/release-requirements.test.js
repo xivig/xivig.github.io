@@ -98,4 +98,39 @@ test('Competitive Capabilities: PWA, i18n, Extensions Registry, Component Playgr
     assert.match(sidebarHtml, /component-playground\.html/);
     assert.match(sidebarHtml, /form-builder\.html/);
     assert.match(sidebarHtml, /report-builder\.html/);
+
+    // Component Playground Storybook Studio capabilities (schema, CSS vars, a11y, keyboard, responsive, frameworks, reset, snapshot)
+    for (const marker of [
+        'id="pgSchemaTable"',
+        'id="pgCssVarsPanel"',
+        'id="pgA11yResultsList"',
+        'id="pgKeyboardLog"',
+        'id="pgViewportGroup"',
+        'data-pg-code-tab="css"',
+        'id="pgFrameworkPills"',
+        'id="pgVersionHistoryList"',
+        'id="pgResetAllBtn"',
+        'id="pgCaptureBaselineBtn"',
+    ]) {
+        assert.ok(playgroundHtml.includes(marker), `Component Playground missing expected studio control: ${marker}`);
+    }
+});
+
+test('Component Playground Studio helpers: schema, CSS export, framework snippets & contrast probe', async () => {
+    const studio = await import('../../assets/js/components/playground-studio.js');
+    assert.ok(Array.isArray(studio.COMPONENT_PROPERTY_SCHEMA) && studio.COMPONENT_PROPERTY_SCHEMA.length >= 7);
+
+    const sampleSpec = { id: 1, name: 'Button system', page: 'ui-buttons.html' };
+    const sampleProps = { variant: 'primary', size: 'md', state: 'default', radius: '10px', label: 'Save', showIcon: true };
+
+    const cssOut = studio.buildCssExportSnippet(sampleSpec, sampleProps);
+    assert.match(cssOut, /--bs-primary:\s*#4059e8/);
+    assert.match(cssOut, /\.xv-button-system/);
+
+    assert.match(studio.buildFrameworkExample(sampleSpec, sampleProps, 'blade'), /<x-xivig::button-system/);
+    assert.match(studio.buildFrameworkExample(sampleSpec, sampleProps, 'handlebars'), /\{\{#> xv-button-system/);
+    assert.match(studio.buildFrameworkExample(sampleSpec, sampleProps, 'vanilla'), /XivigUI/);
+
+    assert.ok(studio.getComponentVersionHistory(1).some((v) => v.version === 'v1.0.2'));
+    assert.equal(studio.computeContrastRatio([0, 0, 0], [255, 255, 255]), 21);
 });
