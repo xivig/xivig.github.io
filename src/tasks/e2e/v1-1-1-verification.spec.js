@@ -4,14 +4,21 @@ import { XIVIG_COMPONENT_SPECS } from '../../assets/js/components/design-system-
 
 async function selectControlOption(page, selectId, value) {
     const native = page.locator(`#${selectId}`);
+    await expect(native).toBeAttached({ timeout: 10_000 });
     const isEnhanced = await native.evaluate((el) => el.dataset.xvSelectEnhanced === 'true');
     if (!isEnhanced) {
         await native.selectOption(value);
         return;
     }
     const wrap = page.locator(`#${selectId} + .dropdown, #${selectId} + .xv-select`);
-    await wrap.locator('button[data-bs-toggle="dropdown"], .dropdown-toggle').first().click();
-    await wrap.locator(`button.xv-select__option[data-value="${value}"]`).click();
+    const toggle = wrap.locator('button[data-bs-toggle="dropdown"], .dropdown-toggle').first();
+    const option = wrap.locator(`button.xv-select__option[data-value="${value}"]`);
+    await toggle.click();
+    if (!(await option.isVisible())) {
+        await toggle.click();
+    }
+    await expect(option).toBeVisible({ timeout: 8000 });
+    await option.click();
 }
 
 test.describe('XIVIG v1.1.1 Comprehensive Verification Suite', () => {

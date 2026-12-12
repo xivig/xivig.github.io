@@ -16,6 +16,18 @@ const BROWSER_PATHS = [
 ].filter(Boolean);
 
 async function resolveBrowserBinary() {
+    for (const envVar of [process.env.CHROME_PATH, process.env.EDGE_PATH].filter(Boolean)) {
+        if (fs.existsSync(envVar)) return envVar;
+    }
+    if (process.platform === 'linux') {
+        try {
+            const { chromium } = await import('playwright');
+            const pwPath = chromium.executablePath();
+            if (pwPath && fs.existsSync(pwPath)) return pwPath;
+        } catch {
+            // Fall through to system binary paths
+        }
+    }
     for (const p of BROWSER_PATHS) {
         if (fs.existsSync(p)) return p;
     }
@@ -140,6 +152,7 @@ async function run() {
     const userDataDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'xivig-edge-'));
     const debugPort = 9222 + Math.floor(Math.random() * 500);
 
+    const stderrChunks = [];
     const edgeProc = spawn(edgeBin, [
         '--headless=new',
         '--disable-gpu',
@@ -153,7 +166,10 @@ async function run() {
         `--remote-debugging-port=${debugPort}`,
         `--user-data-dir=${userDataDir}`,
         'about:blank',
-    ], { stdio: 'ignore' });
+    ], { stdio: ['ignore', 'ignore', 'pipe'] });
+    edgeProc.stderr?.on('data', (chunk) => {
+        if (stderrChunks.length < 12) stderrChunks.push(chunk.toString('utf8'));
+    });
 
     const cleanup = async () => {
         try { edgeProc.kill(); } catch {}
@@ -162,9 +178,9 @@ async function run() {
     };
 
     try {
-        // Wait for CDP endpoint
+        // Wait for CDP endpoint (allow up to 20s for cold CI container launches)
         let targets = null;
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 100; i++) {
             try {
                 const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
                 if (res.ok) {
@@ -179,7 +195,10 @@ async function run() {
             await new Promise((r) => setTimeout(r, 200));
         }
 
-        if (!targets) throw new Error('Timed out waiting for Edge CDP endpoint');
+        if (!targets) {
+            const errTail = stderrChunks.join('').trim().slice(0, 400);
+            throw new Error(`Timed out waiting for CDP endpoint (${edgeBin} on port ${debugPort})${errTail ? `: ${errTail}` : ''}`);
+        }
 
         const cdp = new CdpClient(targets.webSocketDebuggerUrl);
         await cdp.connect();
