@@ -104,7 +104,7 @@ xivig.github.io/
 ## 🚀 Getting Started
 
 ### 1. Prerequisites
-- **Node.js**: v20.0.0 or higher (Node 22 LTS recommended)
+- **Node.js**: v22.0.0 or higher (enforced via `engines`, `.nvmrc`, `.node-version`; Node 22 LTS used in CI)
 - **npm**: v10.0.0 or higher
 
 ### 2. Installation
@@ -203,7 +203,9 @@ Generated standalone directories:
 | Command | Action |
 | :--- | :--- |
 | `npm run dev` | Starts Vite 8 dev server (`root: src/`) with HMR and flat route resolution |
-| `npm run build` | Builds ES2022 + classic `file://` bundles, WebP images, flat HTML into `dist/` & `docs/` (with docs portal) |
+| `npm run build` | Supported production build: compiles ES2022 + classic `file://` bundles, WebP images, flat HTML into `dist/` & `docs/` |
+| `npm run build:vite` | Diagnostic raw Vite bundle compile check only (unflattened output; use `npm run build` for production deployment) |
+| `npm run ci` | Full verification suite: `build` + `test` + `lint:links` + `audit:security` + `test:e2e` + `test:browser` |
 | `npm run build:all` | Builds `dist/` + `docs/` and then generates `laravel-generated/` from `dist/` |
 | `npm run build:analyze` | Same as `npm run build` plus raw/gzip bundle telemetry table |
 | `npm run laravel:generate` | Generates full Laravel Blade/Controller/Routes scaffold into `laravel-generated/` from `dist/` |
@@ -222,7 +224,7 @@ Generated standalone directories:
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the GNU General Public License v3.0 (`GPL-3.0-only`). See `LICENSE` for more information. Third-party dependencies retain their respective licenses.
 
 ---
 *Built with ❤️ by [XIVIG](https://github.com/xivig)*

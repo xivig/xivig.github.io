@@ -53,7 +53,9 @@ Serves the `docs/` GitHub Pages documentation portal locally.
 | Command | Tool | Purpose | Output Folder |
 | :--- | :--- | :--- | :--- |
 | `npm run dev` | Vite 8 | Rapid development with HMR & flat URL routing | In-memory |
-| `npm run build` | Node + Vite 8 + Sharp | Production build, WebP, flattening, docs refresh & quality gate | `dist/` & `docs/` |
+| `npm run build` | Node + Vite 8 + Sharp | **Supported production build**: WebP, flattening, docs refresh & quality gate | `dist/` & `docs/` |
+| `npm run build:vite` | Vite 8 (Diagnostic) | Diagnostic raw Vite compile check only (unflattened; not for deployment) | Staging/diagnostic |
+| `npm run ci` | Node + Playwright + Edge | Full verification suite (`build`, unit tests, link audit, security audit, E2E, browser check) | N/A |
 | `npm run build:all` | Node + Vite 8 + Laravel | Compiles `dist/` and generates Laravel scaffold | `dist/` & `laravel-generated/` |
 | `npm run laravel:generate` | Node CLI | Generates Laravel Blade, Controller & Routes from `dist/` | `laravel-generated/` |
 | `npm test` | Node Test Runner | Architecture, security, accessibility & Laravel tests | N/A |

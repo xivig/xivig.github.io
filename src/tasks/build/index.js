@@ -15,6 +15,7 @@ import { validateDirectory } from '../verify/check-links.js';
 import { optimizeImagesTo } from './optimize-images.js';
 import { generateStandaloneDashboards } from '../standalone/generate.js';
 import { generatePageInventory } from '../verify/page-inventory.js';
+import { scanSourcePages } from '../lib/page-router.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -186,17 +187,10 @@ async function flattenHtmlPages() {
     const pagesDir = path.join(stageDir, 'pages');
     if (!fs.existsSync(pagesDir)) return;
 
-    const filesToCopy = [];
-    async function collect(dir) {
-        const entries = await fsp.readdir(dir, { withFileTypes: true });
-        for (const entry of entries) {
-            const fullPath = path.join(dir, entry.name);
-            if (entry.isDirectory()) await collect(fullPath);
-            else if (entry.name.endsWith('.html')) filesToCopy.push({ src: fullPath, name: entry.name });
-        }
-    }
+    const filesToCopy = scanSourcePages(stageDir)
+        .filter((page) => page.relativePath.startsWith('pages/'))
+        .map((page) => ({ src: page.fullPath, name: page.basename }));
 
-    await collect(pagesDir);
     await runBatched(filesToCopy, 24, (item) => fsp.copyFile(item.src, path.join(stageDir, item.name)));
     await fsp.rm(pagesDir, { recursive: true, force: true });
 }

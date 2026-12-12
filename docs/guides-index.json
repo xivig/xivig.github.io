@@ -3,13 +3,13 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 17050
+    "sizeBytes": 17475
   },
   {
     "file": "BUILD_SYSTEM_GUIDE.md",
     "path": "./guides/BUILD_SYSTEM_GUIDE.md",
     "title": "Build System & Workflow Guide",
-    "sizeBytes": 6648
+    "sizeBytes": 6953
   },
   {
     "file": "DESIGN_SYSTEM.md",

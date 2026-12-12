@@ -2,7 +2,11 @@
   "name": "xivig-admin-panel",
   "version": "1.0.2",
   "description": "Bootstrap 5 admin template powered by Vite 8, Dart Sass, Handlebars, Sharp, and Node tooling",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
   "author": "xivig",
   "type": "module",
   "scripts": {
@@ -23,7 +27,7 @@
     "test:e2e": "playwright test",
     "inventory": "node src/tasks/verify/page-inventory.js",
     "audit:security": "npm audit --audit-level=high",
-    "ci": "npm run build && npm test && npm run lint:links && npm run audit:security",
+    "ci": "npm run build && npm test && npm run lint:links && npm run audit:security && npm run test:e2e && npm run test:browser",
     "images": "node src/tasks/build/optimize-images.js",
     "build:laravel": "node src/tasks/laravel/export-assets.js",
     "laravel:generate": "node src/tasks/laravel/generate.js",

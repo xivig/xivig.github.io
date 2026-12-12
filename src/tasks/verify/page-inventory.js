@@ -2,6 +2,7 @@ import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { scanSourcePages } from '../lib/page-router.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,40 +22,16 @@ function extractTitleAndLayout(rawHtml) {
 export async function generatePageInventory(options = {}) {
     const srcRoot = path.resolve(options.srcDir || path.join(rootDir, 'src'));
     const distRoot = path.resolve(options.distDir || path.join(rootDir, 'dist'));
-    const pagesRoot = path.join(srcRoot, 'pages');
-
-    const sourceFiles = [];
-    const indexSrc = path.join(srcRoot, 'index.html');
-    if (fs.existsSync(indexSrc)) {
-        sourceFiles.push({ file: indexSrc, rel: 'index.html', domain: 'dashboard' });
-    }
-
-    async function walk(dir) {
-        if (!fs.existsSync(dir)) return;
-        const entries = await fsp.readdir(dir, { withFileTypes: true });
-        for (const entry of entries) {
-            const full = path.join(dir, entry.name);
-            if (entry.isDirectory()) {
-                await walk(full);
-            } else if (entry.name.endsWith('.html')) {
-                const relFromPages = path.relative(pagesRoot, full).replace(/\\/g, '/');
-                const domain = relFromPages.includes('/') ? relFromPages.split('/')[0] : 'root';
-                sourceFiles.push({ file: full, rel: relFromPages, domain });
-            }
-        }
-    }
-
-    await walk(pagesRoot);
+    const sourceFiles = scanSourcePages(srcRoot);
 
     const inventory = [];
     for (const item of sourceFiles) {
-        const raw = await fsp.readFile(item.file, 'utf8');
+        const raw = await fsp.readFile(item.fullPath, 'utf8');
         const meta = extractTitleAndLayout(raw);
-        const compiledName = path.basename(item.file);
-        const compiledExists = fs.existsSync(path.join(distRoot, compiledName));
+        const compiledExists = fs.existsSync(path.join(distRoot, item.basename));
         inventory.push({
-            route: compiledName,
-            sourcePath: path.relative(rootDir, item.file).replace(/\\/g, '/'),
+            route: item.basename,
+            sourcePath: path.relative(rootDir, item.fullPath).replace(/\\/g, '/'),
             domain: item.domain,
             title: meta.title,
             layout: meta.layout,
