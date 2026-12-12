@@ -39,8 +39,9 @@ function scheduleIdle(fn, timeout = 1200) {
 
 const App = {
     async init() {
-        // Kick off conditional page module imports in parallel with shell setup
+        // Kick off conditional page module imports and shell listeners in parallel
         const conditionalMountPromise = this.mountConditionalModules();
+        this.bindDeferredShellModules();
 
         // Global structural shell (critical path only)
         try {
@@ -58,7 +59,6 @@ const App = {
         }
 
         releaseInitialTransitionLock();
-        this.bindDeferredShellModules();
         scheduleIdle(() => {
             if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -69,27 +69,30 @@ const App = {
 
     bindDeferredShellModules() {
         let searchLoaded = false;
-        const loadSearch = (triggerEl) => {
+        let pendingAutoOpen = false;
+        const loadSearch = (triggerEl, openImmediately = false) => {
+            if (openImmediately) pendingAutoOpen = true;
             if (searchLoaded) return;
             searchLoaded = true;
             import('./core/global-search.js')
                 .then(({ initGlobalSearch }) => {
-                    initGlobalSearch();
-                    if (triggerEl && triggerEl.id === 'mobileSearchTrigger') {
+                    initGlobalSearch({ openOnInit: pendingAutoOpen });
+                    if (triggerEl && triggerEl.id === 'mobileSearchTrigger' && !pendingAutoOpen) {
                         triggerEl.click();
                     }
                 })
                 .catch((err) => console.error('Global search init error:', err));
         };
         const headerSearch = document.getElementById('headerGlobalSearchInput');
-        headerSearch?.addEventListener('focus', () => loadSearch(headerSearch), { once: true });
+        headerSearch?.addEventListener('focus', () => loadSearch(headerSearch, true), { once: true });
         const mobileSearch = document.getElementById('mobileSearchTrigger');
-        mobileSearch?.addEventListener('click', () => loadSearch(mobileSearch), { once: true });
+        mobileSearch?.addEventListener('click', () => loadSearch(mobileSearch, false), { once: true });
         document.addEventListener('keydown', (e) => {
-            if (!searchLoaded && ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
-                loadSearch(null);
+            if (!window.__xivigGlobalSearchReady && ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+                e.preventDefault();
+                loadSearch(null, true);
             }
-        }, { once: true });
+        });
 
         let headerActionsLoaded = false;
         const loadHeaderActions = () => {

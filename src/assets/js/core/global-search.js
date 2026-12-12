@@ -28,7 +28,8 @@ function isTypingContext(target) {
  * XIVIG Global Search, Command Palette (Cmd/Ctrl+K) & Keyboard Shortcuts Manager
  * Indexes pages, navigation menu groups, favorites, recents, RBAC-aware routes, and shell actions.
  */
-export function initGlobalSearch() {
+export function initGlobalSearch({ openOnInit = false } = {}) {
+    window.__xivigGlobalSearchReady = true;
     const headerInput = document.getElementById('headerGlobalSearchInput');
     const mobileTrigger = document.getElementById('mobileSearchTrigger');
 
@@ -593,4 +594,8 @@ export function initGlobalSearch() {
             }
         }
     });
+
+    if (openOnInit) {
+        openPalette(headerInput?.value || '');
+    }
 }

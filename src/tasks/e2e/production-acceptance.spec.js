@@ -33,6 +33,7 @@ test.describe('XIVIG Production Acceptance Suite', () => {
 
     test('Command Palette navigation & Global Search interaction', async ({ page }) => {
         await page.goto('/index.html', { waitUntil: 'load' });
+        await expect(page.locator('#headerGlobalSearchInput')).toBeVisible();
         await page.keyboard.press('Control+k');
         const paletteInput = page.locator('#commandPaletteInput');
         await expect(paletteInput).toBeVisible();
@@ -55,6 +56,7 @@ test.describe('XIVIG Production Acceptance Suite', () => {
 
     test('Form Builder required validation & WCAG error binding', async ({ page }) => {
         await page.goto('/form-builder.html', { waitUntil: 'load' });
+        await expect(page.locator('#fb_fullName')).toBeVisible();
         await page.locator('#fbPreviewForm button[type="submit"]').click();
         await expect(page.locator('#fb_fullName')).toHaveAttribute('aria-invalid', 'true');
         await expect(page.locator('#fb_workEmail')).toHaveAttribute('aria-invalid', 'true');
