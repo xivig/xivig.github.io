@@ -157,6 +157,7 @@ export default defineConfig({
     outDir: path.resolve(__dirname, 'dist'),
     assetsDir: 'assets',
     emptyOutDir: true,
+    sourcemap: process.env.XIVIG_SOURCEMAPS === '1' ? 'hidden' : false,
     cssMinify: 'lightningcss',
     chunkSizeWarningLimit: 750,
     rollupOptions: {

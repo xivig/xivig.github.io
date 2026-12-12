@@ -1,102 +1,170 @@
-{{#> admin-layout title="Notifications" parentTitle="Pages" }}
+{{#> admin-layout title="Notifications" parentTitle="Account" actionText="Mark All Read" }}
 
-<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-                        <div class="card-header bg-white py-4 px-4 border-0 d-flex justify-content-between align-items-center">
-                            <div>
-                                <h5 class="fw-bold mb-0">Notification Directory</h5>
-                                <small class="text-muted">Manage your latest system alerts</small>
-                            </div>
-                            <div class="form-check mb-0">
-                                <input class="form-check-input" type="checkbox" id="select-all-notifications">
-                                <label class="form-check-label small fw-bold ms-1" for="select-all-notifications">
-                                    Select All
-                                </label>
-                            </div>
+<div id="notificationsCenterRoot" class="container-fluid px-0">
+    <!-- Top Telemetry Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="xv-card p-3 h-100 d-flex align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="extra-small text-muted fw-semibold">Total Alerts</div>
+                    <div class="h4 fw-bold mb-0 kpi-metric text-main" id="notifStatTotal">6</div>
+                </div>
+                <span class="xv-avatar xv-avatar--md bg-primary-subtle text-primary"><i class="bi bi-bell" aria-hidden="true"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="xv-card p-3 h-100 d-flex align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="extra-small text-muted fw-semibold">Unread Inbox</div>
+                    <div class="h4 fw-bold mb-0 kpi-metric text-main" id="notifStatUnread">3</div>
+                </div>
+                <span class="xv-avatar xv-avatar--md bg-warning-subtle text-warning"><i class="bi bi-envelope-exclamation" aria-hidden="true"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="xv-card p-3 h-100 d-flex align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="extra-small text-muted fw-semibold">Critical &amp; Security</div>
+                    <div class="h4 fw-bold mb-0 kpi-metric text-main" id="notifStatCritical">2</div>
+                </div>
+                <span class="xv-avatar xv-avatar--md bg-danger-subtle text-danger"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="xv-card p-3 h-100 d-flex align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="extra-small text-muted fw-semibold">Active Channels</div>
+                    <div class="h4 fw-bold mb-0 kpi-metric text-main" id="notifStatChannels">3 / 4</div>
+                </div>
+                <span class="xv-avatar xv-avatar--md bg-success-subtle text-success"><i class="bi bi-broadcast" aria-hidden="true"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <!-- Main Notification Directory -->
+        <div class="col-12 col-xl-8">
+            <div class="xv-card p-0 overflow-hidden">
+                <div class="p-3 p-md-4 border-bottom">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold mb-1 text-main">Notification Activity Stream</h2>
+                            <p class="extra-small text-muted mb-0">Filter, triage, archive, or simulate incoming system events</p>
                         </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="notifSimulateBtn">
+                                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Simulate Alert
+                            </button>
+                            <button type="button" class="btn btn-sm btn-ghost rounded-pill px-3" id="notifResetDemoBtn" title="Restore sample alerts">
+                                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset
+                            </button>
+                        </div>
+                    </div>
 
-                        <div class="card-body p-0">
-                            <div class="notification-list">
-                                <!-- Notification Item 1 -->
-                                <div class="notification-item">
-                                    <div class="form-check">
-                                        <input class="form-check-input shadow-none" type="checkbox">
-                                    </div>
-                                    <div class="avatar bg-primary">
-                                        <span>A</span>
-                                    </div>
-                                    <div class="notification-content">
-                                        <h6 class="text-truncate">New Security Update available</h6>
-                                        <p class="text-truncate">Please update your security settings to the latest version.</p>
-                                        <div class="notification-time">5 min ago</div>
-                                    </div>
-                                    <div class="action-buttons">
-                                        <button class="btn btn-link text-danger p-1 border-0 shadow-none">
-                                            <i class="fa-regular fa-trash-can"></i>
-                                        </button>
-                                    </div>
-                                </div>
+                    <!-- Search + Category Filters -->
+                    <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-3">
+                        <div class="btn-group flex-wrap" role="group" aria-label="Filter notifications by category" id="notifFilterTabs">
+                            <button type="button" class="btn btn-sm btn-primary active" data-notif-filter="all">All</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-notif-filter="unread">Unread</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-notif-filter="Security">Security</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-notif-filter="Deployments">Deployments</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-notif-filter="Billing">Billing</button>
+                        </div>
+                        <div class="input-group input-group-sm" style="max-width: 260px;">
+                            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                            <label class="visually-hidden" for="notifSearchInput">Search notifications</label>
+                            <input type="search" id="notifSearchInput" class="form-control" placeholder="Search alerts...">
+                        </div>
+                    </div>
 
-                                <!-- Notification Item 2 -->
-                                <div class="notification-item">
-                                    <div class="form-check">
-                                        <input class="form-check-input shadow-none" type="checkbox">
-                                    </div>
-                                    <div class="avatar bg-success">
-                                        <span>S</span>
-                                    </div>
-                                    <div class="notification-content">
-                                        <h6 class="text-truncate">Deployment successful</h6>
-                                        <p class="text-truncate">The latest version has been deployed successfully to production.</p>
-                                        <div class="notification-time">12 min ago</div>
-                                    </div>
-                                    <div class="action-buttons">
-                                        <button class="btn btn-link text-danger p-1 border-0 shadow-none">
-                                            <i class="fa-regular fa-trash-can"></i>
-                                        </button>
-                                    </div>
-                                </div>
+                    <!-- Selection & Bulk Actions Bar -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input notification-select-all" type="checkbox" id="select-all-notifications">
+                            <label class="form-check-label small fw-semibold" for="select-all-notifications">
+                                Select all visible
+                            </label>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 d-none" id="notifBulkActionsBar">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill" id="notifSelectedBadge">0 selected</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" id="notifBulkMarkReadBtn">
+                                <i class="bi bi-check2-all me-1" aria-hidden="true"></i> Mark Read
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="notifBulkDeleteBtn">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i> Dismiss Selected
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-                                <!-- Notification Item 3 -->
-                                <div class="notification-item">
-                                    <div class="form-check">
-                                        <input class="form-check-input shadow-none" type="checkbox">
-                                    </div>
-                                    <div class="avatar bg-warning">
-                                        <span>W</span>
-                                    </div>
-                                    <div class="notification-content">
-                                        <h6 class="text-truncate">Wrapped Bitcoin listing</h6>
-                                        <p class="text-truncate">WBTC is now live on the trading platform.</p>
-                                        <div class="notification-time">25 min ago</div>
-                                    </div>
-                                    <div class="action-buttons">
-                                        <button class="btn btn-link text-danger p-1 border-0 shadow-none">
-                                            <i class="fa-regular fa-trash-can"></i>
-                                        </button>
-                                    </div>
-                                </div>
+                <!-- Dynamic Notification List -->
+                <div class="notification-list" id="notificationsStreamList" role="region" aria-label="Notification items"></div>
+            </div>
+        </div>
 
-                                <!-- Notification Item 4 -->
-                                <div class="notification-item">
-                                    <div class="form-check">
-                                        <input class="form-check-input shadow-none" type="checkbox">
-                                    </div>
-                                    <div class="avatar bg-danger">
-                                        <span>E</span>
-                                    </div>
-                                    <div class="notification-content">
-                                        <h6 class="text-truncate">Server load warning</h6>
-                                        <p class="text-truncate">Primary server is experiencing high traffic volume.</p>
-                                        <div class="notification-time">1 hour ago</div>
-                                    </div>
-                                    <div class="action-buttons">
-                                        <button class="btn btn-link text-danger p-1 border-0 shadow-none">
-                                            <i class="fa-regular fa-trash-can"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-</div>
+        <!-- Delivery Channels & Preferences Rail -->
+        <div class="col-12 col-xl-4">
+            <div class="xv-card mb-4">
+                <h2 class="h6 fw-bold text-main mb-1">Delivery Preferences</h2>
+                <p class="extra-small text-muted mb-3">Configure how alerts are surfaced across your workspace</p>
+
+                <div class="d-flex flex-column gap-3" id="notifPreferencesGroup">
+                    <div class="d-flex align-items-center justify-content-between gap-2 p-2.5 rounded-3 border">
+                        <div>
+                            <div class="small fw-semibold text-main">In-App Live Toasts</div>
+                            <div class="extra-small text-muted">Immediate alerts for deployments &amp; status changes</div>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefLiveToasts" data-channel="toasts" checked aria-label="Toggle in-app live toasts">
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between gap-2 p-2.5 rounded-3 border">
+                        <div>
+                            <div class="small fw-semibold text-main">Security Escalations</div>
+                            <div class="extra-small text-muted">Auth anomalies, token rotation, &amp; RBAC edits</div>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefSecurity" data-channel="security" checked aria-label="Toggle security escalations">
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between gap-2 p-2.5 rounded-3 border">
+                        <div>
+                            <div class="small fw-semibold text-main">Deployment Digests</div>
+                            <div class="extra-small text-muted">Build telemetry &amp; edge release summaries</div>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefDeployments" data-channel="deployments" checked aria-label="Toggle deployment digests">
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between gap-2 p-2.5 rounded-3 border">
+                        <div>
+                            <div class="small fw-semibold text-main">Weekly Billing Digest</div>
+                            <div class="extra-small text-muted">Quota threshold &amp; invoice settlement updates</div>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefBilling" data-channel="billing" aria-label="Toggle weekly billing digest">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="xv-card">
+                <h2 class="h6 fw-bold text-main mb-2">Retention &amp; Quiet Hours</h2>
+                <p class="extra-small text-muted mb-3">Non-critical notifications pause outside your active timezone window (demo configuration).</p>
+                <div class="d-flex align-items-center justify-content-between small py-2 border-bottom">
+                    <span class="text-muted">Quiet Schedule</span>
+                    <span class="fw-semibold text-main">22:00 – 07:00 UTC</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between small pt-2">
+                    <span class="text-muted">Retention Policy</span>
+                    <span class="badge bg-info-subtle text-info rounded-pill">90 Days Local</span>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 {{/admin-layout}}

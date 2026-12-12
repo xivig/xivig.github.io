@@ -32,6 +32,7 @@ const COMMON_SIDEBAR_GROUPS = [
             { label: 'Form Wizard', path: 'form-wizard.html' },
             { label: 'Image Cropper', path: 'image-cropper.html' },
             { label: 'Image Dropzone', path: 'image-dropzone.html' },
+            { label: 'Form Builder', path: 'form-builder.html' },
         ],
     },
     {
@@ -52,6 +53,8 @@ const COMMON_SIDEBAR_GROUPS = [
         path: 'ui-buttons.html',
         hasSubmenu: true,
         submenu: [
+            { label: 'Design System', path: 'design-system.html' },
+            { label: 'Component Playground', path: 'component-playground.html' },
             { label: 'Buttons', path: 'ui-buttons.html' },
             { label: 'Badges & Alerts', path: 'ui-badges-alerts.html' },
             { label: 'Cards', path: 'ui-cards.html' },
@@ -716,6 +719,7 @@ export const STANDALONE_DASHBOARDS = [
             'audience-analytics.html',
             'conversion-funnel.html',
             'realtime-monitor.html',
+            'report-builder.html',
             'ecommerce-product-analytics.html',
             'apexcharts.html',
             'chartjs.html',
@@ -754,6 +758,7 @@ export const STANDALONE_DASHBOARDS = [
                     { label: 'Audience & Acquisition', path: 'audience-analytics.html' },
                     { label: 'Conversion Funnel', path: 'conversion-funnel.html' },
                     { label: 'Realtime Monitor', path: 'realtime-monitor.html' },
+                    { label: 'Report Builder', path: 'report-builder.html' },
                     { label: 'System Metrics', path: 'system-metrics.html' },
                     { label: 'Data Tables', path: 'datatable.html' },
                     { label: 'Basic Tables', path: 'basic-table.html' },
@@ -887,7 +892,7 @@ function adaptHtmlForStandalone(rawHtml, spec, allowedPagesSet, fallbackMenuHtml
 
     // Update sidebar brand title
     html = html.replace(
-        /(<h4\b[^>]*class=["'][^"']*sidebar__title[^"']*["'][^>]*>)([^<]*)(<\/h4>)/i,
+        /(<(?:h4|span)\b[^>]*class=["'][^"']*sidebar__title[^"']*["'][^>]*>)([^<]*)(<\/(?:h4|span)>)/i,
         `$1${spec.brandTitle}$3`
     );
 
@@ -930,6 +935,13 @@ async function copyStaticAssets(distDir, targetDir) {
         const destSub = path.join(targetDir, sub);
         if (fs.existsSync(srcSub)) {
             await fsp.cp(srcSub, destSub, { recursive: true, force: true });
+        }
+    }
+    for (const rootFile of ['manifest.webmanifest', 'sw.js']) {
+        const srcFile = path.join(distDir, rootFile);
+        const destFile = path.join(targetDir, rootFile);
+        if (fs.existsSync(srcFile)) {
+            await fsp.copyFile(srcFile, destFile);
         }
     }
 }
@@ -975,7 +987,7 @@ async function writeScopedDataDir(distDir, targetDir, routeList) {
 async function writeStandaloneMetaFiles(targetDir, spec, pagesList) {
     const pkgJson = {
         name: `xivig-${spec.id}-dashboard`,
-        version: '1.0.1',
+        version: '1.0.2',
         private: true,
         description: `${spec.name} — Standalone XIVIG UI Package`,
         scripts: {
@@ -1004,52 +1016,656 @@ async function writeStandaloneMetaFiles(targetDir, spec, pagesList) {
 }
 
 function buildLauncherHtml(summaries) {
-    const cards = summaries.map((s) => `
-        <article class="card">
-          <div class="card-top">
-            <span class="dot" style="background:${s.accent}"></span>
-            <span class="badge">${s.pagesCount} pages</span>
+    const totalPages = summaries.reduce((sum, s) => sum + Number(s.pagesCount || 0), 0);
+    const cards = summaries.map((s, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const category = ['general', 'projects'].includes(s.id)
+            ? 'ops'
+            : ['ecommerce', 'blog', 'course'].includes(s.id)
+                ? 'commerce'
+                : 'engineering';
+        const quickLinks = (s.quickLinks || []).slice(0, 4).map((q) =>
+            `<a class="route-chip" href="./${s.folder}/${q.path}">${q.label}</a>`
+        ).join('');
+
+        return `
+        <article class="module-card" data-category="${category}" data-search="${(s.name + ' ' + s.brandTitle + ' ' + s.tagline + ' ' + s.folder).toLowerCase()}" style="--module-accent: ${s.accent};">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">${num}</span>
+              <div>
+                <span class="module-brand">${s.brandTitle}</span>
+                <h2>${s.name}</h2>
+              </div>
+            </div>
+            <span class="module-badge">${s.pagesCount} views</span>
           </div>
-          <h2>${s.name}</h2>
-          <p>${s.tagline}</p>
-          <div class="card-meta"><code>./${s.folder}/index.html</code></div>
-          <a class="btn" href="./${s.folder}/index.html">Open Dashboard →</a>
-        </article>`).join('\n');
+          <p class="module-desc">${s.tagline}</p>
+          <div class="module-routes" aria-label="Quick entry routes for ${s.name}">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list">${quickLinks}</div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./${s.folder}/</code>
+            </div>
+            <a class="launch-btn" href="./${s.folder}/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>`;
+    }).join('\n');
 
     return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XIVIG Standalone Dashboards (7 Modules)</title>
+  <title>XIVIG Standalone Dashboards — Elite Suite Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('xivig-launcher-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root { color-scheme: dark; --bg: #070b14; --panel: #0f172a; --line: rgba(148,163,184,0.16); --text: #f1f5f9; --muted: #94a3b8; --accent: #818cf8; }
+    :root {
+      --bg: #F6F8FC;
+      --bg-mesh: radial-gradient(ellipse 80% 55% at 15% -5%, rgba(64, 89, 232, 0.12), transparent 65%), radial-gradient(ellipse 60% 45% at 88% 4%, rgba(14, 165, 233, 0.10), transparent 60%);
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --topbar: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --brand: #4059E8;
+      --brand-hover: #334AD4;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0A0D14;
+      --bg-mesh: radial-gradient(ellipse 75% 50% at 20% -8%, rgba(99, 102, 241, 0.22), transparent 65%), radial-gradient(ellipse 55% 45% at 85% 5%, rgba(6, 182, 212, 0.14), transparent 60%);
+      --surface: #111827;
+      --surface-muted: #1E293B;
+      --topbar: rgba(17, 24, 39, 0.82);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --brand: #6366F1;
+      --brand-hover: #4F46E5;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 15px/1.6 'Inter', system-ui, -apple-system, sans-serif; background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(99,102,241,.22), transparent 70%), var(--bg); color: var(--text); min-height: 100vh; padding: 48px 24px; }
-    .wrap { max-width: 1180px; margin: 0 auto; }
-    .kicker { display: inline-block; padding: 5px 12px; border-radius: 999px; font: 600 11px monospace; letter-spacing: .12em; background: rgba(129,140,248,.14); color: var(--accent); border: 1px solid rgba(129,140,248,.26); }
-    h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; margin: 14px 0 8px; }
-    .lead { color: var(--muted); max-width: 660px; margin: 0 0 34px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .card { display: flex; flex-direction: column; padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .badge { font: 600 11px monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
-    .card h2 { font-size: 18px; margin: 0 0 8px; }
-    .card p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; }
-    .card-meta { font-size: 12px; color: #cbd5e1; margin-bottom: 14px; }
-    .btn { display: inline-flex; justify-content: center; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 13px; background: #6366f1; color: #fff; }
-    .btn:hover { background: #4f46e5; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      background: var(--bg-mesh), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--topbar);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, #4059E8, #6366F1);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(64, 89, 232, 0.32);
+    }
+    .brand-ver {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(64, 89, 232, 0.12);
+      color: var(--brand);
+    }
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+    .search-box {
+      position: relative;
+      flex: 0 1 310px;
+      min-width: 200px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 36px 7px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: 600 13px/1 'Inter', sans-serif;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-copy { max-width: 640px; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: rgba(64, 89, 232, 0.12);
+      color: var(--brand);
+    }
+    h1 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 12px 0 8px;
+    }
+    .lead {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 14.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(132px, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi-tile {
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .kpi-val {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kpi-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font: 600 13px/1 'Inter', sans-serif;
+      cursor: pointer;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+    .count-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .module-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--module-accent, var(--brand));
+    }
+    .module-card[hidden] { display: none; }
+    .module-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--module-accent, var(--brand));
+    }
+    .module-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .module-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .module-num {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-md);
+      background: color-mix(in srgb, var(--module-accent, #4059E8) 14%, transparent);
+      color: var(--module-accent, var(--brand));
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .module-brand {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .module-head h2 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .module-badge {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .module-desc {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .module-routes {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .routes-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .routes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .route-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .route-chip:hover {
+      border-color: var(--module-accent, var(--brand));
+      color: var(--brand);
+    }
+    .module-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .module-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .launch-btn:hover { background: var(--brand-hover); }
+    .arch-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .arch-item {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .arch-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .kpi-grid { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .module-card { transition: none; }
+      .module-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="./01-general-dashboard/index.html">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <span>XIVIG Standalone Suite</span>
+        <span class="brand-ver">v1.0.2</span>
+      </a>
+      <div class="topbar-tools">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="launcherSearch" class="search-input" placeholder="Filter 7 standalone modules..." aria-label="Filter standalone modules">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <button type="button" id="launcherThemeBtn" class="theme-btn" aria-label="Toggle Light and Dark theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
   <main class="wrap">
-    <span class="kicker">STANDALONE MODULE PACKAGES</span>
-    <h1>XIVIG 7 Standalone Dashboards</h1>
-    <p class="lead">Each folder is a self-contained static dashboard generated from <code>dist/</code> with isolated navigation state, scoped sidebar menu, full HTTP &amp; offline <code>file://</code> bundles, and <code>.nojekyll</code> ready for independent deployment.</p>
-    <section class="grid">${cards}
+    <section class="hero" aria-label="Standalone Suite Summary">
+      <div class="hero-copy">
+        <span class="kicker">7 PORTABLE APPLICATIONS &bull; HTTP + FILE:// READY</span>
+        <h1>XIVIG Standalone Dashboards</h1>
+        <p class="lead">Self-contained enterprise packages sliced cleanly from <code>dist/</code> with isolated storage namespaces, scoped sidebars, classic offline fallback scripts, PWA manifests, and zero broken links.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-val">${summaries.length}</span>
+          <span class="kpi-lbl">Standalone Modules</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">${totalPages}</span>
+          <span class="kpi-lbl">Compiled Views</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">HTTP + file://</span>
+          <span class="kpi-lbl">Dual Runtime</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">0 Broken</span>
+          <span class="kpi-lbl">Link Gate Verified</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter dashboards by category">
+        <button type="button" class="filter-pill active" data-cat="all" aria-pressed="true">All (${summaries.length})</button>
+        <button type="button" class="filter-pill" data-cat="ops" aria-pressed="false">Operations &amp; Projects</button>
+        <button type="button" class="filter-pill" data-cat="commerce" aria-pressed="false">Commerce, Blog &amp; LMS</button>
+        <button type="button" class="filter-pill" data-cat="engineering" aria-pressed="false">Pipeline &amp; Analytics</button>
+      </div>
+      <span class="count-note" id="launcherVisibleCount">Showing ${summaries.length} of ${summaries.length} modules</span>
+    </div>
+
+    <section class="grid" id="launcherGrid" aria-label="Standalone Dashboard Packages">
+      ${cards}
+    </section>
+
+    <section class="arch-strip" aria-label="Deployment Highlights">
+      <div class="arch-item">
+        <strong>Isolated Storage Scopes</strong>
+        Each app injects a unique <code>XIVIG_APP_ID</code> so favorites, recent history, and custom sidebars stay separate.
+      </div>
+      <div class="arch-item">
+        <strong>Deploy Anywhere Static</strong>
+        Every folder ships its own <code>package.json</code>, <code>README.md</code>, <code>.nojekyll</code>, and static JSON payloads.
+      </div>
+      <div class="arch-item">
+        <strong>Common UI &amp; Form Suite Included</strong>
+        All packages include the 25-component Design System, Component Playground, Form Builder, and Error/Auth views.
+      </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('launcherThemeBtn');
+      var searchInput = document.getElementById('launcherSearch');
+      var countEl = document.getElementById('launcherVisibleCount');
+      var cards = Array.from(document.querySelectorAll('.module-card'));
+      var pills = Array.from(document.querySelectorAll('.filter-pill'));
+      var activeCat = 'all';
+
+      function syncThemeLabel() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (themeBtn) themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncThemeLabel();
+
+      themeBtn && themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('xivig-launcher-theme', next); } catch (e) {}
+        syncThemeLabel();
+      });
+
+      function applyFilters() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var catOk = activeCat === 'all' || card.getAttribute('data-category') === activeCat;
+          var qOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var visible = catOk && qOk;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' modules';
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-cat') || 'all';
+          pills.forEach(function (p) {
+            var on = p === pill;
+            p.classList.toggle('active', on);
+            p.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput && searchInput.addEventListener('input', applyFilters);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement !== searchInput && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) {
+          e.preventDefault();
+          searchInput && searchInput.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 `;
@@ -1097,13 +1713,26 @@ export async function generateStandaloneDashboards({ distDir = defaultDistDir, o
             );
         }
 
+        const quickLinks = [];
+        for (const group of spec.sidebar || []) {
+            for (const sub of group.submenu || []) {
+                if (sub?.path && sub?.label && !quickLinks.some((q) => q.path === sub.path)) {
+                    quickLinks.push({ label: sub.label, path: sub.path });
+                }
+                if (quickLinks.length >= 4) break;
+            }
+            if (quickLinks.length >= 4) break;
+        }
+
         summaries.push({
             id: spec.id,
             folder: spec.folder,
             name: spec.name,
+            brandTitle: spec.brandTitle,
             tagline: spec.tagline,
             accent: spec.accent,
             pagesCount: check.totalHtml,
+            quickLinks,
         });
     }
 

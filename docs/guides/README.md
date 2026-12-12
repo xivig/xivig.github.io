@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Elite Architect Edition (`v1.0.1`)
+# 🚀 XIVIG Admin Panel - Elite Architect Edition (`v1.0.2`)
 
-[![Release](https://img.shields.io/badge/release-v1.0.1-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.2-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,13 +17,24 @@
 
 ---
 
-## ✨ What's New in v1.0.1 (from v1.0.0)
+## ✨ What's New in v1.0.2 (from v1.0.1)
+
+- **Unified Design System & 25 Reusable Components**: Standardized Indigo (`#4059E8`), Slate neutrals, `Inter` + `JetBrains Mono`, `4px` spacing scale, `6px`/`10px`/`14px` radii, `.btn-ghost`, `.xv-card`, `.xv-multiselect`, `.xv-toast`, **XIVIG Elite Pagination** (`mountPagination`), loading skeletons, and empty/error boundaries (`design-system.html`).
+- **Flagship XIVIG Component Playground (`component-playground.html`)**: Interactive developer workbench exploring all **25 reusable components** with live Variant/Size/State/Radius/Label controls, Light/Dark preview canvas, WCAG 2.2 AA requirements, and 1-click copyable HTML/JS snippets.
+- **Configurable Form Builder & Custom Report Builder**: Added visual `form-builder.html` (palette, reordering, constraint inspector, accessible validation, HTML/JSON export) and `report-builder.html` (metrics, dimensions, ApexCharts visualization, CSV/JSON export).
+- **PWA, Multi-Language Localization (`en`/`es`/`fr`/`ar`) & Extension Registry**: Added installable `manifest.webmanifest`, HTTP offline shell worker `sw.js`, locale-aware RTL mirroring (`i18n.js`), and lifecycle plugin hooks (`extensions.js`).
+- **Elite UI Refinements & Standalone Hub Launcher**: Upgraded [notification.html](src/pages/account/notification.html), single-page [ecommerce-product-detail.html](src/pages/ecommerce/ecommerce-product-detail.html), [ui-cards.html](src/pages/ui-elements/ui-cards.html), [ui-cards-hover.html](src/pages/ui-elements/ui-cards-hover.html), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
+- **WCAG 2.2 AA, Playwright E2E, Full 134-Page Inventory & CI/CD**: Automated full page inventory (`page-inventory.json`), `8` Playwright E2E acceptance specs (`npm run test:e2e`), `50` unit/architecture tests, `10`-width responsive matrix (`190` checks), full `134`-page browser sweep, and GitHub Actions PR/push verification (`.github/workflows/deploy.yml`).
+
+<details>
+<summary>Previous Release: v1.0.1 Summary</summary>
 
 - **DOM-First Zero-JSON Navigation**: Removed `sidebar-config.json`; `src/partials/sidebar.html` is parsed directly from HTML (`parseSidebarDom`), including **Read Mail** (`read.html`) and direct submenu links to all **7 Standalone Dashboards**.
 - **Zero-Preloader & Blazing First Paint**: Removed preloader overlays completely, enabled synchronous zero-splash head hydration (`xv-no-transitions`), split offline `*.classic.js` bundles, slimmed `auth.scss` / `home.scss`, and pruned unused dependencies.
 - **Unified Mail Suite Grammar (`inbox.html`, `compose.html`, `read.html`)**: Standardized shared `mail-sidebar` navigation, card headers/footers, live store counts, and Porcelain/Obsidian dark tokens across all three mail views.
-- **Upgraded Elite Documentation**: Rebuilt `src/pages/documentation.html` as a filterable Elite Architect manual (`v1.0.1`) synchronized with `docs/` and `README.md`.
-- **Security & Build Hardening**: Fixed dynamic tag XSS in `form-extras.html`, resolved deterministic mirroring into `dist/standalone-dashboards/`, and upgraded `vite`, `sharp`, `echarts`, `highcharts`, and transitive packages to `0` npm audit vulnerabilities.
+- **Upgraded Elite Documentation & Hardening**: Rebuilt `documentation.html` and eliminated dynamic XSS & dependency vulnerabilities.
+
+</details>
 
 ---
 
@@ -72,8 +83,9 @@ xivig.github.io/
 │       ├── build/              # index.js (-> dist/ & docs/), optimize-images.js, replace-links.js
 │       ├── laravel/            # generate.js (dist/ -> laravel-generated/), export-assets.js
 │       ├── standalone/         # generate.js (dist/ -> standalone-dashboards/)
-│       ├── verify/             # check-links.js, browser-verify.js
-│       └── tests/              # Automated Node test suite (45 tests across *.test.js)
+│       ├── e2e/                # Playwright acceptance E2E suite (`production-acceptance.spec.js`)
+│       ├── verify/             # check-links.js, browser-verify.js, page-inventory.js
+│       └── tests/              # Automated Node test suite (50 tests across *.test.js)
 ├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
 ├── docs/                       # Canonical GitHub Pages Documentation Site (README + all 11 guides rendered)
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
@@ -161,6 +173,9 @@ Generated standalone directories:
 
 ## 📚 Technical Documentation
 
+### Design System & Component Reference
+- **[Unified Design System Guide](./docs/guides/DESIGN_SYSTEM.md)**: Visual tokens, 25 documented components, Playground, Form/Report Builders, PWA, i18n, and Extension Registry.
+
 ### Build & Automation
 - **[Build System Guide](./docs/guides/BUILD_SYSTEM_GUIDE.md)**: Vite 8 bundling, image optimization, and `dist/` + `docs/` export.
 - **[Utility Scripts](./docs/guides/UTILITY_SCRIPTS.md)**: Reference for scripts under `src/tasks/`.
@@ -188,8 +203,11 @@ Generated standalone directories:
 | `npm run build:laravel` | Exports categorized assets into `laravel-generated/public/` |
 | `npm run images` | Runs standalone Sharp image synchronization & WebP conversion into `dist/assets/` |
 | `npm test` | Runs automated unit, security, architecture, and Laravel generator tests |
+| `npm run test:e2e` | Runs Playwright E2E acceptance, theme persistence, accessibility & visual checks |
+| `npm run test:browser` | Runs headless Edge HTTP & `file://` verification + full 134-page inventory sweep |
+| `npm run inventory` | Audits & exports `page-inventory.json` mapping all `src/` pages to `dist/` |
+| `npm run audit:security` | Checks dependency tree against `npm audit --audit-level=high` |
 | `npm run lint:links` | Validates internal links, assets, `img[alt]`, and `target="_blank"` security across `dist/` & `docs/` |
-| `npm run test:browser` | Runs headless Edge HTTP & `file://` responsive + interactive verification |
 | `npm run preview` | Locally previews the compiled `dist/` Admin App build |
 
 ---

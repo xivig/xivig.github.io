@@ -1,265 +1,292 @@
-{{#> admin-layout title="Cards Hover" parentTitle="UI Elements" }}
+{{#> admin-layout title="Cards Hover" parentTitle="UI Elements" actionText="Design System" actionUrl="design-system.html" }}
 
-<div class="card card-box p-0 border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-    <div class="card-header bg-transparent py-4 px-4 border-bottom border-light border-opacity-10 d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-            <h5 class="fw-bold mb-1 text-main">Interactive Hover Cards Showcase</h5>
-            <small class="text-muted">High-performance CSS micro-interactions, glass overlays, and directional slide reveals</small>
-        </div>
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1.5 extra-small fw-bold">
-                <i class="bi bi-magic me-1"></i> GPU Accelerated
-            </span>
+<div id="uiCardsHoverRoot" class="container-fluid px-0">
+    <!-- Top Showcase Hero Card -->
+    <div class="xv-card xv-card--elevated p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h5 fw-bold mb-1 text-main">Interactive Hover Cards Showcase</h2>
+                <p class="small text-muted mb-0">High-performance CSS micro-interactions, glass overlays, and directional slide reveals</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Filter hover card styles">
+                    <button type="button" class="btn btn-primary active" data-hover-filter="all">All (8)</button>
+                    <button type="button" class="btn btn-outline-primary" data-hover-filter="glass">Glass Reveal</button>
+                    <button type="button" class="btn btn-outline-primary" data-hover-filter="slide">Directional</button>
+                </div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1.5 extra-small fw-bold">
+                    <i class="bi bi-magic me-1" aria-hidden="true"></i> GPU Accelerated
+                </span>
+            </div>
         </div>
     </div>
 
-    <div class="card-body p-4 p-md-5">
-        <!-- 1. Fade-in Overlay Section -->
-        <div class="mb-5">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <div>
-                    <h5 class="fw-bold text-main mb-1">Fade-in Glassmorphism Reveal</h5>
-                    <p class="text-muted extra-small mb-0">Smooth opacity and blur transitions triggered via <code class="text-primary">.da-overlay</code></p>
+    <!-- 1. Fade-in Overlay Section -->
+    <section class="xv-card p-4 mb-4" data-hover-section="glass">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div>
+                <h2 class="h5 fw-bold text-main mb-1">Fade-in Glassmorphism Reveal</h2>
+                <p class="text-muted extra-small mb-0">Smooth opacity and blur transitions triggered via <code class="text-primary">.da-overlay</code> (hover or keyboard focus)</p>
+            </div>
+            <span class="badge bg-secondary-subtle text-muted rounded-pill px-2.5 py-1 extra-small fw-bold">Default Overlay</span>
+        </div>
+
+        <div class="row g-4">
+            <!-- Architect 1 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-05.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Alex Carter">
+                        <div class="da-overlay">
+                            <div class="da-social">
+                                <ul>
+                                    <li><a href="https://github.com/xivig/xivig.github.io" target="_blank" title="GitHub" aria-label="Alex Carter GitHub" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="LinkedIn" aria-label="Alex Carter LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+                                    <li><a href="mailto:alex.carter@xivig.com" title="Email" aria-label="Email Alex Carter"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Alex Carter</h3>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Lead Architect</span>
+                        <p class="text-muted extra-small mb-0">Core Runtime &amp; Vite Infrastructure</p>
+                    </div>
                 </div>
-                <span class="badge bg-secondary-subtle text-muted rounded-pill px-2.5 py-1 extra-small fw-bold">Default Overlay</span>
             </div>
 
-            <div class="row g-4">
-                <!-- Architect 1 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-05.jpg" class="w-100 h-100 object-fit-cover" alt="Alex Carter">
-                            <div class="da-overlay">
-                                <div class="da-social">
-                                    <ul>
-                                        <li><a href="https://github.com/xivig/xivig.github.io" target="_blank" title="GitHub" rel="noopener noreferrer"><i class="bi bi-github"></i></a></li>
-                                        <li><a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
-                                        <li><a href="mailto:alex.carter@xivig.com" title="Email"><i class="bi bi-envelope"></i></a></li>
-                                    </ul>
-                                </div>
+            <!-- Architect 2 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-02.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Elena Rostova">
+                        <div class="da-overlay">
+                            <div class="da-social">
+                                <ul>
+                                    <li><a href="#" title="GitHub" aria-label="Elena Rostova GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="LinkedIn" aria-label="Elena Rostova LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="Discord" aria-label="Elena Rostova Discord"><i class="bi bi-discord" aria-hidden="true"></i></a></li>
+                                </ul>
                             </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Alex Carter</h6>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Lead Architect</span>
-                            <p class="text-muted extra-small mb-0">Core Runtime &amp; Vite Infrastructure</p>
                         </div>
                     </div>
-                </div>
-
-                <!-- Architect 2 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-02.jpg" class="w-100 h-100 object-fit-cover" alt="Elena Rostova">
-                            <div class="da-overlay">
-                                <div class="da-social">
-                                    <ul>
-                                        <li><a href="#" title="GitHub"><i class="bi bi-github"></i></a></li>
-                                        <li><a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
-                                        <li><a href="#" title="Discord"><i class="bi bi-discord"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Elena Rostova</h6>
-                            <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Cloud Lead</span>
-                            <p class="text-muted extra-small mb-0">Edge Clusters &amp; Anycast Routing</p>
-                        </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Elena Rostova</h3>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Cloud Lead</span>
+                        <p class="text-muted extra-small mb-0">Edge Clusters &amp; Anycast Routing</p>
                     </div>
                 </div>
+            </div>
 
-                <!-- Architect 3 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-03.jpg" class="w-100 h-100 object-fit-cover" alt="Marcus Vance">
-                            <div class="da-overlay">
-                                <div class="da-social">
-                                    <ul>
-                                        <li><a href="#" title="GitHub"><i class="bi bi-github"></i></a></li>
-                                        <li><a href="#" title="Twitter"><i class="bi bi-twitter-x"></i></a></li>
-                                        <li><a href="#" title="Email"><i class="bi bi-envelope"></i></a></li>
-                                    </ul>
-                                </div>
+            <!-- Architect 3 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-03.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Marcus Vance">
+                        <div class="da-overlay">
+                            <div class="da-social">
+                                <ul>
+                                    <li><a href="#" title="GitHub" aria-label="Marcus Vance GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="Twitter" aria-label="Marcus Vance X profile"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="Email" aria-label="Email Marcus Vance"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+                                </ul>
                             </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Marcus Vance</h6>
-                            <span class="badge bg-warning-subtle text-warning rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Principal SRE</span>
-                            <p class="text-muted extra-small mb-0">Kubernetes &amp; Cluster Health</p>
                         </div>
                     </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Marcus Vance</h3>
+                        <span class="badge bg-warning-subtle text-warning rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Principal SRE</span>
+                        <p class="text-muted extra-small mb-0">Kubernetes &amp; Cluster Health</p>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Architect 4 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-04.jpg" class="w-100 h-100 object-fit-cover" alt="Sophia Chen">
-                            <div class="da-overlay">
-                                <div class="da-social">
-                                    <ul>
-                                        <li><a href="#" title="Figma"><i class="bi bi-palette"></i></a></li>
-                                        <li><a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
-                                        <li><a href="#" title="Dribbble"><i class="bi bi-dribbble"></i></a></li>
-                                    </ul>
-                                </div>
+            <!-- Architect 4 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-04.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Sophia Chen">
+                        <div class="da-overlay">
+                            <div class="da-social">
+                                <ul>
+                                    <li><a href="#" title="Figma" aria-label="Sophia Chen Figma"><i class="bi bi-palette" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="LinkedIn" aria-label="Sophia Chen LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+                                    <li><a href="#" title="Dribbble" aria-label="Sophia Chen Dribbble"><i class="bi bi-dribbble" aria-hidden="true"></i></a></li>
+                                </ul>
                             </div>
                         </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Sophia Chen</h6>
-                            <span class="badge bg-purple-subtle text-purple rounded-pill px-2 py-0.5 extra-small fw-bold mb-1" style="background: rgba(139, 92, 246, 0.1); color: #8B5CF6;">Design Systems</span>
-                            <p class="text-muted extra-small mb-0">Atelier Tokens &amp; Component UX</p>
-                        </div>
+                    </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Sophia Chen</h3>
+                        <span class="badge bg-info-subtle text-info rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Design Systems</span>
+                        <p class="text-muted extra-small mb-0">Atelier Tokens &amp; Component UX</p>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- 2. Directional Slide Overlays -->
-        <div class="mb-5">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <div>
-                    <h5 class="fw-bold text-main mb-1">Directional Slide Transitions</h5>
-                    <p class="text-muted extra-small mb-0">Hardware-accelerated CSS transforms from 4 orthogonal axes</p>
-                </div>
-                <div class="d-flex gap-2">
-                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Left</span>
-                    <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Right</span>
-                    <span class="badge bg-warning-subtle text-warning rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Top</span>
-                    <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Bottom</span>
+    <!-- 2. Directional Slide Overlays -->
+    <section class="xv-card p-4 mb-4" data-hover-section="slide">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div>
+                <h2 class="h5 fw-bold text-main mb-1">Directional Slide Transitions</h2>
+                <p class="text-muted extra-small mb-0">Hardware-accelerated CSS transforms from 4 orthogonal axes</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Left</span>
+                <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Right</span>
+                <span class="badge bg-warning-subtle text-warning rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Top</span>
+                <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-1 extra-small fw-bold">Slide Bottom</span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Slide Left -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-07.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Liam O'Connor">
+                        <div class="da-overlay da-slide-left">
+                            <div class="text-center p-3">
+                                <span class="badge bg-primary rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Left</span>
+                                <div class="text-white fw-bold mb-3 small">DevOps Pipeline</div>
+                                <div class="da-social justify-content-center">
+                                    <ul>
+                                        <li><a href="#" title="GitHub" aria-label="Liam O'Connor GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                                        <li><a href="#" title="Terminal" aria-label="Liam O'Connor CLI"><i class="bi bi-terminal" aria-hidden="true"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Liam O'Connor</h3>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">CI/CD Architect</span>
+                        <p class="text-muted extra-small mb-0"><code class="text-primary">.da-slide-left</code></p>
+                    </div>
                 </div>
             </div>
 
-            <div class="row g-4">
-                <!-- Slide Left -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-07.jpg" class="w-100 h-100 object-fit-cover" alt="Liam O'Connor">
-                            <div class="da-overlay da-slide-left">
-                                <div class="text-center p-3">
-                                    <span class="badge bg-primary rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Left</span>
-                                    <h6 class="text-white fw-bold mb-3 small">DevOps Pipeline</h6>
-                                    <div class="da-social justify-content-center">
-                                        <ul>
-                                            <li><a href="#" title="GitHub"><i class="bi bi-github"></i></a></li>
-                                            <li><a href="#" title="Terminal"><i class="bi bi-terminal"></i></a></li>
-                                        </ul>
-                                    </div>
+            <!-- Slide Right -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-08.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Aria Montgomery">
+                        <div class="da-overlay da-slide-right">
+                            <div class="text-center p-3">
+                                <span class="badge bg-success rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Right</span>
+                                <div class="text-white fw-bold mb-3 small">Security Officer</div>
+                                <div class="da-social justify-content-center">
+                                    <ul>
+                                        <li><a href="#" title="Key" aria-label="Aria Montgomery Security"><i class="bi bi-shield-lock" aria-hidden="true"></i></a></li>
+                                        <li><a href="#" title="LinkedIn" aria-label="Aria Montgomery LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+                                    </ul>
                                 </div>
                             </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Liam O'Connor</h6>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">CI/CD Architect</span>
-                            <p class="text-muted extra-small mb-0"><code class="text-primary">.da-slide-left</code></p>
                         </div>
                     </div>
-                </div>
-
-                <!-- Slide Right -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-08.jpg" class="w-100 h-100 object-fit-cover" alt="Aria Montgomery">
-                            <div class="da-overlay da-slide-right">
-                                <div class="text-center p-3">
-                                    <span class="badge bg-success rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Right</span>
-                                    <h6 class="text-white fw-bold mb-3 small">Security Officer</h6>
-                                    <div class="da-social justify-content-center">
-                                        <ul>
-                                            <li><a href="#" title="Key"><i class="bi bi-shield-lock"></i></a></li>
-                                            <li><a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Aria Montgomery</h6>
-                            <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Zero-Trust Lead</span>
-                            <p class="text-muted extra-small mb-0"><code class="text-success">.da-slide-right</code></p>
-                        </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Aria Montgomery</h3>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Zero-Trust Lead</span>
+                        <p class="text-muted extra-small mb-0"><code class="text-success">.da-slide-right</code></p>
                     </div>
                 </div>
+            </div>
 
-                <!-- Slide Top -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-09.jpg" class="w-100 h-100 object-fit-cover" alt="David Sterling">
-                            <div class="da-overlay da-slide-top">
-                                <div class="text-center p-3">
-                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Top</span>
-                                    <h6 class="text-white fw-bold mb-3 small">Database Architect</h6>
-                                    <div class="da-social justify-content-center">
-                                        <ul>
-                                            <li><a href="#" title="Database"><i class="bi bi-database"></i></a></li>
-                                            <li><a href="#" title="Slack"><i class="bi bi-slack"></i></a></li>
-                                        </ul>
-                                    </div>
+            <!-- Slide Top -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-09.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="David Sterling">
+                        <div class="da-overlay da-slide-top">
+                            <div class="text-center p-3">
+                                <span class="badge bg-warning text-dark rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Top</span>
+                                <div class="text-white fw-bold mb-3 small">Database Architect</div>
+                                <div class="da-social justify-content-center">
+                                    <ul>
+                                        <li><a href="#" title="Database" aria-label="David Sterling Database"><i class="bi bi-database" aria-hidden="true"></i></a></li>
+                                        <li><a href="#" title="Slack" aria-label="David Sterling Slack"><i class="bi bi-slack" aria-hidden="true"></i></a></li>
+                                    </ul>
                                 </div>
                             </div>
-                        </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">David Sterling</h6>
-                            <span class="badge bg-warning-subtle text-warning rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Storage &amp; I/O</span>
-                            <p class="text-muted extra-small mb-0"><code class="text-warning">.da-slide-top</code></p>
                         </div>
                     </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">David Sterling</h3>
+                        <span class="badge bg-warning-subtle text-warning rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">Storage &amp; I/O</span>
+                        <p class="text-muted extra-small mb-0"><code class="text-warning">.da-slide-top</code></p>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Slide Bottom -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="da-card h-100 shadow-sm">
-                        <div class="da-card-photo" style="height: 260px;">
-                            <img src="/assets/images/avatar-10.jpg" class="w-100 h-100 object-fit-cover" alt="Hannah Zhao">
-                            <div class="da-overlay da-slide-bottom">
-                                <div class="text-center p-3">
-                                    <span class="badge bg-info rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Bottom</span>
-                                    <h6 class="text-white fw-bold mb-3 small">Frontend Core</h6>
-                                    <div class="da-social justify-content-center">
-                                        <ul>
-                                            <li><a href="#" title="Code"><i class="bi bi-code-slash"></i></a></li>
-                                            <li><a href="#" title="Globe"><i class="bi bi-globe"></i></a></li>
-                                        </ul>
-                                    </div>
+            <!-- Slide Bottom -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="da-card h-100 shadow-sm">
+                    <div class="da-card-photo" style="height: 260px;">
+                        <img src="/assets/images/avatar-10.jpg" width="320" height="260" class="w-100 h-100 object-fit-cover" alt="Hannah Zhao">
+                        <div class="da-overlay da-slide-bottom">
+                            <div class="text-center p-3">
+                                <span class="badge bg-info rounded-pill px-3 py-1 extra-small fw-bold mb-2">Slide Bottom</span>
+                                <div class="text-white fw-bold mb-3 small">Frontend Core</div>
+                                <div class="da-social justify-content-center">
+                                    <ul>
+                                        <li><a href="#" title="Code" aria-label="Hannah Zhao Code"><i class="bi bi-code-slash" aria-hidden="true"></i></a></li>
+                                        <li><a href="#" title="Globe" aria-label="Hannah Zhao Website"><i class="bi bi-globe" aria-hidden="true"></i></a></li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
-                        <div class="da-card-content p-3 text-center">
-                            <h6 class="fw-bold text-main mb-1">Hannah Zhao</h6>
-                            <span class="badge bg-info-subtle text-info rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">UI Performance</span>
-                            <p class="text-muted extra-small mb-0"><code class="text-info">.da-slide-bottom</code></p>
-                        </div>
+                    </div>
+                    <div class="da-card-content p-3 text-center">
+                        <h3 class="h6 fw-bold text-main mb-1">Hannah Zhao</h3>
+                        <span class="badge bg-info-subtle text-info rounded-pill px-2 py-0.5 extra-small fw-bold mb-1">UI Performance</span>
+                        <p class="text-muted extra-small mb-0"><code class="text-info">.da-slide-bottom</code></p>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- 3. Architecture Blueprint Implementation Matrix -->
-        <div class="p-4 rounded-4 border border-light border-opacity-10 bg-light bg-opacity-30">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <div>
-                    <h6 class="fw-bold text-main mb-1">Developer Implementation Guide</h6>
-                    <p class="text-muted extra-small mb-0">Use modular CSS classes on any container element to achieve instant glassmorphism overlays.</p>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-card</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-card-photo</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-overlay</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-left</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-right</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-top</span>
-                    <span class="badge bg-dark rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-bottom</span>
-                </div>
+    <!-- 3. Developer Implementation Matrix -->
+    <div class="xv-card p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h6 fw-bold text-main mb-1">Developer Implementation Guide</h2>
+                <p class="text-muted extra-small mb-0">Use modular CSS classes on any container element to achieve instant glassmorphism overlays.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-card</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-card-photo</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-overlay</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-left</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-right</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-top</span>
+                <span class="badge bg-body-tertiary text-main border rounded-pill px-3 py-1.5 font-monospace extra-small">.da-slide-bottom</span>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var root = document.getElementById('uiCardsHoverRoot');
+        if (!root) return;
+        root.querySelectorAll('[data-hover-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var filter = btn.getAttribute('data-hover-filter');
+                root.querySelectorAll('[data-hover-filter]').forEach(function (b) {
+                    var active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.classList.toggle('btn-primary', active);
+                    b.classList.toggle('btn-outline-primary', !active);
+                });
+                root.querySelectorAll('[data-hover-section]').forEach(function (sec) {
+                    sec.classList.toggle('d-none', filter !== 'all' && sec.getAttribute('data-hover-section') !== filter);
+                });
+            });
+        });
+    })();
+</script>
 
 {{/admin-layout}}

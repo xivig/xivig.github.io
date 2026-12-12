@@ -49,14 +49,19 @@
     background: var(--auth-card-bg); // Keep var for theme support
     border: 1px solid var(--auth-card-border);
     border-radius: 2rem;
-    padding: 3rem 2.5rem;
+    padding: 2.75rem 2.75rem;
     box-shadow: var(--auth-shadow);
     width: 100%;
-    max-width: 440px;
+    max-width: 560px;
     position: relative;
     z-index: 1;
     color: var(--auth-text-main);
     transition: all 0.3s ease;
+
+    @media (max-width: 575.98px) {
+        padding: 1.75rem 1.25rem;
+        border-radius: 1.25rem;
+    }
 
     &__title {
         font-weight: 800;
@@ -67,7 +72,7 @@
 
     &__subtitle {
         color: var(--auth-text-muted);
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.75rem;
     }
 }
 
@@ -120,12 +125,19 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        text-decoration: none !important;
         border-radius: 1rem;
         background: var(--auth-social-bg);
         border: 1px solid var(--auth-social-border);
         color: var(--auth-text-main);
         font-size: 1.25rem;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        i,
+        svg {
+            text-decoration: none;
+            line-height: 1;
+        }
 
         &:hover {
             transform: translateY(-2px);

@@ -14,6 +14,7 @@ import { fixLinks } from './replace-links.js';
 import { validateDirectory } from '../verify/check-links.js';
 import { optimizeImagesTo } from './optimize-images.js';
 import { generateStandaloneDashboards } from '../standalone/generate.js';
+import { generatePageInventory } from '../verify/page-inventory.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -71,6 +72,9 @@ async function compileViteClassic() {
         { spec: './pages/lms-ui.js', key: 'classic-lms', input: path.join(srcDir, 'assets/js/pages/lms-ui.js'), globalName: 'XivigClassicMod_lms' },
         { spec: './pages/cms-ui.js', key: 'classic-cms', input: path.join(srcDir, 'assets/js/pages/cms-ui.js'), globalName: 'XivigClassicMod_cms' },
         { spec: './pages/commerce-ui.js', key: 'classic-commerce', input: path.join(srcDir, 'assets/js/pages/commerce-ui.js'), globalName: 'XivigClassicMod_commerce' },
+        { spec: './pages/component-playground.js', key: 'classic-playground', input: path.join(srcDir, 'assets/js/pages/component-playground.js'), globalName: 'XivigClassicMod_playground' },
+        { spec: './pages/form-builder.js', key: 'classic-form-builder', input: path.join(srcDir, 'assets/js/pages/form-builder.js'), globalName: 'XivigClassicMod_formBuilder' },
+        { spec: './pages/report-builder.js', key: 'classic-report-builder', input: path.join(srcDir, 'assets/js/pages/report-builder.js'), globalName: 'XivigClassicMod_reportBuilder' },
     ];
 
     const classicLoaderPrelude = `
@@ -363,6 +367,7 @@ async function generateManifestsAndSeo(durationMs) {
     };
 
     await writeStaticFeedsAndManifest(distDir, distRoutes, buildManifest);
+    await generatePageInventory({ srcDir, distDir });
 
     if (process.env.BUILD_ANALYZE === '1' || process.argv.includes('--analyze')) {
         console.log('\n   📦 Top Bundle Chunks (Raw vs Gzip):');

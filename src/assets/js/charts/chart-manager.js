@@ -1,4 +1,5 @@
 import { Chart, registerables } from 'chart.js';
+import { observeLazyMount, isReducedMotionPreferred } from './lazy-chart.js';
 Chart.register(...registerables);
 
 const ChartManager = (() => {
@@ -48,7 +49,7 @@ const ChartManager = (() => {
                     ticks: { color: themeColors.text }
                 }
             },
-            animation: { duration: 800 }
+            animation: isReducedMotionPreferred() ? false : { duration: 800 }
         };
 
         // Merge custom options
@@ -59,11 +60,11 @@ const ChartManager = (() => {
             scales: config.options?.scales ? { ...defaultOptions.scales, ...config.options.scales } : defaultOptions.scales
         };
 
-        return new Chart(canvas, {
+        return observeLazyMount(canvas, () => new Chart(canvas, {
             type: config.type,
             data: config.data,
             options: mergedOptions
-        });
+        }));
     };
 
     return {

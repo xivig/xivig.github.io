@@ -1,0 +1,634 @@
+/* ==========================================================================
+   XIVIG UNIFIED DESIGN SYSTEM — REUSABLE COMPONENT PRIMITIVES (1–25)
+   4px spacing base | 6px / 10px / 14px radius | Porcelain Light + Obsidian Dark
+   ========================================================================== */
+
+/* 1. Button System (Primary, Secondary, Outline, Ghost, Danger) */
+.btn-ghost,
+.xv-btn--ghost {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--xv-text, #111827) !important;
+    box-shadow: none !important;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        background-color: var(--bg-subtle, #F1F5F9) !important;
+        color: var(--xv-brand, #4059E8) !important;
+        border-color: var(--xv-border-subtle, rgba(15, 23, 42, 0.08)) !important;
+        transform: none;
+    }
+
+    &:disabled,
+    &.disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    [data-bs-theme="dark"] & {
+        color: var(--xv-text, #F3F4F6) !important;
+
+        &:hover:not(:disabled),
+        &:focus-visible {
+            background-color: rgba(255, 255, 255, 0.06) !important;
+            color: #A5B4FC !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+    }
+}
+
+.btn.is-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Standardized Cards: Standard, Elevated, Interactive */
+.xv-card {
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--xv-border, #E6EBF3);
+    border-radius: var(--xv-radius-lg, 14px);
+    padding: var(--xv-space-6, 24px);
+    box-shadow: var(--xv-shadow-xs);
+    color: var(--xv-text, #111827);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    &--elevated {
+        box-shadow: var(--xv-shadow-md);
+    }
+
+    &--interactive {
+        cursor: pointer;
+
+        &:hover {
+            border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.45);
+            box-shadow: var(--xv-shadow-md);
+            transform: translateY(-2px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--xv-focus-outline, #4059E8);
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* Consistent Icon Sizing Utility */
+.xv-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+
+    &--xs { font-size: var(--xv-icon-xs, 0.75rem); }
+    &--sm { font-size: var(--xv-icon-sm, 0.875rem); }
+    &--md { font-size: var(--xv-icon-md, 1rem); }
+    &--lg { font-size: var(--xv-icon-lg, 1.25rem); }
+    &--xl { font-size: var(--xv-icon-xl, 1.5rem); }
+}
+
+/* 2. Input States Consistency (Focus, Error, Valid, Disabled) */
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+    background-color: var(--bg-subtle, #F1F5F9) !important;
+    color: var(--xv-muted, #64748B) !important;
+    border-color: var(--xv-border, #E6EBF3) !important;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+[data-bs-theme="dark"] .form-control:disabled,
+[data-bs-theme="dark"] .form-control[readonly],
+[data-bs-theme="dark"] .form-select:disabled {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: var(--xv-muted, #9398A6) !important;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--xv-danger, #EF5A6F) !important;
+    box-shadow: 0 0 0 3px rgba(239, 90, 111, 0.14);
+}
+
+/* 3. Reusable MultiSelect Component */
+.xv-multiselect {
+    position: relative;
+
+    &__control {
+        min-height: 42px;
+        border: 1px solid var(--xv-border, #E6EBF3);
+        border-radius: var(--xv-radius-md, 10px);
+        background: var(--card-bg, #FFFFFF);
+        padding: 4px 36px 4px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:focus-within {
+            border-color: var(--xv-brand, #4059E8);
+            box-shadow: var(--xv-focus-ring);
+        }
+    }
+
+    &__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: var(--xv-radius-sm, 6px);
+        background: var(--xv-badge-info-bg, #EEF4FF);
+        color: var(--xv-badge-info-text, #3159B8);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    &__chip-remove {
+        border: none;
+        background: transparent;
+        color: currentColor;
+        padding: 0;
+        line-height: 1;
+        opacity: 0.7;
+        cursor: pointer;
+
+        &:hover { opacity: 1; }
+    }
+
+    &__placeholder {
+        color: var(--xv-muted, #64748B);
+        font-size: 0.875rem;
+    }
+
+    &__caret {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--xv-muted, #64748B);
+        pointer-events: none;
+    }
+
+    &__menu {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 4px);
+        z-index: 1060;
+        background: var(--card-bg, #FFFFFF);
+        border: 1px solid var(--xv-border, #E6EBF3);
+        border-radius: var(--xv-radius-lg, 14px);
+        box-shadow: var(--xv-shadow-lg);
+        padding: 6px;
+        max-height: 220px;
+        overflow-y: auto;
+        display: none;
+
+        &.is-open { display: block; }
+    }
+
+    &__option {
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: var(--xv-text, #111827);
+        padding: 8px 10px;
+        border-radius: var(--xv-radius-sm, 6px);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--bg-subtle, #F8FAFC);
+            color: var(--xv-brand, #4059E8);
+            outline: none;
+        }
+
+        &.is-selected {
+            background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.1);
+            color: var(--xv-brand, #4059E8);
+            font-weight: 600;
+        }
+    }
+}
+
+/* 6. Modal Sizing Consistency */
+.modal-content {
+    border-radius: var(--xv-radius-lg, 14px);
+    border: 1px solid var(--xv-border, #E6EBF3);
+    box-shadow: var(--xv-shadow-lg);
+    background-color: var(--card-bg, #FFFFFF);
+    color: var(--xv-text, #111827);
+}
+
+/* 8. Toast Notification System */
+.xv-toast-stack {
+    position: fixed;
+    bottom: var(--xv-space-6, 24px);
+    right: var(--xv-space-6, 24px);
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    gap: var(--xv-space-2, 8px);
+    max-width: 360px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.xv-toast {
+    pointer-events: auto;
+    background: var(--card-bg, #FFFFFF);
+    color: var(--xv-text, #111827);
+    border: 1px solid var(--xv-border, #E6EBF3);
+    border-left-width: 4px;
+    border-radius: var(--xv-radius-md, 10px);
+    box-shadow: var(--xv-shadow-lg);
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: xvToastIn 0.2s ease-out;
+
+    &--success { border-left-color: var(--xv-success, #12B981); }
+    &--warning { border-left-color: var(--xv-warning, #F5A524); }
+    &--danger  { border-left-color: var(--xv-danger, #EF5A6F); }
+    &--info    { border-left-color: var(--xv-brand, #4059E8); }
+}
+
+@keyframes xvToastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 11. Avatar System */
+.xv-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    background: var(--xv-badge-info-bg, #EEF4FF);
+    color: var(--xv-badge-info-text, #3159B8);
+    flex-shrink: 0;
+    user-select: none;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+    }
+
+    &--xs { width: 24px; height: 24px; font-size: 0.65rem; }
+    &--sm { width: 32px; height: 32px; font-size: 0.75rem; }
+    &--md { width: 40px; height: 40px; font-size: 0.875rem; }
+    &--lg { width: 52px; height: 52px; font-size: 1rem; }
+    &--xl { width: 68px; height: 68px; font-size: 1.25rem; }
+
+    &__status {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid var(--card-bg, #FFFFFF);
+
+        &--online  { background: var(--xv-success, #12B981); }
+        &--away    { background: var(--xv-warning, #F5A524); }
+        &--busy    { background: var(--xv-danger, #EF5A6F); }
+        &--offline { background: var(--xv-slate-400, #94A3B8); }
+    }
+}
+
+.xv-avatar-group {
+    display: inline-flex;
+    align-items: center;
+
+    > .xv-avatar:not(:first-child) {
+        margin-left: -10px;
+        box-shadow: 0 0 0 2px var(--card-bg, #FFFFFF);
+    }
+}
+
+/* 19. File Upload Dropzone */
+.xv-upload-zone {
+    border: 1.5px dashed var(--xv-border-strong, #CBD5E1);
+    border-radius: var(--xv-radius-lg, 14px);
+    padding: var(--xv-space-6, 24px);
+    text-align: center;
+    background: var(--bg-subtle, #F8FAFC);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+    cursor: pointer;
+
+    &:hover,
+    &.is-dragover,
+    &:focus-visible {
+        border-color: var(--xv-brand, #4059E8);
+        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.05);
+        outline: none;
+    }
+}
+
+/* 22. Chart Wrapper */
+.xv-chart-wrapper {
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--xv-border, #E6EBF3);
+    border-radius: var(--xv-radius-lg, 14px);
+    padding: var(--xv-space-5, 20px);
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Responsive DataTables, Chart Legends, Forms & Modals across 320px–1920px */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.apexcharts-canvas,
+.apexcharts-svg,
+.highcharts-container,
+.echart {
+    max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .apexcharts-legend {
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        gap: 4px 10px !important;
+    }
+
+    .dataTables_wrapper .row {
+        gap: 8px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    .page-header__inner {
+        padding: 16px !important;
+    }
+
+    .page-header__title {
+        font-size: 1.45rem !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* 17. XIVIG Elite Pagination System (Global Light + Dark, Ellipsis & Accessible) */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    --bs-pagination-padding-x: 0.65rem;
+    --bs-pagination-padding-y: 0.35rem;
+    --bs-pagination-font-size: 0.8125rem;
+    --bs-pagination-color: var(--xv-text, #111827);
+    --bs-pagination-bg: var(--card-bg, #FFFFFF);
+    --bs-pagination-border-color: var(--xv-border, #E6EBF3);
+    --bs-pagination-border-radius: var(--xv-radius-md, 10px);
+    --bs-pagination-hover-color: var(--xv-brand, #4059E8);
+    --bs-pagination-hover-bg: var(--bg-subtle, #F8FAFC);
+    --bs-pagination-hover-border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.35);
+    --bs-pagination-focus-color: var(--xv-brand, #4059E8);
+    --bs-pagination-focus-bg: var(--card-bg, #FFFFFF);
+    --bs-pagination-focus-box-shadow: var(--xv-focus-ring, 0 0 0 3px rgba(64, 89, 232, 0.28));
+    --bs-pagination-active-color: #FFFFFF;
+    --bs-pagination-active-bg: var(--xv-brand, #4059E8);
+    --bs-pagination-active-border-color: var(--xv-brand, #4059E8);
+    --bs-pagination-disabled-color: var(--xv-muted, #64748B);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: var(--xv-border-subtle, rgba(15, 23, 42, 0.08));
+
+    .page-item:first-child .page-link,
+    .page-item:last-child .page-link {
+        border-radius: var(--bs-pagination-border-radius);
+    }
+
+    .page-link {
+        min-width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 10px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        border-radius: var(--bs-pagination-border-radius) !important;
+        border: 1px solid var(--bs-pagination-border-color);
+        background-color: var(--bs-pagination-bg);
+        color: var(--bs-pagination-color);
+        text-decoration: none;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+
+        &:hover:not(:disabled):not(.disabled) {
+            background-color: var(--bs-pagination-hover-bg);
+            border-color: var(--bs-pagination-hover-border-color);
+            color: var(--bs-pagination-hover-color);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            z-index: 3;
+            outline: 2px solid var(--xv-focus-outline, #4059E8);
+            outline-offset: 2px;
+            box-shadow: var(--bs-pagination-focus-box-shadow);
+        }
+    }
+
+    .page-item.active .page-link,
+    .page-link[aria-current="page"] {
+        background-color: var(--bs-pagination-active-bg) !important;
+        border-color: var(--bs-pagination-active-border-color) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.28);
+        transform: none;
+    }
+
+    .page-item.disabled .page-link,
+    .page-link:disabled {
+        opacity: 0.45;
+        pointer-events: none;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .page-item--ellipsis .page-link {
+        border-color: transparent !important;
+        background: transparent !important;
+        min-width: 24px;
+        padding: 0 4px;
+        opacity: 0.65;
+        pointer-events: none;
+    }
+
+    &.pagination-sm .page-link {
+        min-width: 30px;
+        height: 30px;
+        padding: 0 8px;
+        font-size: 0.78125rem;
+    }
+
+    &.pagination-lg .page-link {
+        min-width: 42px;
+        height: 42px;
+        padding: 0 14px;
+        font-size: 0.9rem;
+    }
+
+    &.xv-pagination--pill .page-link {
+        border-radius: var(--xv-radius-pill, 999px) !important;
+    }
+
+    &.xv-pagination--soft .page-link {
+        border-color: transparent;
+        background-color: var(--bg-subtle, #F8FAFC);
+
+        [data-bs-theme="dark"] & {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    &.xv-pagination--grouped {
+        gap: 0;
+        display: inline-flex;
+        border: 1px solid var(--xv-border, #E6EBF3);
+        border-radius: var(--xv-radius-md, 10px);
+        overflow: hidden;
+        background: var(--card-bg, #FFFFFF);
+
+        .page-link {
+            border: none !important;
+            border-radius: 0 !important;
+            border-right: 1px solid var(--xv-border, #E6EBF3) !important;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        .page-item:last-child .page-link {
+            border-right: none !important;
+        }
+    }
+
+    [data-bs-theme="dark"] & {
+        --bs-pagination-color: var(--xv-text, #F3F4F6);
+        --bs-pagination-bg: #14161D;
+        --bs-pagination-border-color: rgba(255, 255, 255, 0.10);
+        --bs-pagination-hover-color: #A5B4FC;
+        --bs-pagination-hover-bg: rgba(255, 255, 255, 0.06);
+        --bs-pagination-hover-border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.55);
+        --bs-pagination-disabled-color: var(--xv-muted, #9398A6);
+        --bs-pagination-disabled-border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 767.98px), (pointer: coarse) {
+        .page-link {
+            min-width: 36px;
+            height: 36px;
+        }
+    }
+}
+
+.xv-pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* 23. Loading Skeleton */
+.xv-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--xv-slate-200, #E6EBF3);
+    border-radius: var(--xv-radius-sm, 6px);
+
+    [data-bs-theme="dark"] & {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        animation: xvShimmer 1.4s infinite;
+
+        [data-bs-theme="dark"] & {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+        }
+    }
+
+    &--text  { height: 12px; width: 100%; }
+    &--title { height: 20px; width: 55%; }
+    &--circle { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+    &--card  { height: 120px; border-radius: var(--xv-radius-lg, 14px); }
+}
+
+@keyframes xvShimmer {
+    100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xv-skeleton::after { animation: none; }
+}
+
+/* 24 & 25. Empty-State & Error-State Components */
+.xv-empty-state,
+.xv-error-state {
+    border: 1px dashed var(--xv-border, #E6EBF3);
+    border-radius: var(--xv-radius-lg, 14px);
+    padding: var(--xv-space-8, 32px) var(--xv-space-6, 24px);
+    text-align: center;
+    background: var(--card-bg, #FFFFFF);
+
+    &__icon {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--xv-radius-md, 10px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: var(--xv-space-3, 12px);
+    }
+}
+
+.xv-error-state {
+    border-style: solid;
+    border-color: rgba(239, 90, 111, 0.28);
+    background: rgba(239, 90, 111, 0.03);
+}

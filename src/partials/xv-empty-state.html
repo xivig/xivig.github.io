@@ -1,0 +1,12 @@
+<div class="xv-empty-state" role="status">
+    <div class="xv-empty-state__icon bg-primary-subtle text-primary mx-auto">
+        <i class="bi {{#if icon}}{{icon}}{{else}}bi-inbox{{/if}}" aria-hidden="true"></i>
+    </div>
+    <h4 class="h6 fw-bold text-main mb-1">{{#if title}}{{title}}{{else}}No items found{{/if}}</h4>
+    <p class="text-muted small mx-auto {{#if actionText}}mb-3{{else}}mb-0{{/if}}" style="max-width: 420px;">
+        {{#if description}}{{description}}{{else}}Adjust your search or create a new item to get started.{{/if}}
+    </p>
+    {{#if actionText}}
+    <a href="{{#if actionUrl}}{{actionUrl}}{{else}}javascript:;{{/if}}" class="btn btn-primary btn-sm rounded-pill px-4">{{actionText}}</a>
+    {{/if}}
+</div>

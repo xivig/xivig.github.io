@@ -1,0 +1,108 @@
+{{#> admin-layout title="Form Builder" parentTitle="Form" }}
+
+<div id="formBuilderRoot" class="container-fluid px-0">
+    <!-- Header Banner -->
+    <div class="card card-box p-4 mb-4 border-0">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 extra-small fw-bold mb-1 d-inline-block">SCHEMA STUDIO</span>
+                <h2 class="h4 fw-bold text-main mb-1" data-i18n="formBuilder.title">Configurable Form Builder</h2>
+                <p class="text-muted small mb-0">Compose accessible multi-column forms visually, validate constraints live, and export production HTML or JSON schemas.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" id="fbResetBtn">
+                    <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset Schema
+                </button>
+                <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold" id="fbCopyOutputBtn">
+                    <i class="bi bi-clipboard me-1" aria-hidden="true"></i> Copy Output
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <!-- Left: Field Palette & Schema Tree -->
+        <div class="col-xl-4">
+            <section class="card card-box p-4 mb-4" aria-label="Field Palette">
+                <h3 class="h6 fw-bold text-main mb-3"><i class="bi bi-plus-circle me-1 text-primary" aria-hidden="true"></i> Add Field Control</h3>
+                <div class="row g-2" id="fbPaletteButtons">
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="text"><i class="bi bi-fonts me-1" aria-hidden="true"></i> Text Input</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="email"><i class="bi bi-envelope me-1" aria-hidden="true"></i> Work Email</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="select"><i class="bi bi-menu-button-wide me-1" aria-hidden="true"></i> Select Menu</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="date"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> Date Picker</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="textarea"><i class="bi bi-textarea-t me-1" aria-hidden="true"></i> Textarea</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-outline-primary btn-sm w-100 text-start" data-fb-add="checkbox"><i class="bi bi-check-square me-1" aria-hidden="true"></i> Consent Check</button></div>
+                </div>
+            </section>
+
+            <section class="card card-box p-4" aria-label="Selected Field Inspector">
+                <h3 class="h6 fw-bold text-main mb-3"><i class="bi bi-pencil-square me-1 text-primary" aria-hidden="true"></i> Field Inspector</h3>
+                <form id="fbFieldEditor" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="fbEditLabel">Field Label</label>
+                        <input type="text" class="form-control form-control-sm" id="fbEditLabel" maxlength="64">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="fbEditName">Field Key</label>
+                        <input type="text" class="form-control form-control-sm font-monospace" id="fbEditName" maxlength="40">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="fbEditWidth">Column Span</label>
+                        <select class="form-select form-select-sm" id="fbEditWidth">
+                            <option value="col-12">Full Width (12 cols)</option>
+                            <option value="col-md-6">Half Row (6 cols)</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="fbEditPlaceholder">Placeholder / Hint</label>
+                        <input type="text" class="form-control form-control-sm" id="fbEditPlaceholder" maxlength="96">
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="fbEditRequired">
+                            <label class="form-check-label small fw-semibold" for="fbEditRequired">Required Field</label>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Center/Right: Live Form Preview + Code Schema -->
+        <div class="col-xl-8">
+            <section class="card card-box p-4 mb-4" aria-label="Live Interactive Form Preview">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-main mb-0">Live Accessible Form Canvas</h3>
+                        <small class="text-muted extra-small">Click any field card bar to inspect or reorder</small>
+                    </div>
+                    <span class="badge bg-success-subtle text-success rounded-pill px-2.5 extra-small fw-bold" id="fbFieldCount">4 Fields</span>
+                </div>
+
+                <!-- Ordered Field Chips -->
+                <div class="d-flex flex-wrap gap-2 mb-3" id="fbFieldOrderBar" aria-label="Reorder form fields"></div>
+
+                <!-- Rendered Preview Form -->
+                <form id="fbPreviewForm" class="row g-3 p-3 rounded-3 border bg-body-tertiary" novalidate>
+                    <div id="fbPreviewFields" class="row g-3 mx-0 px-0"></div>
+                    <div class="col-12 pt-2 d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold">Test Submit Validation</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Export Panel -->
+            <section class="card card-box p-4" aria-label="Form Schema Output">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Export format">
+                        <button type="button" class="btn btn-primary active" data-fb-tab="html">HTML Output</button>
+                        <button type="button" class="btn btn-outline-secondary" data-fb-tab="json">JSON Schema</button>
+                    </div>
+                    <span class="extra-small text-muted">WCAG 2.2 AA labels &amp; feedback auto-included</span>
+                </div>
+                <pre class="bg-dark text-light rounded-3 p-3 mb-0 small font-monospace overflow-auto" style="max-height: 260px;"><code id="fbCodeOutput"></code></pre>
+            </section>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

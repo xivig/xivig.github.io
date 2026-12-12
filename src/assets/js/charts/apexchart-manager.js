@@ -1,14 +1,23 @@
 import ApexCharts from 'apexcharts';
+import { observeLazyMount, isReducedMotionPreferred } from './lazy-chart.js';
 
 const ApexchartManager = {
     init(elementId, options) {
         const el = document.getElementById(elementId);
         if (!el) return null;
-        // Clean any existing chart instance
-        el.innerHTML = '';
-        const chart = new ApexCharts(el, options);
-        chart.render();
-        return chart;
+        return observeLazyMount(el, () => {
+            el.innerHTML = '';
+            const merged = {
+                ...options,
+                chart: {
+                    ...options.chart,
+                    animations: isReducedMotionPreferred() ? { enabled: false } : options.chart?.animations,
+                },
+            };
+            const chart = new ApexCharts(el, merged);
+            chart.render();
+            return chart;
+        });
     },
 
     initAll() {

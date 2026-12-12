@@ -14,10 +14,13 @@ window.bootstrap = bootstrap;
 
 // 3. CORE FOUNDATION & UI SERVICES (Always active; heavy interactive tools lazy-loaded)
 import { initXivig, releaseInitialTransitionLock } from './core/xivig-core.js';
+import { initAccessibility } from './core/accessibility.js';
 import UiController from './core/ui-controller.js';
 import NotificationService from './components/sweet-alert.js';
 import { initSidebar } from './core/sidebar.js';
 import { initSettings } from './core/settings.js';
+import { initI18n } from './core/i18n.js';
+import { initExtensions } from './core/extensions.js';
 import { initMobileController } from './core/mobile-controller.js';
 import { NotificationBadge } from './components/notification-badge.js';
 import { apiClient } from './core/api-client.js';
@@ -42,9 +45,12 @@ const App = {
         // Global structural shell (critical path only)
         try {
             initXivig();
+            initAccessibility();
             UiController.init();
             await initSidebar();
             initSettings();
+            initI18n();
+            initExtensions();
             initMobileController();
             window.headerBadge = new NotificationBadge('header-notification-badge');
         } catch (error) {
@@ -53,6 +59,11 @@ const App = {
 
         releaseInitialTransitionLock();
         this.bindDeferredShellModules();
+        scheduleIdle(() => {
+            if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        });
         await conditionalMountPromise;
     },
 
@@ -119,10 +130,11 @@ const App = {
         // 1. Alert Triggers
         initNotifications();
 
-        // 2. Notification Drawer
-        mountWhen(document.querySelector('.notification-select-all'), async () => {
-            const { initNotificationSelect } = await import('./components/notification-manager.js');
+        // 2. Notification Drawer & Notification Center
+        mountWhen(document.querySelector('.notification-select-all') || document.getElementById('notificationsCenterRoot'), async () => {
+            const { initNotificationSelect, initNotificationCenter } = await import('./components/notification-manager.js');
             initNotificationSelect();
+            initNotificationCenter();
         });
 
         // 3. Lightbox & Gallery
@@ -481,6 +493,30 @@ const App = {
             } catch (e) {
                 console.error("Section modules init error:", e);
             }
+        });
+
+        // 26d. Unified Design System Explorer
+        mountWhen(document.getElementById('designSystemRoot'), async () => {
+            try {
+                const { initDesignSystemPage } = await import('./pages/design-system.js');
+                initDesignSystemPage();
+            } catch (e) {
+                console.error("Design System init error:", e);
+            }
+        });
+
+        // 26e. Interactive Component Playground, Form Builder & Report Builder
+        mountWhen(document.getElementById('componentPlaygroundRoot'), async () => {
+            const { initComponentPlayground } = await import('./pages/component-playground.js');
+            initComponentPlayground();
+        });
+        mountWhen(document.getElementById('formBuilderRoot'), async () => {
+            const { initFormBuilder } = await import('./pages/form-builder.js');
+            initFormBuilder();
+        });
+        mountWhen(document.getElementById('reportBuilderRoot'), async () => {
+            const { initReportBuilder } = await import('./pages/report-builder.js');
+            initReportBuilder();
         });
 
         await Promise.allSettled(tasks);

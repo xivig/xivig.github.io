@@ -120,6 +120,29 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Extension Modules & Multi-Language Runtime -->
+            <section class="card card-box p-0 overflow-hidden mb-4" aria-label="Extension Architecture and Localization">
+                <div class="admin-section-header p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-main">Extensions &amp; Localization Runtime</h6>
+                        <p class="text-muted extra-small mb-0">Enable optional workspace plugins and test multi-language + RTL switching</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <select class="form-select form-select-sm" id="admin-locale-select" aria-label="Workspace interface locale" style="width: 165px;">
+                            <option value="en">English (EN)</option>
+                            <option value="es">Espa&ntilde;ol (ES)</option>
+                            <option value="fr">Fran&ccedil;ais (FR)</option>
+                            <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (AR &bull; RTL)</option>
+                        </select>
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 extra-small fw-semibold" id="runExtensionHooksBtn">Verify Hooks</button>
+                    </div>
+                </div>
+                <div class="card-body px-4 py-2">
+                    <div id="adminExtensionsList"></div>
+                    <div class="py-2 extra-small text-muted font-monospace" id="extensionHookStatus">Ready — click Verify Hooks to run active extension diagnostics.</div>
+                </div>
+            </section>
         </div>
 
         <!-- Right: Inspector, Branding & Backup Rail -->

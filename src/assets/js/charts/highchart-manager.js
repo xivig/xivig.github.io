@@ -1,5 +1,6 @@
 import Highcharts from 'highcharts';
 import HighchartsExporting from 'highcharts/modules/exporting';
+import { observeLazyMount, isReducedMotionPreferred } from './lazy-chart.js';
 
 // Initialize exporting module
 if (typeof HighchartsExporting === 'function') {
@@ -12,7 +13,16 @@ const HighchartManager = {
     init(elementId, options) {
         const el = document.getElementById(elementId);
         if (!el) return null;
-        return Highcharts.chart(elementId, options);
+        return observeLazyMount(el, () => Highcharts.chart(elementId, {
+            ...options,
+            plotOptions: {
+                ...(options.plotOptions || {}),
+                series: {
+                    ...(options.plotOptions?.series || {}),
+                    animation: !isReducedMotionPreferred(),
+                },
+            },
+        }));
     },
 
     initAll() {

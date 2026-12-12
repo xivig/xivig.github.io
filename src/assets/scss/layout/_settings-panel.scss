@@ -1157,3 +1157,29 @@
         margin-top: 2px;
     }
 }
+
+@media (max-width: 420px) {
+    .settings-panel.atelier-studio {
+        border-radius: 16px 0 0 16px;
+    }
+
+    .atelier-header,
+    .atelier-body {
+        padding: 16px !important;
+    }
+
+    .atelier-atmosphere-grid {
+        gap: 6px;
+    }
+
+    .studio-preset-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-font-card,
+    .atelier-atmosphere-tile,
+    .studio-preset-btn {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

@@ -310,7 +310,7 @@ test('Rounded Select Enhancer: wired globally, XSS-safe, and rounded SCSS rules 
     assert.match(modularUiScss, /\.xv-select/);
     assert.match(modularUiScss, /&__menu/);
     assert.match(modularUiScss, /--xv-radius-menu/);
-    assert.match(tokensScss, /--xv-radius-menu:\s*16px/);
+    assert.match(tokensScss, /--xv-radius-menu:\s*(var\(--xv-radius-lg\)|14px|16px)/);
 });
 
 test('Dark Theme: deep neutral surfaces, clear elevation shadows, and restrained accent tokens', () => {

@@ -156,6 +156,15 @@ export async function fixLinks(folder) {
             }
         }
 
+        // Lazy loading & async decoding for non-shell/non-logo content images (reduces initial LCP bandwidth)
+        content = content.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+            if (/\bloading\s*=/i.test(attrs) || /(?:logo\.png|sidebar__logo|header__user-img|favicon|apple-touch-icon)/i.test(attrs)) {
+                return /\bdecoding\s*=/i.test(attrs) ? full : `<img decoding="async"${attrs}>`;
+            }
+            const nextAttrs = /\bdecoding\s*=/i.test(attrs) ? attrs : ` decoding="async"${attrs}`;
+            return `<img loading="lazy"${nextAttrs}>`;
+        });
+
         // Safe HTML minification: preserves <pre>, <code>, <textarea>, <script>, <style> verbatim
         const preserved = [];
         content = content.replace(/<(pre|code|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => {

@@ -8,7 +8,7 @@
                 <img src="/assets/images/logo.png" alt="XIVIG" width="26" height="26">
             </a>
             <div>
-                <h5 class="atelier-title mb-1" id="xivigStudioLabel">Xivig Studio</h5>
+                <h2 class="atelier-title h5 mb-1" id="xivigStudioLabel">Xivig Studio</h2>
                 <div class="d-flex align-items-center gap-2">
                     <span class="atelier-live-pill"><span class="atelier-live-dot" aria-hidden="true"></span> Visual System</span>
                     <span class="atelier-subtitle mb-0">THEME CONFIGURATOR</span>
@@ -288,7 +288,7 @@
                 <label class="atelier-toggle-btn btn" for="header-compact-btn">Compact</label>
             </div>
 
-            <div class="row g-2">
+            <div class="row g-2 mb-3">
                 <div class="col-6">
                     <div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Header Position">
                         <input type="radio" class="btn-check" name="studio-header-position" id="header-pos-fixed" value="fixed" checked>
@@ -308,6 +308,16 @@
                     </div>
                 </div>
             </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-1">
+                <label class="atelier-section-heading mb-0" for="studio-locale-select" data-i18n="studio.language">Language &amp; Localization</label>
+            </div>
+            <select class="form-select form-select-sm" id="studio-locale-select" aria-label="Select interface language">
+                <option value="en">English (EN)</option>
+                <option value="es">Espa&ntilde;ol (ES)</option>
+                <option value="fr">Fran&ccedil;ais (FR)</option>
+                <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (AR &bull; RTL)</option>
+            </select>
         </div>
 
         <!-- 6. Component Customization: Radius, Shadows & Contrast -->

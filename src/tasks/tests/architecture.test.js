@@ -167,4 +167,8 @@ test('8. Next-Gen Build Artifacts: Telemetry Manifest, Complete Guides Index, Si
     assert.ok(sitemap.includes('https://xivig.github.io/index.html'));
     assert.ok(sitemap.includes('https://xivig.github.io/guides/BUILD_SYSTEM_GUIDE.md'));
     assert.ok(fs.existsSync(path.resolve('docs/robots.txt')));
+
+    const inventory = JSON.parse(fs.readFileSync(path.resolve('dist/data/page-inventory.json'), 'utf8'));
+    assert.ok(inventory.totalSourcePages >= 133, `Expected >= 133 source pages inventoried, found ${inventory.totalSourcePages}`);
+    assert.equal(inventory.compiledPagesMatched, inventory.totalSourcePages, 'Every inventoried source page must compile cleanly to dist/');
 });

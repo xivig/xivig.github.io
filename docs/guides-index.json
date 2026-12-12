@@ -3,7 +3,7 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 13549
+    "sizeBytes": 16208
   },
   {
     "file": "BUILD_SYSTEM_GUIDE.md",
@@ -12,16 +12,22 @@
     "sizeBytes": 6648
   },
   {
+    "file": "DESIGN_SYSTEM.md",
+    "path": "./guides/DESIGN_SYSTEM.md",
+    "title": "XIVIG Unified Design System & Component Architecture",
+    "sizeBytes": 3921
+  },
+  {
     "file": "GEMINI.md",
     "path": "./guides/GEMINI.md",
     "title": "Xivig Admin Template - AI Assistant Guide",
-    "sizeBytes": 3076
+    "sizeBytes": 3119
   },
   {
     "file": "GULP_WORKFLOW_GUIDE.md",
     "path": "./guides/GULP_WORKFLOW_GUIDE.md",
     "title": "Modern Task Workflow Guide (Vite 8 + Node ESM)",
-    "sizeBytes": 1818
+    "sizeBytes": 1850
   },
   {
     "file": "HTML_STRUCTURE.md",
@@ -51,7 +57,7 @@
     "file": "ROOT_DIRECTORY.md",
     "path": "./guides/ROOT_DIRECTORY.md",
     "title": "Root Directory Organization Guide",
-    "sizeBytes": 1472
+    "sizeBytes": 1493
   },
   {
     "file": "SCSS_ARCHITECTURE.md",
@@ -69,6 +75,6 @@
     "file": "UTILITY_SCRIPTS.md",
     "path": "./guides/UTILITY_SCRIPTS.md",
     "title": "Tasks & Utility Scripts Documentation",
-    "sizeBytes": 2637
+    "sizeBytes": 2667
   }
 ]

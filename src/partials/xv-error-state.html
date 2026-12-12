@@ -1,0 +1,17 @@
+<div class="xv-error-state" role="alert">
+    <div class="xv-error-state__icon bg-danger-subtle text-danger mx-auto">
+        <i class="bi {{#if icon}}{{icon}}{{else}}bi-exclamation-octagon{{/if}}" aria-hidden="true"></i>
+    </div>
+    {{#if code}}
+    <div class="mb-1"><span class="badge bg-danger-subtle text-danger font-monospace extra-small">{{code}}</span></div>
+    {{/if}}
+    <h4 class="h6 fw-bold text-main mb-1">{{#if title}}{{title}}{{else}}Something went wrong{{/if}}</h4>
+    <p class="text-muted small mx-auto {{#if retryText}}mb-3{{else}}mb-0{{/if}}" style="max-width: 440px;">
+        {{#if description}}{{description}}{{else}}We encountered an unexpected error loading this module.{{/if}}
+    </p>
+    {{#if retryText}}
+    <button type="button" class="btn btn-danger btn-sm rounded-pill px-4" {{#if retryId}}id="{{retryId}}"{{/if}}>
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>{{retryText}}
+    </button>
+    {{/if}}
+</div>

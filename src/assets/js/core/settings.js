@@ -1,4 +1,5 @@
 import { sanitizeHexColor } from './security.js';
+import { announce } from './accessibility.js';
 import {
     STUDIO_STORAGE_KEY,
     LEGACY_STUDIO_STORAGE_KEY,
@@ -19,6 +20,17 @@ const FONT_LABELS = {
     dmsans: 'DM Sans',
     ibmplex: 'IBM Plex Sans',
 };
+
+let studioExtraFontsLoaded = false;
+function ensureStudioExtraFonts(fontFamily) {
+    if (studioExtraFontsLoaded || !fontFamily || fontFamily === 'inter' || typeof document === 'undefined') return;
+    if (window.location.protocol === 'file:' && !navigator.onLine) return;
+    studioExtraFontsLoaded = true;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+    document.head.appendChild(link);
+}
 
 /**
  * Xivig Studio Unified Visual Configuration System
@@ -235,6 +247,7 @@ export function initSettings() {
         if (accentLabel) accentLabel.textContent = config.accentName;
 
         // 4. Typography Family, Scale & Layout Density
+        ensureStudioExtraFonts(config.fontFamily);
         html.setAttribute('data-font', config.fontFamily);
         fontCards.forEach((card) => {
             const isMatch = card.getAttribute('data-font-choice') === config.fontFamily;
@@ -322,6 +335,7 @@ export function initSettings() {
 
         if (save) persistConfig(broadcast);
         if (emitEvent) {
+            announce(`Appearance updated: ${effectiveTheme} theme, ${FONT_LABELS[config.fontFamily] || 'Inter'} font.`);
             window.dispatchEvent(new CustomEvent('xivig:theme-change', { detail: { ...config, effectiveTheme, effectiveSidebar } }));
         }
     };

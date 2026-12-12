@@ -1,0 +1,120 @@
+{{#> admin-layout title="Report Builder" parentTitle="Analytics" }}
+
+<div id="reportBuilderRoot" class="container-fluid px-0">
+    <!-- Header Banner -->
+    <div class="card card-box p-4 mb-4 border-0">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <span class="badge bg-info-subtle text-info rounded-pill px-2.5 extra-small fw-bold mb-1 d-inline-block">CUSTOM BI ENGINE</span>
+                <h2 class="h4 fw-bold text-main mb-1" data-i18n="reportBuilder.title">Custom Report Builder</h2>
+                <p class="text-muted small mb-0">Build ad-hoc executive reports by combining metrics, dimensions, and visualization formats with 1-click CSV/JSON export.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" id="rbExportCsvBtn">
+                    <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold" id="rbCopyConfigBtn">
+                    <i class="bi bi-braces me-1" aria-hidden="true"></i> Copy Report JSON
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <!-- Left Rail: Query Builder -->
+        <div class="col-xl-4">
+            <section class="card card-box p-4" aria-label="Report Query Parameters">
+                <h3 class="h6 fw-bold text-main mb-3"><i class="bi bi-funnel me-1 text-primary" aria-hidden="true"></i> Query Definition</h3>
+                <form id="rbQueryForm" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="rbTitleInput">Report Title</label>
+                        <input type="text" class="form-control form-control-sm" id="rbTitleInput" value="Quarterly Revenue & Fulfillment Performance" maxlength="80">
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="rbDatasetSelect">Primary Metric</label>
+                        <select class="form-select form-select-sm" id="rbDatasetSelect">
+                            <option value="revenue" selected>Gross Revenue ($)</option>
+                            <option value="orders">Completed Orders (#)</option>
+                            <option value="latency">API P95 Latency (ms)</option>
+                            <option value="conversion">Conversion Rate (%)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="rbDimensionSelect">Group By Dimension</label>
+                        <select class="form-select form-select-sm" id="rbDimensionSelect">
+                            <option value="region" selected>Region</option>
+                            <option value="quarter">Fiscal Quarter</option>
+                            <option value="channel">Acquisition Channel</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="rbVizSelect">Visualization</label>
+                        <select class="form-select form-select-sm" id="rbVizSelect">
+                            <option value="bar" selected>Bar Chart</option>
+                            <option value="area">Area Trend</option>
+                            <option value="line">Line Series</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label extra-small fw-bold text-uppercase text-muted" for="rbRangeSelect">Date Preset</label>
+                        <select class="form-select form-select-sm" id="rbRangeSelect">
+                            <option value="30d" selected>Last 30 Days</option>
+                            <option value="90d">Last 90 Days</option>
+                            <option value="ytd">Year to Date</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="rbShowTableSwitch" checked>
+                            <label class="form-check-label small fw-semibold" for="rbShowTableSwitch">Include Breakdown Ledger Table</label>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Right Canvas: Live Chart + Table -->
+        <div class="col-xl-8">
+            <section class="card card-box p-4 mb-4" aria-label="Report Visualization Canvas">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h3 class="h6 fw-bold text-main mb-0" id="rbRenderedTitle">Quarterly Revenue &amp; Fulfillment Performance</h3>
+                        <small class="text-muted extra-small" id="rbRenderedMeta">Metric: Gross Revenue ($) &bull; Grouped by Region &bull; Last 30 Days</small>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold extra-small" id="rbTotalSummary">Total: $0</span>
+                </div>
+
+                <div class="xv-chart-wrapper">
+                    <div id="rbChartTarget" role="img" aria-label="Generated custom report chart" style="min-height: 290px;"></div>
+                </div>
+            </section>
+
+            <section class="card card-box p-0 overflow-hidden" id="rbTableSection" aria-label="Report Data Breakdown">
+                <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h4 class="h6 fw-bold text-main mb-0">Generated Data Breakdown</h4>
+                    <span class="extra-small text-muted" id="rbRowCountLabel">0 rows</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="ps-4">Segment</th>
+                                <th scope="col">Value</th>
+                                <th scope="col">Share</th>
+                                <th scope="col" class="pe-4">Period Delta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rbTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+{{/admin-layout}}

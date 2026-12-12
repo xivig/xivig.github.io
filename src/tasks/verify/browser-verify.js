@@ -23,6 +23,7 @@ const MIME_TYPES = {
     '.woff2': 'font/woff2',
     '.woff': 'font/woff',
     '.ico': 'image/x-icon',
+    '.webmanifest': 'application/manifest+json',
 };
 
 function startStaticServer(rootDir) {
@@ -39,7 +40,10 @@ function startStaticServer(rootDir) {
                 const stat = await fsp.stat(filePath);
                 if (stat.isDirectory()) filePath = path.join(filePath, 'index.html');
                 const ext = path.extname(filePath).toLowerCase();
-                res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+                res.writeHead(200, {
+                    'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+                    'Cache-Control': urlPath.includes('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
+                });
                 fs.createReadStream(filePath).pipe(res);
             } catch {
                 res.writeHead(404);
@@ -299,6 +303,113 @@ async function run() {
                 }
             }
         }
+
+        const releaseWidths = [
+            { label: 'small-mobile-320', width: 320, height: 640 },
+            { label: 'small-mobile-360', width: 360, height: 740 },
+            { label: 'mobile-390', width: 390, height: 844 },
+            { label: 'mobile-430', width: 430, height: 932 },
+            { label: 'tablet-768', width: 768, height: 1024 },
+            { label: 'tablet-1024', width: 1024, height: 768 },
+            { label: 'laptop-1280', width: 1280, height: 800 },
+            { label: 'laptop-1440', width: 1440, height: 900 },
+            { label: 'desktop-1600', width: 1600, height: 900 },
+            { label: 'desktop-1920', width: 1920, height: 1080 },
+        ];
+        const matrixPages = [
+            'index.html',
+            'login.html',
+            'register.html',
+            'dashboard-v2.html',
+            'apexcharts.html',
+            'e-chart.html',
+            'datatable.html',
+            'ecommerce-orders.html',
+            'ecommerce-product-detail.html',
+            'form-basic.html',
+            'form-wizard.html',
+            'ui-modals.html',
+            'ui-cards.html',
+            'ui-cards-hover.html',
+            'notification.html',
+            'design-system.html',
+            'component-playground.html',
+            'form-builder.html',
+            'report-builder.html',
+        ];
+
+        for (const page of matrixPages) {
+            await cdp.send('Page.navigate', { url: `${baseUrl}/${page}` });
+            await new Promise((r) => setTimeout(r, 380));
+            for (const vp of releaseWidths) {
+                const errCountBefore = pageErrors.length;
+                await cdp.send('Emulation.setDeviceMetricsOverride', {
+                    width: vp.width,
+                    height: vp.height,
+                    deviceScaleFactor: 1,
+                    mobile: vp.width < 768,
+                });
+                await new Promise((r) => setTimeout(r, 90));
+                const checkStudio = page === 'index.html' && [320, 768, 1440].includes(vp.width);
+                const mRes = await cdp.send('Runtime.evaluate', {
+                    expression: `(async () => {
+                        const docEl = document.documentElement;
+                        let studioOverflow = false;
+                        if (${checkStudio ? 'true' : 'false'}) {
+                            const ocEl = document.getElementById('rightSidebar');
+                            if (ocEl && window.bootstrap) {
+                                window.bootstrap.Offcanvas.getOrCreateInstance(ocEl).show();
+                                await new Promise(r => setTimeout(r, 140));
+                                studioOverflow = docEl.scrollWidth > window.innerWidth + 2 || ocEl.scrollWidth > ocEl.clientWidth + 2;
+                                window.bootstrap.Offcanvas.getOrCreateInstance(ocEl).hide();
+                                await new Promise(r => setTimeout(r, 100));
+                            }
+                        }
+                        const hEls = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'))
+                            .filter((el) => el.offsetParent !== null && !el.closest('.offcanvas, .modal'));
+                        let prevLevel = 0;
+                        let skippedHeading = null;
+                        for (const h of hEls) {
+                            const lvl = Number(h.tagName.slice(1));
+                            if (prevLevel > 0 && lvl > prevLevel + 1) {
+                                skippedHeading = prevLevel + '->' + lvl;
+                                break;
+                            }
+                            prevLevel = lvl;
+                        }
+                        return {
+                            scrollWidth: docEl.scrollWidth,
+                            innerWidth: window.innerWidth,
+                            studioOverflow,
+                            hasH1: hEls.some((el) => el.tagName === 'H1'),
+                            skippedHeading,
+                            hasAnnouncer: Boolean(document.getElementById('xv-a11y-announcer')),
+                        };
+                    })()`,
+                    awaitPromise: true,
+                    returnByValue: true,
+                });
+                const m = mRes?.result?.value;
+                const newErrs = pageErrors.slice(errCountBefore);
+                if (!m) {
+                    failures.push(`10-width matrix ${page} [${vp.label}]: eval failed`);
+                } else {
+                    if (m.scrollWidth > m.innerWidth + 2) {
+                        failures.push(`10-width matrix ${page} [${vp.label}]: overflow (${m.scrollWidth}px > ${m.innerWidth}px)`);
+                    }
+                    if (m.studioOverflow) {
+                        failures.push(`Theme Studio overflow on ${page} [${vp.label}]`);
+                    }
+                    if (!m.hasAnnouncer || !m.hasH1) {
+                        failures.push(`WCAG structure on ${page} [${vp.label}]: ${JSON.stringify(m)}`);
+                    }
+                    if (newErrs.length > 0) {
+                        failures.push(`10-width matrix ${page} [${vp.label}] JS errors: ${newErrs.join('; ')}`);
+                    }
+                }
+            }
+        }
+        console.log(`   Verified 10-width Responsive Matrix (${matrixPages.length} surfaces x ${releaseWidths.length} widths = ${matrixPages.length * releaseWidths.length} checks).`);
 
         // Fresh clean desktop tab for interactive checks + 2nd tab for real cross-tab sync
         cdp.close();
@@ -1163,6 +1274,179 @@ async function run() {
         if ((fDocs?.pillsCount || 0) < 12 || (fDocs?.cards || 0) < 12 || (fDocs?.sideGuides || 0) < 12 || !fDocs?.readerVisible || (fDocs?.renderedLen || 0) < 50) {
             failures.push(`file:// double-click docs/index.html documentation portal failed: ${JSON.stringify(fDocs)}`);
         }
+
+        // Web Vitals & WCAG 2.2 AA Runtime Gate (LCP <= 2.5s, CLS <= 0.1, Interaction <= 200ms, Form Error ARIA, Modal Focus Restore)
+        await cdp1.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+        await navWait(cdp1, `${baseUrl}/login.html`);
+        const authSpanRes = await cdp1.send('Runtime.evaluate', {
+            expression: `(() => {
+                const card = document.querySelector('.auth-card');
+                const rect = card?.getBoundingClientRect();
+                return { width: rect ? Math.round(rect.width) : 0, h1Count: document.querySelectorAll('h1').length };
+            })()`,
+            returnByValue: true,
+        });
+        const authSpan = authSpanRes?.result?.value;
+        if (!authSpan || authSpan.width < 520 || authSpan.h1Count !== 1) {
+            failures.push(`Auth card span / h1 check failed on login.html: ${JSON.stringify(authSpan)}`);
+        }
+
+        await navWait(cdp1, `${baseUrl}/index.html`);
+        const vitalsRes = await cdp1.send('Runtime.evaluate', {
+            expression: `(async () => {
+                await new Promise(r => setTimeout(r, 500));
+                const navTiming = performance.getEntriesByType('navigation')[0];
+                const fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
+                const lcpEntries = performance.getEntriesByType('largest-contentful-paint');
+                const clsEntries = performance.getEntriesByType('layout-shift');
+                const lcp = lcpEntries.length ? lcpEntries[lcpEntries.length - 1].startTime : (fcpEntry ? fcpEntry.startTime : navTiming?.domContentLoadedEventEnd || 0);
+                const cls = clsEntries.reduce((acc, e) => (!e.hadRecentInput ? acc + e.value : acc), 0);
+
+                // Measure real UI interaction latency (sidebar toggle + theme toggle)
+                const t0 = performance.now();
+                document.querySelector('.menu-icon')?.click();
+                await new Promise(r => requestAnimationFrame(r));
+                const toggleMs = performance.now() - t0;
+                document.querySelector('.menu-icon')?.click();
+
+                const hasChartAria = Array.from(document.querySelectorAll('.apexcharts-canvas, #activities-chart'))
+                    .every((el) => Boolean(el.getAttribute('aria-label')));
+                return { lcp, cls, toggleMs, hasChartAria };
+            })()`,
+            awaitPromise: true,
+            returnByValue: true,
+        });
+        const vMetrics = vitalsRes?.result?.value;
+        console.log(`   Web Vitals [index.html]: LCP=${Math.round(vMetrics?.lcp || 0)}ms, CLS=${(vMetrics?.cls || 0).toFixed(4)}, Interaction=${Math.round(vMetrics?.toggleMs || 0)}ms, ChartARIA=${vMetrics?.hasChartAria}`);
+        if (!vMetrics || vMetrics.lcp > 2500 || vMetrics.cls > 0.1 || vMetrics.toggleMs > 200 || !vMetrics.hasChartAria) {
+            failures.push(`Web Vitals / Chart ARIA gate failed on index.html: ${JSON.stringify(vMetrics)}`);
+        }
+
+        await navWait(cdp1, `${baseUrl}/form-basic.html`);
+        const a11yFormRes = await cdp1.send('Runtime.evaluate', {
+            expression: `(async () => {
+                const deadline = Date.now() + 3000;
+                while (!window.XivigA11y && Date.now() < deadline) {
+                    await new Promise(r => setTimeout(r, 100));
+                }
+                const input = document.querySelector('main .form-control, main input:not([type="hidden"])');
+                if (!input) return { ok: false, reason: 'no input' };
+                let fb = input.parentElement?.querySelector('.invalid-feedback');
+                if (!fb) {
+                    fb = document.createElement('div');
+                    fb.className = 'invalid-feedback';
+                    fb.textContent = 'Sample error feedback';
+                    input.parentElement?.appendChild(fb);
+                }
+                input.classList.add('is-invalid');
+                window.XivigA11y?.syncFormErrors(document);
+                const describedBy = input.getAttribute('aria-describedby') || '';
+                const ariaInvalid = input.getAttribute('aria-invalid');
+                return {
+                    ok: ariaInvalid === 'true' && describedBy.includes(fb.id) && fb.id.length > 0,
+                    ariaInvalid,
+                    describedBy,
+                    fbId: fb.id,
+                };
+            })()`,
+            awaitPromise: true,
+            returnByValue: true,
+        });
+        const a11yForm = a11yFormRes?.result?.value;
+        if (!a11yForm?.ok) {
+            failures.push(`WCAG form error association gate failed: ${JSON.stringify(a11yForm)}`);
+        }
+
+        await navWait(cdp1, `${baseUrl}/ui-modals.html`);
+        const a11yModalRes = await cdp1.send('Runtime.evaluate', {
+            expression: `(async () => {
+                const deadline = Date.now() + 3000;
+                while ((!window.bootstrap || !window.XivigA11y) && Date.now() < deadline) {
+                    await new Promise(r => setTimeout(r, 100));
+                }
+                const trigger = document.querySelector('[data-bs-toggle="modal"][data-bs-target]');
+                const targetSel = trigger?.getAttribute('data-bs-target');
+                const modalEl = targetSel ? document.querySelector(targetSel) : null;
+                if (!trigger || !modalEl) return { ok: false, reason: 'no modal trigger' };
+                trigger.focus();
+                trigger.click();
+                await new Promise(r => setTimeout(r, 550));
+                const focusedInside = modalEl.contains(document.activeElement);
+                const closeBtn = modalEl.querySelector('.btn-close');
+                closeBtn?.click();
+                await new Promise(r => setTimeout(r, 550));
+                const restoredToTrigger = document.activeElement === trigger;
+                return { ok: focusedInside && restoredToTrigger, focusedInside, restoredToTrigger };
+            })()`,
+            awaitPromise: true,
+            returnByValue: true,
+        });
+        const a11yModal = a11yModalRes?.result?.value;
+        if (!a11yModal?.ok) {
+            failures.push(`WCAG modal focus management gate failed: ${JSON.stringify(a11yModal)}`);
+        }
+
+        // Interactive Component Playground & Localization / Extensions Smoke Check
+        await navWait(cdp1, `${baseUrl}/component-playground.html`);
+        const pgSmokeRes = await cdp1.send('Runtime.evaluate', {
+            expression: `(async () => {
+                const deadline = Date.now() + 3000;
+                while ((!document.querySelector('[data-pg-id="8"]') || !window.XivigI18n || !window.XivigExtensions) && Date.now() < deadline) {
+                    await new Promise(r => setTimeout(r, 100));
+                }
+                const listBtn = document.querySelector('[data-pg-id="8"]');
+                const labelInput = document.getElementById('pgPropLabel');
+                if (!listBtn || !labelInput) return { ok: false, reason: 'missing playground controls' };
+                listBtn.click();
+                labelInput.value = 'Release Synced';
+                labelInput.dispatchEvent(new Event('input', { bubbles: true }));
+                await new Promise(r => setTimeout(r, 100));
+                const activeTitle = document.getElementById('pgActiveTitle')?.textContent || '';
+                const codeText = document.getElementById('pgCodeOutput')?.textContent || '';
+                return {
+                    ok: activeTitle.includes('Toast') && codeText.includes('Release Synced') && window.XivigExtensions.list().length >= 4,
+                    activeTitle,
+                    hasSnippet: codeText.includes('Release Synced'),
+                    extCount: window.XivigExtensions?.list()?.length || 0,
+                };
+            })()`,
+            awaitPromise: true,
+            returnByValue: true,
+        });
+        const pgSmoke = pgSmokeRes?.result?.value;
+        if (!pgSmoke?.ok) {
+            failures.push(`Component Playground smoke gate failed: ${JSON.stringify(pgSmoke)}`);
+        }
+
+        // Full Compiled Inventory Sweep: verify every remaining dist/*.html page loads cleanly at Desktop 1440px
+        const testedSet = new Set(pagesToTest);
+        const remainingDistPages = fs
+            .readdirSync(distDir)
+            .filter((name) => name.endsWith('.html') && name !== 'summernote-editor.html' && !testedSet.has(name))
+            .sort();
+        const sweepExceptions = [];
+        cdp1.on('Runtime.exceptionThrown', (params) => {
+            sweepExceptions.push(params?.exceptionDetails?.exception?.description || params?.exceptionDetails?.text || 'Uncaught exception');
+        });
+        await cdp1.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+        for (const page of remainingDistPages) {
+            const errIdx = sweepExceptions.length;
+            await navWait(cdp1, `${baseUrl}/${page}`);
+            const sweepRes = await cdp1.send('Runtime.evaluate', {
+                expression: `(() => ({
+                    scrollWidth: document.documentElement.scrollWidth,
+                    innerWidth: window.innerWidth,
+                    hasTitle: Boolean(document.title && document.title.trim().length > 0),
+                }))()`,
+                returnByValue: true,
+            });
+            const s = sweepRes?.result?.value;
+            const newErrs = sweepExceptions.slice(errIdx);
+            if (!s || !s.hasTitle || s.scrollWidth > s.innerWidth + 2 || newErrs.length > 0) {
+                failures.push(`Full sweep ${page}: ${JSON.stringify(s)} errs=${newErrs.join('; ')}`);
+            }
+        }
+        console.log(`   Verified Full Page Inventory Sweep (${pagesToTest.length + remainingDistPages.length} total compiled routes covered).`);
 
         cdp1.close();
         try { cdp2.close(); } catch {}

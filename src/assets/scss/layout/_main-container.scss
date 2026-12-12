@@ -73,7 +73,15 @@
     width: 100% !important;
     transition: padding 0.2s ease;
 
+    .row > [class*="col"] {
+        min-width: 0;
+    }
+
     @media (max-width: 991px) {
         padding: 1.25rem 16px !important;
+    }
+
+    @media (max-width: 420px) {
+        padding: 1rem 12px !important;
     }
 }

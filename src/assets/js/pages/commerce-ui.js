@@ -2,6 +2,8 @@ import * as bootstrap from 'bootstrap';
 import NotificationService from '../components/sweet-alert.js';
 import { escapeHtml, sanitizeUrl } from '../core/security.js';
 import { resolveCmsAsset } from '../core/cms-assets.js';
+import { initRoundedSelects } from '../core/rounded-select.js';
+import { mountPagination } from '../components/ui-kit.js';
 import {
     loadCommerceState,
     saveCommerceState,
@@ -54,38 +56,22 @@ export function renderStatusBadge(status) {
 export function renderServerPaginationFooter(containerEl, result, onPageChange) {
     if (!containerEl) return;
     const { page, totalPages, total, startIndex, endIndex } = result;
-    const pages = [];
-    for (let p = 1; p <= totalPages; p += 1) {
-        pages.push(`
-            <li class="page-item ${p === page ? 'active' : ''}">
-                <button type="button" class="page-link border-0 rounded-circle mx-0.5 ${p === page ? 'shadow-sm' : 'text-main'}" data-page="${p}">${p}</button>
-            </li>
-        `);
-    }
-
-    containerEl.innerHTML = `
-        <span class="extra-small text-muted">Showing <strong>${startIndex}-${endIndex}</strong> of <strong>${total}</strong> server-paginated records</span>
-        <nav aria-label="Paginated navigation">
-            <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
-                <li class="page-item ${page <= 1 ? 'disabled' : ''}">
-                    <button type="button" class="page-link border-0 rounded-pill px-2.5 extra-small" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>Prev</button>
-                </li>
-                ${pages.join('')}
-                <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
-                    <button type="button" class="page-link border-0 rounded-pill px-2.5 extra-small" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>Next</button>
-                </li>
-            </ul>
-        </nav>
-    `;
-
-    containerEl.querySelectorAll('button[data-page]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const nextPage = parseInt(btn.dataset.page, 10);
-            if (nextPage >= 1 && nextPage <= totalPages && nextPage !== page) {
-                onPageChange(nextPage);
-            }
-        });
-    });
+    mountPagination(
+        containerEl,
+        {
+            page,
+            totalPages,
+            total,
+            startIndex,
+            endIndex,
+            ariaLabel: 'Paginated navigation',
+            compact: true,
+            variant: 'standard',
+            showSummary: true,
+            summaryNoun: 'server-paginated records',
+        },
+        onPageChange
+    );
 }
 
 export function downloadBlob(content, filename, mimeType = 'text/csv') {
@@ -415,6 +401,7 @@ export function initProductsPage() {
     document.getElementById('viewProductsAuditBtn')?.addEventListener('click', () => openAuditModal());
 
     loadProducts();
+    initRoundedSelects(document);
 }
 
 // ---------------------------------------------------------------------------
@@ -567,6 +554,22 @@ export function initProductDetailPage() {
     const attrsBody = document.getElementById('detailAttributesBody');
     const seoCard = document.getElementById('detailSeoSummary');
     const editLink = document.getElementById('detailEditProductLink');
+    const kpiMarginEl = document.getElementById('detailKpiMargin');
+    const kpiStockEl = document.getElementById('detailKpiStock');
+    const discountBadgeEl = document.getElementById('detailDiscountBadge');
+    const marginNoteEl = document.getElementById('detailMarginNote');
+    const econEl = document.getElementById('detailEconomicsSummary');
+    const quickSwitchEl = document.getElementById('detailQuickProductSwitch');
+    const copySkuBtn = document.getElementById('detailCopySkuBtn');
+
+    if (quickSwitchEl) {
+        quickSwitchEl.innerHTML = state.products
+            .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === product.id ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.sku)})</option>`)
+            .join('');
+        quickSwitchEl.addEventListener('change', () => {
+            window.location.href = `ecommerce-product-detail.html?id=${encodeURIComponent(quickSwitchEl.value)}`;
+        });
+    }
 
     let selectedVariant = product.variants?.[0] || null;
     let qty = 1;
@@ -577,18 +580,58 @@ export function initProductDetailPage() {
     if (editLink) editLink.href = `ecommerce-edit-product.html?id=${encodeURIComponent(product.id)}`;
 
     const syncSelectedVariantUi = () => {
-        const activePrice = selectedVariant?.price ?? product.price;
+        const activePrice = Number(selectedVariant?.price ?? product.price) || 0;
         const activeSku = selectedVariant?.sku || product.sku;
-        const activeStock = selectedVariant?.stock ?? product.stock;
+        const activeStock = Number(selectedVariant?.stock ?? product.stock) || 0;
+        const comparePrice = Number(product.compareAtPrice) || 0;
+        const costPrice = Number(product.costPrice) || activePrice * 0.58;
+        const marginPct = activePrice > 0 ? Math.max(0, Math.round(((activePrice - costPrice) / activePrice) * 100)) : 0;
+
         if (skuEl) skuEl.textContent = `SKU: ${activeSku}`;
         if (priceEl) priceEl.textContent = formatCurrency(activePrice, state.storeSettings);
-        if (compareEl) compareEl.textContent = product.compareAtPrice ? formatCurrency(product.compareAtPrice, state.storeSettings) : '';
+        if (compareEl) {
+            compareEl.textContent = comparePrice > activePrice ? formatCurrency(comparePrice, state.storeSettings) : '';
+            compareEl.classList.toggle('d-none', !(comparePrice > activePrice));
+        }
+        if (discountBadgeEl) {
+            if (comparePrice > activePrice) {
+                const savePct = Math.round(((comparePrice - activePrice) / comparePrice) * 100);
+                discountBadgeEl.textContent = `Save ${savePct}%`;
+                discountBadgeEl.classList.remove('d-none');
+            } else {
+                discountBadgeEl.classList.add('d-none');
+            }
+        }
+        if (kpiMarginEl) kpiMarginEl.textContent = `+${marginPct}% Margin`;
+        if (kpiStockEl) kpiStockEl.textContent = `${activeStock} Units`;
+        if (marginNoteEl) {
+            marginNoteEl.textContent = `Est. Cost ${formatCurrency(costPrice, state.storeSettings)} • Gross Profit ${formatCurrency(Math.max(0, activePrice - costPrice), state.storeSettings)}`;
+        }
+        if (econEl) {
+            econEl.innerHTML = `
+                <div class="col-6"><div class="p-2.5 rounded-3 border bg-body-tertiary"><div class="extra-small text-muted">List Price</div><div class="fw-bold text-main mt-1">${formatCurrency(activePrice, state.storeSettings)}</div></div></div>
+                <div class="col-6"><div class="p-2.5 rounded-3 border bg-body-tertiary"><div class="extra-small text-muted">Unit Cost</div><div class="fw-bold text-main mt-1">${formatCurrency(costPrice, state.storeSettings)}</div></div></div>
+                <div class="col-6"><div class="p-2.5 rounded-3 border bg-body-tertiary"><div class="extra-small text-muted">Gross Profit</div><div class="fw-bold text-success mt-1">${formatCurrency(Math.max(0, activePrice - costPrice), state.storeSettings)}</div></div></div>
+                <div class="col-6"><div class="p-2.5 rounded-3 border bg-body-tertiary"><div class="extra-small text-muted">Low Stock Alert</div><div class="fw-bold text-main mt-1">${escapeHtml(String(product.lowStockThreshold || 12))} Units</div></div></div>
+            `;
+        }
         if (stockBadge) {
+            stockBadge.className = activeStock > 0
+                ? 'badge bg-success-subtle text-success position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold border shadow-xs'
+                : 'badge bg-danger-subtle text-danger position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold border shadow-xs';
             stockBadge.innerHTML = activeStock > 0
-                ? `<i class="bi bi-check-circle-fill me-1"></i> ${activeStock} IN STOCK`
-                : '<i class="bi bi-x-circle-fill me-1"></i> OUT OF STOCK';
+                ? `<i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> ${activeStock} IN STOCK`
+                : '<i class="bi bi-x-circle-fill me-1" aria-hidden="true"></i> OUT OF STOCK';
         }
     };
+
+    copySkuBtn?.addEventListener('click', () => {
+        const activeSku = selectedVariant?.sku || product.sku;
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(activeSku).catch(() => {});
+        }
+        NotificationService.success('SKU Copied', `Copied "${activeSku}" to clipboard.`);
+    });
 
     if (thumbsEl && Array.isArray(product.gallery)) {
         const resolvedGallery = product.gallery.map((src) => resolveCmsAsset(src, 'product-01.jpg'));
@@ -675,6 +718,7 @@ export function initProductDetailPage() {
     });
 
     syncSelectedVariantUi();
+    initRoundedSelects(document);
 }
 
 // ---------------------------------------------------------------------------

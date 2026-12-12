@@ -40,9 +40,13 @@ export async function optimizeImagesTo(destDir = path.join(rootDir, 'dist/assets
         await runBatched(images, 12, async (img) => {
             const rel = path.relative(srcDir, img);
             const targetWebp = path.join(destDir, rel).replace(/\.(jpe?g|png)$/i, '.webp');
+            const targetAvif = path.join(destDir, rel).replace(/\.(jpe?g|png)$/i, '.avif');
             try {
                 await fsp.mkdir(path.dirname(targetWebp), { recursive: true });
-                await sharp(img).webp({ quality: 80 }).toFile(targetWebp);
+                await Promise.all([
+                    sharp(img).webp({ quality: 80 }).toFile(targetWebp),
+                    sharp(img).avif({ quality: 58 }).toFile(targetAvif),
+                ]);
                 converted += 1;
             } catch {
                 // Skip non-convertible raster format

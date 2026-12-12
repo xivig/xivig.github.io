@@ -16,3 +16,5 @@ xivig-gulp-vite-bs5-admin-panel.code-workspace
 .DS_Store
 Thumbs.db
 scratch/
+test-results/
+playwright-report/

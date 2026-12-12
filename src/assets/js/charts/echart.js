@@ -1,4 +1,10 @@
-import * as echarts from 'echarts';
+import * as echarts from 'echarts/core';
+import { BarChart, PieChart, LineChart } from 'echarts/charts';
+import { TitleComponent, TooltipComponent, GridComponent, LegendComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { observeLazyMount, isReducedMotionPreferred } from './lazy-chart.js';
+
+echarts.use([BarChart, PieChart, LineChart, TitleComponent, TooltipComponent, GridComponent, LegendComponent, CanvasRenderer]);
 
 export const EChartModule = (() => {
     const isDark = () => document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
@@ -23,7 +29,10 @@ export const EChartModule = (() => {
         if (existing) existing.dispose();
 
         const chart = echarts.init(chartDom);
-        chart.setOption(option);
+        chart.setOption({
+            animation: !isReducedMotionPreferred(),
+            ...option,
+        });
         return chart;
     };
 
@@ -135,8 +144,12 @@ export const EChartModule = (() => {
 
             Object.keys(chartIds).forEach(key => {
                 const item = chartIds[key];
-                const instance = initChart(item.id, item.config);
-                if (instance) instances[key] = instance;
+                const el = document.getElementById(item.id);
+                if (!el) return;
+                observeLazyMount(el, () => {
+                    const instance = initChart(item.id, item.config);
+                    if (instance) instances[key] = instance;
+                });
             });
 
             window.addEventListener('resize', () => {

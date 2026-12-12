@@ -4,12 +4,36 @@
    ========================================================================== */
 
 :root {
-    /* --- Brand & Semantic Palette (From Blueprint Page 5 & 17) --- */
+    /* --- Brand & Semantic Indigo Palette --- */
+    --xv-indigo-50: #EEF2FF;
+    --xv-indigo-100: #E0E7FF;
+    --xv-indigo-200: #C7D2FE;
+    --xv-indigo-300: #A5B4FC;
+    --xv-indigo-400: #818CF8;
+    --xv-indigo-500: #4059E8;
+    --xv-indigo-600: #3146C7;
+    --xv-indigo-700: #2536A5;
+    --xv-indigo-800: #1E2B85;
+    --xv-indigo-900: #162066;
+
     --xv-brand: #4059E8;
-    --xv-brand-hover: #3146C7;
-    --xv-brand-active: #2536A5;
+    --xv-brand-hover: var(--xv-indigo-600);
+    --xv-brand-active: var(--xv-indigo-700);
     --xv-accent: #20C5D7;
     --xv-violet: #8B5CF6;
+
+    /* Neutral Slate Scale */
+    --xv-slate-50: #F8FAFC;
+    --xv-slate-100: #F1F5F9;
+    --xv-slate-200: #E6EBF3;
+    --xv-slate-300: #CBD5E1;
+    --xv-slate-400: #94A3B8;
+    --xv-slate-500: #64748B;
+    --xv-slate-600: #526077;
+    --xv-slate-700: #334155;
+    --xv-slate-800: #1E293B;
+    --xv-slate-900: #111827;
+    --xv-slate-950: #0A0B0F;
 
     /* Surfaces & Layout Canvas (Porcelain Light Default) */
     --xv-canvas: #F6F8FC;
@@ -18,18 +42,36 @@
     --xv-sidebar-hover: rgba(255, 255, 255, 0.05);
     --xv-sidebar-active: rgba(64, 89, 232, 0.14);
 
-    /* Typography & Font Stack Tokens */
+    /* Typography & Font Stack Tokens (Variable Inter + JetBrains Mono) */
     --xv-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --xv-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+    --xv-text-xs: 0.75rem;
+    --xv-text-sm: 0.8125rem;
+    --xv-text-base: 0.875rem;
+    --xv-text-md: 1rem;
+    --xv-text-lg: 1.125rem;
+    --xv-text-xl: 1.25rem;
+    --xv-text-2xl: 1.5rem;
+    --xv-leading-tight: 1.25;
+    --xv-leading-normal: 1.5;
+
+    /* Icon Sizing Tokens */
+    --xv-icon-xs: 0.75rem;
+    --xv-icon-sm: 0.875rem;
+    --xv-icon-md: 1rem;
+    --xv-icon-lg: 1.25rem;
+    --xv-icon-xl: 1.5rem;
 
     /* Focus & Accessibility Tokens (WCAG 2.2 AA) */
     --xv-focus-outline: #4059E8;
     --xv-focus-ring: 0 0 0 3px rgba(64, 89, 232, 0.3);
 
     /* Typography & Neutral Colors (WCAG AA Accessible Contrast) */
-    --xv-text: #111827;
-    --xv-muted: #526077;
-    --xv-border: #E6EBF3;
+    --xv-text: var(--xv-slate-900);
+    --xv-muted: var(--xv-slate-600);
+    --xv-border-subtle: rgba(15, 23, 42, 0.06);
+    --xv-border: var(--xv-slate-200);
+    --xv-border-strong: var(--xv-slate-300);
 
     /* Status Tokens */
     --xv-success: #12B981;
@@ -47,20 +89,41 @@
     --xv-badge-info-bg: #EEF4FF;
     --xv-badge-info-text: #3159B8;
 
-    /* Geometry & Spacing (Base Unit: 4px) */
-    --xv-radius-card: 16px;
-    --xv-radius-control: 12px;
-    --xv-radius-menu: 16px;
+    /* 4px Base Spacing Scale */
+    --xv-space-0: 0;
+    --xv-space-1: 4px;
+    --xv-space-2: 8px;
+    --xv-space-3: 12px;
+    --xv-space-4: 16px;
+    --xv-space-5: 20px;
+    --xv-space-6: 24px;
+    --xv-space-8: 32px;
+    --xv-space-10: 40px;
+    --xv-space-12: 48px;
+
+    /* Standardized Radius Scale (6px, 10px, 14px + Pill) */
+    --xv-radius-sm: 6px;
+    --xv-radius-md: 10px;
+    --xv-radius-lg: 14px;
+    --xv-radius-card: var(--xv-radius-lg);
+    --xv-radius-control: var(--xv-radius-md);
+    --xv-radius-menu: var(--xv-radius-lg);
     --xv-radius-pill: 999px;
-    --xv-shadow-overlay: 0 16px 40px rgba(16, 27, 51, 0.14);
+
+    /* Standardized Subtle Elevation Levels */
+    --xv-shadow-xs: 0 1px 2px rgba(16, 27, 51, 0.04);
+    --xv-shadow-sm: 0 2px 6px rgba(16, 27, 51, 0.06);
+    --xv-shadow-md: 0 8px 20px rgba(16, 27, 51, 0.08);
+    --xv-shadow-lg: 0 16px 36px rgba(16, 27, 51, 0.12);
+    --xv-shadow-overlay: var(--xv-shadow-lg);
     --xv-sidebar-width: 256px;
     --xv-sidebar-collapsed-width: 76px;
     --xv-topbar-height: 68px;
-    --xv-content-gap: 24px;
-    --xv-card-padding: 1.5rem;
-    --xv-nav-row-height: 40px;
+    --xv-content-gap: var(--xv-space-6);
+    --xv-card-padding: var(--xv-space-6);
+    --xv-nav-row-height: var(--xv-space-10);
     --xv-control-height: 38px;
-    --xv-table-cell-y: 0.75rem;
+    --xv-table-cell-y: var(--xv-space-3);
 
     /* --- Application Layer Aliases (Compatible with Bootstrap & Components) --- */
     --elite-primary: var(--xv-brand);
@@ -123,7 +186,13 @@
     --xv-sidebar-active: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.16);
     --xv-text: #F3F4F6;
     --xv-muted: #9398A6;
+    --xv-border-subtle: rgba(255, 255, 255, 0.06);
     --xv-border: #252834;
+    --xv-border-strong: #343846;
+    --xv-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --xv-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.34);
+    --xv-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.48);
+    --xv-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.68);
 
     --bg-body: var(--xv-canvas);
     --text-main: var(--xv-text);
@@ -161,24 +230,24 @@
 
 /* --- Unified Visual Configuration System Tokens (XIVIG Studio) --- */
 [data-radius="sharp"] {
-    --xv-radius-card: 8px;
-    --xv-radius-control: 8px;
+    --xv-radius-card: 6px;
+    --xv-radius-control: 6px;
     --xv-radius-menu: 10px;
-    --elite-radius: 8px;
+    --elite-radius: 6px;
 }
 
 [data-radius="balanced"] {
-    --xv-radius-card: 16px;
-    --xv-radius-control: 12px;
-    --xv-radius-menu: 16px;
-    --elite-radius: 16px;
+    --xv-radius-card: 14px;
+    --xv-radius-control: 10px;
+    --xv-radius-menu: 14px;
+    --elite-radius: 14px;
 }
 
 [data-radius="soft"] {
-    --xv-radius-card: 22px;
-    --xv-radius-control: 16px;
-    --xv-radius-menu: 20px;
-    --elite-radius: 22px;
+    --xv-radius-card: 14px;
+    --xv-radius-control: 14px;
+    --xv-radius-menu: 14px;
+    --elite-radius: 14px;
 }
 
 [data-surface="crisp"] {
