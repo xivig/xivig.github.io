@@ -2,6 +2,7 @@ import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getPackageMeta, resolveBuildTimestamp } from '../lib/build-meta.js';
 
 /**
  * Dedicated Laravel Asset Pipeline
@@ -72,9 +73,10 @@ export async function exportLaravelAssets() {
     }
 
     // 4. Generate Laravel Asset Manifest
+    const pkgMeta = getPackageMeta();
     const manifest = {
-        timestamp: new Date().toISOString(),
-        version: '1.0.0',
+        timestamp: await resolveBuildTimestamp(),
+        version: pkgMeta.version,
         structure: {
             admin: {
                 css: '/assets/admin/css/',

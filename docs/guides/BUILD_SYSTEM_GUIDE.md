@@ -59,6 +59,9 @@ Serves the `docs/` GitHub Pages documentation portal locally.
 | `npm run build:all` | Node + Vite 8 + Laravel | Compiles `dist/` and generates Laravel scaffold | `dist/` & `laravel-generated/` |
 | `npm run laravel:generate` | Node CLI | Generates Laravel Blade, Controller & Routes from `dist/` | `laravel-generated/` |
 | `npm test` | Node Test Runner | Architecture, security, accessibility & Laravel tests | N/A |
+| `npm run audit:license` | Node Validator | `GPL-3.0-only` root & dependency SPDX compliance audit | N/A |
+| `npm run audit:security` | npm CLI | Dependency vulnerability audit (`--audit-level=high`) | N/A |
+| `npm run verify:reproducible` | Node + SHA-256 | Verifies two consecutive builds under `SOURCE_DATE_EPOCH` match byte-for-byte | `dist/` & `docs/` |
 | `npm run lint:links` | Node Validator | Link, asset, `img[alt]` & `target=_blank` verification | N/A |
 | `npm run production` | Node + Vite | Full build + Local Preview | `dist/` & `docs/` |
 | `npm run preview` | Vite | Preview compiled Admin App | `dist/` |

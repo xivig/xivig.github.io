@@ -9,6 +9,7 @@ import fsp from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { validateDirectory } from '../verify/check-links.js';
+import { getPackageMeta, resolveBuildTimestamp } from '../lib/build-meta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1020,9 +1021,10 @@ async function writeScopedDataDir(distDir, targetDir, routeList) {
 }
 
 async function writeStandaloneMetaFiles(targetDir, spec, pagesList) {
+    const pkgMeta = getPackageMeta(rootDir);
     const pkgJson = {
         name: `xivig-${spec.id}-dashboard`,
-        version: '1.0.2',
+        version: pkgMeta.version,
         private: true,
         description: `${spec.name} — Standalone XIVIG UI Package`,
         scripts: {
@@ -1575,7 +1577,7 @@ function buildLauncherHtml(manifest) {
       <a class="brand-lockup" href="./01-general-dashboard/index.html">
         <span class="brand-mark" aria-hidden="true">X</span>
         <span>XIVIG Standalone Suite</span>
-        <span class="brand-ver">v1.0.2</span>
+        <span class="brand-ver">${manifest.version ? `v${manifest.version}` : 'v1.1.0'}</span>
       </a>
       <div class="topbar-tools">
         <div class="search-box">
@@ -1806,9 +1808,11 @@ export async function generateStandaloneDashboards({ distDir = defaultDistDir, o
     }
 
     const totalCompiledViews = summaries.reduce((sum, s) => sum + Number(s.pagesCount || 0), 0);
+    const pkgMeta = getPackageMeta(rootDir);
+    const generatedAt = await resolveBuildTimestamp(rootDir);
     const manifest = {
-        version: '1.0.2',
-        generatedAt: new Date().toISOString(),
+        version: pkgMeta.version,
+        generatedAt,
         totalModules: summaries.length,
         totalCompiledViews,
         modules: summaries,

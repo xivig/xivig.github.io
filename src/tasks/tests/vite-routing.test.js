@@ -201,3 +201,20 @@ test('Dependency license audit: root GPL-3.0-only and 130+ packages pass audit:l
   assert.ok(res.checked >= 100, `Expected >= 100 dependencies audited, checked ${res.checked}`);
   assert.deepEqual(res.violations, []);
 });
+
+test('Reproducible build metadata: package version parity and SOURCE_DATE_EPOCH determinism', async () => {
+  const { getPackageMeta, resolveBuildTimestampSync } = await import('../lib/build-meta.js');
+  const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
+  const meta = getPackageMeta(rootDir);
+  assert.equal(meta.version, pkg.version);
+  assert.equal(meta.tag, `v${pkg.version}`);
+
+  const prev = process.env.SOURCE_DATE_EPOCH;
+  try {
+    process.env.SOURCE_DATE_EPOCH = '1797100000';
+    assert.equal(resolveBuildTimestampSync(rootDir), '2026-12-12T18:26:40.000Z');
+  } finally {
+    if (prev === undefined) delete process.env.SOURCE_DATE_EPOCH;
+    else process.env.SOURCE_DATE_EPOCH = prev;
+  }
+});

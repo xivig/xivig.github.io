@@ -7,12 +7,15 @@ const ApexchartManager = {
         if (!el) return null;
         return observeLazyMount(el, () => {
             el.innerHTML = '';
+            const chartConfig = {
+                ...options.chart,
+            };
+            if (isReducedMotionPreferred()) {
+                chartConfig.animations = { enabled: false };
+            }
             const merged = {
                 ...options,
-                chart: {
-                    ...options.chart,
-                    animations: isReducedMotionPreferred() ? { enabled: false } : options.chart?.animations,
-                },
+                chart: chartConfig,
             };
             const chart = new ApexCharts(el, merged);
             chart.render();

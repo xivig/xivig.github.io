@@ -8,8 +8,6 @@ import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
 import zlib from 'zlib';
-import { execFile } from 'child_process';
-import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import { build as viteBuild } from 'vite';
 import { fixLinks } from './replace-links.js';
@@ -17,6 +15,7 @@ import { validateDirectory } from '../verify/check-links.js';
 import { optimizeImagesTo } from './optimize-images.js';
 import { generateStandaloneDashboards } from '../standalone/generate.js';
 import { generatePageInventory } from '../verify/page-inventory.js';
+import { getPackageMeta, resolveBuildTimestamp, resolveFileLastUpdated } from '../lib/build-meta.js';
 import { scanSourcePages } from '../lib/page-router.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -37,10 +36,11 @@ async function runBatched(items, limit, worker) {
 async function cleanDirectories() {
     console.log('🧹 [1/8] Cleaning ephemeral staging and legacy build directories...');
     await Promise.all([
-        fsp.rm(stageDir, { recursive: true, force: true }),
-        fsp.rm(path.join(rootDir, 'dist'), { recursive: true, force: true }),
-        fsp.rm(path.join(rootDir, 'exports'), { recursive: true, force: true }),
+        fsp.rm(stageDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 120 }),
+        fsp.rm(path.join(rootDir, 'dist'), { recursive: true, force: true, maxRetries: 5, retryDelay: 120 }),
+        fsp.rm(path.join(rootDir, 'exports'), { recursive: true, force: true, maxRetries: 5, retryDelay: 120 }),
     ]);
+    await fsp.mkdir(stageDir, { recursive: true });
 }
 
 async function compileVite() {
@@ -50,9 +50,12 @@ async function compileVite() {
         logLevel: 'warn',
         build: {
             outDir: stageDir,
-            emptyOutDir: true,
+            emptyOutDir: false,
         },
     });
+    if (!fs.existsSync(path.join(stageDir, 'index.html'))) {
+        throw new Error(`Vite build did not emit expected index.html in "${stageDir}".`);
+    }
 }
 
 async function compileViteClassic() {
@@ -81,15 +84,21 @@ async function compileViteClassic() {
     ];
 
     const classicLoaderPrelude = `
+window.__xivigResolveClassic = window.__xivigResolveClassic || function(mod) {
+    if (!mod) return {};
+    if (typeof mod === 'object' && ('default' in mod)) return mod;
+    if (typeof mod === 'object') return Object.assign({ default: mod }, mod);
+    return { default: mod };
+};
 window.__xivigLoadClassic = window.__xivigLoadClassic || function(src, globalName) {
-    if (window[globalName]) return Promise.resolve(window[globalName]);
+    if (window[globalName]) return Promise.resolve(window.__xivigResolveClassic(window[globalName]));
     window.__xivigClassicQueue = window.__xivigClassicQueue || {};
     if (window.__xivigClassicQueue[src]) return window.__xivigClassicQueue[src];
     window.__xivigClassicQueue[src] = new Promise(function(resolve, reject) {
         var s = document.createElement('script');
         s.src = src;
         s.async = false;
-        s.onload = function() { resolve(window[globalName] || {}); };
+        s.onload = function() { resolve(window.__xivigResolveClassic(window[globalName])); };
         s.onerror = function() { reject(new Error('Failed to load classic chunk: ' + src)); };
         document.head.appendChild(s);
     });
@@ -158,6 +167,7 @@ window.__xivigLoadClassic = window.__xivigLoadClassic || function(src, globalNam
                     preserveEntrySignatures: 'strict',
                     output: {
                         format: 'iife',
+                        exports: 'named',
                         name: entry.globalName,
                         entryFileNames: `assets/${entry.key}.classic.js`,
                         assetFileNames: 'assets/[name].[ext]',
@@ -214,31 +224,23 @@ async function refineAndExport() {
         fsp.rm(path.join(stageDir, 'laravel-asset-manifest.json'), { force: true }),
     ]);
 
-    await fsp.rm(distDir, { recursive: true, force: true });
-    await fsp.cp(stageDir, distDir, { recursive: true, force: true });
-    await fsp.rm(stageDir, { recursive: true, force: true });
+    await fsp.rm(distDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 120 });
+    try {
+        await fsp.rename(stageDir, distDir);
+    } catch {
+        await fsp.cp(stageDir, distDir, { recursive: true, force: true });
+        await fsp.rm(stageDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 120 });
+    }
 }
 
-const execFileAsync = promisify(execFile);
-
 async function resolveGuideLastUpdated(relRepoPath, fallbackStat) {
-    try {
-        const { stdout } = await execFileAsync(
-            'git',
-            ['log', '-1', '--format=%cI', '--', relRepoPath],
-            { cwd: rootDir, timeout: 5000 }
-        );
-        const iso = stdout.trim();
-        if (iso) return iso;
-    } catch {
-        // Fall back to filesystem mtime when git metadata is unavailable
-    }
-    return fallbackStat.mtime.toISOString();
+    return resolveFileLastUpdated(relRepoPath, fallbackStat, rootDir);
 }
 
 async function copyDocumentationSite() {
     console.log('📚 [6.5/8] Indexing canonical docs/ (GitHub Pages) & mirroring to dist/documentation/...');
     if (!fs.existsSync(docsDir)) return;
+    const pkgMeta = getPackageMeta(rootDir);
 
     const guidesDir = path.join(docsDir, 'guides');
     await fsp.mkdir(guidesDir, { recursive: true });
@@ -267,8 +269,8 @@ async function copyDocumentationSite() {
             ? 'Project Overview (README)'
             : (headingMatch ? headingMatch[1].trim() : file.replace(/\.md$/, ''));
         return {
-            meta: { file, path: `./guides/${file}`, title, sizeBytes: stat.size, lastUpdated, version: 'v1.0.2' },
-            full: { file, path: `./guides/${file}`, title, lastUpdated, version: 'v1.0.2', content: raw },
+            meta: { file, path: `./guides/${file}`, title, sizeBytes: stat.size, lastUpdated, version: pkgMeta.tag },
+            full: { file, path: `./guides/${file}`, title, lastUpdated, version: pkgMeta.tag, content: raw },
         };
     }));
 
@@ -367,17 +369,19 @@ async function generateManifestsAndSeo(durationMs) {
                 gzipKb: Number((gz.length / 1024).toFixed(2)),
             });
         }
-        chunks.sort((a, b) => b.rawKb - a.rawKb);
+        chunks.sort((a, b) => (b.rawKb - a.rawKb) || a.file.localeCompare(b.file));
     }
 
     const totalRawKb = Number(chunks.reduce((s, c) => s + c.rawKb, 0).toFixed(2));
     const totalGzipKb = Number(chunks.reduce((s, c) => s + c.gzipKb, 0).toFixed(2));
+    const pkgMeta = getPackageMeta(rootDir);
+    const builtAt = await resolveBuildTimestamp(rootDir);
 
     const buildManifest = {
         builder: 'xivig-architect-v3',
+        version: pkgMeta.version,
         nodeVersion: process.version,
-        builtAt: new Date().toISOString(),
-        durationSec: Number((durationMs / 1000).toFixed(2)),
+        builtAt,
         htmlViewsCount: distRoutes.length,
         bundleChunksCount: chunks.length,
         totalRawKb,
@@ -396,7 +400,7 @@ async function generateManifestsAndSeo(durationMs) {
     }
 
     // Sitemap, Robots.txt & .nojekyll for both dist/ (gh-pages deploy) and docs/
-    const today = new Date().toISOString().slice(0, 10);
+    const today = builtAt.slice(0, 10);
     const distSitemapEntries = distRoutes
         .map((r) => `  <url><loc>https://xivig.github.io/${r}</loc><lastmod>${today}</lastmod></url>`)
         .join('\n');

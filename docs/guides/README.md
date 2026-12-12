@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Elite Architect Edition (`v1.0.2`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.0`)
 
-[![Release](https://img.shields.io/badge/release-v1.0.2-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.0-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,21 +17,22 @@
 
 ---
 
-## ✨ What's New in v1.0.2 (from v1.0.1)
+## ✨ What's New in v1.1.0 — Production Quality & Enterprise Hardening
 
-- **Unified Design System & 25 Reusable Components**: Standardized Indigo (`#4059E8`), Slate neutrals, `Inter` + `JetBrains Mono`, `4px` spacing scale, `6px`/`10px`/`14px` radii, `.btn-ghost`, `.xv-card`, `.xv-multiselect`, `.xv-toast`, **XIVIG Elite Pagination** (`mountPagination`), loading skeletons, and empty/error boundaries (`design-system.html`).
-- **Flagship XIVIG Component Playground (`component-playground.html`)**: Interactive developer workbench exploring all **25 reusable components** with live Variant/Size/State/Radius/Label controls, Light/Dark preview canvas, WCAG 2.2 AA requirements, and 1-click copyable HTML/JS snippets.
-- **Configurable Form Builder & Custom Report Builder**: Added visual `form-builder.html` (palette, reordering, constraint inspector, accessible validation, HTML/JSON export) and `report-builder.html` (metrics, dimensions, ApexCharts visualization, CSV/JSON export).
-- **PWA, Multi-Language Localization (`en`/`es`/`fr`/`ar`) & Extension Registry**: Added installable `manifest.webmanifest`, HTTP offline shell worker `sw.js`, locale-aware RTL mirroring (`i18n.js`), and lifecycle plugin hooks (`extensions.js`).
-- **Elite UI Refinements & Standalone Hub Launcher**: Upgraded `notification.html` (`src/pages/account/notification.html`), single-page `ecommerce-product-detail.html` (`src/pages/ecommerce/ecommerce-product-detail.html`), `ui-cards.html` (`src/pages/ui-elements/ui-cards.html`), and `ui-cards-hover.html` (`src/pages/ui-elements/ui-cards-hover.html`), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
+- **Zero Documentation & Count Drift**: Canonical build metadata reads version dynamically from `package.json` (`1.1.0`), auto-syncs `README.md` inventory blocks (`<!-- PAGE_INVENTORY:START/END -->`, `<!-- STANDALONE_INVENTORY:START/END -->`), and updates `docs/` (`v1.1.0` selector) + `dist/documentation/` cleanly during every build.
+- **Reproducible Builds (`SOURCE_DATE_EPOCH`) & Zero Drift**: Canonical metadata reads version from `package.json` (`1.1.0`), deterministic timestamps (`src/tasks/lib/build-meta.js`) + SHA-256 verification (`npm run verify:reproducible`), and auto-generated `README.md` inventory tables (`npm run audit:license` checks all `132` dependencies).
+- **Full 134-Page UI & WCAG 2.2 AA Verification**: Playwright CI quality gates (`ci-quality-gates.spec.js`) sweep all `134` routes in `page-inventory.json` plus a `5`-viewport responsive matrix (`320px`–`1440px`), WAI-ARIA landmarks/labels/contrast/reduced-motion audits across Light & Dark themes, and component regression checks.
+- **Seven Independently Verified Standalone Dashboards**: Each of the `7` standalone packages owns isolated `localStorage`, `BroadcastChannel`, `manifest.webmanifest`, `sw.js` cache scope, verified links/assets, and dual HTTP + `file://` offline bundles verified individually in CI.
+- **Security, License & Deployment Parity**: `npm run audit:license` checks `GPL-3.0-only` parity and `132` dependencies alongside `npm run audit:security` (`npm audit --audit-level=high`), gated in `.github/workflows/security.yml` and `.github/workflows/deploy.yml` for GitHub Pages deployment.
 <!-- PAGE_INVENTORY:START -->
 - **Automated Quality, A11y & Inventory Matrix**: Verified `134/134` compiled HTML views across `19` domains (`page-inventory.json`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (`npm run test:e2e`), unit & license checks (`npm test`, `npm run audit:license`), and GitHub Actions CI/CD (`.github/workflows/deploy.yml`, `.github/workflows/security.yml`).
 <!-- PAGE_INVENTORY:END -->
 
 <details>
-<summary>Previous Release: v1.0.1 Summary</summary>
+<summary>Previous Releases: v1.0.2 & v1.0.1 Summary</summary>
 
-- **DOM-First Zero-JSON Navigation**: Removed `sidebar-config.json`; `src/partials/sidebar.html` is parsed directly from HTML (`parseSidebarDom`), including **Read Mail** (`read.html`) and direct submenu links to all **7 Standalone Dashboards**.
+- **v1.0.2 (Unified Design System, Playground & Builders)**: Standardized Indigo/Slate tokens across `25` reusable components, interactive `component-playground.html`, visual `form-builder.html` & `report-builder.html`, PWA, `en`/`es`/`fr`/`ar` localization, and redesigned `standalone-dashboards/index.html`.
+- **v1.0.1 (DOM-First Zero-JSON Navigation)**: Removed `sidebar-config.json` in favor of `parseSidebarDom`, added Read Mail (`read.html`), and linked all `7` standalone dashboards directly.
 - **Zero-Preloader & Blazing First Paint**: Removed preloader overlays completely, enabled synchronous zero-splash head hydration (`xv-no-transitions`), split offline `*.classic.js` bundles, slimmed `auth.scss` / `home.scss`, and pruned unused dependencies.
 - **Unified Mail Suite Grammar (`inbox.html`, `compose.html`, `read.html`)**: Standardized shared `mail-sidebar` navigation, card headers/footers, live store counts, and Porcelain/Obsidian dark tokens across all three mail views.
 - **Upgraded Elite Documentation & Hardening**: Rebuilt `documentation.html` and eliminated dynamic XSS & dependency vulnerabilities.
@@ -230,6 +231,8 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 | `npm run test:e2e` | Runs Playwright E2E acceptance, theme persistence, accessibility & visual checks |
 | `npm run test:browser` | Runs headless Edge HTTP & `file://` verification + full 134-page inventory sweep |
 | `npm run inventory` | Audits & exports `page-inventory.json` mapping all `src/` pages to `dist/` |
+| `npm run audit:license` | Validates `GPL-3.0-only` root parity & SPDX licenses across all installed dependencies |
+| `npm run verify:reproducible` | Runs two consecutive clean builds under `SOURCE_DATE_EPOCH` & compares SHA-256 checksums |
 | `npm run audit:security` | Checks dependency tree against `npm audit --audit-level=high` |
 | `npm run lint:links` | Validates internal links, assets, `img[alt]`, and `target="_blank"` security across `dist/` & `docs/` |
 | `npm run preview` | Locally previews the compiled `dist/` Admin App build |

@@ -132,12 +132,13 @@ test.describe('XIVIG Production Acceptance Suite', () => {
 
     test('Documentation portal: version selector, keyboard search highlight, code copy & prev/next navigation', async ({ page }) => {
         await page.goto('/documentation/index.html', { waitUntil: 'load' });
-        await expect(page.locator('#doc-version-select')).toHaveValue('v1.0.2');
+        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.0');
 
-        await page.locator('#doc-version-select').selectOption('v1.0.1');
+        await page.locator('#doc-version-select').selectOption('v1.0.2');
         await expect(page.locator('#doc-version-banner')).toBeVisible();
         await page.locator('#doc-version-reset').click();
         await expect(page.locator('#doc-version-banner')).toBeHidden();
+        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.0');
 
         // Verify every <pre> block has an adjacent Copy header
         const missingCopy = await page.evaluate(() =>

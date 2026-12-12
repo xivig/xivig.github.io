@@ -69,3 +69,9 @@ rm -rf node_modules && npm ci
 npx playwright install --with-deps chromium
 npm run test:e2e
 ```
+
+### Q: How do I verify reproducible production builds cleanly?
+- **Fix:** Run the automated reproducibility check (exports a fixed `SOURCE_DATE_EPOCH` across two consecutive clean builds and compares SHA-256 digests across `dist/`, `docs/`, and `standalone-dashboards/`):
+```bash
+npm run verify:reproducible
+```

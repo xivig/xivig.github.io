@@ -241,6 +241,35 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
         expect(desktopShot.byteLength).toBeGreaterThan(8000);
         expect(darkShot.byteLength).toBeGreaterThan(8000);
         expect(Buffer.compare(desktopShot, darkShot)).not.toBe(0);
+
+        // Chart Suites Verification (HTTP & offline file://): ApexCharts, Chart.js, ECharts, Highcharts
+        for (const chartSpec of [
+            { route: '/apexcharts.html', selectors: ['#apexSpline svg', '#apexColumn svg', '#apexDonut svg', '#apexRadar svg'] },
+            { route: '/chartjs.html', selectors: ['canvas'] },
+            { route: '/e-chart.html', selectors: ['#barChart canvas', '#miniPie canvas', '#trafficPie canvas', '#deviceArea canvas'] },
+            { route: '/highchart.html', selectors: ['#highchartLine svg.highcharts-root', '#highchartArea svg.highcharts-root'] },
+        ]) {
+            const chartErrs = [];
+            page.on('pageerror', (e) => chartErrs.push(e.message));
+            await page.goto(chartSpec.route, { waitUntil: 'load' });
+            await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+            await page.waitForTimeout(350);
+            for (const sel of chartSpec.selectors) {
+                await expect(page.locator(sel).first(), `Missing rendered chart ${sel} on ${chartSpec.route}`).toBeVisible();
+            }
+            expect(chartErrs, `Chart JS errors on ${chartSpec.route}`).toEqual([]);
+        }
+
+        // Verify ApexCharts specifically executes cleanly over double-clicked file:// classic bundle
+        const apexFileErrs = [];
+        page.on('pageerror', (e) => apexFileErrs.push(e.message));
+        await page.goto('file:///' + path.resolve('dist/apexcharts.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await page.waitForTimeout(350);
+        for (const sel of ['#apexSpline svg', '#apexColumn svg', '#apexDonut svg', '#apexRadar svg']) {
+            await expect(page.locator(sel).first(), `Missing offline file:// ${sel}`).toBeVisible();
+        }
+        expect(apexFileErrs, 'ApexCharts offline file:// errors').toEqual([]);
     });
 
     test('Independent Standalone Builds Verification: all 7 apps (manifest, SW scope, storage & file://)', async ({ page }) => {
@@ -313,6 +342,52 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
             page.off('response', onRes);
             expect(pageErrors, `JS pageerrors in standalone ${mod.folder}`).toEqual([]);
             expect(failedReqs, `HTTP >=400 requests in standalone ${mod.folder}`).toEqual([]);
+        }
+    });
+
+    test('Full 134-Page Inventory Audit: UI consistency, WCAG landmarks/alt/headings & zero JS/404 errors', async ({ page }) => {
+        test.setTimeout(120_000);
+        const invRes = await page.goto('/data/page-inventory.json', { waitUntil: 'load' });
+        const inventory = await invRes.json();
+        expect(inventory.totalSourcePages).toBe(134);
+        expect(inventory.compiledPagesMatched).toBe(134);
+
+        await page.setViewportSize({ width: 1280, height: 800 });
+
+        for (const entry of inventory.pages) {
+            const pageErrors = [];
+            const failedReqs = [];
+            const onErr = (err) => pageErrors.push(err.message);
+            const onRes = (res) => {
+                if (res.status() >= 400 && !res.url().includes('favicon')) {
+                    failedReqs.push(`${res.status()} ${res.url()}`);
+                }
+            };
+            page.on('pageerror', onErr);
+            page.on('response', onRes);
+
+            await page.goto(`/${entry.route}`, { waitUntil: 'domcontentloaded' });
+
+            const diag = await page.evaluate(() => ({
+                lang: document.documentElement.getAttribute('lang') || '',
+                title: (document.title || '').trim(),
+                hasMainOrWrapper: Boolean(document.querySelector('main, [role="main"], .error-card, .auth-card, .hero-section')),
+                headingCount: document.querySelectorAll('h1, h2').length,
+                imgsMissingAlt: [...document.querySelectorAll('img')].filter((i) => i.getAttribute('alt') === null).length,
+                overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+            }));
+
+            page.off('pageerror', onErr);
+            page.off('response', onRes);
+
+            expect(pageErrors, `JS error on /${entry.route}`).toEqual([]);
+            expect(failedReqs, `HTTP >=400 asset/route failure on /${entry.route}`).toEqual([]);
+            expect(diag.lang.length, `Missing <html lang> on /${entry.route}`).toBeGreaterThanOrEqual(2);
+            expect(diag.title.length, `Empty <title> on /${entry.route}`).toBeGreaterThan(1);
+            expect(diag.hasMainOrWrapper, `Missing main landmark/container on /${entry.route}`).toBe(true);
+            expect(diag.headingCount, `Missing top-level heading on /${entry.route}`).toBeGreaterThanOrEqual(1);
+            expect(diag.imgsMissingAlt, `Images without alt on /${entry.route}`).toBe(0);
+            expect(diag.overflow, `Desktop horizontal overflow on /${entry.route}`).toBe(false);
         }
     });
 });

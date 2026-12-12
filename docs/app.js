@@ -23,9 +23,15 @@
 
   const THEME_KEY = 'xivig_docs_theme_v1';
   const VERSION_META = {
-    'v1.0.2': {
+    'v1.1.0': {
       current: true,
-      label: 'v1.0.2 (Current)',
+      label: 'v1.1.0 (Current)',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.0',
+      summary: 'Production Quality & Enterprise Hardening release: reproducible builds (SOURCE_DATE_EPOCH), full 134-page WCAG 2.2 AA & responsive E2E matrix, 7 isolated standalone packages, and automated SPDX license checks.',
+    },
+    'v1.0.2': {
+      current: false,
+      label: 'v1.0.2 Archive',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.2',
       summary: 'Unified Indigo & Slate design system, 25 reusable components, Component Playground, Form/Report Builders, shared Vite page router, and GPL-3.0 metadata alignment.',
     },
@@ -33,7 +39,7 @@
       current: false,
       label: 'v1.0.1 Archive',
       url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.0.1',
-      summary: 'Previous maintenance release featuring DOM-first navigation, zero-preloader first paint, 7 standalone dashboards, and unified Mail grammar. Below shows current v1.0.2 source reference.',
+      summary: 'Maintenance release featuring DOM-first navigation, zero-preloader first paint, 7 standalone dashboards, and unified Mail grammar.',
     },
     'v1.0.0': {
       current: false,
@@ -44,7 +50,7 @@
   };
 
   const applyVersion = (ver, syncUrl = true) => {
-    const selected = VERSION_META[ver] ? ver : 'v1.0.2';
+    const selected = VERSION_META[ver] ? ver : 'v1.1.0';
     const meta = VERSION_META[selected];
     if (versionSelect && versionSelect.value !== selected) versionSelect.value = selected;
     if (versionBanner) {
@@ -58,7 +64,7 @@
     if (syncUrl && window.location.protocol !== 'file:') {
       try {
         const u = new URL(window.location.href);
-        if (selected === 'v1.0.2') u.searchParams.delete('version');
+        if (selected === 'v1.1.0') u.searchParams.delete('version');
         else u.searchParams.set('version', selected);
         window.history.replaceState(null, '', u.toString());
       } catch {}
@@ -66,7 +72,7 @@
   };
 
   if (versionSelect) {
-    let initialVer = 'v1.0.2';
+    let initialVer = 'v1.1.0';
     try {
       const pVer = new URLSearchParams(window.location.search).get('version');
       if (pVer && VERSION_META[pVer]) initialVer = pVer;
@@ -75,7 +81,7 @@
     versionSelect.addEventListener('change', () => applyVersion(versionSelect.value, true));
   }
   if (versionResetBtn) {
-    versionResetBtn.addEventListener('click', () => applyVersion('v1.0.2', true));
+    versionResetBtn.addEventListener('click', () => applyVersion('v1.1.0', true));
   }
 
   const applyTheme = (theme) => {
@@ -293,9 +299,9 @@
   const estimateReadMin = (content) => Math.max(1, Math.ceil((content || '').trim().split(/\s+/).length / 220));
   const formatKb = (content) => `${Math.max(0.5, (content || '').length / 1024).toFixed(1)} KB`;
   const formatDate = (iso) => {
-    if (!iso) return 'v1.0.2';
+    if (!iso) return 'v1.1.0';
     const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})/);
-    return m ? `Updated ${m[1]}` : 'v1.0.2';
+    return m ? `Updated ${m[1]}` : 'v1.1.0';
   };
 
   const attachCopyHandler = (btn, getCodeText) => {
@@ -456,8 +462,14 @@
     if (breadcrumbCurrent) breadcrumbCurrent.textContent = `Guides / ${guide.title || guide.file}`;
 
     document.querySelectorAll('[data-guide-file]').forEach((el) => {
-      el.classList.toggle('is-active', el.dataset.guideFile === guide.file);
-      el.classList.toggle('active', el.dataset.guideFile === guide.file && el.classList.contains('nav-link'));
+      const isMatch = el.dataset.guideFile === guide.file;
+      el.classList.toggle('is-active', isMatch);
+      const isNav = el.classList.contains('nav-link');
+      el.classList.toggle('active', isMatch && isNav);
+      if (isNav) {
+        if (isMatch) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      }
     });
 
     const prevGuide = guides[activeGuideIndex - 1];
@@ -553,13 +565,26 @@
     }
 
     if (sideGuidesNav) {
+      const countBadge = document.querySelector('#sidebar-guides-count');
+      if (countBadge) countBadge.textContent = String(guides.length);
       sideGuidesNav.replaceChildren();
       guides.forEach((g) => {
         const link = document.createElement('a');
         link.className = 'nav-link';
         link.href = g.path;
         link.dataset.guideFile = g.file;
-        link.textContent = g.file.replace(/\.md$/, '').replace(/_/g, ' ');
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'nav-link-label';
+        const cleanLabel = (g.title || g.file.replace(/\.md$/, '').replace(/_/g, ' '))
+          .replace(/\s*\(README\)/i, '')
+          .replace(/\s+Guide$/i, '')
+          .replace(/^XIVIG\s+/i, '');
+        labelSpan.textContent = cleanLabel;
+        link.title = g.title || g.file;
+        const extSpan = document.createElement('span');
+        extSpan.className = 'guide-ext-chip';
+        extSpan.textContent = '.md';
+        link.append(labelSpan, extSpan);
         link.addEventListener('click', (e) => {
           e.preventDefault();
           openGuide(g, true);
@@ -791,7 +816,14 @@
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const hash = `#${entry.target.id}`;
-      nav.forEach((link) => link.classList.toggle('active', link.hash === hash));
+      nav.forEach((link) => {
+        const isMatch = link.hash === hash;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) {
+          const parentDetails = link.closest('details.nav-group');
+          if (parentDetails) parentDetails.open = true;
+        }
+      });
       tocLinks.forEach((link) => link.classList.toggle('active', link.hash === hash));
       if (breadcrumbCurrent && entry.target.dataset.title) {
         breadcrumbCurrent.textContent = entry.target.dataset.title;

@@ -3,6 +3,7 @@ import fsp from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { scanSourcePages } from '../lib/page-router.js';
+import { getPackageMeta, resolveBuildTimestamp } from '../lib/build-meta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,9 +62,12 @@ export async function generatePageInventory(options = {}) {
     }
 
     inventory.sort((a, b) => a.route.localeCompare(b.route));
+    const pkgMeta = getPackageMeta(rootDir);
+    const generatedAt = await resolveBuildTimestamp(rootDir);
 
     const payload = {
-        generatedAt: new Date().toISOString(),
+        version: pkgMeta.version,
+        generatedAt,
         totalSourcePages: inventory.length,
         compiledPagesMatched: inventory.filter((p) => p.compiledInDist).length,
         domains: Array.from(new Set(inventory.map((p) => p.domain))).sort(),

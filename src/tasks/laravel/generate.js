@@ -2,6 +2,7 @@ import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getPackageMeta, resolveBuildTimestamp } from '../lib/build-meta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -575,8 +576,10 @@ export async function generateLaravelFromDist(options = {}) {
         }
     }
 
+    const pkgMeta = getPackageMeta(rootDir);
     const manifest = {
-        generatedAt: new Date().toISOString(),
+        version: pkgMeta.version,
+        generatedAt: await resolveBuildTimestamp(rootDir),
         sourceDistDir: path.relative(rootDir, sourceDir) || 'dist',
         viewsCount: pageEntries.length,
         layouts: ['layouts.admin', 'layouts.auth', 'layouts.home'],
