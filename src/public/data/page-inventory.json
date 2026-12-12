@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generatedAt": "2026-12-12T16:33:12.000Z",
+  "generatedAt": "2026-12-12T17:35:33.000Z",
   "totalSourcePages": 134,
   "compiledPagesMatched": 134,
   "domains": [
@@ -29,7 +29,7 @@
       "route": "400.html",
       "sourcePath": "src/pages/error/400.html",
       "domain": "error",
-      "title": "400 Bad Request | XivigApp",
+      "title": "400 Bad Request | XIVIG",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true
@@ -38,7 +38,7 @@
       "route": "403.html",
       "sourcePath": "src/pages/error/403.html",
       "domain": "error",
-      "title": "403 Access Denied | XivigApp",
+      "title": "403 Access Denied | XIVIG",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true
@@ -47,7 +47,7 @@
       "route": "404.html",
       "sourcePath": "src/pages/error/404.html",
       "domain": "error",
-      "title": "404 Page Not Found | XivigApp",
+      "title": "404 Page Not Found | XIVIG",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true
@@ -56,7 +56,7 @@
       "route": "500.html",
       "sourcePath": "src/pages/error/500.html",
       "domain": "error",
-      "title": "500 Internal Server Error | XivigApp",
+      "title": "500 Internal Server Error | XIVIG",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true
@@ -65,7 +65,7 @@
       "route": "503.html",
       "sourcePath": "src/pages/error/503.html",
       "domain": "error",
-      "title": "503 Service Unavailable | XivigApp",
+      "title": "503 Service Unavailable | XIVIG",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true

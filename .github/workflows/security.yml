@@ -1,10 +1,10 @@
-name: Security Audit
+name: Security, CodeQL & SBOM Audit
 
 on:
   push:
-    branches: [ main, feature/unified-design-system ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
@@ -13,9 +13,42 @@ permissions:
   contents: read
 
 jobs:
-  npm-audit:
-    name: npm Dependency Vulnerability Audit
+  dependency-review:
+    name: Pull Request Dependency & License Review
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Review dependency diff
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  codeql:
+    name: CodeQL SAST Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+  audit-sbom-and-bundle:
+    name: Dependency, License, Bundle Scan & SPDX SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,8 +62,24 @@ jobs:
       - name: Install dependencies cleanly
         run: npm ci
 
-      - name: Run high/critical vulnerability audit
-        run: npm run audit:security
+      - name: Run high/critical vulnerability & SPDX license audits
+        run: npm run audit:security && npm run audit:license
 
-      - name: Verify root & dependency licenses
-        run: npm run audit:license
+      - name: Build & scan compiled dist/ and docs/ artifacts
+        run: npm run build && npm run audit:dist
+
+      - name: Generate SPDX SBOM
+        run: npm sbom --sbom-format spdx --omit dev > xivig-sbom.spdx.json
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xivig-spdx-sbom
+          path: xivig-sbom.spdx.json
+          retention-days: 30
+
+      - name: Attest SBOM provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: xivig-sbom.spdx.json

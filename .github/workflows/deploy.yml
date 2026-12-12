@@ -2,13 +2,15 @@ name: Build, Verify & Deploy to gh-pages
 
 on:
   push:
-    branches: ["main", "master", "feature/**"]
+    branches: ["main"]
   pull_request:
-    branches: ["main", "master"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: "gh-pages-deploy-${{ github.ref }}"
@@ -30,20 +32,45 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Dependency Security & License Audit
+      - name: Dependency Security & SPDX License Audit
         run: npm run audit:security && npm run audit:license
 
-      - name: Build Production Output from src/ (dist/)
-        run: npm run build
+      - name: Build Production Output & Scan Compiled Artifacts
+        run: npm run build && npm run audit:dist
+
+      - name: Verify Bitwise Reproducible Builds (All Artifacts)
+        run: npm run verify:reproducible
 
       - name: Run Unit, Inventory & Link Integrity Gates
         run: npm test && npm run lint:links
 
-      - name: Install Playwright Chromium & Run E2E Acceptance Suite
-        run: npx playwright install --with-deps chromium && npm run test:e2e
+      - name: Install Playwright Chromium & Run E2E + Browser Matrix Suites
+        run: npx playwright install --with-deps chromium && npm run test:e2e && npm run test:browser
+
+      - name: Package & Attest Release Artifact Provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -czf xivig-dist.tar.gz -C dist .
+
+      - name: Attest Build Provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: xivig-dist.tar.gz
+
+      - name: Upload Verified Build Archive
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xivig-dist-bundle
+          path: xivig-dist.tar.gz
+          retention-days: 30
+
+      - name: Remove Temporary Archive Before Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: rm -f xivig-dist.tar.gz
 
       - name: Deploy dist/ to gh-pages branch
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

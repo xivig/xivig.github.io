@@ -831,7 +831,7 @@ function renderFallbackSidebarHtml(sidebarItems) {
         }).join('');
         return `
             <li class="sidebar__item sidebar__item--has-dropdown"${rolesAttr}>
-                <a href="javascript:;" class="sidebar__link">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
                     <span class="sidebar__icon ${item.icon || 'bi bi-folder'}" aria-hidden="true"></span>
                     <span class="sidebar__text">${item.label}</span>
                 </a>

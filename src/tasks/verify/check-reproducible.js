@@ -11,8 +11,6 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '../../..');
 const execFileAsync = promisify(execFile);
 
-const TRACKED_EXTS = new Set(['.html', '.json', '.xml', '.txt', '.js', '.css', '.webmanifest']);
-
 async function hashDirectory(baseDir, relPrefix = '') {
     const map = new Map();
     if (!fs.existsSync(baseDir)) return map;
@@ -25,10 +23,10 @@ async function hashDirectory(baseDir, relPrefix = '') {
         if (entry.isDirectory()) {
             const sub = await hashDirectory(fullPath, relPath);
             for (const [k, v] of sub.entries()) map.set(k, v);
-        } else if (entry.isFile() && TRACKED_EXTS.has(path.extname(entry.name).toLowerCase())) {
+        } else if (entry.isFile()) {
             const buf = await fsp.readFile(fullPath);
-            const sha = crypto.createHash('sha256').update(buf).digest('hex');
-            map.set(relPath, sha);
+            const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+            map.set(relPath, { bytes: buf.byteLength, sha256 });
         }
     }
     return map;
@@ -58,6 +56,7 @@ export async function verifyReproducibleBuilds(epochSec = 1797100000) {
     await runBuildWithEpoch(epochSec);
 
     const mismatches = [];
+    const artifacts = [];
     let verifiedCount = 0;
 
     for (const t of targets) {
@@ -66,16 +65,34 @@ export async function verifyReproducibleBuilds(epochSec = 1797100000) {
         const allKeys = Array.from(new Set([...m1.keys(), ...m2.keys()])).sort();
         for (const k of allKeys) {
             verifiedCount += 1;
-            if (m1.get(k) !== m2.get(k)) {
-                mismatches.push({ dir: t, file: k, first: m1.get(k) || 'missing', second: m2.get(k) || 'missing' });
+            const e1 = m1.get(k);
+            const e2 = m2.get(k);
+            if (!e1 || !e2 || e1.sha256 !== e2.sha256 || e1.bytes !== e2.bytes) {
+                mismatches.push({
+                    dir: t,
+                    file: k,
+                    first: e1 ? e1.sha256 : 'missing',
+                    second: e2 ? e2.sha256 : 'missing',
+                });
+            } else {
+                artifacts.push({ path: `${t}/${k}`, bytes: e2.bytes, sha256: e2.sha256 });
             }
         }
     }
+
+    const exportsDir = path.join(rootDir, 'exports');
+    await fsp.mkdir(exportsDir, { recursive: true });
+    await fsp.writeFile(
+        path.join(exportsDir, 'reproducibility-manifest.json'),
+        JSON.stringify({ epochSec, verifiedCount, artifacts }, null, 2) + '\n',
+        'utf8'
+    );
 
     return {
         verifiedCount,
         mismatches,
         epochSec,
+        artifactsCount: artifacts.length,
     };
 }
 

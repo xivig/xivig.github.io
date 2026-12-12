@@ -231,8 +231,9 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 | `npm run test:e2e` | Runs Playwright E2E acceptance, theme persistence, accessibility & visual checks |
 | `npm run test:browser` | Runs headless Edge HTTP & `file://` verification + full 134-page inventory sweep |
 | `npm run inventory` | Audits & exports `page-inventory.json` mapping all `src/` pages to `dist/` |
-| `npm run audit:license` | Validates `GPL-3.0-only` root parity & SPDX licenses across all installed dependencies |
-| `npm run verify:reproducible` | Runs two consecutive clean builds under `SOURCE_DATE_EPOCH` & compares SHA-256 checksums |
+| `npm run audit:dist` | Scans compiled `dist/` & `docs/` bundles for secrets, `javascript:` URIs & unallowlisted scripts |
+| `npm run audit:license` | Validates `GPL-3.0-only` parity, SPDX dependency tree, asset packs & `THIRD_PARTY_NOTICES.md` |
+| `npm run verify:reproducible` | Runs two consecutive clean builds under `SOURCE_DATE_EPOCH` & compares SHA-256 across all binaries |
 | `npm run audit:security` | Checks dependency tree against `npm audit --audit-level=high` |
 | `npm run lint:links` | Validates internal links, assets, `img[alt]`, and `target="_blank"` security across `dist/` & `docs/` |
 | `npm run preview` | Locally previews the compiled `dist/` Admin App build |
@@ -241,7 +242,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 
 ## 📄 License
 
-Distributed under the GNU General Public License v3.0 (`GPL-3.0-only`). See `LICENSE` for more information. Third-party dependencies retain their respective licenses (`npm run audit:license`; note that `@fancyapps/ui`, `apexcharts`, and `highcharts` are distributed under their respective upstream non-commercial/commercial license agreements).
+Distributed under the GNU General Public License v3.0 (`GPL-3.0-only`). See [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for full attribution (`npm run audit:license`; `@fancyapps/ui`, `apexcharts`, and `highcharts` retain their respective upstream commercial/non-commercial license terms).
 
 ---
 *Built with ❤️ by [XIVIG](https://github.com/xivig)*

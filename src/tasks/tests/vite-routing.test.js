@@ -195,11 +195,23 @@ test('Package configuration: GPL-3.0-only license, Node >=22 engine, Dependabot,
   assert.ok(!/MIT License/i.test(footerHtml), 'home-footer.html must not conflict with GPL-3.0-only license');
 });
 
-test('Dependency license audit: root GPL-3.0-only and 130+ packages pass audit:license', async () => {
+test('Dependency & asset license audit: root GPL-3.0-only, THIRD_PARTY_NOTICES.md & 130+ packages pass audit:license', async () => {
   const { auditLicenses } = await import('../verify/check-licenses.js');
   const res = auditLicenses(rootDir);
   assert.ok(res.checked >= 100, `Expected >= 100 dependencies audited, checked ${res.checked}`);
+  assert.ok(res.assetAudit.inventoriedAssets >= 5, 'Expected >= 5 bundled font/icon packs audited');
   assert.deepEqual(res.violations, []);
+  const noticesTxt = fs.readFileSync(path.join(rootDir, 'THIRD_PARTY_NOTICES.md'), 'utf8');
+  assert.match(noticesTxt, /@fancyapps\/ui/);
+  assert.match(noticesTxt, /apexcharts/);
+  assert.match(noticesTxt, /highcharts/);
+});
+
+test('Compiled bundle security scan: dist/ and docs/ pass audit:dist', async () => {
+  const { auditCompiledBundleSecurity } = await import('../verify/check-dist-security.js');
+  const res = await auditCompiledBundleSecurity(rootDir);
+  assert.ok(res.filesScanned >= 500, `Expected >= 500 built artifacts scanned, got ${res.filesScanned}`);
+  assert.deepEqual(res.findings, []);
 });
 
 test('Reproducible build metadata: package version parity and SOURCE_DATE_EPOCH determinism', async () => {

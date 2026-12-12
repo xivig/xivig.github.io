@@ -5,10 +5,29 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 
-const EDGE_PATHS = [
+const BROWSER_PATHS = [
+    process.env.CHROME_PATH,
+    process.env.EDGE_PATH,
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-];
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+].filter(Boolean);
+
+async function resolveBrowserBinary() {
+    for (const p of BROWSER_PATHS) {
+        if (fs.existsSync(p)) return p;
+    }
+    try {
+        const { chromium } = await import('playwright');
+        const pwPath = chromium.executablePath();
+        if (pwPath && fs.existsSync(pwPath)) return pwPath;
+    } catch {
+        // Ignore if playwright browser binaries are not installed
+    }
+    return null;
+}
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -109,10 +128,9 @@ class CdpClient {
 }
 
 async function run() {
-    const edgeBin = EDGE_PATHS.find((p) => fs.existsSync(p));
+    const edgeBin = await resolveBrowserBinary();
     if (!edgeBin) {
-        console.log('ℹ️ Microsoft Edge binary not found; skipping headless browser verification.');
-        process.exit(0);
+        throw new Error('No Chromium or Microsoft Edge binary found for browser verification.');
     }
 
     const distDir = path.resolve('dist');
@@ -128,6 +146,7 @@ async function run() {
         '--disable-extensions',
         '--no-first-run',
         '--no-default-browser-check',
+        ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
         '--disable-background-timer-throttling',
         '--disable-renderer-backgrounding',
         '--disable-backgrounding-occluded-windows',
