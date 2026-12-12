@@ -23,7 +23,7 @@
 - **Flagship XIVIG Component Playground (`component-playground.html`)**: Interactive developer workbench exploring all **25 reusable components** with live Variant/Size/State/Radius/Label controls, Light/Dark preview canvas, WCAG 2.2 AA requirements, and 1-click copyable HTML/JS snippets.
 - **Configurable Form Builder & Custom Report Builder**: Added visual `form-builder.html` (palette, reordering, constraint inspector, accessible validation, HTML/JSON export) and `report-builder.html` (metrics, dimensions, ApexCharts visualization, CSV/JSON export).
 - **PWA, Multi-Language Localization (`en`/`es`/`fr`/`ar`) & Extension Registry**: Added installable `manifest.webmanifest`, HTTP offline shell worker `sw.js`, locale-aware RTL mirroring (`i18n.js`), and lifecycle plugin hooks (`extensions.js`).
-- **Elite UI Refinements & Standalone Hub Launcher**: Upgraded [notification.html](src/pages/account/notification.html), single-page [ecommerce-product-detail.html](src/pages/ecommerce/ecommerce-product-detail.html), [ui-cards.html](src/pages/ui-elements/ui-cards.html), [ui-cards-hover.html](src/pages/ui-elements/ui-cards-hover.html), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
+- **Elite UI Refinements & Standalone Hub Launcher**: Upgraded `notification.html` (`src/pages/account/notification.html`), single-page `ecommerce-product-detail.html` (`src/pages/ecommerce/ecommerce-product-detail.html`), `ui-cards.html` (`src/pages/ui-elements/ui-cards.html`), and `ui-cards-hover.html` (`src/pages/ui-elements/ui-cards-hover.html`), widened auth cards, and redesigned `standalone-dashboards/index.html` with Porcelain Light/Obsidian Dark toggle, live search, and category filters.
 - **WCAG 2.2 AA, Playwright E2E, Full 134-Page Inventory & CI/CD**: Automated full page inventory (`page-inventory.json`), `8` Playwright E2E acceptance specs (`npm run test:e2e`), `50` unit/architecture tests, `10`-width responsive matrix (`190` checks), full `134`-page browser sweep, and GitHub Actions PR/push verification (`.github/workflows/deploy.yml`).
 
 <details>
@@ -174,19 +174,19 @@ Generated standalone directories:
 ## 📚 Technical Documentation
 
 ### Design System & Component Reference
-- **[Unified Design System Guide](./docs/guides/DESIGN_SYSTEM.md)**: Visual tokens, 25 documented components, Playground, Form/Report Builders, PWA, i18n, and Extension Registry.
+- **[Unified Design System Guide](./DESIGN_SYSTEM.md)**: Visual tokens, 25 documented components, Playground, Form/Report Builders, PWA, i18n, and Extension Registry.
 
 ### Build & Automation
-- **[Build System Guide](./docs/guides/BUILD_SYSTEM_GUIDE.md)**: Vite 8 bundling, image optimization, and `dist/` + `docs/` export.
-- **[Utility Scripts](./docs/guides/UTILITY_SCRIPTS.md)**: Reference for scripts under `src/tasks/`.
-- **[Root Directory Map](./docs/guides/ROOT_DIRECTORY.md)**: Project folder layout and conventions.
+- **[Build System Guide](./BUILD_SYSTEM_GUIDE.md)**: Vite 8 bundling, image optimization, and `dist/` + `docs/` export.
+- **[Utility Scripts](./UTILITY_SCRIPTS.md)**: Reference for scripts under `src/tasks/`.
+- **[Root Directory Map](./ROOT_DIRECTORY.md)**: Project folder layout and conventions.
 
 ### Frontend Architecture & Laravel
-- **[Template Creation Guide](./docs/guides/TEMPLATE_CREATION.md)**
-- **[SCSS Architecture](./docs/guides/SCSS_ARCHITECTURE.md)**
-- **[JS Architecture](./docs/guides/JS_ARCHITECTURE.md)**
-- **[Laravel Implementation Guide](./docs/guides/LARAVEL_IMPLEMENTATION.md)**
-- **[Laravel Template Process](./docs/guides/LARAVEL_TEMPLATE_CREATION.md)**
+- **[Template Creation Guide](./TEMPLATE_CREATION.md)**
+- **[SCSS Architecture](./SCSS_ARCHITECTURE.md)**
+- **[JS Architecture](./JS_ARCHITECTURE.md)**
+- **[Laravel Implementation Guide](./LARAVEL_IMPLEMENTATION.md)**
+- **[Laravel Template Process](./LARAVEL_TEMPLATE_CREATION.md)**
 
 ---
 

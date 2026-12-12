@@ -3,7 +3,7 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 16208
+    "sizeBytes": 16116
   },
   {
     "file": "BUILD_SYSTEM_GUIDE.md",
@@ -15,7 +15,7 @@
     "file": "DESIGN_SYSTEM.md",
     "path": "./guides/DESIGN_SYSTEM.md",
     "title": "XIVIG Unified Design System & Component Architecture",
-    "sizeBytes": 3921
+    "sizeBytes": 3980
   },
   {
     "file": "GEMINI.md",

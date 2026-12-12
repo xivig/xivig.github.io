@@ -232,7 +232,11 @@ async function copyDocumentationSite() {
 
     const rootReadme = path.join(rootDir, 'README.md');
     if (fs.existsSync(rootReadme)) {
-        await fsp.copyFile(rootReadme, path.join(guidesDir, 'README.md'));
+        let readmeText = await fsp.readFile(rootReadme, 'utf8');
+        // Adjust root-relative guide paths so links inside docs/guides/README.md & docs/index.html resolve identically
+        readmeText = readmeText.replace(/\]\(\.\/docs\/guides\/([^)]+)\)/g, '](./$1)');
+        readmeText = readmeText.replace(/\]\(docs\/guides\/([^)]+)\)/g, '](./$1)');
+        await fsp.writeFile(path.join(guidesDir, 'README.md'), readmeText, 'utf8');
     }
 
     const mdFiles = (await fsp.readdir(guidesDir)).filter((f) => f.endsWith('.md')).sort();

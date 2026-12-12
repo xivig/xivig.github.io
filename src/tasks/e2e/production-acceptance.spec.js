@@ -17,8 +17,9 @@ test.describe('XIVIG Production Acceptance Suite', () => {
         await page.locator('[data-atmosphere="dark"]').click();
         await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
 
-        const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        expect(darkBg).not.toBe(lightBg);
+        await expect
+            .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+            .not.toBe(lightBg);
 
         // Persist across full route navigation
         await page.goto('/dashboard-v2.html', { waitUntil: 'networkidle' });

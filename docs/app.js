@@ -50,10 +50,28 @@
     safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
     safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    // Support linked shield badges [![alt](img)](href) and plain images ![alt](img)
+    safe = safe.replace(/\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)/g, (_m, alt, imgSrc, href) => {
+      const cleanHref = String(href || '').trim();
+      const cleanImg = String(imgSrc || '').trim();
+      if (/^(javascript|data|vbscript):/i.test(cleanHref) || /^(javascript|data|vbscript):/i.test(cleanImg)) return alt;
+      return `<a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(cleanImg)}" alt="${alt}" style="vertical-align:middle"></a>`;
+    });
+    safe = safe.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, imgSrc) => {
+      const cleanImg = String(imgSrc || '').trim();
+      if (/^(javascript|data|vbscript):/i.test(cleanImg)) return alt;
+      return `<img src="${escapeHtml(cleanImg)}" alt="${alt}">`;
+    });
     safe = safe.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
       const clean = String(url || '').trim();
       if (/^(javascript|data|vbscript):/i.test(clean)) return label;
-      return `<a href="${escapeHtml(clean)}">${label}</a>`;
+      const mdMatch = clean.match(/(?:^|\/)([A-Za-z0-9_.-]+\.md)$/);
+      if (mdMatch && !clean.startsWith('http://') && !clean.startsWith('https://')) {
+        return `<a href="./guides/${escapeHtml(mdMatch[1])}" data-guide-file="${escapeHtml(mdMatch[1])}">${label}</a>`;
+      }
+      const isExternal = clean.startsWith('http://') || clean.startsWith('https://');
+      const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${escapeHtml(clean)}"${targetAttr}>${label}</a>`;
     });
     return safe;
   };
@@ -119,7 +137,22 @@
       }
       flushTable();
 
-      if (/^---+$/.test(line.trim())) {
+      const trimmedLine = line.trim();
+      if (trimmedLine === '<details>' || trimmedLine === '</details>') {
+        flushList();
+        flushTable();
+        out.push(trimmedLine);
+        continue;
+      }
+      const sumMatch = trimmedLine.match(/^<summary>(.+)<\/summary>$/i);
+      if (sumMatch) {
+        flushList();
+        flushTable();
+        out.push(`<summary>${escapeHtml(sumMatch[1])}</summary>`);
+        continue;
+      }
+
+      if (/^---+$/.test(trimmedLine)) {
         flushList();
         out.push('<hr class="md-hr">');
         continue;
@@ -219,6 +252,15 @@
     }
     if (readerRaw) readerRaw.href = guide.path;
     readerBody.innerHTML = renderMarkdownToHtml(guide.content);
+    readerBody.querySelectorAll('a[data-guide-file]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetGuide = guides.find((item) => item.file === anchor.dataset.guideFile);
+        if (targetGuide) {
+          e.preventDefault();
+          openGuide(targetGuide, true);
+        }
+      });
+    });
     bindCodeCopyButtons(readerBody);
     readerPanel.hidden = false;
 
