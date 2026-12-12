@@ -5,6 +5,7 @@ const isWindows = process.platform === 'win32';
 export default defineConfig({
     testDir: './src/tasks/e2e',
     timeout: 45_000,
+    workers: 4,
     fullyParallel: true,
     retries: process.env.CI ? 1 : 0,
     reporter: [['list']],

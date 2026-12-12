@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:56:20.691Z",
+  "generatedAt": "2026-12-12T14:09:28.432Z",
   "totalSourcePages": 134,
   "compiledPagesMatched": 134,
   "domains": [
@@ -1225,7 +1225,7 @@
       "route": "xivig.html",
       "sourcePath": "src/pages/showcase/xivig.html",
       "domain": "showcase",
-      "title": "XIVIG Elite // Next-Gen SaaS & Admin Architecture",
+      "title": "XIVIG v1.0.2 // Bootstrap 5.3 Admin UI Suite",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true
