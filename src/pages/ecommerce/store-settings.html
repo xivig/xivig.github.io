@@ -25,29 +25,29 @@
     <div class="row g-4">
         <!-- Left Navigation Rail -->
         <div class="col-lg-3">
-            <div class="card card-box border border-secondary border-opacity-15 shadow-2xs rounded-4 p-2 bg-body sticky-top store-settings-rail" style="top: 88px; z-index: 10;">
+            <div class="card card-box border border-secondary border-opacity-15 shadow-2xs rounded-4 p-2 bg-body store-settings-rail">
                 <div class="nav flex-column nav-pills gap-1" id="v-pills-tab" role="tablist">
-                    <button type="button" class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-store" role="tab" aria-selected="true">
+                    <button type="button" id="tab-store-trigger" class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-store" role="tab" aria-controls="tab-store" aria-selected="true">
                         <span class="store-rail-label"><i class="bi bi-shop"></i><span>Store Details</span></span>
                         <i class="bi bi-chevron-right store-rail-chevron" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-payments" role="tab" aria-selected="false">
+                    <button type="button" id="tab-payments-trigger" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-payments" role="tab" aria-controls="tab-payments" aria-selected="false">
                         <span class="store-rail-label"><i class="bi bi-credit-card"></i><span>Payments &amp; Gateways</span></span>
                         <span class="badge store-rail-badge">3</span>
                     </button>
-                    <button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-checkout" role="tab" aria-selected="false">
+                    <button type="button" id="tab-checkout-trigger" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-checkout" role="tab" aria-controls="tab-checkout" aria-selected="false">
                         <span class="store-rail-label"><i class="bi bi-cart-check"></i><span>Checkout &amp; Cart</span></span>
                         <i class="bi bi-chevron-right store-rail-chevron" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-shipping" role="tab" aria-selected="false">
+                    <button type="button" id="tab-shipping-trigger" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-shipping" role="tab" aria-controls="tab-shipping" aria-selected="false">
                         <span class="store-rail-label"><i class="bi bi-truck"></i><span>Shipping &amp; Delivery</span></span>
                         <span class="badge store-rail-badge">2 Zones</span>
                     </button>
-                    <button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-locations" role="tab" aria-selected="false">
+                    <button type="button" id="tab-locations-trigger" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-locations" role="tab" aria-controls="tab-locations" aria-selected="false">
                         <span class="store-rail-label"><i class="bi bi-geo-alt"></i><span>Warehouses &amp; Hubs</span></span>
                         <i class="bi bi-chevron-right store-rail-chevron" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-notifications" role="tab" aria-selected="false">
+                    <button type="button" id="tab-notifications-trigger" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-notifications" role="tab" aria-controls="tab-notifications" aria-selected="false">
                         <span class="store-rail-label"><i class="bi bi-bell"></i><span>Notifications</span></span>
                         <i class="bi bi-chevron-right store-rail-chevron" aria-hidden="true"></i>
                     </button>
@@ -60,7 +60,7 @@
             <div class="tab-content" id="v-pills-tabContent">
 
                 <!-- 1. Store Details Pane -->
-                <div class="tab-pane fade show active" id="tab-store" role="tabpanel">
+                <div class="tab-pane fade show active" id="tab-store" role="tabpanel" aria-labelledby="tab-store-trigger" tabindex="0">
                     <!-- General Profile -->
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10 d-flex align-items-center justify-content-between">
@@ -126,7 +126,7 @@
                 </div>
 
                 <!-- 2. Payments & Gateways Pane -->
-                <div class="tab-pane fade" id="tab-payments" role="tabpanel">
+                <div class="tab-pane fade" id="tab-payments" role="tabpanel" aria-labelledby="tab-payments-trigger" tabindex="0">
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10 d-flex align-items-center justify-content-between">
                             <div>
@@ -156,7 +156,7 @@
                                     <div class="form-check form-switch m-0">
                                         <input class="form-check-input cursor-pointer" type="checkbox" role="switch" checked style="width: 36px; height: 20px;">
                                     </div>
-                                    <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
                                 </div>
                             </div>
 
@@ -178,7 +178,7 @@
                                     <div class="form-check form-switch m-0">
                                         <input class="form-check-input cursor-pointer" type="checkbox" role="switch" checked style="width: 36px; height: 20px;">
                                     </div>
-                                    <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
                                 </div>
                             </div>
 
@@ -200,7 +200,7 @@
                                     <div class="form-check form-switch m-0">
                                         <input class="form-check-input cursor-pointer" type="checkbox" role="switch" style="width: 36px; height: 20px;">
                                     </div>
-                                    <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 extra-small fw-semibold">Configure</button>
                                 </div>
                             </div>
                         </div>
@@ -208,7 +208,7 @@
                 </div>
 
                 <!-- 3. Checkout & Cart Pane -->
-                <div class="tab-pane fade" id="tab-checkout" role="tabpanel">
+                <div class="tab-pane fade" id="tab-checkout" role="tabpanel" aria-labelledby="tab-checkout-trigger" tabindex="0">
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10">
                             <h6 class="fw-bold mb-0 text-main">Checkout Journey &amp; Cart Rules</h6>
@@ -258,7 +258,7 @@
                 </div>
 
                 <!-- 4. Shipping & Delivery Pane -->
-                <div class="tab-pane fade" id="tab-shipping" role="tabpanel">
+                <div class="tab-pane fade" id="tab-shipping" role="tabpanel" aria-labelledby="tab-shipping-trigger" tabindex="0">
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10 d-flex align-items-center justify-content-between">
                             <div>
@@ -291,7 +291,7 @@
                                             <td><span class="badge bg-body-secondary text-muted border px-2 py-0.5 rounded-pill">Orders &lt; $150</span></td>
                                             <td class="fw-bold text-main">$9.00 USD</td>
                                             <td class="text-end pe-4">
-                                                <button class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
+                                                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
                                             </td>
                                         </tr>
                                         <tr>
@@ -303,7 +303,7 @@
                                             <td><span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-0.5 rounded-pill">Orders &ge; $150</span></td>
                                             <td class="fw-bold text-success">Free</td>
                                             <td class="text-end pe-4">
-                                                <button class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
+                                                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
                                             </td>
                                         </tr>
                                         <tr>
@@ -315,7 +315,7 @@
                                             <td><span class="badge bg-body-secondary text-muted border px-2 py-0.5 rounded-pill">All Weights</span></td>
                                             <td class="fw-bold text-main">$28.00 USD</td>
                                             <td class="text-end pe-4">
-                                                <button class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
+                                                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width: 28px; height: 28px;"><i class="bi bi-three-dots-vertical text-muted"></i></button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -326,7 +326,7 @@
                 </div>
 
                 <!-- 5. Warehouses & Hubs Pane -->
-                <div class="tab-pane fade" id="tab-locations" role="tabpanel">
+                <div class="tab-pane fade" id="tab-locations" role="tabpanel" aria-labelledby="tab-locations-trigger" tabindex="0">
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10 d-flex align-items-center justify-content-between">
                             <div>
@@ -372,7 +372,7 @@
                 </div>
 
                 <!-- 6. Notifications Pane -->
-                <div class="tab-pane fade" id="tab-notifications" role="tabpanel">
+                <div class="tab-pane fade" id="tab-notifications" role="tabpanel" aria-labelledby="tab-notifications-trigger" tabindex="0">
                     <div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 mb-4 bg-body">
                         <div class="card-header bg-transparent py-3 px-4 border-bottom border-secondary border-opacity-10">
                             <h6 class="fw-bold mb-0 text-main">Automated Transactional Alerts &amp; Triggers</h6>
@@ -431,7 +431,7 @@
 </div>
 
 <!-- Sticky Bottom Save Bar -->
-<div class="card border shadow-lg rounded-pill p-3 position-sticky bottom-0 z-3 mb-3 mx-auto" style="max-width: 900px; background: var(--card-bg);">
+<div class="card store-settings-savebar border p-3 position-sticky bottom-0 z-3 mb-3 mx-auto" style="max-width: 900px; background: var(--card-bg);">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 px-2">
         <div class="d-flex align-items-center gap-2 text-muted extra-small">
             <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>

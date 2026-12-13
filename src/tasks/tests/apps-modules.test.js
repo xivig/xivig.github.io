@@ -25,9 +25,16 @@ import {
     toggleEmailStar,
     moveEmailsToFolder,
     getProjectProgress,
+    parseBudgetNumber,
+    formatBudgetCurrency,
     upsertProjectRecord,
+    updateProjectStatus,
     toggleProjectMilestone,
     addProjectMilestone,
+    deleteProjectMilestone,
+    addProjectActivityNote,
+    duplicateProjectRecord,
+    deleteProjectRecord,
     upsertUserAccount,
     toggleUserAccountStatus,
     sendUserInvitation,
@@ -116,15 +123,34 @@ test('Section F File Manager: folders, upload, rename, move & delete', () => {
 
 test('Section F Projects, Users & Deployments: milestones, RBAC invites, build logs & rollback', () => {
     const storage = createMemoryStorage();
+    assert.equal(loadAppsState(storage).projects.length, 6);
+    assert.equal(parseBudgetNumber('$72,500'), 72500);
+    assert.equal(formatBudgetCurrency(72500), '$72,500');
+
     const prj = upsertProjectRecord({
         name: 'Zero Downtime Upgrade',
         client: 'Internal',
+        priority: 'Critical',
+        category: 'Infrastructure',
+        budget: '$40,000',
+        spent: 16000,
         milestones: [{ id: 'm1', title: 'Spec', done: true }, { id: 'm2', title: 'Ship', done: false }],
     }, storage);
     assert.equal(getProjectProgress(prj).percent, 50);
-    addProjectMilestone(prj.id, 'Sign-off', storage);
+    addProjectMilestone(prj.id, 'Sign-off', '2026-12-30', storage);
     const mRes = toggleProjectMilestone(prj.id, 'm2', storage);
     assert.equal(mRes.progress.completed, 2);
+    updateProjectStatus(prj.id, 'At Risk', storage);
+    assert.equal(loadAppsState(storage).projects.find((p) => p.id === prj.id).status, 'At Risk');
+    addProjectActivityNote(prj.id, 'Flagged dependency freeze window.', 'Alex Carter', storage);
+    assert.equal(loadAppsState(storage).projects.find((p) => p.id === prj.id).activity[0].author, 'Alex Carter');
+    const cloned = duplicateProjectRecord(prj.id, storage);
+    assert.ok(cloned.name.includes('(Copy)'));
+    assert.equal(cloned.status, 'Planned');
+    deleteProjectMilestone(prj.id, 'm1', storage);
+    assert.equal(loadAppsState(storage).projects.find((p) => p.id === prj.id).milestones.length, 2);
+    deleteProjectRecord(cloned.id, storage);
+    assert.equal(loadAppsState(storage).projects.some((p) => p.id === cloned.id), false);
 
     const inv = sendUserInvitation('new.dev@xivig.dev', 'developer', storage);
     const acceptedUser = acceptUserInvitation(inv.id, storage);

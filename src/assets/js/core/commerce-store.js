@@ -14,6 +14,16 @@ export const COMMERCE_STORAGE_KEY = 'xivig_commerce_store_v1';
 export const COMMERCE_SYNC_CHANNEL = 'xivig-commerce-sync-v1';
 
 const SAFE_CSV_PREFIX_RE = /^[=+\-@]/;
+const CYBERPULSE_GALLERY = [
+    './images/cyberpulse-headset.svg',
+    './images/cyberpulse-headset-silver.svg',
+    './images/cyberpulse-headset-details.svg',
+];
+const LEGACY_CYBERPULSE_GALLERY = [
+    './images/product-01.jpg',
+    './images/product-04.jpg',
+    './images/product-02.jpg',
+];
 
 export function escapeCsvCell(value) {
     const str = String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
@@ -94,7 +104,7 @@ function createDefaultState() {
                 stock: 64,
                 lowStockThreshold: 15,
                 status: 'active',
-                gallery: ['./images/product-01.jpg', './images/product-04.jpg', './images/product-02.jpg'],
+                gallery: CYBERPULSE_GALLERY,
                 attributes: { Weight: '285g', Connectivity: 'BT 5.4 + USB-C Audio', Battery: '48 Hours (ANC On)' },
                 seo: { title: 'CyberPulse Pro ANC Headset | Studio Audio', description: 'Lossless wireless ANC headphones for studios and focus work.', canonical: '/products/cyberpulse-pro-anc-headset' },
                 variants: [
@@ -454,6 +464,12 @@ export function loadCommerceState(storage) {
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object' && Array.isArray(parsed.products) && Array.isArray(parsed.orders)) {
+                const headset = parsed.products.find((product) => product.id === 'prod-2');
+                if (headset && Array.isArray(headset.gallery)
+                    && JSON.stringify(headset.gallery) === JSON.stringify(LEGACY_CYBERPULSE_GALLERY)) {
+                    headset.gallery = [...CYBERPULSE_GALLERY];
+                    saveCommerceState(parsed, storage, 'migration');
+                }
                 return parsed;
             }
         }

@@ -1,6 +1,6 @@
 /* Error 404 Specific Styling */
 .error-page-404 {
-    background-color: #f8fafc;
+    background-color: var(--xv-canvas, #F6F8FC);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     min-height: 100vh;
     display: flex;
@@ -13,7 +13,7 @@
     .display-404 {
         font-size: clamp(8rem, 20vw, 12rem);
         font-weight: 900;
-        color: #181f48;
+        color: var(--xv-brand, #4059E8);
         line-height: 0.8;
         letter-spacing: -0.05em;
         margin-bottom: 1rem;
@@ -24,27 +24,27 @@
     .error-title {
         font-size: 1.75rem;
         font-weight: 700;
-        color: #1e293b;
+        color: var(--xv-text, #111827);
         margin-bottom: 1rem;
     }
 
     .error-description {
-        color: #64748b;
+        color: var(--xv-muted, #526077);
         font-size: 1.1rem;
         margin-bottom: 2.5rem;
     }
 
     .btn-home {
-        background-color: #181f48;
+        background-color: var(--xv-brand, #4059E8);
         border: none;
         padding: 0.75rem 2.5rem;
         font-weight: 600;
-        border-radius: 50px;
+        border-radius: var(--xv-radius-control, 10px);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         color: #fff;
         
         &:hover {
-            background-color: #2a3575;
+            background-color: var(--xv-brand-hover, #3146C7);
             transform: scale(1.05);
             box-shadow: 0 10px 20px rgba(24, 31, 72, 0.15);
         }

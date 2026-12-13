@@ -60,10 +60,13 @@ function rewriteHtmlForBlade(rawHtml) {
 
     // Rewrite internal .html anchor links to clean Laravel routes via url()
     out = out.replace(
-        /href=(['"])(?:\.\/)?([A-Za-z0-9_-]+\.html|documentation\/index\.html)([?#][^'"]*)?(['"])/gi,
+        /href=(['"])(?:\.\/)?([A-Za-z0-9_-]+\.html|documentation\/index\.html|home\/[A-Za-z0-9_-]+\.html)([?#][^'"]*)?(['"])/gi,
         (_m, q, target, suffix = '', qEnd) => {
             if (target.toLowerCase() === 'summernote-editor.html') {
                 return `href=${q}{{ url('/quill-editor${suffix || ''}') }}${qEnd}`;
+            }
+            if (target.startsWith('home/')) {
+                return `href=${q}{{ url('/${target}${suffix || ''}') }}${qEnd}`;
             }
             const routePath = htmlTargetToLaravelPath(target, suffix || '');
             return `href=${q}{{ url('${routePath}') }}${qEnd}`;
@@ -558,6 +561,11 @@ export async function generateLaravelFromDist(options = {}) {
     const distImagesDir = path.join(sourceDir, 'images');
     if (fs.existsSync(distImagesDir)) {
         await fsp.cp(distImagesDir, path.join(outputDir, 'public/images'), { recursive: true, force: true });
+    }
+
+    const distHomeDir = path.join(sourceDir, 'home');
+    if (fs.existsSync(distHomeDir)) {
+        await fsp.cp(distHomeDir, path.join(outputDir, 'public/home'), { recursive: true, force: true });
     }
 
     const distDataDir = path.join(sourceDir, 'data');

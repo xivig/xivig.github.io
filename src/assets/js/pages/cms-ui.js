@@ -193,7 +193,7 @@ export function initBlogListPage() {
                                     <a href="blog-studio.html?id=${encodeURIComponent(featured.id)}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                                         <i class="bi bi-pencil-square me-1"></i>Edit in Studio
                                     </a>
-                                    <a href="blog-detail.html?id=${encodeURIComponent(featured.id)}" class="btn btn-primary btn-sm rounded-pill px-3">
+                                    <a href="blog-detail.html?slug=${encodeURIComponent(featured.slug)}" class="btn btn-primary btn-sm rounded-pill px-3">
                                         Read Article <i class="bi bi-arrow-right ms-1"></i>
                                     </a>
                                 </div>
@@ -206,14 +206,11 @@ export function initBlogListPage() {
             <div class="card border rounded-4 mb-4">
                 <div class="card-body p-3">
                     <div class="row g-2 align-items-center">
-                        <div class="col-12 col-lg-5">
-                            <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter by category">
-                                ${categories.map((cat) => `
-                                    <button type="button" class="btn btn-sm rounded-pill px-3 ${activeCategory === cat ? 'btn-primary' : 'btn-outline-secondary'}" data-cms-cat="${escapeHtml(cat)}">
-                                        ${cat === 'all' ? 'All Topics' : escapeHtml(cat)}
-                                    </button>
-                                `).join('')}
-                            </div>
+                        <div class="col-12 col-md-4 col-lg-3">
+                            <label class="visually-hidden" for="cmsFilterCategory">Filter by category</label>
+                            <select class="form-select form-select-sm rounded-pill" id="cmsFilterCategory">
+                                ${categories.map((cat) => `<option value="${escapeHtml(cat)}" ${activeCategory === cat ? 'selected' : ''}>${cat === 'all' ? 'All Topics' : escapeHtml(cat)}</option>`).join('')}
+                            </select>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
                             <select class="form-select form-select-sm" id="cmsFilterStatus" aria-label="Filter by publish status">
@@ -231,7 +228,7 @@ export function initBlogListPage() {
                                 `).join('')}
                             </select>
                         </div>
-                        <div class="col-12 col-md-4 col-lg-3 d-flex gap-2">
+                        <div class="col-12 col-md-4 col-lg-5 d-flex gap-2">
                             <div class="input-group input-group-sm">
                                 <span class="input-group-text"><i class="bi bi-search"></i></span>
                                 <input type="search" id="cmsSearchInput" class="form-control" placeholder="Search title, tag, slug..." value="${escapeHtml(searchQuery)}" aria-label="Search blog articles">
@@ -284,7 +281,7 @@ export function initBlogListPage() {
                                             <span class="fs-12 fw-medium text-main text-truncate">${escapeHtml(author?.name || 'Editorial')}</span>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <a href="blog-detail.html?id=${encodeURIComponent(post.id)}" class="btn btn-outline-primary btn-sm rounded-pill px-2 py-1 fs-11" title="Read Article">Read</a>
+                                            <a href="blog-detail.html?slug=${encodeURIComponent(post.slug)}" class="btn btn-outline-primary btn-sm rounded-pill px-2 py-1 fs-11" title="Read Article">Read</a>
                                             <a href="blog-studio.html?id=${encodeURIComponent(post.id)}" class="btn btn-outline-secondary btn-sm rounded-pill px-2 py-1 fs-11" title="Edit in Studio"><i class="bi bi-pencil"></i></a>
                                             <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-2 py-1 fs-11" data-cms-delete="${escapeHtml(post.id)}" title="Delete Article"><i class="bi bi-trash"></i></button>
                                         </div>
@@ -297,13 +294,51 @@ export function initBlogListPage() {
             `}
         `;
 
+        const kpiPanel = root.querySelector('.row.g-3.mb-4');
+        const filterPanel = root.querySelector('#cmsSearchInput')?.closest('.card');
+        root.replaceChildren(...[kpiPanel, filterPanel].filter(Boolean));
+
+        const tableRows = filtered.map((post) => {
+            const author = authorsMap.get(post.authorId);
+            const previewAction = post.status === 'published'
+                ? '<a href="blog-detail.html?slug=' + encodeURIComponent(post.slug) + '" class="btn btn-sm btn-outline-secondary rounded-pill" title="Preview article" aria-label="Preview ' + escapeHtml(post.title) + '"><i class="bi bi-eye"></i></a>'
+                : '';
+            return '<tr>' +
+                '<td class="ps-4"><div class="d-flex align-items-center gap-3" style="min-width:300px">' +
+                    '<img src="' + escapeHtml(safeImage(post.featuredImage)) + '" alt="" class="rounded-3 object-fit-cover flex-shrink-0 border" width="54" height="44">' +
+                    '<div class="min-w-0"><a href="blog-studio.html?id=' + encodeURIComponent(post.id) + '" class="fw-semibold text-main text-decoration-none d-block text-truncate">' + escapeHtml(post.title) + '</a>' +
+                    '<span class="small text-muted d-block text-truncate" style="max-width:390px">' + escapeHtml(post.excerpt || post.slug) + '</span></div></div></td>' +
+                '<td class="text-nowrap">' + renderStatusPill(post.status) + '</td>' +
+                '<td><span class="badge bg-secondary-subtle text-main rounded-pill">' + escapeHtml(post.category || 'Uncategorized') + '</span></td>' +
+                '<td><div class="d-flex align-items-center gap-2 text-nowrap"><img src="' + escapeHtml(safeImage(author?.avatar, 'images/avatar-01.jpg')) + '" alt="" width="28" height="28" class="rounded-circle object-fit-cover"><span class="small fw-medium">' + escapeHtml(author?.name || 'Editorial Team') + '</span></div></td>' +
+                '<td class="text-nowrap"><span class="small text-main">' + (post.status === 'scheduled' ? 'Publishes ' + formatShortDate(post.scheduledAt) : formatShortDate(post.updatedAt)) + '</span></td>' +
+                '<td class="text-end text-nowrap">' + Number(post.views || 0).toLocaleString('en-US') + '</td>' +
+                '<td class="text-end pe-4"><div class="d-inline-flex gap-1">' +
+                    previewAction +
+                    '<a href="blog-studio.html?id=' + encodeURIComponent(post.id) + '" class="btn btn-sm btn-outline-primary rounded-pill" title="Edit article" aria-label="Edit ' + escapeHtml(post.title) + '"><i class="bi bi-pencil"></i></a>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger rounded-pill" data-cms-delete="' + escapeHtml(post.id) + '" title="Delete article" aria-label="Delete ' + escapeHtml(post.title) + '"><i class="bi bi-trash"></i></button>' +
+                '</div></td>' +
+            '</tr>';
+        }).join('');
+
+        root.insertAdjacentHTML('beforeend',
+            '<section class="card card-box border rounded-4 overflow-hidden">' +
+                '<div class="card-header bg-transparent d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3">' +
+                    '<div><h2 class="h6 fw-bold text-main mb-1">All articles</h2><p class="small text-muted mb-0">Manage drafts, scheduled posts, and published content.</p></div>' +
+                    '<span class="badge bg-secondary-subtle text-main rounded-pill px-3 py-2">' + filtered.length + ' of ' + posts.length + ' articles</span>' +
+                '</div>' +
+                '<div class="table-responsive"><table class="table table-hover align-middle mb-0" style="min-width:980px">' +
+                    '<thead><tr><th class="ps-4">Article</th><th>Status</th><th>Category</th><th>Author</th><th>Updated</th><th class="text-end">Reads</th><th class="text-end pe-4">Actions</th></tr></thead>' +
+                    '<tbody>' + (tableRows || '<tr><td colspan="7" class="text-center py-5"><i class="bi bi-journal-x fs-3 text-muted d-block mb-2"></i><span class="d-block fw-semibold text-main">No matching articles</span><span class="small text-muted">Adjust your filters or reset the search.</span><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill mt-3" id="cmsClearFiltersBtn">Reset filters</button></td></tr>') + '</tbody>' +
+                '</table></div>' +
+            '</section>'
+        );
+
         initRoundedSelects(root);
 
-        root.querySelectorAll('[data-cms-cat]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                activeCategory = btn.getAttribute('data-cms-cat') || 'all';
-                render();
-            });
+        root.querySelector('#cmsFilterCategory')?.addEventListener('change', (e) => {
+            activeCategory = e.target.value || 'all';
+            render();
         });
 
         root.querySelector('#cmsFilterStatus')?.addEventListener('change', (e) => {
@@ -382,7 +417,7 @@ export function initBlogDetailPage() {
 
     const author = (state.authors || []).find((a) => a.id === post.authorId) || state.authors[0];
     const related = (state.posts || []).filter((p) => p.id !== post.id).slice(0, 3);
-    const favPath = `blog-detail.html?id=${post.id}`;
+    const favPath = `blog-detail.html?slug=${encodeURIComponent(post.slug)}`;
     const isSaved = isFavoritePage(favPath);
 
     root.innerHTML = `
@@ -459,7 +494,7 @@ export function initBlogDetailPage() {
                         <h2 class="h6 fw-bold text-main mb-3">Related Publications</h2>
                         <div class="d-flex flex-column gap-3">
                             ${related.map((rel) => `
-                                <a href="blog-detail.html?id=${encodeURIComponent(rel.id)}" class="d-flex gap-3 text-decoration-none align-items-center p-2 rounded-3 border">
+                                <a href="blog-detail.html?slug=${encodeURIComponent(rel.slug)}" class="d-flex gap-3 text-decoration-none align-items-center p-2 rounded-3 border">
                                     <img src="${escapeHtml(safeImage(rel.featuredImage))}" alt="${escapeHtml(rel.title)}" class="rounded-3 object-fit-cover flex-shrink-0" width="64" height="52">
                                     <div class="min-w-0">
                                         <div class="fs-11 text-primary fw-medium">${escapeHtml(rel.category)}</div>
@@ -519,9 +554,9 @@ export function initBlogStudioPage() {
             id: '',
             title: '',
             slug: '',
-            category: 'UI Engineering',
+            category: state.categories?.[0]?.name || 'UI Engineering',
             tags: ['design-system', 'xivig'],
-            status: 'draft',
+            status: state.blogSettings?.defaultStatus || 'draft',
             scheduledAt: '',
             authorId: state.authors[0]?.id || 'auth-1',
             featuredImage: 'images/dashboard-banner.png',
@@ -648,7 +683,8 @@ export function initBlogStudioPage() {
                                     </div>
                                     <div class="col-md-3">
                                         <label for="cmsCategory" class="form-label fw-semibold fs-13">Category</label>
-                                        <input type="text" id="cmsCategory" class="form-control form-control-sm" value="${escapeHtml(draft.category || 'UI Engineering')}">
+                                        <input type="text" id="cmsCategory" class="form-control form-control-sm" value="${escapeHtml(draft.category || 'UI Engineering')}" list="blogCategoryOptions">
+                                        <datalist id="blogCategoryOptions">${(state.categories || []).map((category) => `<option value="${escapeHtml(category.name)}">`).join('')}</datalist>
                                     </div>
                                     <div class="col-md-3">
                                         <label for="cmsTags" class="form-label fw-semibold fs-13">Tags (comma separated)</label>
@@ -751,7 +787,7 @@ export function initBlogStudioPage() {
                                         <i class="bi bi-check2-circle me-1"></i>Save Article
                                     </button>
                                     ${activePostId ? `
-                                        <a href="blog-detail.html?id=${encodeURIComponent(activePostId)}" class="btn btn-outline-secondary btn-sm rounded-pill">Open Public View</a>
+                                        ${draft.status === 'published' ? `<a href="blog-detail.html?slug=${encodeURIComponent(draft.slug)}" class="btn btn-outline-secondary btn-sm rounded-pill">Open Public View</a>` : ''}
                                         <button type="button" class="btn btn-outline-danger btn-sm rounded-pill" id="cmsStudioDeleteBtn">Delete Article</button>
                                     ` : ''}
                                 </div>

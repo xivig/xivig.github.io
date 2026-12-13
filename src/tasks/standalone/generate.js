@@ -219,9 +219,9 @@ export const STANDALONE_DASHBOARDS = [
         brandTitle: 'XIVIG Commerce',
         tagline: 'Store analytics, catalog CRUD, order fulfillment, cart, checkout, customer directory, and invoices.',
         accent: '#0EA5E9',
-        entrySource: 'ecommerce-product-analytics.html',
+        entrySource: 'ecommerce-dashboard.html',
         pages: [
-            'ecommerce-product-analytics.html',
+            'ecommerce-dashboard.html',
             'ecommerce-products.html',
             'ecommerce-product-detail.html',
             'ecommerce-add-product.html',
@@ -309,14 +309,22 @@ export const STANDALONE_DASHBOARDS = [
         brandTitle: 'XIVIG Blog CMS',
         tagline: 'Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics.',
         accent: '#8B5CF6',
-        entrySource: 'blog-list.html',
+        entrySource: 'blog-dashboard.html',
         pages: [
+            'blog-dashboard.html',
+            'blog.html',
             'blog-list.html',
             'blog-detail.html',
             'blog-studio.html',
+            'blog-calendar.html',
             'blog-categories.html',
             'blog-authors.html',
+            'blog-comments.html',
+            'blog-media.html',
+            'blog-subscribers.html',
+            'blog-campaigns.html',
             'blog-analytics.html',
+            'blog-settings.html',
             'quill-editor.html',
             'image-cropper.html',
             'image-dropzone.html',
@@ -342,11 +350,12 @@ export const STANDALONE_DASHBOARDS = [
                 id: 1,
                 label: 'Editorial Home',
                 icon: 'bi bi-journal-richtext',
-                path: 'index.html',
+                path: 'blog-dashboard.html',
                 hasSubmenu: true,
                 submenu: [
-                    { label: 'Editorial Feed', path: 'index.html' },
-                    { label: 'Editorial Analytics', path: 'blog-analytics.html' },
+                    { label: 'Editorial Dashboard', path: 'blog-dashboard.html' },
+                    { label: 'Editorial Feed', path: 'blog-list.html' },
+                    { label: 'Public Journal', path: 'blog.html' },
                     { label: 'Readership Overview', path: 'overview.html' },
                     { label: 'Traffic Charts', path: 'apexcharts.html' },
                 ],
@@ -358,11 +367,12 @@ export const STANDALONE_DASHBOARDS = [
                 path: 'blog-studio.html',
                 hasSubmenu: true,
                 submenu: [
-                    { label: 'Blog List', path: 'blog-list.html' },
+                    { label: 'Blog Posts', path: 'blog-list.html' },
                     { label: 'Blog Studio', path: 'blog-studio.html' },
-                    { label: 'Article Reader', path: 'blog-detail.html' },
                     { label: 'Categories & Tags', path: 'blog-categories.html' },
                     { label: 'Editorial Authors', path: 'blog-authors.html' },
+                    { label: 'Comments & Moderation', path: 'blog-comments.html' },
+                    { label: 'Editorial Calendar', path: 'blog-calendar.html' },
                     { label: 'Quill Editor', path: 'quill-editor.html' },
                     { label: 'Publishing Calendar', path: 'calendar.html' },
                 ],
@@ -371,9 +381,10 @@ export const STANDALONE_DASHBOARDS = [
                 id: 3,
                 label: 'Media Library',
                 icon: 'bi bi-images',
-                path: 'gallery.html',
+                path: 'blog-media.html',
                 hasSubmenu: true,
                 submenu: [
+                    { label: 'Blog Media Library', path: 'blog-media.html' },
                     { label: 'Media Gallery', path: 'gallery.html' },
                     { label: 'Asset Vault', path: 'file-manager.html' },
                     { label: 'Image Cropper', path: 'image-cropper.html' },
@@ -382,17 +393,15 @@ export const STANDALONE_DASHBOARDS = [
             },
             {
                 id: 4,
-                label: 'Authors & Newsletter',
+                label: 'Audience & Newsletter',
                 icon: 'bi bi-people',
-                path: 'user-list.html',
+                path: 'blog-subscribers.html',
                 hasSubmenu: true,
                 submenu: [
-                    { label: 'Authors & Roles', path: 'user-list.html' },
-                    { label: 'Invite Author', path: 'user-add.html' },
-                    { label: 'Contributors Directory', path: 'contact-directory.html' },
+                    { label: 'Subscribers', path: 'blog-subscribers.html' },
+                    { label: 'Newsletter Campaigns', path: 'blog-campaigns.html' },
                     { label: 'Subscriber Inbox', path: 'inbox.html' },
                     { label: 'Compose Newsletter', path: 'compose.html' },
-                    { label: 'Read Mail', path: 'read.html' },
                 ],
             },
             {
@@ -406,6 +415,13 @@ export const STANDALONE_DASHBOARDS = [
                     { label: 'Creator Invoice', path: 'invoice.html' },
                     { label: 'Editorial FAQ', path: 'faq.html' },
                 ],
+            },
+            {
+                id: 6,
+                label: 'Publication Settings',
+                icon: 'bi bi-gear',
+                path: 'blog-settings.html',
+                hasSubmenu: false,
             },
         ],
     },
@@ -424,6 +440,8 @@ export const STANDALONE_DASHBOARDS = [
             'course-studio.html',
             'course-students.html',
             'course-instructors.html',
+            'academy.html',
+            'academy-course.html',
             'video-player.html',
             'quill-editor.html',
             'file-manager.html',
@@ -465,9 +483,10 @@ export const STANDALONE_DASHBOARDS = [
                 hasSubmenu: true,
                 submenu: [
                     { label: 'Course Catalog', path: 'course-catalog.html' },
+                    { label: 'Public Academy', path: 'academy.html' },
                     { label: 'Course Interface', path: 'course-interface.html' },
                     { label: 'Course Studio', path: 'course-studio.html' },
-                    { label: 'Students & Certificates', path: 'course-students.html' },
+                    { label: 'Learners & Enrollments', path: 'course-students.html' },
                     { label: 'Instructors', path: 'course-instructors.html' },
                     { label: 'Video Player', path: 'video-player.html' },
                     { label: 'Course Resources', path: 'file-manager.html' },
@@ -721,7 +740,6 @@ export const STANDALONE_DASHBOARDS = [
             'conversion-funnel.html',
             'realtime-monitor.html',
             'report-builder.html',
-            'ecommerce-product-analytics.html',
             'apexcharts.html',
             'chartjs.html',
             'e-chart.html',
@@ -745,7 +763,6 @@ export const STANDALONE_DASHBOARDS = [
                 hasSubmenu: true,
                 submenu: [
                     { label: 'Analytics Hub v2', path: 'index.html' },
-                    { label: 'Product Funnel KPIs', path: 'ecommerce-product-analytics.html' },
                 ],
             },
             {
@@ -971,10 +988,10 @@ async function copyStaticAssets(distDir, targetDir, spec) {
     const srcSw = path.join(distDir, 'sw.js');
     if (fs.existsSync(srcSw)) {
         const cachePrefix = `xivig-standalone-${spec.id}-shell-`;
-        const cacheName = `${cachePrefix}v1.1.1`;
+        const cacheName = `${cachePrefix}v1.1.2`;
         let swCode = await fsp.readFile(srcSw, 'utf8');
         swCode = swCode.replace(/const CACHE_PREFIX\s*=\s*['"][^'"]+['"];/, `const CACHE_PREFIX = '${cachePrefix}';`);
-        swCode = swCode.replace(/const CACHE_VERSION\s*=\s*['"][^'"]+['"];/, `const CACHE_VERSION = 'v1.1.1';`);
+        swCode = swCode.replace(/const CACHE_VERSION\s*=\s*['"][^'"]+['"];/, `const CACHE_VERSION = 'v1.1.2';`);
         swCode = swCode.replace(/const CACHE_NAME\s*=\s*[^;]+;/, `const CACHE_NAME = '${cacheName}';`);
         swCode = swCode.replace(
             /\.filter\(\(key\)\s*=>\s*key\s*!==\s*CACHE_NAME\)/,
@@ -1583,7 +1600,7 @@ function buildLauncherHtml(manifest) {
       <a class="brand-lockup" href="./01-general-dashboard/index.html">
         <span class="brand-mark" aria-hidden="true">X</span>
         <span>XIVIG Standalone Suite</span>
-        <span class="brand-ver">${manifest.version ? `v${manifest.version}` : 'v1.1.1'}</span>
+        <span class="brand-ver">${manifest.version ? `v${manifest.version}` : 'v1.1.2'}</span>
       </a>
       <div class="topbar-tools">
         <div class="search-box">

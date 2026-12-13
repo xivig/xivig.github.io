@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import handlebars from 'vite-plugin-handlebars';
 import {
   buildPageMap,
+  getHomeHtmlEntries,
   getHtmlEntries,
   resolveDevRequest,
 } from './src/tasks/lib/page-router.js';
@@ -112,7 +113,10 @@ export default defineConfig({
     cssMinify: 'lightningcss',
     chunkSizeWarningLimit: 750,
     rollupOptions: {
-      input: getHtmlEntries(srcDir),
+      input: {
+        ...getHtmlEntries(srcDir),
+        ...getHomeHtmlEntries(srcDir),
+      },
       output: {
         entryFileNames: `assets/[name].js`,
         chunkFileNames: `assets/[name].js`,

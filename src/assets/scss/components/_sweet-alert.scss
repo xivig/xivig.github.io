@@ -15,7 +15,7 @@
   .alert-card {
       background: var(--card-bg);
       border: none;
-      border-radius: 16px;
+      border-radius: var(--xv-radius-card, 14px);
       transition: all 0.3s ease;
       height: 100%;
       display: flex;
@@ -53,7 +53,7 @@
   .btn-modern:hover {
       opacity: 0.9;
       color: white;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 4px 12px rgba(64, 89, 232, 0.3);
   }
 
   /* Unique IDs and Indicators */
@@ -73,7 +73,7 @@
   /* Global SweetAlert2 Customization */
   /* Add !important if the default SweetAlert styles are winning */
   .xivig-swal-popup {
-      border-radius: 16px !important;
+      border-radius: var(--xv-radius-card, 14px) !important;
       backdrop-filter: blur(10px) !important;
       background: var(--card-bg) !important;
       border: 1px solid var(--card-border) !important;
@@ -87,8 +87,8 @@
   }
 
   /* Ensure buttons match your Bootstrap 5 UI */
-  .swal2-styled.swal2-confirm {
-      border-radius: 8px !important;
+  .swal2-styled {
+      border-radius: var(--xv-radius-pill, 999px) !important;
       font-weight: 600 !important;
   }
 
@@ -112,7 +112,7 @@
 
   /* Use the .swal2-container prefix to override default library styles */
   .swal2-container .xivig-swal-popup {
-      border-radius: 16px !important;
+      border-radius: var(--xv-radius-card, 14px) !important;
       backdrop-filter: blur(10px) !important;
       background: var(--card-bg) !important;
       border: 1px solid var(--card-border) !important;

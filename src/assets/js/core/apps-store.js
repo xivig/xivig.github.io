@@ -269,54 +269,154 @@ function createInitialAppsState() {
                 id: 'prj-1',
                 name: 'XIVIG Unified Design System v3',
                 client: 'Internal Platform',
+                category: 'Design Systems',
+                priority: 'High',
                 status: 'Active',
+                startDate: dateOnlyOffset(-28),
                 deadline: dateOnlyOffset(14),
                 budget: '$48,000',
-                description: 'Standardize typography, semantic elevation tokens, buttons, and accessibility across all modules.',
+                spent: 36400,
+                description: 'Standardize typography, semantic elevation tokens, buttons, and WCAG 2.2 AA accessibility across all modules.',
+                risks: 'Final RTL contrast verification pending across interactive chart legends.',
                 members: [
                     { name: 'Sarah Chen', role: 'Design Lead', avatar: 'images/avatar-02.jpg' },
                     { name: 'Marcus Architect', role: 'Systems Architect', avatar: 'images/avatar-01.jpg' },
                 ],
                 milestones: [
-                    { id: 'ms-1', title: 'Semantic CSS Variable Tokens', done: true },
-                    { id: 'ms-2', title: 'Custom Rounded Dropdown Enhancer', done: true },
-                    { id: 'ms-3', title: 'Full Obsidian Dark Parity Sweep', done: true },
-                    { id: 'ms-4', title: 'WCAG 2.2 Keyboard Audit Sign-off', done: false },
+                    { id: 'ms-1', title: 'Semantic CSS Variable Tokens', dueDate: dateOnlyOffset(-18), done: true },
+                    { id: 'ms-2', title: 'Custom Rounded Dropdown Enhancer', dueDate: dateOnlyOffset(-9), done: true },
+                    { id: 'ms-3', title: 'Full Obsidian Dark Parity Sweep', dueDate: dateOnlyOffset(-2), done: true },
+                    { id: 'ms-4', title: 'WCAG 2.2 Keyboard Audit Sign-off', dueDate: dateOnlyOffset(10), done: false },
+                ],
+                activity: [
+                    { id: 'act-1', author: 'Sarah Chen', text: 'Completed Obsidian dark elevation border parity audit.', at: '2h ago' },
+                    { id: 'act-2', author: 'Marcus Architect', text: 'Published design token spec v3.2 to engineering.', at: 'Yesterday' },
                 ],
             },
             {
                 id: 'prj-2',
                 name: 'Enterprise Commerce Checkout & RMA Engine',
                 client: 'Northwind Retail',
+                category: 'E-Commerce',
+                priority: 'Critical',
                 status: 'Active',
+                startDate: dateOnlyOffset(-21),
                 deadline: dateOnlyOffset(21),
                 budget: '$72,500',
-                description: 'Server-paginated inventory CRUD, coupon rule engine, returns & shipping matrix.',
+                spent: 49200,
+                description: 'Server-paginated inventory CRUD, coupon rule engine, tax matrix, and automated returns workflow.',
+                risks: 'Webhook latency spikes observed during sandbox batch refund stress tests.',
                 members: [
                     { name: 'Alex Carter', role: 'Principal Engineer', avatar: 'images/avatar-05.jpg' },
                     { name: 'Julian Vance', role: 'Security Lead', avatar: 'images/avatar-03.jpg' },
                 ],
                 milestones: [
-                    { id: 'ms-5', title: 'Inventory & Stock Adjustment API', done: true },
-                    { id: 'ms-6', title: 'Coupon & Tax Calculation Suite', done: true },
-                    { id: 'ms-7', title: 'Automated E2E Regression Tests', done: false },
+                    { id: 'ms-5', title: 'Inventory & Stock Adjustment API', dueDate: dateOnlyOffset(-10), done: true },
+                    { id: 'ms-6', title: 'Coupon & Tax Calculation Suite', dueDate: dateOnlyOffset(-1), done: true },
+                    { id: 'ms-7', title: 'Automated E2E Regression Tests', dueDate: dateOnlyOffset(14), done: false },
+                ],
+                activity: [
+                    { id: 'act-3', author: 'Alex Carter', text: 'Validated tiered discount rules across 14 SKU fixtures.', at: '4h ago' },
                 ],
             },
             {
                 id: 'prj-3',
                 name: 'Zero-Trust Identity & Audit Federation',
                 client: 'FinCore Global',
+                category: 'Security',
+                priority: 'High',
                 status: 'Completed',
+                startDate: dateOnlyOffset(-45),
                 deadline: dateOnlyOffset(-3),
                 budget: '$95,000',
-                description: 'RBAC role permission matrix, session lockscreen guards, and audit logging.',
+                spent: 91200,
+                description: 'RBAC role permission matrix, session lockscreen guards, MFA verification, and immutable audit logging.',
+                risks: 'No open blockers; post-release monitoring active.',
                 members: [
                     { name: 'Julian Vance', role: 'Security Lead', avatar: 'images/avatar-03.jpg' },
-                    { name: 'Prof. Devonne Wallbridge', role: 'Advisor', avatar: 'images/avatar-jane.jpg' },
+                    { name: 'Elena Vance', role: 'Product Analytics', avatar: 'images/avatar-jane.jpg' },
                 ],
                 milestones: [
-                    { id: 'ms-8', title: 'Role & Permission Policy Schema', done: true },
-                    { id: 'ms-9', title: 'Invite Workflow & Account Lifecycle', done: true },
+                    { id: 'ms-8', title: 'Role & Permission Policy Schema', dueDate: dateOnlyOffset(-24), done: true },
+                    { id: 'ms-9', title: 'Invite Workflow & Account Lifecycle', dueDate: dateOnlyOffset(-6), done: true },
+                ],
+                activity: [
+                    { id: 'act-4', author: 'Julian Vance', text: 'Delivered final penetration audit report and sign-off.', at: '3d ago' },
+                ],
+            },
+            {
+                id: 'prj-4',
+                name: 'Edge Telemetry & Multi-Region Rollback Mesh',
+                client: 'CloudScale Ops',
+                category: 'Infrastructure',
+                priority: 'Critical',
+                status: 'At Risk',
+                startDate: dateOnlyOffset(-30),
+                deadline: dateOnlyOffset(5),
+                budget: '$62,000',
+                spent: 58400,
+                description: 'Real-time deployment pipeline observability, canary health probes, and sub-30s edge rollback orchestration.',
+                risks: 'Burn rate at 94% with SLA load verification milestone remaining.',
+                members: [
+                    { name: 'Marcus Architect', role: 'Systems Architect', avatar: 'images/avatar-01.jpg' },
+                    { name: 'Alex Carter', role: 'Principal Engineer', avatar: 'images/avatar-05.jpg' },
+                ],
+                milestones: [
+                    { id: 'ms-10', title: 'Canary Probe Collector Agent', dueDate: dateOnlyOffset(-12), done: true },
+                    { id: 'ms-11', title: 'Instant Snapshot Rollback Hook', dueDate: dateOnlyOffset(1), done: false },
+                    { id: 'ms-12', title: 'Multi-Region Failover GameDay', dueDate: dateOnlyOffset(4), done: false },
+                ],
+                activity: [
+                    { id: 'act-5', author: 'Marcus Architect', text: 'Flagged eu-central node failover latency during rehearsal.', at: '1h ago' },
+                ],
+            },
+            {
+                id: 'prj-5',
+                name: 'Mobile Design Kit & Offline Sync Shell',
+                client: 'Helios Ventures',
+                category: 'Mobile UI',
+                priority: 'Medium',
+                status: 'Active',
+                startDate: dateOnlyOffset(-14),
+                deadline: dateOnlyOffset(28),
+                budget: '$54,000',
+                spent: 31500,
+                description: 'Touch-optimized tablet/mobile layouts, Service Worker asset caching, and cross-tab BroadcastChannel sync.',
+                risks: 'Awaiting client iOS Safari PWA install prompt sign-off.',
+                members: [
+                    { name: 'Sarah Chen', role: 'Design Lead', avatar: 'images/avatar-02.jpg' },
+                    { name: 'Elena Vance', role: 'Product Analytics', avatar: 'images/avatar-jane.jpg' },
+                ],
+                milestones: [
+                    { id: 'ms-13', title: 'Responsive Drawer & Header Spec', dueDate: dateOnlyOffset(-4), done: true },
+                    { id: 'ms-14', title: 'Offline Cache Version Strategy', dueDate: dateOnlyOffset(12), done: false },
+                ],
+                activity: [
+                    { id: 'act-6', author: 'Elena Vance', text: 'Measured 48% faster cold load on 3G throttling profile.', at: '6h ago' },
+                ],
+            },
+            {
+                id: 'prj-6',
+                name: 'Executive Forecasting & Cohort BI Portal',
+                client: 'Aurora Analytics',
+                category: 'Analytics',
+                priority: 'Low',
+                status: 'Planned',
+                startDate: dateOnlyOffset(4),
+                deadline: dateOnlyOffset(45),
+                budget: '$42,000',
+                spent: 6500,
+                description: 'Custom report builder exports, cohort retention matrices, and scheduled CSV executive digests.',
+                risks: 'Scheduled kickoff pending Q1 warehouse schema freeze.',
+                members: [
+                    { name: 'Elena Vance', role: 'Product Analytics', avatar: 'images/avatar-jane.jpg' },
+                ],
+                milestones: [
+                    { id: 'ms-15', title: 'Cohort Query Schema Draft', dueDate: dateOnlyOffset(15), done: false },
+                    { id: 'ms-16', title: 'Custom CSV Export Templates', dueDate: dateOnlyOffset(32), done: false },
+                ],
+                activity: [
+                    { id: 'act-7', author: 'Elena Vance', text: 'Prepared initial metric dictionary for stakeholder kickoff.', at: '2d ago' },
                 ],
             },
         ],
@@ -801,6 +901,16 @@ export function moveEmailsToFolder(emailIds, folder, storage) {
 /* ============================================================================
  * 7. PROJECTS (MILESTONES, MEMBERS, DEADLINES, PROGRESS)
  * ========================================================================== */
+export function parseBudgetNumber(value) {
+    if (typeof value === 'number' && Number.isFinite(value)) return Math.max(0, value);
+    const num = Number(String(value || '').replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(num) && num > 0 ? num : 0;
+}
+
+export function formatBudgetCurrency(amount) {
+    return `$${Math.round(parseBudgetNumber(amount)).toLocaleString('en-US')}`;
+}
+
 export function getProjectProgress(project) {
     const ms = project?.milestones || [];
     if (ms.length === 0) return { completed: 0, total: 0, percent: 0 };
@@ -813,20 +923,45 @@ export function upsertProjectRecord(payload, storage) {
     const name = String(payload.name || '').trim();
     if (!name) throw new Error('Project name is required.');
     const existing = payload.id ? state.projects.find((p) => p.id === payload.id) : null;
+    const rawBudget = payload.budget !== undefined ? payload.budget : existing?.budget;
+    const budgetText = typeof rawBudget === 'number'
+        ? formatBudgetCurrency(rawBudget)
+        : String(rawBudget || '$25,000').trim().slice(0, 32);
+    const spentVal = payload.spent !== undefined ? parseBudgetNumber(payload.spent) : parseBudgetNumber(existing?.spent);
+
+    const normalizedMilestones = Array.isArray(payload.milestones)
+        ? payload.milestones
+            .map((m) => ({
+                id: String(m?.id || uid('ms')),
+                title: String(m?.title || '').trim().slice(0, 120),
+                dueDate: String(m?.dueDate || ''),
+                done: Boolean(m?.done),
+            }))
+            .filter((m) => m.title)
+        : null;
+
     const record = {
         id: existing ? existing.id : uid('prj'),
         name: name.slice(0, 120),
         client: String(payload.client || existing?.client || 'Internal').slice(0, 80),
+        category: String(payload.category || existing?.category || 'Engineering').slice(0, 60),
+        priority: ['Low', 'Medium', 'High', 'Critical'].includes(payload.priority) ? payload.priority : (existing?.priority || 'Medium'),
         status: ['Active', 'At Risk', 'Completed', 'Planned'].includes(payload.status) ? payload.status : (existing?.status || 'Active'),
+        startDate: String(payload.startDate || existing?.startDate || dateOnlyOffset(-7)),
         deadline: String(payload.deadline || existing?.deadline || dateOnlyOffset(14)),
-        budget: String(payload.budget || existing?.budget || '$25,000').slice(0, 32),
-        description: String(payload.description || existing?.description || '').slice(0, 400),
+        budget: budgetText || '$25,000',
+        spent: spentVal,
+        description: String(payload.description !== undefined ? payload.description : (existing?.description || '')).slice(0, 600),
+        risks: String(payload.risks !== undefined ? payload.risks : (existing?.risks || '')).slice(0, 400),
         members: Array.isArray(payload.members) && payload.members.length
             ? payload.members
             : (existing?.members || [{ name: 'Marcus Architect', role: 'Lead', avatar: 'images/avatar-01.jpg' }]),
-        milestones: Array.isArray(payload.milestones) && payload.milestones.length
-            ? payload.milestones
-            : (existing?.milestones || [{ id: uid('ms'), title: 'Initial Architecture Kickoff', done: true }]),
+        milestones: normalizedMilestones && normalizedMilestones.length
+            ? normalizedMilestones
+            : (existing?.milestones || [{ id: uid('ms'), title: 'Initial Architecture Kickoff', dueDate: dateOnlyOffset(7), done: true }]),
+        activity: Array.isArray(payload.activity)
+            ? payload.activity
+            : (existing?.activity || [{ id: uid('act'), author: 'Workspace Admin', text: existing ? 'Updated project configuration.' : 'Initialized project initiative.', at: 'Just now' }]),
     };
     if (existing) {
         const idx = state.projects.findIndex((p) => p.id === existing.id);
@@ -838,6 +973,18 @@ export function upsertProjectRecord(payload, storage) {
     return record;
 }
 
+export function updateProjectStatus(projectId, nextStatus, storage) {
+    if (!['Active', 'At Risk', 'Completed', 'Planned'].includes(nextStatus)) return null;
+    const state = loadAppsState(storage);
+    const prj = state.projects.find((p) => p.id === projectId);
+    if (!prj) return null;
+    prj.status = nextStatus;
+    prj.activity = prj.activity || [];
+    prj.activity.unshift({ id: uid('act'), author: 'Workspace Admin', text: `Changed status to ${nextStatus}.`, at: 'Just now' });
+    saveAppsState(state, storage, 'projects');
+    return prj;
+}
+
 export function toggleProjectMilestone(projectId, milestoneId, storage) {
     const state = loadAppsState(storage);
     const prj = state.projects.find((p) => p.id === projectId);
@@ -845,19 +992,64 @@ export function toggleProjectMilestone(projectId, milestoneId, storage) {
     const ms = (prj.milestones || []).find((m) => m.id === milestoneId);
     if (ms) ms.done = !ms.done;
     const prog = getProjectProgress(prj);
-    if (prog.percent === 100) prj.status = 'Completed';
+    if (prog.percent === 100 && prog.total > 0) prj.status = 'Completed';
     saveAppsState(state, storage, 'projects');
     return { project: prj, progress: prog };
 }
 
-export function addProjectMilestone(projectId, title, storage) {
-    const state = loadAppsState(storage);
+export function addProjectMilestone(projectId, title, dueDate = '', storage) {
+    let targetStorage = storage;
+    let targetDue = dueDate;
+    if (dueDate && typeof dueDate === 'object') {
+        targetStorage = dueDate;
+        targetDue = '';
+    }
+    const state = loadAppsState(targetStorage);
     const prj = state.projects.find((p) => p.id === projectId);
     const clean = String(title || '').trim();
     if (!prj || !clean) throw new Error('Valid project and milestone title required.');
-    prj.milestones.push({ id: uid('ms'), title: clean.slice(0, 120), done: false });
+    prj.milestones.push({ id: uid('ms'), title: clean.slice(0, 120), dueDate: String(targetDue || prj.deadline || ''), done: false });
+    if (prj.status === 'Completed') prj.status = 'Active';
+    saveAppsState(state, targetStorage, 'projects');
+    return prj;
+}
+
+export function deleteProjectMilestone(projectId, milestoneId, storage) {
+    const state = loadAppsState(storage);
+    const prj = state.projects.find((p) => p.id === projectId);
+    if (!prj) return null;
+    prj.milestones = (prj.milestones || []).filter((m) => m.id !== milestoneId);
     saveAppsState(state, storage, 'projects');
     return prj;
+}
+
+export function addProjectActivityNote(projectId, text, author = 'Workspace Admin', storage) {
+    const state = loadAppsState(storage);
+    const prj = state.projects.find((p) => p.id === projectId);
+    const clean = String(text || '').trim();
+    if (!prj || !clean) throw new Error('Note text is required.');
+    prj.activity = prj.activity || [];
+    prj.activity.unshift({ id: uid('act'), author: String(author || 'Workspace Admin').slice(0, 60), text: clean.slice(0, 300), at: 'Just now' });
+    saveAppsState(state, storage, 'projects');
+    return prj;
+}
+
+export function duplicateProjectRecord(projectId, storage) {
+    const state = loadAppsState(storage);
+    const src = state.projects.find((p) => p.id === projectId);
+    if (!src) return null;
+    const copy = {
+        ...src,
+        id: uid('prj'),
+        name: `${src.name} (Copy)`.slice(0, 120),
+        status: 'Planned',
+        spent: 0,
+        milestones: (src.milestones || []).map((m) => ({ ...m, id: uid('ms'), done: false })),
+        activity: [{ id: uid('act'), author: 'Workspace Admin', text: `Cloned from "${src.name}".`, at: 'Just now' }],
+    };
+    state.projects.unshift(copy);
+    saveAppsState(state, storage, 'projects');
+    return copy;
 }
 
 export function deleteProjectRecord(projectId, storage) {

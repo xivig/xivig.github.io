@@ -15,18 +15,46 @@
     background-color: var(--elite-danger-soft) !important;
 }
 
+/* Rounded interactive List Group items across dashboard panels */
+.list-group-item-action,
+.list-group-item.active,
+.list-group-item.is-active,
+.list-group-item.is-selected {
+    border-radius: var(--xv-radius-card, 14px);
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.list-group-flush:has(.list-group-item-action) {
+    padding: 0.45rem;
+
+    > .list-group-item {
+        border-radius: var(--xv-radius-card, 14px) !important;
+        margin-bottom: 0.25rem;
+        border-color: transparent;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
 /* Elite Item Styling */
 .elite-list-group .list-group-item {
     transition: all 0.3s ease;
     font-weight: 500;
     background-color: transparent;
     color: var(--text-main);
+    border-radius: var(--xv-radius-card, 14px);
 }
 
 .elite-list-group .list-group-item:hover:not(.active) {
     background-color: var(--bg-subtle);
     color: var(--elite-primary);
     transform: translateX(5px);
+}
+
+.elite-list-group .list-group-item.active {
+    border-radius: var(--xv-radius-card, 14px);
 }
 
 .elite-item {

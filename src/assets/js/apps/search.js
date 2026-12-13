@@ -54,7 +54,7 @@ export const initSearchApp = () => {
     };
 
     const resultTemplate = (item) => `
-        <a href="${escapeHtml(sanitizeUrl(item.path, { fallback: '#', allowExternal: false, allowHash: true }))}" class="list-group-item list-group-item-action border-0 py-3 px-4 result-item bg-white">
+        <a href="${escapeHtml(sanitizeUrl(item.path, { fallback: '#', allowExternal: false, allowHash: true }))}" class="list-group-item list-group-item-action border-0 rounded-4 py-3 px-4 result-item bg-transparent">
             <div class="d-flex align-items-center">
                 <div class="bg-light p-2 rounded-3 me-3 text-primary">
                     <i class="bi ${sanitizeCssClass(item.icon, 'bi-file-earmark')} fs-5" aria-hidden="true"></i>

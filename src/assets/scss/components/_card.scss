@@ -5,7 +5,7 @@
     background: var(--card-bg);
     backdrop-filter: blur(8px);
     border: 1px solid var(--card-border);
-    border-radius: 24px;
+    border-radius: var(--xv-radius-card, 14px);
     transition: var(--transition-elite);
     box-shadow: var(--card-shadow);
     height: 100%;
@@ -13,7 +13,7 @@
     position: relative;
 
     &:hover {
-        transform: translateY(-10px) scale(1.01);
+        transform: translateY(-2px);
         background: var(--card-bg);
         box-shadow: var(--card-shadow-hover);
         border-color: var(--xivig-primary-glow);
@@ -29,7 +29,7 @@
 
     .elite-img-box {
         position: relative;
-        border-radius: 24px;
+        border-radius: var(--xv-radius-card, 14px);
         overflow: hidden;
         z-index: 1;
         
@@ -46,7 +46,7 @@
         background: var(--card-bg);
         backdrop-filter: blur(12px);
         border: 1px solid var(--card-border);
-        border-radius: 20px;
+        border-radius: var(--xv-radius-card, 14px);
         padding: 25px;
         position: relative;
         z-index: 2;
@@ -71,7 +71,7 @@
 .card-minimal {
     border: 1px solid var(--card-border);
     background: var(--card-bg);
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 2rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -102,7 +102,7 @@
 .card-editorial {
     border: none;
     transition: all 0.4s ease;
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     background: var(--card-bg);
     overflow: hidden;
     height: 100%;
@@ -183,7 +183,7 @@ h5, .h5, .card-title {
     align-items: center;
     justify-content: center;
     color: white;
-    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 8px 16px rgba(64, 89, 232, 0.3);
     z-index: 10;
     transition: var(--transition-elite);
     

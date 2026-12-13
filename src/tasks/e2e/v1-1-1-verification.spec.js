@@ -245,7 +245,7 @@ test.describe('XIVIG v1.1.1 Comprehensive Verification Suite', () => {
 
         const purgeResult = await page.evaluate(async () => {
             await caches.open('xivig-shell-v1.0.0');
-            const extCache = await caches.open('xivig-standalone-general-shell-v1.1.1');
+            const extCache = await caches.open('xivig-standalone-general-shell-v1.1.2');
             await extCache.put('./probe.txt', new Response('ok'));
             if (!navigator.serviceWorker.controller) {
                 return { controllerReady: false };
@@ -258,7 +258,7 @@ test.describe('XIVIG v1.1.1 Comprehensive Verification Suite', () => {
         if (purgeResult.controllerReady) {
             expect(purgeResult.res.ok).toBe(true);
             expect(purgeResult.remainingKeys).not.toContain('xivig-shell-v1.0.0');
-            expect(purgeResult.remainingKeys).toContain('xivig-standalone-general-shell-v1.1.1');
+            expect(purgeResult.remainingKeys).toContain('xivig-standalone-general-shell-v1.1.2');
 
             await context.setOffline(true);
             await page.reload({ waitUntil: 'domcontentloaded' });

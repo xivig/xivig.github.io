@@ -30,14 +30,14 @@
         background: transparent;
 
         &.active {
-            background: var(--elite-primary, #6366f1) !important;
+            background: var(--elite-primary, #4059E8) !important;
             color: #ffffff !important;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 12px rgba(64, 89, 232, 0.3);
         }
 
         &:not(.active):hover {
-            color: var(--elite-primary, #6366f1) !important;
-            background: rgba(99, 102, 241, 0.05);
+            color: var(--elite-primary, #4059E8) !important;
+            background: rgba(64, 89, 232, 0.05);
         }
     }
 }
@@ -54,28 +54,28 @@
     &:hover {
         transform: translateY(-8px);
         box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-        border-color: var(--elite-primary, #6366f1);
+        border-color: var(--elite-primary, #4059E8);
     }
 
     &.featured {
         background: var(--card-bg, #ffffff);
-        border: 2px solid var(--elite-primary, #6366f1);
-        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.12);
+        border: 2px solid var(--elite-primary, #4059E8);
+        box-shadow: 0 10px 30px rgba(64, 89, 232, 0.12);
 
         .featured-badge {
             position: absolute;
             top: -14px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--elite-primary, #6366f1);
+            background: var(--elite-primary, #4059E8);
             color: #ffffff;
             padding: 5px 18px;
-            border-radius: 20px;
+            border-radius: var(--xv-radius-card, 14px);
             font-size: 0.72rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 6px 15px rgba(64, 89, 232, 0.3);
         }
     }
 }
@@ -127,7 +127,7 @@
     }
 
     tbody tr:hover td {
-        background-color: rgba(99, 102, 241, 0.02);
+        background-color: rgba(64, 89, 232, 0.02);
     }
 
     .matrix-category-row {
@@ -159,8 +159,8 @@
         box-shadow: none !important;
 
         &:not(.collapsed) {
-            color: var(--elite-primary, #6366f1);
-            background: rgba(99, 102, 241, 0.04);
+            color: var(--elite-primary, #4059E8);
+            background: rgba(64, 89, 232, 0.04);
         }
     }
 
@@ -183,7 +183,7 @@
 
         &.featured {
             background: var(--card-bg, #1e293b);
-            border-color: var(--elite-primary, #6366f1);
+            border-color: var(--elite-primary, #4059E8);
         }
     }
 

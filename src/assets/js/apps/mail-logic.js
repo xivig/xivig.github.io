@@ -177,8 +177,8 @@ export const initMailSelection = () => {
                     ${activeLabel ? `<button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="mailClearFilterBtn">Clear Filter</button>` : ''}
                 </div>
 
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                <div class="table-responsive px-3 py-2">
+                    <table class="table mail-table align-middle mb-0">
                         <tbody>
                             ${folderEmails.length === 0 ? `<tr><td class="p-4 text-center text-muted">No messages in ${escapeHtml(activeLabel || folderMeta.label)}.</td></tr>` : folderEmails.map((m) => `
                                 <tr class="mail-item ${m.unread ? 'is-unread' : ''} ${openedMail?.id === m.id ? 'table-active' : ''}" data-mail-row="${escapeHtml(m.id)}">

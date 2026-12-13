@@ -3,7 +3,7 @@
 {{#if description}}
 <meta name="description" content="{{description}}">
 {{else}}
-<meta name="description" content="XIVIG v1.1.1 — Enterprise Bootstrap 5.3 UI framework, 134 compiled HTML views, 25 reusable components, and Vite 8 modular dashboard architecture (Sample Data).">
+<meta name="description" content="XIVIG v1.1.2 — Enterprise Bootstrap 5.3 UI framework, 145+ compiled HTML views, 25 reusable components, and Vite 8 modular dashboard architecture (Sample Data).">
 {{/if}}
 
 <!-- Site favicon -->
@@ -20,7 +20,7 @@
     (function() {
         var root = document.documentElement;
         root.classList.add('xv-no-transitions');
-        setTimeout(function() { root.classList.remove('xv-no-transitions'); }, 1500);
+        setTimeout(function() { root.classList.remove('xv-no-transitions'); }, 300);
         try {
             var appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
             var k = function(base) { return appScope ? base + '__' + appScope : base; };
@@ -35,6 +35,8 @@
                 ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                 : savedTheme;
             document.documentElement.setAttribute('data-bs-theme', effectiveTheme);
+            document.documentElement.style.colorScheme = effectiveTheme;
+            document.documentElement.style.backgroundColor = effectiveTheme === 'dark' ? '#080b0e' : '#ffffff';
             document.documentElement.setAttribute('dir', (studio && studio.direction) === 'rtl' ? 'rtl' : 'ltr');
             document.documentElement.setAttribute('data-radius', (studio && studio.radius) || localStorage.getItem(k('xivig-radius-preset')) || 'balanced');
             document.documentElement.setAttribute('data-surface', (studio && studio.surface) || localStorage.getItem(k('xivig-surface-contrast')) || 'subtle');
@@ -63,18 +65,14 @@
 
 
 
-<!-- Google Fonts & Vendor Styles (Non-Blocking) -->
+<!-- Google Fonts (Zero-FOUT display=optional) & Icon Styles -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=optional" rel="stylesheet">
 </noscript>
 
 <!-- Primary Theme SCSS (Render-blocking in Head to Prevent FOUC) -->

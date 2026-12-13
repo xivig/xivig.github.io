@@ -1,0 +1,16 @@
+{
+  "name": "xivig-brand-home",
+  "version": "1.1.2",
+  "generatedAt": "2026-12-12T18:26:40.000Z",
+  "pagesCount": 8,
+  "pages": [
+    "about.html",
+    "contact.html",
+    "docs.html",
+    "features.html",
+    "index.html",
+    "instructors.html",
+    "learning-paths.html",
+    "pricing.html"
+  ]
+}

@@ -22,7 +22,7 @@
   const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
-  const CURRENT_DOC_VERSION = 'v1.1.1';
+  const CURRENT_DOC_VERSION = 'v1.1.2';
   const sidebarVerPill = document.querySelector('#sidebar-ver-pill');
   const snapshotKicker = document.querySelector('#doc-snapshot-kicker');
   const snapshotTitle = document.querySelector('#doc-snapshot-title');
@@ -32,9 +32,24 @@
   const snapshotChanges = document.querySelector('#doc-snapshot-changes');
 
   const VERSION_META = {
-    'v1.1.1': {
+    'v1.1.2': {
       current: true,
-      label: 'v1.1.1 (Current)',
+      label: 'v1.1.2 (Current)',
+      title: 'XIVIG v1.1.2 — Brand Site, Dashboards & Rounded UI',
+      pipeline: 'Vite 8 · Node 22 · Sharp',
+      ciCommand: 'npm run ci + verify:reproducible',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.2',
+      summary: 'Multi-page home/ brand site with zero-FOUC non-blocking navigation, Course Admin & Instructor CRUD, Full Projects Dashboard, and repo-wide rounded pill hover & selection grammar.',
+      changes: [
+        'Launched dedicated 8-page home/ brand website (Features, About, Pricing, Contact, Docs, Learning Paths, Instructors) with zero-FOUC navigation and unified button centering.',
+        'Delivered full Course Admin backend + Instructor CRUD, expanded Blog/Journal & Academy portals, and 6 interactive Project Management views.',
+        'Standardized Mail dashboard (pill sidebar + rounded table rows), Chat, Store Settings, File Manager, List Groups, Dropdowns, and Tabs with rounded hover & selected states.',
+        'Upgraded PWA shell cache to xivig-shell-v1.1.2 and synchronized 145+ page inventory and reproducibility digests.',
+      ],
+    },
+    'v1.1.1': {
+      current: false,
+      label: 'v1.1.1 Archive',
       title: 'XIVIG v1.1.1 — Continuous Release Hardening',
       pipeline: 'Vite 8 · Node 22 · Sharp',
       ciCommand: 'npm run ci + verify:reproducible',
@@ -166,12 +181,15 @@
       themeToggle.textContent = mode === 'light' ? '☾ Obsidian Dark' : '☀ Porcelain Light';
       themeToggle.setAttribute('aria-pressed', String(mode === 'light'));
     }
-    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    try {
+      localStorage.setItem(THEME_KEY, mode);
+      localStorage.setItem('xivig-global-theme', mode);
+    } catch {}
   };
 
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try {
-    const stored = localStorage.getItem(THEME_KEY);
+    const stored = localStorage.getItem('xivig-global-theme') || localStorage.getItem(THEME_KEY);
     if (stored === 'light' || stored === 'dark') savedTheme = stored;
   } catch {}
   applyTheme(savedTheme);

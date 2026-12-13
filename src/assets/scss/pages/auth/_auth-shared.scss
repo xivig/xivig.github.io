@@ -48,7 +48,7 @@
     @include glass-effect(20px, 0.8);
     background: var(--auth-card-bg); // Keep var for theme support
     border: 1px solid var(--auth-card-border);
-    border-radius: 2rem;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 2.75rem 2.75rem;
     box-shadow: var(--auth-shadow);
     width: 100%;
@@ -60,7 +60,7 @@
 
     @media (max-width: 575.98px) {
         padding: 1.75rem 1.25rem;
-        border-radius: 1.25rem;
+        border-radius: var(--xv-radius-card, 14px);
     }
 
     &__title {
@@ -79,7 +79,7 @@
 .auth-input-group {
     background: var(--auth-input-bg);
     border: 1px solid var(--auth-input-border);
-    border-radius: 1rem;
+    border-radius: var(--xv-radius-card, 14px);
     transition: all 0.2s ease;
     overflow: hidden;
 
@@ -126,7 +126,7 @@
         align-items: center;
         justify-content: center;
         text-decoration: none !important;
-        border-radius: 1rem;
+        border-radius: var(--xv-radius-card, 14px);
         background: var(--auth-social-bg);
         border: 1px solid var(--auth-social-border);
         color: var(--auth-text-main);

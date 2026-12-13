@@ -5,7 +5,7 @@
             <img src="/assets/images/logo.png" alt="XIVIG" width="32" height="32" class="sidebar__logo" />
             <div class="sidebar__brand-info d-flex align-items-center gap-2">
                 <span class="sidebar__title mb-0">XIVIG</span>
-                <span class="sidebar__version-tag">v1.1.1 DEMO</span>
+                <span class="sidebar__version-tag">v1.1.2 DEMO</span>
             </div>
         </a>
         <button type="button" class="sidebar__close d-xl-none" id="sidebar-close" aria-label="Close navigation">
@@ -49,6 +49,7 @@
                 </a>
                 <div class="sidebar__submenu-wrapper">
                     <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="ecommerce-dashboard.html" class="sidebar__sub-link">Ecommerce Dashboard</a></li>
                         <li class="sidebar__sub-item sidebar__sub-item--has-dropdown">
                             <a href="#" class="sidebar__sub-link">Product Management</a>
                             <div class="sidebar__submenu-wrapper">
@@ -67,14 +68,14 @@
                                 </ul>
                             </div>
                         </li>
-                        <li class="sidebar__sub-item"><a href="ecommerce-product-analytics.html"
-                                class="sidebar__sub-link">Product Analytics</a></li>
                         <li class="sidebar__sub-item sidebar__sub-item--has-dropdown">
                             <a href="#" class="sidebar__sub-link">Order Management</a>
                             <div class="sidebar__submenu-wrapper">
                                 <ul class="sidebar__submenu">
                                     <li class="sidebar__sub-item"><a href="ecommerce-orders.html"
                                             class="sidebar__sub-link">Order List</a></li>
+                                    <li class="sidebar__sub-item"><a href="ecommerce-order-details.html"
+                                            class="sidebar__sub-link">Order Details</a></li>
                                     <li class="sidebar__sub-item"><a href="create-order.html"
                                             class="sidebar__sub-link">Create Order</a></li>
                                 </ul>
@@ -99,20 +100,27 @@
                 </a>
                 <div class="sidebar__submenu-wrapper">
                     <ul class="sidebar__submenu">
-                        <li class="sidebar__sub-item"><a href="blog-list.html" class="sidebar__sub-link">Blog
-                                List</a>
+                        <li class="sidebar__sub-item"><a href="blog-dashboard.html" class="sidebar__sub-link">Editorial Dashboard</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-list.html" class="sidebar__sub-link">Blog Posts</a>
                         </li>
-                        <li class="sidebar__sub-item"><a href="blog-detail.html"
-                                class="sidebar__sub-link">Blog
-                                Details</a></li>
                         <li class="sidebar__sub-item"><a href="blog-studio.html"
                                 class="sidebar__sub-link">Blog Studio</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-calendar.html"
+                                class="sidebar__sub-link">Editorial Calendar</a></li>
                         <li class="sidebar__sub-item"><a href="blog-categories.html"
                                 class="sidebar__sub-link">Categories &amp; Tags</a></li>
                         <li class="sidebar__sub-item"><a href="blog-authors.html"
                                 class="sidebar__sub-link">Authors</a></li>
-                        <li class="sidebar__sub-item"><a href="blog-analytics.html"
-                                class="sidebar__sub-link">Editorial Analytics</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-comments.html"
+                                class="sidebar__sub-link">Comments &amp; Moderation</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-media.html"
+                                class="sidebar__sub-link">Media Library</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-subscribers.html"
+                                class="sidebar__sub-link">Subscribers</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-campaigns.html"
+                                class="sidebar__sub-link">Newsletter Campaigns</a></li>
+                        <li class="sidebar__sub-item"><a href="blog-settings.html"
+                                class="sidebar__sub-link">Blog Settings</a></li>
                     </ul>
                 </div>
             </li>
@@ -125,17 +133,13 @@
                 <div class="sidebar__submenu-wrapper">
                     <ul class="sidebar__submenu">
                         <li class="sidebar__sub-item"><a href="course-dashboard.html"
-                                class="sidebar__sub-link">Course
-                                Dashboard</a></li>
+                                class="sidebar__sub-link">Admin Dashboard</a></li>
                         <li class="sidebar__sub-item"><a href="course-catalog.html"
                                 class="sidebar__sub-link">Course Catalog</a></li>
-                        <li class="sidebar__sub-item"><a href="course-interface.html"
-                                class="sidebar__sub-link">Course
-                                Interface</a></li>
                         <li class="sidebar__sub-item"><a href="course-studio.html"
-                                class="sidebar__sub-link">Course Studio</a></li>
+                                class="sidebar__sub-link">Course Studio &amp; Analytics</a></li>
                         <li class="sidebar__sub-item"><a href="course-students.html"
-                                class="sidebar__sub-link">Students &amp; Certificates</a></li>
+                                class="sidebar__sub-link">Learners &amp; Enrollments</a></li>
                         <li class="sidebar__sub-item"><a href="course-instructors.html"
                                 class="sidebar__sub-link">Instructors</a></li>
                     </ul>
@@ -541,6 +545,24 @@
                     <span class="sidebar__icon bi bi-display"></span>
                     <span class="sidebar__text">Brand Showcase</span>
                 </a>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-globe2" aria-hidden="true"></span>
+                    <span class="sidebar__text">Brand Website</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                        <li class="sidebar__sub-item"><a href="home/index.html" class="sidebar__sub-link">Brand Home</a></li>
+                        <li class="sidebar__sub-item"><a href="home/features.html" class="sidebar__sub-link">Features &amp; Showcase</a></li>
+                        <li class="sidebar__sub-item"><a href="home/about.html" class="sidebar__sub-link">About XIVIG</a></li>
+                        <li class="sidebar__sub-item"><a href="home/pricing.html" class="sidebar__sub-link">Pricing &amp; Plans</a></li>
+                        <li class="sidebar__sub-item"><a href="home/contact.html" class="sidebar__sub-link">Contact Sales</a></li>
+                        <li class="sidebar__sub-item"><a href="home/learning-paths.html" class="sidebar__sub-link">Learning Paths</a></li>
+                        <li class="sidebar__sub-item"><a href="home/instructors.html" class="sidebar__sub-link">Meet Instructors</a></li>
+                        <li class="sidebar__sub-item"><a href="home/docs.html" class="sidebar__sub-link">Brand Docs</a></li>
+                    </ul>
+                </div>
             </li>
             <li class="sidebar__item sidebar__item--has-dropdown">
                 <a href="#" class="sidebar__link">

@@ -15,7 +15,13 @@ import {
     toggleLessonCompletion,
     submitCourseAssessment,
     upsertCourse,
+    deleteCourse,
+    updateCourseStatus,
+    duplicateCourse,
     upsertInstructor,
+    reassignInstructorCourses,
+    deleteInstructor,
+    upsertCourseEnrollmentRecord,
 } from '../../assets/js/core/cms-store.js';
 
 function createMemoryStorage() {
@@ -176,4 +182,88 @@ test('LMS Workflow: enrollment toggle, lesson completion, graded quiz, certifica
     const finalState = loadCmsState(storage);
     const finalCourse = finalState.courses.find((c) => c.id === created.id);
     assert.equal(getCourseProgress(finalCourse).percent, 100);
+});
+
+test('LMS Admin Backend: Instructor CRUD, course reassignment, safe delete, status toggle & course duplication', () => {
+    const storage = createMemoryStorage();
+
+    // Create instructor with full profile fields
+    const instA = upsertInstructor({
+        name: 'Dr. Aria Chen',
+        title: 'Principal Systems Architect',
+        email: 'aria.chen@xivig.dev',
+        specialty: 'Zero-Trust Frontend',
+        status: 'active',
+        rating: 4.8,
+        studentsCount: 420,
+        bio: 'Builds deterministic browser architectures.',
+    }, storage);
+    assert.ok(instA.id.startsWith('inst-'));
+    assert.equal(instA.title, 'Principal Systems Architect');
+    assert.equal(instA.email, 'aria.chen@xivig.dev');
+    assert.equal(instA.status, 'active');
+
+    // Duplicate instructor name & invalid email validation
+    assert.throws(() => upsertInstructor({ name: 'dr. aria chen', specialty: 'Cloud' }, storage), /already exists/);
+    assert.throws(() => upsertInstructor({ name: 'Bad Email Faculty', email: 'not-an-email' }, storage), /valid instructor email/);
+
+    // Update instructor profile
+    const updatedInst = upsertInstructor({
+        id: instA.id,
+        name: 'Dr. Aria Chen',
+        specialty: 'Security & Architecture',
+        status: 'inactive',
+        rating: 4.95,
+    }, storage);
+    assert.equal(updatedInst.status, 'inactive');
+    assert.equal(updatedInst.specialty, 'Security & Architecture');
+
+    // Assign course to instA and confirm delete guard triggers without reassignTo
+    const ownedCourse = upsertCourse({
+        title: 'Scoped Extension Runtime',
+        category: 'Application Security',
+        instructorId: instA.id,
+        status: 'published',
+        modules: [{ id: 'm1', title: 'Module 1', lessons: [{ id: 'l1', title: 'Lesson 1', durationMins: 10 }] }],
+    }, storage);
+
+    assert.throws(() => deleteInstructor(instA.id, storage), /Reassign/);
+
+    // Duplicate & toggle course status
+    const cloned = duplicateCourse(ownedCourse.id, storage);
+    assert.equal(cloned.status, 'draft');
+    assert.ok(cloned.title.includes('(Copy)'));
+    const publishedClone = updateCourseStatus(cloned.id, 'published', storage);
+    assert.equal(publishedClone.status, 'published');
+
+    // Reassign courses and delete instA
+    const instB = upsertInstructor({ name: 'Prof. Devon Brooks', specialty: 'Cloud CI/CD' }, storage);
+    assert.equal(deleteInstructor(instA.id, storage, { reassignTo: instB.id }), true);
+    const afterDelete = loadCmsState(storage);
+    assert.equal(afterDelete.instructors.some((i) => i.id === instA.id), false);
+    assert.equal(afterDelete.courses.find((c) => c.id === ownedCourse.id).instructorId, instB.id);
+
+    // Enrollment course switch updates counts on both source & destination courses
+    const enr = upsertCourseEnrollmentRecord({
+        name: 'Taylor Reid',
+        email: 'taylor@xivig.dev',
+        courseId: ownedCourse.id,
+        status: 'active',
+        progress: 40,
+    }, storage);
+    upsertCourseEnrollmentRecord({
+        ...enr,
+        courseId: cloned.id,
+        status: 'completed',
+        progress: 100,
+    }, storage);
+    const afterSwitch = loadCmsState(storage);
+    assert.equal(afterSwitch.courses.find((c) => c.id === ownedCourse.id).enrolledStudents, 0);
+    assert.equal(afterSwitch.courses.find((c) => c.id === cloned.id).enrolledStudents, 1);
+
+    // Explicit reassignInstructorCourses + deleteCourse cleanup
+    const moved = reassignInstructorCourses(instB.id, 'inst-1', storage);
+    assert.ok(moved >= 2);
+    assert.equal(deleteCourse(cloned.id, storage), true);
+    assert.equal(loadCmsState(storage).enrollments.some((e) => e.id === enr.id), false);
 });

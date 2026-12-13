@@ -1,6 +1,6 @@
 {
   "name": "xivig-admin-panel",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Bootstrap 5 admin template powered by Vite 8, Dart Sass, Handlebars, Sharp, and Node tooling",
   "license": "GPL-3.0-only",
   "engines": {
@@ -20,8 +20,10 @@
     "lint:links": "node src/tasks/verify/check-links.js",
     "preview": "vite preview --outDir dist",
     "preview:docs": "vite preview --outDir docs",
+    "preview:home": "vite preview --outDir home",
     "production": "node src/tasks/build/index.js && vite preview --outDir dist",
     "docs:preview": "vite preview --outDir docs",
+    "home:generate": "node src/tasks/home/generate.js",
     "test": "node --test src/tasks/tests/*.test.js",
     "test:browser": "node src/tasks/verify/browser-verify.js",
     "test:e2e": "playwright test",

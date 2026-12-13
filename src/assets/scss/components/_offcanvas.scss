@@ -6,7 +6,7 @@
     backdrop-filter: blur(12px);
     border: 1px solid var(--card-border);
     padding: 30px;
-    border-radius: 32px;
+    border-radius: var(--xv-radius-card, 14px);
     box-shadow: var(--card-shadow);
     text-align: center;
     margin: 0 auto;
@@ -33,19 +33,19 @@
 }
 
 .offcanvas-start {
-    border-radius: 0 24px 24px 0;
+    border-radius: 0 var(--xv-radius-card, 14px) var(--xv-radius-card, 14px) 0;
 }
 
 .offcanvas-end {
-    border-radius: 24px 0 0 24px;
+    border-radius: var(--xv-radius-card, 14px) 0 0 var(--xv-radius-card, 14px);
 }
 
 .offcanvas-top {
-    border-radius: 0 0 24px 24px;
+    border-radius: 0 0 var(--xv-radius-card, 14px) var(--xv-radius-card, 14px);
 }
 
 .offcanvas-bottom {
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--xv-radius-card, 14px) var(--xv-radius-card, 14px) 0 0;
 }
 
 /* Header Styling - Scoped to avoid breaking custom headers like settings-panel */

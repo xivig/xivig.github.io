@@ -2,6 +2,21 @@ import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
 test.describe('XIVIG Production Acceptance Suite', () => {
+    test('Product details is an internal catalog record with live variant pricing', async ({ page }) => {
+        await page.goto('/ecommerce-product-detail.html?id=prod-2', { waitUntil: 'load' });
+        await expect(page.getByText('CATALOG RECORD', { exact: true })).toBeVisible();
+        await expect(page.locator('#detailProductTitle')).toHaveText('CyberPulse Pro ANC Headset');
+        await expect(page.locator('#btnAddToCart')).toHaveCount(0);
+        await expect(page.locator('#detailPrice')).toContainText('249.99');
+
+        await page.getByRole('button', { name: /Porcelain Silver/ }).click();
+        await expect(page.locator('#detailPrice')).toContainText('259.99');
+        await expect(page.locator('#detailSkuLabel')).toContainText('CP-7740-PS');
+
+        await page.goto('/ecommerce-product-show.html', { waitUntil: 'load' });
+        await expect(page.getByText('Select Colorway')).toBeVisible();
+    });
+
     test('Theme Studio persistence, visual surface shift & screenshot check', async ({ page }) => {
         const pageErrors = [];
         page.on('pageerror', (err) => pageErrors.push(err.message));
@@ -132,16 +147,16 @@ test.describe('XIVIG Production Acceptance Suite', () => {
 
     test('Documentation portal: version selector, keyboard search highlight, code copy & prev/next navigation', async ({ page }) => {
         await page.goto('/documentation/index.html', { waitUntil: 'load' });
-        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.1');
-        await expect(page.locator('#doc-snapshot-title')).toContainText('v1.1.1');
+        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.2');
+        await expect(page.locator('#doc-snapshot-title')).toContainText('v1.1.2');
 
         await page.locator('#doc-version-select').selectOption('v1.1.0');
         await expect(page.locator('#doc-version-banner')).toBeVisible();
         await expect(page.locator('#doc-snapshot-title')).toContainText('v1.1.0');
         await page.locator('#doc-version-reset').click();
         await expect(page.locator('#doc-version-banner')).toBeHidden();
-        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.1');
-        await expect(page.locator('#doc-snapshot-title')).toContainText('v1.1.1');
+        await expect(page.locator('#doc-version-select')).toHaveValue('v1.1.2');
+        await expect(page.locator('#doc-snapshot-title')).toContainText('v1.1.2');
 
         // Verify every <pre> block has an adjacent Copy header
         const missingCopy = await page.evaluate(() =>

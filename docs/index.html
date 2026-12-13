@@ -1,14 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Official XIVIG Elite documentation: setup, architecture, Porcelain &amp; Obsidian visual systems, build pipeline, Laravel scaffold, and automated gh-pages CI.">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#101B33">
   <title>Documentation · XIVIG Elite Architect</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('xivig-global-theme') || localStorage.getItem('xivig_docs_theme_v1') || 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./guides-data.js"></script>
   <script defer src="./app.js"></script>
@@ -20,22 +28,31 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="XIVIG documentation home">
       <img src="./logo.png" alt="XIVIG logo" width="34" height="34" class="brand-logo">
-      <span>XIVIG <small>DEVELOPER PORTAL</small></span>
+      <span class="brand-title">XIVIG<span class="brand-dot">.</span></span>
+      <span class="brand-pill">DOCS</span>
     </a>
+    <nav class="topbar-nav hide-mobile" aria-label="XIVIG ecosystem navigation">
+      <a class="topbar-nav__link" href="https://xivig.github.io/home/index.html" target="_blank" rel="noopener noreferrer">Home</a>
+      <a class="topbar-nav__link" href="https://xivig.github.io/home/features.html" target="_blank" rel="noopener noreferrer">Features</a>
+      <a class="topbar-nav__link" href="https://xivig.github.io/academy.html" target="_blank" rel="noopener noreferrer">Academy</a>
+      <a class="topbar-nav__link" href="https://xivig.github.io/blog.html" target="_blank" rel="noopener noreferrer">Blog</a>
+      <a class="topbar-nav__link" href="https://xivig.github.io/home/pricing.html" target="_blank" rel="noopener noreferrer">Pricing</a>
+      <a class="topbar-nav__link is-active" href="#architecture-guides">Docs</a>
+    </nav>
     <div class="top-actions" id="doc-top-actions">
       <div class="version-switch-wrap">
         <label class="sr-only" for="doc-version-select">Documentation version</label>
         <select id="doc-version-select" class="version-select" aria-label="Documentation version">
-          <option value="v1.1.1" selected>v1.1.1 (Current) · Vite 8</option>
+          <option value="v1.1.2" selected>v1.1.2 (Current) · Vite 8</option>
+          <option value="v1.1.1">v1.1.1 (Release Archive)</option>
           <option value="v1.1.0">v1.1.0 (Release Archive)</option>
           <option value="v1.0.2">v1.0.2 (Release Archive)</option>
           <option value="v1.0.1">v1.0.1 (Release Archive)</option>
           <option value="v1.0.0">v1.0.0 (Baseline)</option>
         </select>
       </div>
-      <a class="github-link hide-mobile" href="#architecture-guides">All Guides</a>
-      <button type="button" id="theme-toggle" class="top-btn" aria-label="Switch documentation theme">☀ Porcelain Light</button>
-      <a class="github-link hide-mobile" href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button type="button" id="theme-toggle" class="top-btn" aria-label="Switch documentation theme">☾ Obsidian Dark</button>
+      <a class="topbar-cta hide-mobile" href="https://xivig.github.io/" target="_blank" rel="noopener noreferrer">Launch Dashboard</a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </header>
@@ -45,7 +62,7 @@
       <div class="sidebar-top-meta">
         <span class="sidebar-status-dot" aria-hidden="true"></span>
         <span>Enterprise Docs</span>
-        <span class="sidebar-ver-pill" id="sidebar-ver-pill">v1.1.1</span>
+        <span class="sidebar-ver-pill" id="sidebar-ver-pill">v1.1.2</span>
       </div>
 
       <label class="search-label" for="doc-search">COMMAND SEARCH</label>
@@ -136,22 +153,22 @@
         </div>
         <div class="version-banner__actions">
           <a id="doc-version-release-link" class="github-link" href="https://github.com/xivig/xivig.github.io/releases" target="_blank" rel="noopener noreferrer">Release Notes ↗</a>
-          <button type="button" id="doc-version-reset" class="copy">Switch to v1.1.1</button>
+          <button type="button" id="doc-version-reset" class="copy">Switch to v1.1.2</button>
         </div>
       </div>
 
       <section id="doc-version-snapshot" class="version-snapshot" aria-live="polite" aria-label="Selected release documentation profile">
         <div class="version-snapshot__head">
           <div>
-            <span class="section-kicker" id="doc-snapshot-kicker">RELEASE SNAPSHOT · V1.1.1 (CURRENT)</span>
-            <h2 id="doc-snapshot-title">XIVIG v1.1.1 — Continuous Release Hardening</h2>
+            <span class="section-kicker" id="doc-snapshot-kicker">RELEASE SNAPSHOT · V1.1.2 (CURRENT)</span>
+            <h2 id="doc-snapshot-title">XIVIG v1.1.2 — Brand Site, Dashboards &amp; Rounded UI</h2>
           </div>
           <div class="version-snapshot__badges">
             <span class="version-pill" id="doc-snapshot-pipeline">Vite 8 · Node 22 · Sharp</span>
             <span class="version-pill" id="doc-snapshot-ci">npm run ci + verify:reproducible</span>
           </div>
         </div>
-        <p id="doc-snapshot-summary">Unified npm run ci deployment gate, Extension permission scopes, PWA stale-cache recovery, real Laravel Blade/controller integration verification, and complete feed/form/report/playground coverage.</p>
+        <p id="doc-snapshot-summary">Multi-page home/ brand site with zero-FOUC navigation, Course Admin &amp; Instructor CRUD, Full Projects Dashboard, and repo-wide rounded pill &amp; row selection grammar.</p>
         <ul id="doc-snapshot-changes" class="version-snapshot__list"></ul>
       </section>
 
@@ -166,7 +183,7 @@
           <a class="button secondary" href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </div>
         <div class="hero-stats" aria-label="Architecture highlights">
-          <div class="stat-card"><strong>134 Views</strong><span>FLATTENED HTTP + FILE://</span></div>
+          <div class="stat-card"><strong>135 Views</strong><span>FLATTENED HTTP + FILE://</span></div>
           <div class="stat-card"><strong>Vite 8 + Sharp</strong><span>ZERO-GULP PIPELINE</span></div>
           <div class="stat-card"><strong>25 Components</strong><span>WCAG 2.2 AA &amp; STUDIO v3</span></div>
           <div class="stat-card"><strong>Unit + E2E CI</strong><span>AUTOMATED QUALITY GATE</span></div>
@@ -293,11 +310,11 @@ npm run dev</code></pre>
           <div><span>Generate 7 standalone dashboards into <code>standalone-dashboards/</code></span><code>npm run standalone:generate</code></div>
           <div><span>Generate <code>laravel-generated/</code> directly from <code>dist/</code></span><code>npm run laravel:generate</code></div>
           <div><span>Run 62 automated unit, security, license &amp; architecture tests</span><code>npm test</code></div>
-          <div><span>Run Playwright E2E acceptance, 134-page &amp; WCAG 2.2 AA gates</span><code>npm run test:e2e</code></div>
+          <div><span>Run Playwright E2E acceptance, full inventory &amp; WCAG 2.2 AA gates</span><code>npm run test:e2e</code></div>
           <div><span>Validate root GPL-3.0-only &amp; 132 dependency SPDX licenses</span><code>npm run audit:license</code></div>
           <div><span>Verify double-build determinism (2,937 artifacts SHA-256)</span><code>npm run verify:reproducible</code></div>
           <div><span>Validate internal links, assets &amp; accessibility attrs</span><code>npm run lint:links</code></div>
-          <div><span>Run headless Edge HTTP + <code>file://</code> + 134-page verification</span><code>npm run test:browser</code></div>
+          <div><span>Run headless Edge HTTP + <code>file://</code> + full inventory verification</span><code>npm run test:browser</code></div>
         </div>
       </section>
 
@@ -378,7 +395,7 @@ npm run dev</code></pre>
         <h2>Quality &amp; testing</h2>
         <div class="info-grid">
           <article><h3>Unit, License &amp; Security (<code>npm test</code>)</h3><p>Node unit tests covering XSS sanitization, Extension permission boundaries, PWA cache pruning, Vite routing parity, Studio v3 migrations, SPDX licenses, reproducible builds, and Laravel output.</p></article>
-          <article><h3>Playwright &amp; Edge E2E (<code>npm run test:e2e</code>)</h3><p>Verifies feed loading/error states, Theme Studio imports, all 25 Playground components, Form/Report Builders, PWA offline recovery, RTL mirroring, and full 134-route WCAG sweeps.</p></article>
+          <article><h3>Playwright &amp; Edge E2E (<code>npm run test:e2e</code>)</h3><p>Verifies feed loading/error states, Theme Studio imports, all 25 Playground components, Form/Report Builders, PWA offline recovery, RTL mirroring, and full source-route WCAG sweeps.</p></article>
           <article><h3>Link Audit (<code>npm run lint:links</code>)</h3><p>Validates internal anchors, image/script/style asset references, <code>img[alt]</code>, and <code>rel="noopener"</code> across every compiled page.</p></article>
         </div>
         <p style="margin-top:16px;"><button type="button" class="button secondary" data-open-guide="ACCESSIBILITY_VERIFICATION.md">Open WCAG 2.2 AA Keyboard &amp; Screen-Reader Matrix →</button></p>
@@ -394,7 +411,8 @@ npm run dev</code></pre>
               <tr><th>Version</th><th>Build Stack</th><th>CI &amp; Verification Scope</th><th>Switch Profile</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>v1.1.1</code> (Current)</td><td>Vite 8 · Node 22 · Sharp</td><td>Unified <code>npm run ci</code> workflow, Extension sandboxes, PWA recovery, real Laravel check</td><td><button type="button" class="copy" data-select-version="v1.1.1">Load v1.1.1</button></td></tr>
+              <tr><td><code>v1.1.2</code> (Current)</td><td>Vite 8 · Node 22 · Sharp</td><td>Dedicated <code>home/</code> brand site, LMS/Blog &amp; Projects Suites, rounded hover/selected UI</td><td><button type="button" class="copy" data-select-version="v1.1.2">Load v1.1.2</button></td></tr>
+              <tr><td><code>v1.1.1</code></td><td>Vite 8 · Node 22 · Sharp</td><td>Unified <code>npm run ci</code> workflow, Extension sandboxes, PWA recovery, real Laravel check</td><td><button type="button" class="copy" data-select-version="v1.1.1">Load v1.1.1</button></td></tr>
               <tr><td><code>v1.1.0</code></td><td>Vite 8 · Node 22 · Sharp</td><td>Full-binary reproducibility manifest, CodeQL, SPDX SBOM &amp; notices</td><td><button type="button" class="copy" data-select-version="v1.1.0">Load v1.1.0</button></td></tr>
               <tr><td><code>v1.0.2</code></td><td>Vite 8 · BS 5.3 · Sass</td><td>Unified Design System (25 primitives), Playground &amp; Form/Report Builders</td><td><button type="button" class="copy" data-select-version="v1.0.2">Load v1.0.2</button></td></tr>
               <tr><td><code>v1.0.1</code></td><td>Vite 8 · Split Classic</td><td>DOM-first sidebar, zero preloader, unified Mail &amp; 7 standalone bundles</td><td><button type="button" class="copy" data-select-version="v1.0.1">Load v1.0.1</button></td></tr>
@@ -492,7 +510,7 @@ window.XIVIG_AUTH_CONFIG = {
             </thead>
             <tbody>
               <tr><td><strong>Google Chrome</strong> (115+)</td><td>Full Support</td><td>Full Support</td><td>Playwright Chromium CI (<code>deploy.yml</code>) at <code>1280px</code> &amp; <code>390px</code>.</td></tr>
-              <tr><td><strong>Microsoft Edge</strong> (115+)</td><td>Full Support</td><td>Full Support</td><td>Headless Edge CDP across <code>47</code> routes × <code>3</code> viewports, <code>190</code> matrix checks &amp; <code>134</code>-page sweep.</td></tr>
+              <tr><td><strong>Microsoft Edge</strong> (115+)</td><td>Full Support</td><td>Full Support</td><td>Headless Edge CDP across <code>47</code> routes × <code>3</code> viewports, <code>190</code> matrix checks &amp; current full-page inventory.</td></tr>
               <tr><td><strong>Mozilla Firefox</strong> (115+ ESR)</td><td>Full Support</td><td>Full Support</td><td>Standards-based CSS custom properties &amp; ES2022 runtime.</td></tr>
               <tr><td><strong>Apple Safari</strong> (macOS / iOS 16.4+)</td><td>Full Support</td><td>Supported (Local Files)</td><td>Safe storage fallbacks when sandboxed; full RTL mirroring.</td></tr>
               <tr><td><strong>Mobile Chrome / Android</strong></td><td>Full Support</td><td>Full Support</td><td>Verified <code>320px</code>–<code>430px</code> touch drawer with <code>0</code> horizontal overflow.</td></tr>

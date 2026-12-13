@@ -53,7 +53,7 @@
     &:hover {
         transform: translateY(-4px);
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-        border-color: var(--elite-primary, #6366f1);
+        border-color: var(--elite-primary, #4059E8);
         color: inherit;
     }
 
@@ -97,8 +97,8 @@
         transition: all 0.2s ease;
 
         &:not(.collapsed) {
-            color: var(--elite-primary, #6366f1);
-            background-color: rgba(99, 102, 241, 0.04);
+            color: var(--elite-primary, #4059E8);
+            background-color: rgba(64, 89, 232, 0.04);
         }
 
         &:hover {
@@ -129,7 +129,7 @@
 .faq-vote-btn {
     border: 1px solid var(--card-border, #e2e8f0);
     background: transparent;
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 3px 12px;
     font-size: 0.78rem;
     font-weight: 600;
@@ -138,8 +138,8 @@
 
     &:hover {
         background: var(--bg-subtle, #f8fafc);
-        color: var(--elite-primary, #6366f1);
-        border-color: var(--elite-primary, #6366f1);
+        color: var(--elite-primary, #4059E8);
+        border-color: var(--elite-primary, #4059E8);
     }
 }
 

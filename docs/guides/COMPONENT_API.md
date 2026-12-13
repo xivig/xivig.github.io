@@ -125,7 +125,7 @@ Interactive previews and copyable code examples for all 25 primitives are availa
 | 19 | **File upload** | Dropzone (`.xv-upload-zone`), Multi-File Queue | Idle, Dragover, Uploaded, Rejected | `tabindex="0"`, `Enter`/`Space` file picker | `image-dropzone.html` |
 | 20 | **Image cropper** | 16:9 / 1:1 / 4:3 Ratios, Rotate & Zoom | Ready, Cropping, Exported Canvas | Explicit `aria-label` controls | `image-cropper.html` |
 | 21 | **Rich-text editor** | Quill Snow, Minimal Inline, Markdown Preview | Editing, Focused, Read-Only, Word Count | `role="textbox"`, `aria-multiline="true"` | `quill-editor.html` |
-| 22 | **Chart wrapper** | ApexCharts, Chart.js, ECharts, Highcharts | Loaded, Skeleton, Empty, Error | Card heading, legend summary, theme-reactive contrast | `ecommerce-product-analytics.html` |
+| 22 | **Chart wrapper** | ApexCharts, Chart.js, ECharts, Highcharts | Loaded, Skeleton, Empty, Error | Card heading, legend summary, theme-reactive contrast | `ecommerce-dashboard.html#product-analytics` |
 | 23 | **Loading skeleton** | Text Lines, Avatar Row, Card Block | Shimmer Animated, Reduced-Motion Static | `aria-busy="true"`, stops on `prefers-reduced-motion` | `design-system.html` |
 | 24 | **Empty-state** | Search Zero-Match, Empty Folder, Setup | Static Hint, Action CTA | `role="status"`, actionable recovery trigger | `design-system.html` |
 | 25 | **Error-state** | Network Failure, Permission Denied, Build | Alert Boundary, Retry Button | `role="alert"`, error code badge, retry action | `design-system.html` |

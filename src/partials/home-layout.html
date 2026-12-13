@@ -5,20 +5,20 @@
     {{> home-head title=title description=description }}
 </head>
 
-<body class="home-layout {{bodyClass}}" data-bs-spy="scroll" data-bs-target="#mainNav">
+<body class="home-layout {{bodyClass}}"{{#if isHomeSite}} data-home-site="true" data-home-base="{{homeBase}}" data-portal-base="{{portalBase}}"{{else}} data-bs-spy="scroll" data-bs-target="#mainNav"{{/if}}>
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     {{#unless hideHeader}}
-    {{> home-header }}
+    {{> home-header isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase navHome=navHome navFeatures=navFeatures navAbout=navAbout navAcademy=navAcademy navBlog=navBlog navPricing=navPricing navContact=navContact navDocs=navDocs }}
     {{/unless}}
 
-    <main id="main-content" tabindex="-1" {{#unless hideHeader}}class="pt-5 mt-5"{{/unless}}>
+    <main id="main-content" tabindex="-1">
         {{> @partial-block }}
     </main>
 
     {{#unless hideFooter}}
-    {{> home-footer }}
+    {{> home-footer isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase }}
     {{/unless}}
 
     {{> home-scripts }}

@@ -9,12 +9,11 @@
 
  /* --- Sidebar --- */
  .sidebar-menu {
-     position: sticky;
-     top: 2rem;
+     position: static;
      background: var(--card-bg);
      backdrop-filter: blur(10px);
      border: 1px solid rgba(255, 255, 255, 0.5);
-     border-radius: 20px;
+     border-radius: var(--xv-radius-card, 14px);
      padding: 1.5rem;
      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
  }
@@ -22,8 +21,8 @@
  .menu-link {
      display: flex;
      align-items: center;
-     padding: 12px 16px;
-     border-radius: 12px;
+     padding: 12px 18px;
+     border-radius: var(--xv-radius-pill, 999px);
      text-decoration: none;
      color: #64748b;
      font-weight: 600;
@@ -37,7 +36,7 @@
  }
 
  .menu-link:hover {
-     background: rgba(99, 102, 241, 0.05);
+     background: rgba(64, 89, 232, 0.05);
      color: var(--primary-indigo);
      transform: translateX(5px);
  }
@@ -45,7 +44,7 @@
  .menu-link.active {
      background: var(--primary-indigo);
      color: white;
-     box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+     box-shadow: 0 10px 15px -3px rgba(64, 89, 232, 0.3);
  }
 
  /* --- FAQ & Accordion --- */
@@ -59,7 +58,7 @@
  .accordion-item {
      background: white;
      border: 1px solid #e2e8f0 !important;
-     border-radius: 16px !important;
+     border-radius: var(--xv-radius-card, 14px) !important;
      margin-bottom: 1rem;
      overflow: hidden;
      transition: 0.3s;
@@ -85,7 +84,7 @@
  /* --- Contact Cards --- */
  .contact-card {
      background: white;
-     border-radius: 20px;
+     border-radius: var(--xv-radius-card, 14px);
      padding: 2rem;
      border: 1px solid transparent;
      transition: 0.4s;
@@ -96,13 +95,13 @@
  .contact-card:hover {
      transform: translateY(-8px);
      border-color: var(--primary-indigo);
-     box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.1);
+     box-shadow: 0 20px 40px -10px rgba(64, 89, 232, 0.1);
  }
 
  .icon-circle {
      width: 56px;
      height: 56px;
-     background: rgba(99, 102, 241, 0.1);
+     background: rgba(64, 89, 232, 0.1);
      color: var(--primary-indigo);
      border-radius: 14px;
      display: flex;
@@ -115,7 +114,7 @@
  /* --- Footer Section --- */
  .contact-footer-card {
      background: var(--footer-grey);
-     border-radius: 24px;
+     border-radius: var(--xv-radius-card, 14px);
      padding: 3rem 2rem;
      text-align: center;
      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -128,7 +127,7 @@
      transform: translateY(-10px);
      background: #ffffff;
      border-color: var(--primary-indigo);
-     box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.15);
+     box-shadow: 0 20px 40px -15px rgba(64, 89, 232, 0.15);
  }
 
  .footer-icon-box {
@@ -136,7 +135,7 @@
      height: 60px;
      background: #f0f1f7;
      color: var(--primary-indigo);
-     border-radius: 16px;
+     border-radius: var(--xv-radius-card, 14px);
      display: flex;
      align-items: center;
      justify-content: center;

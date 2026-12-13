@@ -321,8 +321,8 @@
         }
 
         .dropdown-item {
-            border-radius: 10px !important;
-            padding: 8px 12px;
+            border-radius: var(--xv-radius-pill, 999px) !important;
+            padding: 8px 14px;
             font-size: 0.84375rem;
             font-weight: 500;
             color: var(--xv-text, #111827);

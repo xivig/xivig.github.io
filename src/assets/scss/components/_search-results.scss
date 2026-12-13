@@ -8,11 +8,12 @@
 }
 
 .result-item {
-    transition: background-color 0.2s ease;
+    border-radius: var(--xv-radius-card, 14px) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .result-item:hover {
-    background-color: #f8f9fa !important;
+    background-color: var(--elite-primary-soft, rgba(64, 89, 232, 0.08)) !important;
 }
 
 .menu-icon * {

@@ -122,7 +122,7 @@ if (isMain) {
         console.log('🔍 Running Enterprise Link Integrity Quality Gate...');
         let hasErrors = false;
 
-        for (const targetDir of ['./dist', './docs']) {
+        for (const targetDir of ['./dist', './docs', './home']) {
             const result = await validateDirectory(targetDir, { checkAssets: true });
             console.log(`\n📁 Checking directory: ${targetDir}`);
             console.log(`   - Total HTML files: ${result.totalHtml}`);

@@ -5,9 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   buildPageMap,
+  getHomeHtmlEntries,
   getHtmlEntries,
   isWithinRoot,
   resolveDevRequest,
+  scanHomePages,
   scanSourcePages,
 } from '../lib/page-router.js';
 
@@ -168,6 +170,36 @@ test('Router: single shared module drives dev and production HTML entries with 1
   assert.match(viteCfg, /src\/tasks\/lib\/page-router\.js/);
   assert.match(buildIdx, /lib\/page-router\.js/);
   assert.match(invScript, /lib\/page-router\.js/);
+});
+
+test('Router: resolves dedicated src/home/ multi-page brand routes cleanly', () => {
+  const pageMap = buildPageMap(srcDir);
+  const homePages = scanHomePages(srcDir);
+  const homeEntries = getHomeHtmlEntries(srcDir);
+
+  assert.equal(homePages.length, 8);
+  assert.equal(Object.keys(homeEntries).length, 8);
+  assert.deepEqual(
+    homePages.map((p) => p.basename),
+    ['about.html', 'contact.html', 'docs.html', 'features.html', 'index.html', 'instructors.html', 'learning-paths.html', 'pricing.html'],
+  );
+
+  const bareHome = resolveDevRequest('/home?ref=nav', { srcDir, pageMap });
+  assert.equal(bareHome.action, 'redirect');
+  assert.equal(bareHome.status, 302);
+  assert.equal(bareHome.location, '/home/?ref=nav');
+
+  const slashHome = resolveDevRequest('/home/?ref=nav', { srcDir, pageMap });
+  assert.equal(slashHome.action, 'rewrite');
+  assert.equal(slashHome.targetUrl, '/home/index.html?ref=nav');
+
+  const featuresRes = resolveDevRequest('/home/features.html?tab=stack', { srcDir, pageMap });
+  assert.equal(featuresRes.action, 'rewrite');
+  assert.equal(featuresRes.targetUrl, '/home/features.html?tab=stack');
+
+  const missingHome = resolveDevRequest('/home/does-not-exist.html', { srcDir, pageMap });
+  assert.equal(missingHome.action, 'not_found');
+  assert.equal(missingHome.status, 404);
 });
 
 test('Package configuration: GPL-3.0-only license, Node >=22 engine, Dependabot, Security CI & full CI scripts', () => {

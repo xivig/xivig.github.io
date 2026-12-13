@@ -209,6 +209,15 @@ test('Navigation: all routes in src/partials/sidebar.html exist in source pages'
         ...STANDALONE_DASHBOARDS.map((d) => `standalone-dashboards/${d.folder}/index.html`),
     ]);
 
+    const homeDir = path.resolve('src/home');
+    if (fs.existsSync(homeDir)) {
+        for (const entry of fs.readdirSync(homeDir, { withFileTypes: true })) {
+            if (entry.isFile() && entry.name.endsWith('.html')) {
+                existingHtml.add(`home/${entry.name}`);
+            }
+        }
+    }
+
     const missing = [];
     const hrefMatches = sidebarHtml.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi);
     for (const m of hrefMatches) {

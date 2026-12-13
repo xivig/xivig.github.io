@@ -110,6 +110,34 @@ export function buildPageMap(baseSrcDir) {
 }
 
 /**
+ * Scans `src/home/*.html` for the dedicated multi-page brand website.
+ * @param {string} baseSrcDir
+ * @returns {Array<{basename: string, entryKey: string, fullPath: string, relativePath: string, sourceRoute: string, domain: string}>}
+ */
+export function scanHomePages(baseSrcDir) {
+  const resolvedSrcDir = path.resolve(baseSrcDir);
+  const homeDir = path.join(resolvedSrcDir, 'home');
+  if (!fs.existsSync(homeDir)) return [];
+
+  const items = fs.readdirSync(homeDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  const discovered = [];
+  for (const item of items) {
+    if (!item.isFile() || !item.name.endsWith('.html')) continue;
+    const fullPath = path.resolve(homeDir, item.name);
+    const relativePath = `home/${item.name}`;
+    discovered.push({
+      basename: item.name,
+      entryKey: `home/${path.parse(item.name).name}`,
+      fullPath,
+      relativePath,
+      sourceRoute: `/${relativePath}`,
+      domain: 'home',
+    });
+  }
+  return discovered;
+}
+
+/**
  * Builds Rollup input entries (`{ [entryName]: absoluteFilePath }`) for Vite production builds.
  * @param {string} baseSrcDir
  * @returns {Record<string, string>}
@@ -117,6 +145,19 @@ export function buildPageMap(baseSrcDir) {
 export function getHtmlEntries(baseSrcDir) {
   const entries = {};
   for (const page of scanSourcePages(baseSrcDir)) {
+    entries[page.entryKey] = page.fullPath;
+  }
+  return entries;
+}
+
+/**
+ * Builds Rollup input entries for `src/home/*.html` multi-page brand views.
+ * @param {string} baseSrcDir
+ * @returns {Record<string, string>}
+ */
+export function getHomeHtmlEntries(baseSrcDir) {
+  const entries = {};
+  for (const page of scanHomePages(baseSrcDir)) {
     entries[page.entryKey] = page.fullPath;
   }
   return entries;
@@ -281,6 +322,34 @@ export function resolveDevRequest(rawUrl, { srcDir, pageMap, staticMounts = [] }
       action: 'rewrite',
       targetUrl: '/index.html' + search,
     };
+  }
+
+  if (cleanPathname === 'home') {
+    return {
+      action: 'redirect',
+      status: 302,
+      location: '/home/' + search,
+    };
+  }
+
+  if (cleanPathname === 'home/' || cleanPathname.startsWith('home/')) {
+    const subPath = cleanPathname === 'home/' ? 'index.html' : cleanPathname.slice('home/'.length);
+    if (subPath && !subPath.includes('/') && subPath.endsWith('.html')) {
+      const homeCandidate = path.resolve(resolvedSrcDir, 'home', subPath);
+      if (isWithinRoot(path.join(resolvedSrcDir, 'home'), homeCandidate) && fs.existsSync(homeCandidate) && fs.statSync(homeCandidate).isFile()) {
+        return {
+          action: 'rewrite',
+          targetUrl: `/home/${subPath}${search}`,
+        };
+      }
+      const notFoundRoute = pageMap.get('404.html') || '/pages/error/404.html';
+      return {
+        action: 'not_found',
+        status: 404,
+        targetUrl: notFoundRoute + search,
+        notFoundSourcePath: path.resolve(resolvedSrcDir, notFoundRoute.replace(/^\/+/, '')),
+      };
+    }
   }
 
   if (pageMap.has(cleanPathname)) {

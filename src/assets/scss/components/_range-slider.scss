@@ -16,7 +16,7 @@
     border: 3px solid var(--elite-primary);
     /* Primary Color */
     border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 4px 10px rgba(64, 89, 232, 0.2);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     appearance: none;
     margin-top: -7px;
@@ -28,7 +28,7 @@
     transform: scale(1.25);
     background-color: var(--elite-primary);
     border-color: var(--card-bg);
-    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 0 15px rgba(64, 89, 232, 0.4);
 }
 
 /* Track Focus */

@@ -88,10 +88,10 @@ export function initMaintenance() {
             const input = e.target.querySelector('input');
             
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+            btn.innerHTML = '<i class="bi bi-arrow-repeat"></i>';
             
             setTimeout(() => {
-                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                btn.innerHTML = '<i class="bi bi-check2"></i>';
                 btn.style.background = '#10b981'; // Success Green
                 btn.style.borderColor = '#10b981';
                 input.disabled = true;

@@ -1,170 +1,96 @@
 {{#> admin-layout title="Product Details" parentTitle="Ecommerce" actionText="Edit product" actionUrl="ecommerce-edit-product.html" }}
 
-<div id="productDetailRoot" class="container-fluid px-0">
-    <!-- Single-Page Product Showcase Grid -->
-    <div class="row g-4 align-items-start">
-        <!-- Left Rail: Gallery Stage + Unit Economics & SKU Switcher -->
-        <div class="col-12 col-lg-5 d-flex flex-column gap-4">
-            <!-- Gallery Card -->
-            <div class="xv-card p-3 p-md-4">
-                <div class="position-relative rounded-4 overflow-hidden border mb-3 d-flex align-items-center justify-content-center bg-body-tertiary" style="aspect-ratio: 4 / 3;">
-                    <img id="mainProductImage" src="/assets/images/product-01.jpg" class="w-100 h-100 object-fit-cover" alt="Product Preview" width="640" height="480">
-                    <span class="badge bg-success-subtle text-success position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold border shadow-xs" id="detailStockBadge">
-                        <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> IN STOCK
-                    </span>
-                </div>
-                <div class="row g-2 mb-3" id="productThumbnails"></div>
-                <div class="row g-2 pt-3 border-top text-center">
-                    <div class="col-4">
-                        <div class="p-2 rounded-3 bg-body-tertiary">
-                            <i class="bi bi-shield-check text-primary d-block mb-1" aria-hidden="true"></i>
-                            <span class="text-muted extra-small fw-semibold">2-Yr Warranty</span>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="p-2 rounded-3 bg-body-tertiary">
-                            <i class="bi bi-truck text-primary d-block mb-1" aria-hidden="true"></i>
-                            <span class="text-muted extra-small fw-semibold">24h Dispatch</span>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="p-2 rounded-3 bg-body-tertiary">
-                            <i class="bi bi-arrow-counterclockwise text-primary d-block mb-1" aria-hidden="true"></i>
-                            <span class="text-muted extra-small fw-semibold">30-Day RMA</span>
-                        </div>
-                    </div>
-                </div>
+<div id="productDetailRoot" class="container-fluid px-0 product-detail-page">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary-subtle text-primary rounded-pill extra-small fw-bold px-2.5 py-1">CATALOG RECORD</span>
+                <span class="text-muted extra-small">Internal product view</span>
             </div>
+            <h2 class="h4 fw-bold text-main mb-0" id="detailProductTitle">Product title</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="ecommerce-products.html" class="btn btn-light border btn-sm px-3"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Catalog</a>
+            <a href="ecommerce-edit-product.html" id="detailEditProductLink" class="btn btn-primary btn-sm px-3"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Edit record</a>
+        </div>
+    </div>
 
-            <!-- Unit Economics & Catalog Switcher Card -->
-            <div class="xv-card p-4">
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                    <h2 class="h6 fw-bold text-main mb-0">Unit Economics &amp; Inventory</h2>
-                    <span class="badge bg-success-subtle text-success rounded-pill extra-small fw-bold" id="detailKpiMargin">+42% Margin</span>
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-xl-5">
+            <section class="xv-card h-100 p-3 p-lg-4" aria-label="Product media">
+                <div class="product-gallery-stage position-relative rounded-3 overflow-hidden border d-flex align-items-center justify-content-center">
+                    <img id="mainProductImage" src="/assets/images/cyberpulse-headset.svg" class="product-gallery-image w-100 h-100" alt="Product image" width="640" height="480">
+                    <span class="badge bg-success-subtle text-success position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold border" id="detailStockBadge"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>In stock</span>
                 </div>
-                <div class="row g-2 mb-3" id="detailEconomicsSummary"></div>
-                <div class="pt-3 border-top">
-                    <label class="extra-small text-muted fw-semibold mb-1" for="detailQuickProductSwitch">Inspect Another Catalog SKU</label>
-                    <select class="form-select form-select-sm" id="detailQuickProductSwitch" aria-label="Switch inspected product"></select>
+                <div class="row g-2 mt-1" id="productThumbnails" aria-label="Product image gallery"></div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
+                    <span class="text-muted extra-small"><i class="bi bi-images me-1" aria-hidden="true"></i>Catalog media</span>
+                    <span class="badge bg-body-secondary text-muted extra-small" id="detailCategoryBadge">Category</span>
                 </div>
-            </div>
+            </section>
         </div>
 
-        <!-- Right Column: Pricing, Config, Specs, SEO & Buyer Feedback on One Unified Page -->
-        <div class="col-12 col-lg-7 d-flex flex-column gap-4">
-            <!-- Core Purchase & Variant Card -->
-            <div class="xv-card p-4">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <span class="badge bg-primary-subtle text-primary extra-small fw-bold px-3 py-1 rounded-pill" id="detailCategoryBadge">Electronics</span>
-                        <span class="badge bg-warning-subtle text-warning extra-small fw-semibold px-2.5 py-1 rounded-pill">
-                            <i class="bi bi-star-fill me-1" aria-hidden="true"></i>4.9 Rating
-                        </span>
-                        <span class="badge bg-light text-dark border extra-small fw-semibold px-2.5 py-1 rounded-pill" id="detailKpiStock">40 Units</span>
+        <div class="col-12 col-xl-7">
+            <section class="xv-card p-4" aria-label="Product overview">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="product-status-dot" aria-hidden="true"></span>
+                        <span class="small fw-semibold text-main" id="detailRecordStatus">Catalog item</span>
                     </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="text-muted extra-small fw-semibold font-monospace" id="detailSkuLabel">SKU: CP-7740-02</span>
-                        <button type="button" class="btn btn-sm btn-ghost px-2 py-1" id="detailCopySkuBtn" aria-label="Copy SKU to clipboard" title="Copy SKU">
-                            <i class="bi bi-copy" aria-hidden="true"></i>
-                        </button>
+                    <div class="d-inline-flex align-items-center gap-1 rounded-3 bg-body-tertiary px-2 py-1">
+                        <span class="text-muted extra-small fw-semibold font-monospace" id="detailSkuLabel">SKU</span>
+                        <button type="button" class="btn btn-sm btn-ghost px-2 py-1" id="detailCopySkuBtn" aria-label="Copy SKU to clipboard" title="Copy SKU"><i class="bi bi-copy" aria-hidden="true"></i></button>
                     </div>
                 </div>
 
-                <h2 class="h3 fw-bold text-main mb-2" id="detailProductTitle">Product Title</h2>
-                <p class="text-muted small mb-4" id="detailDescription"></p>
-
-                <!-- Pricing Strip -->
-                <div class="p-3 rounded-3 border bg-body-tertiary mb-4">
-                    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-                        <div class="d-flex flex-wrap align-items-baseline gap-2.5">
-                            <span class="display-6 fw-bold text-primary mb-0 kpi-metric" id="detailPrice">$249.99</span>
-                            <span class="text-decoration-line-through text-muted small" id="detailComparePrice">$299.00</span>
-                            <span class="badge bg-success-subtle text-success rounded-pill extra-small fw-bold" id="detailDiscountBadge">Save 16%</span>
-                        </div>
-                        <span class="extra-small text-muted fw-semibold" id="detailMarginNote">Direct Fulfillment Ready</span>
-                    </div>
+                <div class="mb-4">
+                    <div class="text-primary extra-small fw-bold text-uppercase mb-2" id="detailBrandLabel">Product catalog</div>
+                    <p class="text-muted mb-0" id="detailDescription"></p>
                 </div>
 
-                <!-- Configuration + Quantity -->
                 <div class="row g-3 mb-4">
-                    <div class="col-12 col-sm-7">
-                        <div class="form-label extra-small fw-bold text-uppercase text-muted mb-2">Configuration / Variant</div>
-                        <div class="d-flex gap-2 flex-wrap" id="detailVariantsPicker"></div>
-                    </div>
-                    <div class="col-12 col-sm-5">
-                        <label class="form-label extra-small fw-bold text-uppercase text-muted mb-2" for="inputQuantity">Order Quantity</label>
-                        <div class="input-group input-group-sm" style="max-width: 150px;">
-                            <button class="btn btn-outline-secondary" type="button" id="btnQtyMinus" aria-label="Decrease quantity">
-                                <i class="bi bi-dash" aria-hidden="true"></i>
-                            </button>
-                            <input type="text" class="form-control text-center fw-bold" id="inputQuantity" value="1" readonly aria-label="Quantity">
-                            <button class="btn btn-outline-secondary" type="button" id="btnQtyPlus" aria-label="Increase quantity">
-                                <i class="bi bi-plus" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
+                    <div class="col-6 col-md-4"><div class="product-summary-tile h-100"><span class="extra-small text-muted text-uppercase fw-semibold">Selling price</span><strong class="d-block fs-4 fw-bold text-main mt-1" id="detailPrice">—</strong><span class="extra-small text-muted" id="detailComparePrice"></span></div></div>
+                    <div class="col-6 col-md-4"><div class="product-summary-tile h-100"><span class="extra-small text-muted text-uppercase fw-semibold">Available stock</span><strong class="d-block fs-4 fw-bold text-main mt-1" id="detailKpiStock">—</strong><span class="extra-small text-muted">Across catalog</span></div></div>
+                    <div class="col-12 col-md-4"><div class="product-summary-tile product-summary-tile--accent h-100"><span class="extra-small text-muted text-uppercase fw-semibold">Gross margin</span><strong class="d-block fs-4 fw-bold text-success mt-1" id="detailKpiMargin">—</strong><span class="extra-small text-muted" id="detailMarginNote">Unit economics</span></div></div>
                 </div>
 
-                <div class="pt-3 border-top d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold flex-grow-1 shadow-sm" id="btnAddToCart">
-                        <i class="bi bi-cart-plus me-1.5" aria-hidden="true"></i> Add to Cart
-                    </button>
-                    <a href="ecommerce-edit-product.html" id="detailEditProductLink" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">
-                        <i class="bi bi-pencil-square me-1.5" aria-hidden="true"></i> Edit Product
-                    </a>
-                    <a href="ecommerce-cart.html" class="btn btn-outline-secondary rounded-pill px-3 py-2.5 fw-bold">
-                        <i class="bi bi-bag-check me-1" aria-hidden="true"></i> View Cart
-                    </a>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top mb-2">
+                    <h3 class="h6 fw-bold text-main mb-0">Variants</h3>
+                    <span class="badge bg-body-secondary text-muted extra-small" id="detailVariantCount">—</span>
                 </div>
-            </div>
+                <div class="d-flex gap-2 flex-wrap" id="detailVariantsPicker" aria-label="Product variants"></div>
+            </section>
+        </div>
+    </div>
 
-            <!-- Inline Technical Attributes Card (No Tabs Required) -->
-            <div class="xv-card p-4">
-                <h2 class="h6 fw-bold text-main mb-3">
-                    <i class="bi bi-sliders text-primary me-2" aria-hidden="true"></i>Technical Specifications &amp; Attributes
-                </h2>
+    <div class="row g-4">
+        <div class="col-12 col-xl-7">
+            <section class="xv-card h-100 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="product-section-icon"><i class="bi bi-list-check" aria-hidden="true"></i></span><div><h3 class="h6 fw-bold text-main mb-1">Specifications</h3><p class="extra-small text-muted mb-0">Attributes saved with this catalog record</p></div></div>
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle small mb-0">
-                        <caption class="visually-hidden">Technical specifications and catalog attributes</caption>
-                        <tbody id="detailAttributesBody"></tbody>
-                    </table>
+                    <table class="table table-hover align-middle small mb-0"><caption class="visually-hidden">Product specifications and catalog attributes</caption><tbody id="detailAttributesBody"></tbody></table>
                 </div>
-            </div>
-
-            <!-- Inline SEO Search Snippet + Verified Feedback Row -->
-            <div class="row g-4">
-                <div class="col-12 col-md-6">
-                    <div class="xv-card p-4 h-100">
-                        <h2 class="h6 fw-bold text-main mb-3">
-                            <i class="bi bi-search text-primary me-2" aria-hidden="true"></i>SEO Search Preview
-                        </h2>
-                        <div class="p-3 rounded-3 border bg-body-tertiary" id="detailSeoSummary"></div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6">
-                    <div class="xv-card p-4 h-100">
-                        <h2 class="h6 fw-bold text-main mb-3">
-                            <i class="bi bi-chat-square-quote text-primary me-2" aria-hidden="true"></i>Recent Buyer Notes
-                        </h2>
-                        <div class="d-flex flex-column gap-2.5">
-                            <div class="p-2.5 rounded-3 border">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="fw-bold extra-small text-main">Elena Vance</span>
-                                    <span class="badge bg-success-subtle text-success extra-small">5.0 ★</span>
-                                </div>
-                                <p class="extra-small text-muted mb-0">Build quality and packaging exceeded expectations on enterprise lab rollout.</p>
-                            </div>
-                            <div class="p-2.5 rounded-3 border">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="fw-bold extra-small text-main">Marcus Chen</span>
-                                    <span class="badge bg-success-subtle text-success extra-small">4.8 ★</span>
-                                </div>
-                                <p class="extra-small text-muted mb-0">Consistent variant calibration and clean SKU fulfillment tracking.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="xv-card h-100 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="product-section-icon"><i class="bi bi-calculator" aria-hidden="true"></i></span><div><h3 class="h6 fw-bold text-main mb-1">Unit economics</h3><p class="extra-small text-muted mb-0">Price, cost and reorder threshold</p></div></div>
+                <div class="row g-2" id="detailEconomicsSummary"></div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-7">
+            <section class="xv-card h-100 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="product-section-icon"><i class="bi bi-search" aria-hidden="true"></i></span><div><h3 class="h6 fw-bold text-main mb-1">Search listing preview</h3><p class="extra-small text-muted mb-0">SEO metadata from the product record</p></div></div>
+                <div class="product-seo-preview" id="detailSeoSummary"></div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="xv-card h-100 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="product-section-icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span><div><h3 class="h6 fw-bold text-main mb-1">Catalog navigation</h3><p class="extra-small text-muted mb-0">Move between product records</p></div></div>
+                <label class="form-label extra-small fw-semibold text-muted" for="detailQuickProductSwitch">Inspect another SKU</label>
+                <select class="form-select" id="detailQuickProductSwitch" aria-label="Switch inspected product"></select>
+                <a href="ecommerce-products.html" class="btn btn-outline-primary w-100 mt-3"><i class="bi bi-grid me-1" aria-hidden="true"></i>Back to product catalog</a>
+            </section>
         </div>
     </div>
 </div>

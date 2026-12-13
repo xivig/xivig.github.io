@@ -544,6 +544,10 @@ export function initProductDetailPage() {
     const mainImg = document.getElementById('mainProductImage');
     const thumbsEl = document.getElementById('productThumbnails');
     const titleEl = document.getElementById('detailProductTitle');
+    const brandEl = document.getElementById('detailBrandLabel');
+    const recordStatusEl = document.getElementById('detailRecordStatus');
+    const statusDotEl = root.querySelector('.product-status-dot');
+    const variantCountEl = document.getElementById('detailVariantCount');
     const skuEl = document.getElementById('detailSkuLabel');
     const catEl = document.getElementById('detailCategoryBadge');
     const priceEl = document.getElementById('detailPrice');
@@ -572,9 +576,16 @@ export function initProductDetailPage() {
     }
 
     let selectedVariant = product.variants?.[0] || null;
-    let qty = 1;
 
     if (titleEl) titleEl.textContent = product.name;
+    if (brandEl) brandEl.textContent = `${product.brand || 'Catalog'} · ${product.category || 'Uncategorized'}`;
+    if (recordStatusEl) {
+        recordStatusEl.textContent = String(product.status || 'active').replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+        recordStatusEl.dataset.status = String(product.status || 'active').toLowerCase();
+    }
+    statusDotEl?.classList.toggle('is-inactive', !['active', 'published'].includes(String(product.status || 'active').toLowerCase()));
+    if (variantCountEl) variantCountEl.textContent = `${product.variants?.length || 0} ${product.variants?.length === 1 ? 'variant' : 'variants'}`;
+    if (mainImg) mainImg.alt = `${product.name} product image`;
     if (catEl) catEl.textContent = `${product.category} • ${product.brand}`;
     if (descEl) descEl.textContent = product.description;
     if (editLink) editLink.href = `ecommerce-edit-product.html?id=${encodeURIComponent(product.id)}`;
@@ -637,7 +648,7 @@ export function initProductDetailPage() {
         const resolvedGallery = product.gallery.map((src) => resolveCmsAsset(src, 'product-01.jpg'));
         thumbsEl.innerHTML = resolvedGallery.map((src, i) => `
             <div class="col-3">
-                <button type="button" class="btn p-1 w-100 rounded-3 border ${i === 0 ? 'border-primary border-2 is-active-thumb' : ''} detail-thumb-btn" data-img="${escapeHtml(src)}" aria-label="${escapeHtml(product.name)} thumbnail ${i + 1}">
+                <button type="button" class="btn p-1 w-100 rounded-3 border ${i === 0 ? 'border-primary border-2 is-active-thumb' : ''} detail-thumb-btn" data-img="${escapeHtml(src)}" aria-label="${escapeHtml(product.name)} thumbnail ${i + 1}" aria-current="${i === 0 ? 'true' : 'false'}">
                     <img src="${escapeHtml(src)}" class="img-fluid rounded-2 d-block" alt="${escapeHtml(product.name)} view ${i + 1}" style="height: 62px; width: 100%; object-fit: cover;">
                 </button>
             </div>
@@ -646,16 +657,20 @@ export function initProductDetailPage() {
         thumbsEl.addEventListener('click', (e) => {
             const btn = e.target.closest('.detail-thumb-btn');
             if (!btn) return;
-            thumbsEl.querySelectorAll('.detail-thumb-btn').forEach((b) => b.classList.remove('border-primary', 'border-2', 'is-active-thumb'));
+            thumbsEl.querySelectorAll('.detail-thumb-btn').forEach((b) => {
+                b.classList.remove('border-primary', 'border-2', 'is-active-thumb');
+                b.setAttribute('aria-current', 'false');
+            });
             btn.classList.add('border-primary', 'border-2', 'is-active-thumb');
+            btn.setAttribute('aria-current', 'true');
             if (mainImg) mainImg.src = btn.dataset.img;
         });
     }
 
     if (variantsWrap && Array.isArray(product.variants)) {
         variantsWrap.innerHTML = product.variants.map((v, i) => `
-            <button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-outline-secondary'} rounded-pill px-3 fw-semibold detail-var-btn" data-var-id="${escapeHtml(v.id)}">
-                ${escapeHtml(v.name)}
+            <button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-outline-secondary'} px-3 fw-semibold detail-var-btn" data-var-id="${escapeHtml(v.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+                <span>${escapeHtml(v.name)}</span><small>${escapeHtml(String(Number(v.stock) || 0))} units</small>
             </button>
         `).join('');
         variantsWrap.addEventListener('click', (e) => {
@@ -665,6 +680,7 @@ export function initProductDetailPage() {
             variantsWrap.querySelectorAll('.detail-var-btn').forEach((b) => {
                 b.classList.toggle('btn-primary', b === btn);
                 b.classList.toggle('btn-outline-secondary', b !== btn);
+                b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
             });
             syncSelectedVariantUi();
         });
@@ -683,39 +699,6 @@ export function initProductDetailPage() {
             <p class="text-muted extra-small mb-0 mt-1">${escapeHtml(product.seo.description || product.description)}</p>
         `;
     }
-
-    const qtyInput = document.getElementById('inputQuantity');
-    document.getElementById('btnQtyMinus')?.addEventListener('click', () => {
-        if (qty > 1) {
-            qty -= 1;
-            if (qtyInput) qtyInput.value = String(qty);
-        }
-    });
-    document.getElementById('btnQtyPlus')?.addEventListener('click', () => {
-        qty += 1;
-        if (qtyInput) qtyInput.value = String(qty);
-    });
-
-    document.getElementById('btnAddToCart')?.addEventListener('click', () => {
-        const latest = loadCommerceState();
-        const existingItem = latest.cart.items.find((i) => i.id === product.id && i.sku === (selectedVariant?.sku || product.sku));
-        if (existingItem) {
-            existingItem.quantity += qty;
-        } else {
-            latest.cart.items.push({
-                id: product.id,
-                name: selectedVariant ? `${product.name} (${selectedVariant.name})` : product.name,
-                category: product.category,
-                sku: selectedVariant?.sku || product.sku,
-                price: selectedVariant?.price ?? product.price,
-                quantity: qty,
-                icon: 'bi-box-seam',
-                image: product.gallery?.[0] || './images/product-01.jpg',
-            });
-        }
-        saveCommerceState(latest, undefined, 'cart');
-        NotificationService.success('Added to Basket', `${qty} x "${product.name}" added to your shopping cart.`);
-    });
 
     syncSelectedVariantUi();
     initRoundedSelects(document);

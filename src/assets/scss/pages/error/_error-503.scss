@@ -1,6 +1,6 @@
 /* Error 503 Specific Styling */
 .error-page-503 {
-    background-color: #fdfdfd;
+    background-color: var(--xv-canvas, #F6F8FC);
     height: 100vh;
     display: flex;
     align-items: center;
@@ -8,21 +8,22 @@
     margin: 0;
 
     .status-card {
-        background: #ffffff;
-        border-radius: 2rem;
-        padding: 3.5rem 2rem;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        background: var(--xv-surface, #FFFFFF);
+        border: 1px solid var(--xv-border, #E6EBF3);
+        border-radius: var(--xv-radius-lg, 14px);
+        padding: var(--xv-space-12, 48px) var(--xv-space-6, 24px);
+        box-shadow: var(--xv-shadow-md);
         max-width: 520px;
         width: 100%;
         margin: 0 auto;
-        border-bottom: 8px solid #0d9488;
+        border-bottom: 4px solid var(--xv-brand, #4059E8);
         text-align: center;
     }
 
     .error-code {
         font-size: 7rem;
         font-weight: 900;
-        color: #181f48;
+        color: var(--xv-text, #111827);
         line-height: 1;
         margin-bottom: 1rem;
         letter-spacing: -3px;
@@ -33,21 +34,21 @@
     .status-title {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #334155;
+        color: var(--xv-text, #111827);
         margin-bottom: 1rem;
     }
 
     .status-message {
-        color: #64748b;
+        color: var(--xv-muted, #526077);
         font-size: 1.1rem;
         margin-bottom: 2rem;
     }
 
     .btn-refresh {
-        background-color: #181f48;
+        background-color: var(--xv-brand, #4059E8);
         color: white;
         padding: 0.8rem 2rem;
-        border-radius: 0.8rem;
+        border-radius: var(--xv-radius-control, 10px);
         font-weight: 600;
         transition: all 0.3s ease;
         border: none;
@@ -55,7 +56,7 @@
         display: inline-block;
 
         &:hover {
-            background-color: #0d9488;
+            background-color: var(--xv-brand-hover, #3146C7);
             color: white;
             transform: translateY(-2px);
         }
@@ -71,7 +72,7 @@
     .dot {
         width: 8px;
         height: 8px;
-        background: #0d9488;
+        background: var(--xv-brand, #4059E8);
         border-radius: 50%;
         animation: blink 1.4s infinite both;
     }

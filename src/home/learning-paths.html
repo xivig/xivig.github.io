@@ -1,0 +1,100 @@
+{{#> home-layout title="Learning Paths — XIVIG Academy" description="Structured engineering and design learning paths from XIVIG Academy: Design Systems, Vanilla JS, Cloud CI/CD, Security, and Full-Stack Laravel." isHomeSite=true navAcademy=true homeBase="" portalBase="../" bodyClass="home-brand-page public-academy" }}
+
+    <!-- LEARNING PATHS HERO -->
+    <header class="hero-section mt-0 position-relative overflow-hidden">
+        <div class="hero-ambient-glow hero-ambient-glow--1"></div>
+        <div class="hero-ambient-glow hero-ambient-glow--2"></div>
+        <div class="container position-relative z-2">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-3">
+                        <span class="badge bg-primary rounded-pill px-2 py-0.5 extra-small fw-bold">ACADEMY</span>
+                        <span class="text-primary small fw-bold">Curated Learning Paths</span>
+                    </div>
+                    <h1 class="display-4 fw-black text-dark mb-3 lh-sm">
+                        Structured <span class="text-gradient">Learning Paths</span> for Product Teams.
+                    </h1>
+                    <p class="lead text-secondary mb-4" style="max-width: 620px; line-height: 1.8;">
+                        Follow step-by-step tracks designed by XIVIG principal architects. Combine foundational design tokens, zero-dependency JavaScript, security hardening, and production cloud pipelines.
+                    </p>
+                    <div class="xv-btn-fit-row">
+                        <a href="../academy.html" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-primary">
+                            <i class="bi bi-collection-play" aria-hidden="true"></i> Explore All Courses
+                        </a>
+                        <a href="instructors.html" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">
+                            <i class="bi bi-people" aria-hidden="true"></i> Meet the Instructors
+                        </a>
+                    </div>
+                    <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-10">
+                        <div class="col-4">
+                            <div class="h4 fw-black text-dark mb-0">4</div>
+                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Curated Tracks</p>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 fw-black text-dark mb-0">6</div>
+                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Hands-On Courses</p>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 fw-black text-dark mb-0">100%</div>
+                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Certificate Tracks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 p-md-5 shadow-lg">
+                        <span class="extra-small fw-bold text-uppercase tracking-wider text-primary d-block mb-2">4-Stage Mastery Progression</span>
+                        <h2 class="h5 fw-black text-dark mb-4">From Token Foundations to Production</h2>
+                        <div class="d-grid gap-3">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-4 border border-secondary border-opacity-15">
+                                <span class="badge bg-primary rounded-pill px-2.5 py-1.5 fw-bold">01</span>
+                                <div>
+                                    <strong class="d-block small text-dark">Design Tokens &amp; Accessibility</strong>
+                                    <span class="extra-small text-muted">4px optical grids, WCAG 2.2 AA &amp; dual-theme surfaces</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-4 border border-secondary border-opacity-15">
+                                <span class="badge bg-info rounded-pill px-2.5 py-1.5 fw-bold">02</span>
+                                <div>
+                                    <strong class="d-block small text-dark">Vanilla JS &amp; Visualization</strong>
+                                    <span class="extra-small text-muted">Zero-dependency DOM stores &amp; lazy ECharts telemetry</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-4 border border-secondary border-opacity-15">
+                                <span class="badge bg-success rounded-pill px-2.5 py-1.5 fw-bold">03</span>
+                                <div>
+                                    <strong class="d-block small text-dark">Security &amp; Edge CI/CD</strong>
+                                    <span class="extra-small text-muted">Capability scopes, deterministic Vite 8 &amp; Laravel exports</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DYNAMIC LEARNING PATHS DIRECTORY -->
+    <section class="py-100 section-theme-light border-top border-bottom border-secondary border-opacity-10">
+        <div class="container">
+            <div id="learningPathsRoot" aria-live="polite">
+                <div class="journal-home-loading">Loading curated learning paths…</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="py-100">
+        <div class="container">
+            <div class="glass-card p-5 text-center shadow-lg">
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1.5 small fw-bold text-uppercase tracking-widest mb-3">Keep Learning</span>
+                <h2 class="display-6 fw-black text-dark mb-3">Ready to Track Your Progress?</h2>
+                <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">Open your personal learner dashboard to resume enrolled courses, complete graded knowledge checks, and earn completion certificates.</p>
+                <div class="xv-btn-fit-row mx-auto">
+                    <a href="../course-learner-dashboard.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-primary">Open My Learning</a>
+                    <a href="instructors.html" class="btn btn-outline-primary btn-lg rounded-pill px-4 py-3 fw-bold">Meet the Instructors</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{{/home-layout}}

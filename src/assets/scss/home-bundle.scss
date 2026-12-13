@@ -8,10 +8,10 @@
 @use "vendors/bootstrap-home";
 
 @use "base";
-@use "layout/header";
-@use "layout/footer";
-@use "components/animation";
+@use "components/course";
 @use "pages/landing";
+@use "pages/public-blog";
+@use "pages/public-academy";
 @use "utilities";
 
 // MOBILE OVERRIDES

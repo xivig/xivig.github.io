@@ -1,9 +1,10 @@
-{{#> admin-layout title="Blog Details" parentTitle="Content" actionText="Back to blog" actionUrl="blog-list.html" }}
+{{#> home-layout title="XIVIG Journal — Article" description="Read the latest ideas and practical guides from the XIVIG journal." isHomeSite=true navBlog=true homeBase="home/" portalBase="" bodyClass="public-journal home-brand-page" }}
 
-<div class="blog-detail-module pb-4" id="blogDetailRoot">
-    <div class="d-flex justify-content-center py-5 text-muted">
-        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading publication...
+<div id="publicBlogArticleRoot" aria-live="polite">
+    <div class="container py-5">
+        <h1 class="display-5 fw-black text-dark mb-2">XIVIG Journal Article</h1>
+        <div class="journal-home-loading">Loading article…</div>
     </div>
 </div>
 
-{{/admin-layout}}
+{{/home-layout}}

@@ -10,7 +10,7 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--card-border);
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 1.5rem 1.75rem;
     box-shadow: var(--card-shadow);
     transition: var(--transition-elite);
@@ -30,9 +30,9 @@
     }
 
     &:hover {
-        transform: translateY(-5px);
+        transform: translateY(-2px);
         box-shadow: var(--card-shadow-hover);
-        border-color: rgba(99, 102, 241, 0.3);
+        border-color: var(--xv-brand, #4059E8);
 
         &::before {
             background: var(--elite-primary);
@@ -127,9 +127,9 @@
         flex-shrink: 0;
 
         &--primary {
-            background: rgba(99, 102, 241, 0.12);
-            color: #6366f1;
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+            background: rgba(64, 89, 232, 0.12);
+            color: #4059E8;
+            box-shadow: 0 0 15px rgba(64, 89, 232, 0.15);
         }
 
         &--info {

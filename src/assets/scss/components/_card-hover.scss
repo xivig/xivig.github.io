@@ -1,7 +1,7 @@
 /* Core Card Styling */
 .da-card {
     background: var(--card-bg);
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     overflow: hidden;
     border: 1px solid var(--card-border);
     transition: var(--transition-elite);

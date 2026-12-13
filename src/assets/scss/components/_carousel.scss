@@ -45,7 +45,7 @@ body {
 
 /* --- Compact 700x400 Carousel --- */
 .carousel-elite-mini {
-    border-radius: 24px;
+    border-radius: var(--xv-radius-card, 14px);
     overflow: hidden;
     box-shadow: var(--card-shadow);
     aspect-ratio: 700 / 400;
@@ -68,7 +68,7 @@ body {
 
 /* --- Core Elite Carousel --- */
 .carousel-elite-main {
-    border-radius: 32px;
+    border-radius: var(--xv-radius-card, 14px);
     overflow: hidden;
     aspect-ratio: 700 / 400;
     box-shadow: var(--card-shadow);
@@ -90,7 +90,7 @@ body {
 
 /* --- High-End Frame Carousel --- */
 .carousel-elite-frame {
-    border-radius: 32px;
+    border-radius: var(--xv-radius-card, 14px);
     overflow: hidden;
     position: relative;
     box-shadow: var(--card-shadow);
@@ -170,7 +170,7 @@ body {
 .elite-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
-    border-radius: 28px;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 1.5rem;
     transition: var(--transition-elite);
     height: 100%;
@@ -183,7 +183,7 @@ body {
 }
 
 .card-img-wrapper {
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     overflow: hidden;
     margin-bottom: 1.25rem;
     line-height: 0;
@@ -214,14 +214,14 @@ body {
     padding: 10px 24px;
     border-radius: 12px;
     font-weight: 600;
-    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 10px 20px rgba(64, 89, 232, 0.2);
     transition: 0.3s;
 }
 
 .btn-xivig:hover {
     transform: translateY(-2px);
     color: white;
-    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 15px 30px rgba(64, 89, 232, 0.3);
 }
 
 /* ===== End Buttons ===== */
@@ -261,7 +261,7 @@ body {
     background: var(--header-bg);
     backdrop-filter: blur(12px);
     border: 1px solid var(--card-border);
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     padding: 1.5rem;
     box-shadow: var(--card-shadow);
     z-index: 5;

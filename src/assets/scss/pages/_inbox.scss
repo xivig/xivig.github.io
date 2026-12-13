@@ -12,8 +12,8 @@
 }
 
 .mail-nav__link {
-    padding: 0.56rem 0.85rem;
-    border-radius: 10px;
+    padding: 0.56rem 0.95rem;
+    border-radius: var(--xv-radius-pill, 999px);
     color: var(--text-muted);
     font-weight: 600;
     font-size: 0.85rem;
@@ -40,7 +40,7 @@
 
     &--compact {
         font-size: 0.82rem;
-        padding: 0.48rem 0.85rem;
+        padding: 0.48rem 0.95rem;
     }
 }
 
@@ -122,8 +122,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 10px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--xv-radius-pill, 999px);
     border: 1px solid var(--card-border);
     background: var(--bg-subtle);
     color: var(--text-main);
@@ -131,18 +131,65 @@
     font-weight: 600;
 }
 
+.mail-table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+}
+
 .mail-item {
     cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-    border-left: 3px solid transparent;
 
-    &:hover {
-        background-color: var(--elite-soft) !important;
+    > td {
+        --bs-table-bg-state: transparent;
+        --bs-table-accent-bg: transparent;
+        border-top: 1px solid transparent;
+        border-bottom: 1px solid var(--card-border);
+        background-color: transparent;
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+
+        &:first-child {
+            border-left: 1px solid transparent;
+            border-top-left-radius: var(--xv-radius-card, 14px);
+            border-bottom-left-radius: var(--xv-radius-card, 14px);
+        }
+
+        &:last-child {
+            border-right: 1px solid transparent;
+            border-top-right-radius: var(--xv-radius-card, 14px);
+            border-bottom-right-radius: var(--xv-radius-card, 14px);
+        }
+    }
+
+    &:hover > td {
+        --bs-table-bg-state: transparent;
+        --bs-table-accent-bg: transparent;
+        background-color: var(--elite-primary-soft) !important;
+        border-top-color: rgba(var(--elite-primary-rgb), 0.2);
+        border-bottom-color: rgba(var(--elite-primary-rgb), 0.2);
+
+        &:first-child {
+            border-left-color: rgba(var(--elite-primary-rgb), 0.2);
+        }
+
+        &:last-child {
+            border-right-color: rgba(var(--elite-primary-rgb), 0.2);
+        }
     }
 
     &.is-unread {
-        background-color: rgba(var(--elite-primary-rgb), 0.04);
-        border-left-color: var(--elite-primary);
+        > td {
+            background-color: rgba(var(--elite-primary-rgb), 0.045);
+            border-top-color: rgba(var(--elite-primary-rgb), 0.14);
+            border-bottom-color: rgba(var(--elite-primary-rgb), 0.14);
+
+            &:first-child {
+                border-left-color: rgba(var(--elite-primary-rgb), 0.14);
+            }
+
+            &:last-child {
+                border-right-color: rgba(var(--elite-primary-rgb), 0.14);
+            }
+        }
 
         .mail-item__sender,
         .mail-item__subject-title {
@@ -151,10 +198,21 @@
         }
     }
 
-    &.is-selected,
-    &.table-active {
-        background-color: rgba(var(--elite-primary-rgb), 0.08) !important;
-        border-left: 3px solid var(--elite-primary);
+    &.is-selected > td,
+    &.table-active > td {
+        --bs-table-bg-state: transparent;
+        --bs-table-accent-bg: transparent;
+        background-color: rgba(var(--elite-primary-rgb), 0.1) !important;
+        border-top-color: rgba(var(--elite-primary-rgb), 0.38);
+        border-bottom-color: rgba(var(--elite-primary-rgb), 0.38);
+
+        &:first-child {
+            border-left-color: rgba(var(--elite-primary-rgb), 0.38);
+        }
+
+        &:last-child {
+            border-right-color: rgba(var(--elite-primary-rgb), 0.38);
+        }
     }
 }
 

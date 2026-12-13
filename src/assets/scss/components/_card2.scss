@@ -79,7 +79,7 @@
     background: var(--card-bg);
     backdrop-filter: blur(5px);
     padding: 5px 12px;
-    border-radius: 30px;
+    border-radius: var(--xv-radius-card, 14px);
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--text-main);
@@ -142,7 +142,7 @@
 /* Placeholder box from Xivig section */
 .placeholder-box {
     background: var(--bg-subtle);
-    border-radius: 20px;
+    border-radius: var(--xv-radius-card, 14px);
     height: 180px;
     display: flex;
     align-items: center;
@@ -157,7 +157,7 @@
 .custom-pills {
     background: var(--bg-subtle);
     padding: 6px;
-    border-radius: 12px;
+    border-radius: var(--xv-radius-pill, 999px);
     display: inline-flex;
     border: 1px solid var(--card-border);
 }
@@ -167,8 +167,13 @@
     font-weight: 600;
     font-size: 0.875rem;
     padding: 8px 20px;
-    border-radius: 10px;
+    border-radius: var(--xv-radius-pill, 999px);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover:not(.active) {
+        background: var(--elite-primary-soft);
+        color: var(--elite-primary);
+    }
 }
 
 .custom-pills .nav-link.active {

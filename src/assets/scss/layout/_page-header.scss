@@ -7,7 +7,7 @@
 
 .page-header {
     position: relative !important;
-    border-radius: 1rem !important;
+    border-radius: var(--xv-radius-card, 14px) !important;
     overflow: hidden !important;
 
     &::before {

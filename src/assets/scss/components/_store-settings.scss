@@ -7,6 +7,7 @@
     /* Left Navigation Rail (Single unified surface matching Mail Suite grammar) */
     .store-settings-rail {
         margin-bottom: 1.5rem;
+        align-self: flex-start;
     }
 
     .nav-pills {
@@ -22,8 +23,8 @@
         color: var(--text-muted);
         font-weight: 600;
         font-size: 0.8125rem;
-        padding: 0.65rem 0.85rem;
-        border-radius: 10px;
+        padding: 0.65rem 0.95rem;
+        border-radius: var(--xv-radius-pill, 999px);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -139,26 +140,28 @@
 
     .form-control, .form-select {
         border: 1px solid var(--card-border);
-        border-radius: var(--xv-radius-pill, 999px);
+        border-radius: var(--xv-radius-control, 10px);
         background: var(--bg-body);
         color: var(--text-main);
 
         &:focus {
             border-color: var(--elite-primary);
-            box-shadow: 0 0 0 4px var(--xivig-primary-glow);
+            box-shadow: var(--xv-focus-ring, 0 0 0 3px rgba(64, 89, 232, 0.3));
         }
     }
 
     textarea.form-control {
-        border-radius: 12px !important;
+        border-radius: var(--xv-radius-control, 10px) !important;
     }
 
     .form-control {
-        padding: 0.7rem 1rem;
+        min-height: var(--xv-control-height, 38px);
+        padding: 0.55rem 0.75rem;
     }
 
     .form-select {
-        padding: 0.65rem 2.25rem 0.65rem 1rem;
+        min-height: var(--xv-control-height, 38px);
+        padding: 0.55rem 2.25rem 0.55rem 0.75rem;
     }
 
     /* Special Components */
@@ -185,7 +188,7 @@
         background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.8);
         backdrop-filter: blur(12px);
         border: 1px solid var(--card-border);
-        border-radius: 20px;
+        border-radius: var(--xv-radius-card, 14px);
         padding: 1rem 2.5rem;
         display: flex;
         justify-content: space-between;
@@ -193,6 +196,49 @@
         z-index: 1000;
         box-shadow: 0 15px 35px rgba(0,0,0,0.1);
         transition: left 0.3s ease;
+    }
+}
+
+.store-settings .store-settings-savebar {
+    border-radius: var(--xv-radius-lg, 14px) !important;
+    border-color: var(--xv-border, #E6EBF3) !important;
+    box-shadow: var(--xv-shadow-md) !important;
+}
+
+@media (max-width: 991.98px) {
+    .store-settings .store-settings-rail .nav-pills {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+    }
+
+    .store-settings .store-settings-rail .nav-link {
+        width: auto;
+        flex: 0 0 auto;
+        min-height: 40px;
+        white-space: nowrap;
+    }
+
+    .store-settings .store-settings-savebar > .d-flex {
+        align-items: stretch !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .store-settings .store-settings-savebar > .d-flex {
+        flex-direction: column;
+        padding-inline: 0 !important;
+    }
+
+    .store-settings .store-settings-savebar > .d-flex > .d-flex {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .store-settings .store-settings-savebar > .d-flex > .d-flex .btn {
+        flex: 1 1 auto;
     }
 }
 

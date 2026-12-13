@@ -4,7 +4,17 @@ Canonical changelog and build matrix across XIVIG releases. Select any release i
 
 ---
 
-## v1.1.1 — Continuous Release Hardening (Current)
+## v1.1.2 — Brand Website, Full Dashboards & Rounded UI Design System (Current)
+
+- **Multi-Page Brand Website (`src/home/` → `home/`)**: Dedicated 8-page brand site (`index.html`, `features.html`, `about.html`, `pricing.html`, `contact.html`, `docs.html`, `learning-paths.html`, `instructors.html`) with shared header/footer grammar, non-blocking smooth navigation, zero-FOUC dropdowns, and centered equal-width button groups (`.xv-btn-fit-row` / `.xv-btn-fit-stack`).
+- **Course Admin & Public Academy/Journal Suite**: Full Instructor CRUD, unified learner & journal sidebars, course studio draft preservation, and rich multi-article Blog/Journal + Academy experiences.
+- **Full Projects Dashboard (`project-*.html`)**: End-to-end CRUD and live interactive views across `project-list.html`, `project-details.html`, `project-add.html`, `project-edit.html`, `project-timeline.html`, and `project-reports.html`.
+- **Repo-Wide Rounded Hover & Selection Geometry**: Converted Mail folder links, inbox rows, Admin sidebar links, Store Settings pills, Chat threads, Notifications, File Manager navs, Help menus, Dropdown items, List Groups, Tabs, and data tables from sharp rectangular states to unified pill/rounded card highlights in Light and Dark themes.
+- **Release Infrastructure & Cache Bump**: Upgraded PWA shell cache (`xivig-shell-v1.1.2`) and verified full `npm run ci` + `verify:reproducible` gates.
+
+---
+
+## v1.1.1 — Continuous Release Hardening
 
 - **CI/CD Workflow Parity (`.github/workflows/deploy.yml`)**: Unified deployment verification around `npm run ci` and `npm run verify:reproducible`, gating production GitHub Pages rollout cleanly behind every unit, link, security, license, E2E, browser matrix, and reproducibility check.
 - **Dashboard Feed & Loading State Verification**: Playwright acceptance tests intercept external feeds (`dashboard-v1.json`, `dashboard-v2.json`), verifying explicit skeleton loading transitions, HTTP 500 error recovery (`Retry`), and empty-state reset flows.

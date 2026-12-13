@@ -3,24 +3,42 @@
 import '../scss/home-bundle.scss';
 
 // 2. VENDOR JS (Tree-shaken Bootstrap components only)
-import { Collapse, Modal } from 'bootstrap';
+import { Collapse, Dropdown, Modal } from 'bootstrap';
 
-window.bootstrap = { Collapse, Modal };
+window.bootstrap = { Collapse, Dropdown, Modal };
 
-// 3. CORE & UTILITIES
+// 3. CORE & CRITICAL HOME CONTROLLERS
 import { initXivig, releaseInitialTransitionLock } from './core/xivig-core.js';
-import { initLightbox, initGalleryFilter } from './components/lightbox.js';
-import { initPricingToggle } from './components/pricing.js';
-import { initMaintenance } from './pages/maintenance.js';
 import { initMobileController } from './core/mobile-controller.js';
 import { initLandingPage } from './pages/landing.js';
-import { escapeHtml, sanitizeUrl, validateSidebarConfig } from './core/security.js';
-import { getAppStorageKey, getRecentPages, suggestClosestRoutes } from './core/navigation-state.js';
-import { loadStaticJson } from './core/static-data.js';
+import { initPricingToggle } from './components/pricing.js';
+
+function initAcademyNavigationDropdown() {
+    const trigger = document.getElementById('academyNavDropdown');
+    if (!trigger || trigger.dataset.dropdownInitialized === 'true') return;
+    trigger.dataset.dropdownInitialized = 'true';
+
+    const dropdown = Dropdown.getOrCreateInstance(trigger);
+    window.addEventListener('scroll', () => {
+        if (trigger.getAttribute('aria-expanded') === 'true') {
+            dropdown.hide();
+        }
+    }, { passive: true });
+}
 
 async function init404Recovery() {
     const suggestionsEl = document.getElementById('error404Suggestions');
     if (!suggestionsEl) return;
+
+    const [
+        { escapeHtml, sanitizeUrl, validateSidebarConfig },
+        { getAppStorageKey, getRecentPages, suggestClosestRoutes },
+        { loadStaticJson },
+    ] = await Promise.all([
+        import('./core/security.js'),
+        import('./core/navigation-state.js'),
+        import('./core/static-data.js'),
+    ]);
 
     const searchInput = document.getElementById('error404SearchInput');
     const routeDisplay = document.getElementById('invalidRouteDisplay');
@@ -111,13 +129,48 @@ async function init404Recovery() {
 
 function startHome() {
     initXivig();
+    initAcademyNavigationDropdown();
     initLandingPage();
-    initLightbox();
-    initGalleryFilter();
-    initPricingToggle();
-    initMaintenance();
     initMobileController();
-    init404Recovery();
+
+    if (document.querySelector('[data-fancybox], .filter-btn')) {
+        import('./components/lightbox.js').then(({ initLightbox, initGalleryFilter }) => {
+            initLightbox();
+            initGalleryFilter();
+        }).catch((error) => console.error('Lightbox initialization failed:', error));
+    }
+    if (document.querySelector('.pricing-toggle-btn')) {
+        initPricingToggle();
+    }
+    if (document.getElementById('maintenance-card')) {
+        import('./pages/maintenance.js').then(({ initMaintenance }) => initMaintenance())
+            .catch((error) => console.error('Maintenance controller initialization failed:', error));
+    }
+    if (document.getElementById('error404Suggestions')) {
+        init404Recovery();
+    }
+    if (document.querySelector('#blogHomeRoot, #publicBlogListRoot, #publicBlogArticleRoot, #blogNewsletterForm')) {
+        import('./pages/public-blog.js').then((blog) => {
+            blog.initBlogHomeTeasers();
+            blog.initPublicBlogPage();
+            blog.initPublicBlogArticlePage();
+            blog.initPublicNewsletterForm();
+        }).catch((error) => console.error('Public journal initialization failed:', error));
+    }
+    if (document.querySelector('#academyHomeRoot, #publicAcademyRoot, #publicCourseDetailRoot, #courseLearnerDashboardRoot, #learningPathsRoot, #instructorsDirectoryRoot')) {
+        import('./pages/public-academy.js').then((academy) => {
+            academy.initAcademyHomeSection();
+            academy.initPublicAcademyCatalog();
+            academy.initPublicCourseDetail();
+            academy.initLearnerCourseDashboardPage();
+            academy.initLearningPathsPage();
+            academy.initInstructorsDirectoryPage();
+        }).catch((error) => console.error('Public Academy initialization failed:', error));
+    }
+    if (document.getElementById('courseInterfaceRoot')) {
+        import('./pages/lms-ui.js').then((learning) => learning.initCourseInterfacePage())
+            .catch((error) => console.error('Course player initialization failed:', error));
+    }
     releaseInitialTransitionLock();
 }
 

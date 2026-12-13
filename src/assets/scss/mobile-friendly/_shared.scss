@@ -13,6 +13,6 @@ $bottom-nav-height: 60px;
 }
 
 @mixin card-elite-mobile {
-    border-radius: 16px;
+    border-radius: var(--xv-radius-card, 14px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }

@@ -80,16 +80,17 @@
     }
 
     /* Notification List */
-    .notif-item { 
-        border-bottom: 1px solid var(--card-border); 
-        transition: background 0.2s; 
-        
+    .notif-item {
+        border-radius: var(--xv-radius-card, 14px);
+        border-bottom: 1px solid var(--card-border);
+        transition: background-color 0.2s ease;
+
         &:last-child {
             border-bottom: none;
         }
 
-        &:hover { 
-            background: var(--bg-subtle); 
+        &:hover {
+            background: var(--bg-subtle);
         }
     }
 

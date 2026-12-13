@@ -13,9 +13,9 @@
 @use "../../../node_modules/bootstrap/scss/bootstrap";
 
 // Plugin specific configuration
-$swal2-confirm-button-background-color: #6366f1;
+$swal2-confirm-button-background-color: #4059E8;
 $swal2-cancel-button-background-color: #94a3b8;
-$swal2-border-radius: 16px;
+$swal2-border-radius: 14px;
 $swal2-font-family: 'Inter', sans-serif;
 @use "../../../node_modules/sweetalert2/src/sweetalert2.scss";
 @use "../../../node_modules/plyr/src/sass/plyr.scss";

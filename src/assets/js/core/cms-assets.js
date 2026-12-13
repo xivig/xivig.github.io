@@ -26,7 +26,15 @@ import product02 from '../../images/product-02.jpg';
 import product03 from '../../images/product-03.jpg';
 import product04 from '../../images/product-04.jpg';
 import product05 from '../../images/product-05.jpg';
+import cyberPulseHeadset from '../../images/cyberpulse-headset.svg';
+import cyberPulseHeadsetSilver from '../../images/cyberpulse-headset-silver.svg';
+import cyberPulseHeadsetDetails from '../../images/cyberpulse-headset-details.svg';
 import brandLogo from '../../images/logo.png';
+import dashboardPreview from '../../images/xivig-dashboard-preview.png';
+import blogCoverThemes from '../../images/blog-cover-themes.svg';
+import blogCoverArchitecture from '../../images/blog-cover-architecture.svg';
+import blogCoverSecurity from '../../images/blog-cover-security.svg';
+import blogCoverDevops from '../../images/blog-cover-devops.svg';
 
 const RAW_ASSET_MAP = Object.freeze({
     'avatar-01.jpg': avatar01,
@@ -51,7 +59,15 @@ const RAW_ASSET_MAP = Object.freeze({
     'product-03.jpg': product03,
     'product-04.jpg': product04,
     'product-05.jpg': product05,
+    'cyberpulse-headset.svg': cyberPulseHeadset,
+    'cyberpulse-headset-silver.svg': cyberPulseHeadsetSilver,
+    'cyberpulse-headset-details.svg': cyberPulseHeadsetDetails,
     'logo.png': brandLogo,
+    'xivig-dashboard-preview.png': dashboardPreview,
+    'blog-cover-themes.svg': blogCoverThemes,
+    'blog-cover-architecture.svg': blogCoverArchitecture,
+    'blog-cover-security.svg': blogCoverSecurity,
+    'blog-cover-devops.svg': blogCoverDevops,
 });
 
 function resolveRuntimeAssetUrl(fileName) {
@@ -62,9 +78,12 @@ function resolveRuntimeAssetUrl(fileName) {
     // Classic IIFE bundle (used on file:// in dist/) defines import.meta as {},
     // leaving Rolldown's asset URL expression undefined. Built HTML sits beside ./assets/.
     const isBuiltFlatPage = typeof document !== 'undefined' && Boolean(
-        document.querySelector('link[href*="./assets/main.css"], link[href*="assets/main.css"], script[src*="./assets/"], script[src*="assets/main.classic.js"]')
+        document.querySelector('link[href*="assets/main.css"], link[href*="assets/home.css"], link[href*="assets/auth.css"], script[src*="assets/"]')
     );
-    return isBuiltFlatPage ? `./assets/${fileName}` : `/assets/images/${fileName}`;
+    const rootPrefix = (typeof window !== 'undefined' && typeof window.XIVIG_ROOT === 'string' && window.XIVIG_ROOT)
+        ? window.XIVIG_ROOT
+        : './';
+    return isBuiltFlatPage ? `${rootPrefix}assets/${fileName}` : `/assets/images/${fileName}`;
 }
 
 export const CMS_AVATAR_OPTIONS = Object.freeze([
@@ -74,6 +93,17 @@ export const CMS_AVATAR_OPTIONS = Object.freeze([
     'images/avatar-05.jpg',
     'images/avatar-jane.jpg',
     'images/avatar-john.jpg',
+]);
+
+export const CMS_COURSE_COVER_OPTIONS = Object.freeze([
+    { label: 'Design Systems Cover (SVG)', path: 'images/blog-cover-themes.svg' },
+    { label: 'Frontend Architecture Cover (SVG)', path: 'images/blog-cover-architecture.svg' },
+    { label: 'Application Security Cover (SVG)', path: 'images/blog-cover-security.svg' },
+    { label: 'Cloud & CI/CD Cover (SVG)', path: 'images/blog-cover-devops.svg' },
+    { label: 'XIVIG Dashboard Preview', path: 'images/xivig-dashboard-preview.png' },
+    { label: 'Dashboard Banner', path: 'images/dashboard-banner.png' },
+    { label: 'Course Studio Gallery 01', path: 'images/gallery-item-01.jpg' },
+    { label: 'Course Studio Gallery 02', path: 'images/gallery-item-02.jpg' },
 ]);
 
 export function resolveCmsAsset(url, fallbackFile = 'dashboard-banner.png') {

@@ -3,7 +3,7 @@
 /* XIVIG ELITE CART */
 .cart-item {
     transition: all 0.3s ease;
-    border-radius: 1.25rem;
+    border-radius: var(--xv-radius-card, 14px);
     border-bottom: 1px solid var(--xivig-border-color);
 
     &:hover {

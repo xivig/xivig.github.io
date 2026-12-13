@@ -46,7 +46,7 @@ export async function verifyReproducibleBuilds(epochSec = 1797100000) {
     console.log(`🔁 Reproducibility Audit [1/2]: Building dist/, docs/ & standalone-dashboards/ (SOURCE_DATE_EPOCH=${epochSec})...`);
     await runBuildWithEpoch(epochSec);
 
-    const targets = ['dist', 'docs', 'standalone-dashboards'];
+    const targets = ['dist', 'docs', 'standalone-dashboards', 'home'];
     const firstPass = new Map();
     for (const t of targets) {
         firstPass.set(t, await hashDirectory(path.join(rootDir, t)));

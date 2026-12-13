@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.1`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.2`)
 
-[![Release](https://img.shields.io/badge/release-v1.1.1-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.2-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,19 +17,22 @@
 
 ---
 
-## ✨ What's New in v1.1.1 — Continuous Release Hardening
+## ✨ What's New in v1.1.2 — Brand Site, Dashboards & Rounded UI
 
-- **Unified CI/CD Release Gate (`.github/workflows/deploy.yml`)**: Deployment workflow reuses `npm run ci` (`build`, `audit:dist`, `test`, `lint:links`, `audit:security`, `audit:license`, `verify:reproducible`, `test:e2e`, `test:browser`) + `npm run verify:reproducible` before attesting provenance and publishing to `gh-pages`.
-- **Dashboard Feeds, Builders, Playground & Studio Hardening (`src/tasks/e2e/v1-1-1-verification.spec.js`)**: Verified external JSON feed loading/HTTP-500 failure/Retry/empty-state recovery on Dashboards v1 & v2, Theme Studio v2→v3 schema migrations and malformed/injection import rejection, all `25` interactive Component Playground controls, Form Builder generated HTML/JSON/ARIA validation, and Report Builder multi-chart rendering + real CSV downloads.
-- **Extension Permission Boundaries & PWA Cache Recovery**: `ExtensionRegistry` enforces explicit capability scopes (`hooks:status`, `ui:shortcuts`, `a11y:announce`, `sw:cache`, `i18n:direction`) and frozen isolated hook contexts; Service Worker (`xivig-shell-v1.1.1`) supports `SKIP_WAITING` & `PURGE_STALE_CACHES` recovery (`window.XivigPWA`) with isolated standalone prefixes.
-- **Release-Specific Docs Versioning, RTL Parity & Real Laravel Testing**: Added dynamic version snapshots & release history (`docs/guides/RELEASES.md`), keyboard & screen-reader verification checklist (`docs/guides/ACCESSIBILITY_VERIFICATION.md`), 100% i18n/RTL key coverage (`en`/`es`/`fr`/`ar`), and live Laravel Framework 13.46.0 Blade compilation + HTTP route smoke checks.
-- **Automated Drift Prevention, Provenance & Standalone Isolation**: Deterministic timestamps (`SOURCE_DATE_EPOCH`), full-binary SHA-256 reproducibility (`npm run verify:reproducible`), compiled bundle security scans (`npm run audit:dist`), third-party attribution (`THIRD_PARTY_NOTICES.md`), and `7` independently isolated standalone packages.
+- **Dedicated Multi-Page Brand Website (`src/home/` → `home/`)**: Launched an 8-page brand site (`Features`, `About`, `Pricing`, `Contact`, `Docs`, `Learning Paths`, `Instructors`) with shared glass-navbar grammar, zero-FOUC navigation, bold brand wordmark, and centered fit-to-max-text button clusters (`.xv-btn-fit-row` / `.xv-btn-fit-stack`).
+- **Course Admin, Instructor CRUD & Editorial Suites**: Delivered complete Course Admin backend + Instructor CRUD, Academy public catalog/learning paths/instructors pages, and expanded multi-article Blog/Journal + learner dashboard sidebars.
+- **Full Projects Management Dashboard (`project-*.html`)**: End-to-end interactive CRUD, milestones, timeline, and live chart/budget reports across all 6 project views.
+- **Repo-Wide Rounded Hover & Selected Design Grammar**: Standardized rounded pill and card hover/active/selected states across Mail (`mail-nav__link` pills + `.mail-table` rounded rows), Sidebar, Store Settings, Chat, Notifications, File Manager, List Groups, Dropdowns, Tabs, Search Results, and Tables.
+- **Upgraded Release Cache & Verification (`xivig-shell-v1.1.2`)**: Rebuilt and verified full CI quality gates, reproducibility hashes, license/security scans, and Playwright E2E across all 145+ source views.
+
 <!-- PAGE_INVENTORY:START -->
-- **Automated Quality, A11y & Inventory Matrix**: Verified `134/134` compiled HTML views across `19` domains (`page-inventory.json`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (`npm run test:e2e`), unit & license checks (`npm test`, `npm run audit:license`), and GitHub Actions CI/CD (`.github/workflows/deploy.yml`, `.github/workflows/security.yml`).
+- **Automated Quality, A11y & Inventory Matrix**: Verified `145/145` compiled HTML views across `19` domains (`page-inventory.json`), Playwright E2E/responsive/WCAG/visual-regression/standalone gates (`npm run test:e2e`), unit & license checks (`npm test`, `npm run audit:license`), and GitHub Actions CI/CD (`.github/workflows/deploy.yml`, `.github/workflows/security.yml`).
 <!-- PAGE_INVENTORY:END -->
 
 <details>
-<summary>Previous Releases: v1.1.0, v1.0.2 & v1.0.1 Summary</summary>
+<summary>Previous Releases: v1.1.1, v1.1.0, v1.0.2 & v1.0.1 Summary</summary>
+
+- **v1.1.1 (Continuous Release Hardening)**: Unified `npm run ci` gate, Extension permission scopes (`ExtensionRegistry`), PWA stale-cache recovery (`xivig-shell-v1.1.1`), real Laravel Blade check, and full E2E feed/builder verification.
 
 - **v1.1.0 (Production Quality & Enterprise Hardening)**: Full-binary reproducibility (`4,342` artifacts + `exports/reproducibility-manifest.json`), `audit:dist` bundle security scanner, `THIRD_PARTY_NOTICES.md`, CodeQL + SPDX SBOM provenance, and unified footer/error branding.
 
@@ -170,19 +173,19 @@ npm run standalone:generate # or: npm run dashboards:generate
 Generated standalone inventory:
 
 <!-- STANDALONE_INVENTORY:START -->
-Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 compiled views**):
+Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 compiled views**):
 
 | # | Application | Directory | Brand Title | Views | Scope Summary |
 | :-: | :--- | :--- | :--- | :-: | :--- |
 | 01 | **General Dashboard** | `standalone-dashboards/01-general-dashboard/` | `XIVIG General` | `68` | Executive overview, calendar, Kanban, tasks, inbox, chat, and file manager. |
 | 02 | **E-Commerce Dashboard** | `standalone-dashboards/02-ecommerce-dashboard/` | `XIVIG Commerce` | `80` | Store analytics, catalog CRUD, order fulfillment, cart, checkout, customer directory, and invoices. |
-| 03 | **Blog CMS Dashboard** | `standalone-dashboards/03-blog-dashboard/` | `XIVIG Blog CMS` | `81` | Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics. |
-| 04 | **Course LMS Dashboard** | `standalone-dashboards/04-course-dashboard/` | `XIVIG Academy` | `84` | Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing. |
+| 03 | **Blog CMS Dashboard** | `standalone-dashboards/03-blog-dashboard/` | `XIVIG Blog CMS` | `89` | Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics. |
+| 04 | **Course LMS Dashboard** | `standalone-dashboards/04-course-dashboard/` | `XIVIG Academy` | `86` | Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing. |
 | 05 | **Projects Dashboard** | `standalone-dashboards/05-projects-dashboard/` | `XIVIG Projects` | `84` | Project milestones, Kanban boards, sprint tasks, file deliverables, team chat, and client billing. |
 | 06 | **Pipeline & Deployments** | `standalone-dashboards/06-pipeline-dashboard/` | `XIVIG Pipeline` | `86` | CI/CD deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry. |
-| 07 | **Analytics Dashboard** | `standalone-dashboards/07-analytics-dashboard/` | `XIVIG Analytics` | `76` | Segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports. |
+| 07 | **Analytics Dashboard** | `standalone-dashboards/07-analytics-dashboard/` | `XIVIG Analytics` | `75` | Segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports. |
 
-- `standalone-dashboards/index.html` — Elite Suite Launcher for all 7 modules (559 total compiled views, mirrored to `dist/standalone-dashboards/`).
+- `standalone-dashboards/index.html` — Elite Suite Launcher for all 7 modules (568 total compiled views, mirrored to `dist/standalone-dashboards/`).
 <!-- STANDALONE_INVENTORY:END -->
 
 ---
@@ -195,7 +198,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 - **[Component API Reference](./docs/guides/COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./docs/guides/BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
 - **[Accessibility Verification Guide](./docs/guides/ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
-- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.1.1` through `v1.0.0`) synced with the interactive documentation portal selector.
+- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.1.2` through `v1.0.0`) synced with the interactive documentation portal selector.
 - **[Troubleshooting FAQ](./docs/guides/TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 
 ### Build & Automation
@@ -233,7 +236,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 559 co
 | `npm run images` | Runs standalone Sharp image synchronization & WebP conversion into `dist/assets/` |
 | `npm test` | Runs automated unit, security, architecture, and Laravel generator tests |
 | `npm run test:e2e` | Runs Playwright E2E acceptance, theme persistence, accessibility & visual checks |
-| `npm run test:browser` | Runs headless Edge HTTP & `file://` verification + full 134-page inventory sweep |
+| `npm run test:browser` | Runs headless Edge HTTP & `file://` verification + full source page inventory sweep |
 | `npm run inventory` | Audits & exports `page-inventory.json` mapping all `src/` pages to `dist/` |
 | `npm run audit:dist` | Scans compiled `dist/` & `docs/` bundles for secrets, `javascript:` URIs & unallowlisted scripts |
 | `npm run audit:license` | Validates `GPL-3.0-only` parity, SPDX dependency tree, asset packs & `THIRD_PARTY_NOTICES.md` |

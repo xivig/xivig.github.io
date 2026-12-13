@@ -80,8 +80,10 @@ export async function fixLinks(folder) {
         const origContent = content;
 
         content = content.replace(/<script>\s*window\.XIVIG_ROOT\s*=\s*["'][^"']*["'];\s*<\/script>\s*/g, '');
-        const isNestedDoc = path.relative(rootDir, path.dirname(file)).replace(/\\/g, '/').startsWith('documentation');
-        const rootVar = isNestedDoc ? '../' : './';
+        const relDir = path.relative(rootDir, path.dirname(file)).replace(/\\/g, '/');
+        const isNestedDoc = relDir.startsWith('documentation');
+        const isHomeSubdir = relDir === 'home' || relDir.startsWith('home/');
+        const rootVar = (isNestedDoc || isHomeSubdir) ? '../' : './';
         const rootScript = `<script>window.XIVIG_ROOT = "${rootVar}";</script>`;
         if (content.includes('<head>')) {
             content = content.replace('<head>', `<head>\n    ${rootScript}`);
@@ -95,23 +97,23 @@ export async function fixLinks(folder) {
         content = content.replace(/(?<!ecommerce-)product-detail\.html/g, 'ecommerce-product-detail.html');
         content = content.replace(/pipeline\.html/g, 'build-history.html');
         content = content.replace(/(?<!releases\.)release\.html/g, 'releases.html');
-        content = content.replace(/(['"])\/?(?:app\/src\/images|src\/assets\/images|assets\/images|assets)\/product\.jpg\1/g, '$1./assets/product-01.jpg$1');
+        content = content.replace(/(['"])\/?(?:app\/src\/images|src\/assets\/images|assets\/images|assets)\/product\.jpg\1/g, `$1${rootVar}assets/product-01.jpg$1`);
 
-        content = content.replace(/(href|src|data-src|poster)=(['"])(?:\.\.\/)+assets\/([^'"]*)(['"])/g, '$1=$2./assets/$3$4');
-        content = content.replace(/(href|src|data-src|poster)=(['"])(?:\/app\/src\/images\/|\/src\/assets\/images\/|\/assets\/images\/|(?:\.\.\/)+images\/|\/images\/|app\/src\/images\/|src\/assets\/images\/|assets\/images\/)([^'"]*)(['"])/g, '$1=$2./assets/$3$4');
-        content = content.replace(/(href|src|data-src|poster)=(['"])\/assets\/([^'"]*)(['"])/g, '$1=$2./assets/$3$4');
-        content = content.replace(/(href|src|data-src|poster)=(['"])(?:(?:\.\.\/)+plugins\/|\/plugins\/)([^'"]*)(['"])/g, '$1=$2./plugins/$3$4');
-        content = content.replace(/(href|src|data-src|poster)=(['"])(?:(?:\.\.\/)+data\/|\/data\/)([^'"]*)(['"])/g, '$1=$2./data/$3$4');
+        content = content.replace(/(href|src|data-src|poster)=(['"])(?:\.\.\/)+assets\/([^'"]*)(['"])/g, `$1=$2${rootVar}assets/$3$4`);
+        content = content.replace(/(href|src|data-src|poster)=(['"])(?:\/app\/src\/images\/|\/src\/assets\/images\/|\/assets\/images\/|(?:\.\.\/)+images\/|\/images\/|app\/src\/images\/|src\/assets\/images\/|assets\/images\/)([^'"]*)(['"])/g, `$1=$2${rootVar}assets/$3$4`);
+        content = content.replace(/(href|src|data-src|poster)=(['"])\/assets\/([^'"]*)(['"])/g, `$1=$2${rootVar}assets/$3$4`);
+        content = content.replace(/(href|src|data-src|poster)=(['"])(?:(?:\.\.\/)+plugins\/|\/plugins\/)([^'"]*)(['"])/g, `$1=$2${rootVar}plugins/$3$4`);
+        content = content.replace(/(href|src|data-src|poster)=(['"])(?:(?:\.\.\/)+data\/|\/data\/)([^'"]*)(['"])/g, `$1=$2${rootVar}data/$3$4`);
 
-        content = content.replace(/href=(['"])(?:(?:\.\.\/)*(?:app\/)?pages\/.*\/|(?:\.\.\/)*(?:app\/)?pages\/|\/(?:app\/)?pages\/.*\/|\/(?:app\/)?pages\/)([^/'"]+\.html)(#[^'"]*)?(['"])/g, 'href=$1./$2$3$4');
-        content = content.replace(/href=(['"])\/index\.html(#[^'"]*)?(['"])/g, 'href=$1./index.html$2$3');
+        content = content.replace(/href=(['"])(?:(?:\.\.\/)*(?:app\/)?pages\/.*\/|(?:\.\.\/)*(?:app\/)?pages\/|\/(?:app\/)?pages\/.*\/|\/(?:app\/)?pages\/)([^/'"]+\.html)(#[^'"]*)?(['"])/g, `href=$1${rootVar}$2$3$4`);
+        content = content.replace(/href=(['"])\/index\.html(#[^'"]*)?(['"])/g, `href=$1${rootVar}index.html$2$3`);
 
         content = content.replace(/\/\.\//g, '/');
         content = content.replace(/\.\/\.\//g, './');
-        content = content.replace(/(href)=(['"])(?:\.\/)?assets\/main\.css(?:\?[^'"]*)?(['"])/g, `$1=$2./assets/main.css?v=${cssDigest}$3`);
+        content = content.replace(/(href)=(['"])(?:\.\/|\.\.\/)?assets\/main\.css(?:\?[^'"]*)?(['"])/g, `$1=$2${rootVar}assets/main.css?v=${cssDigest}$3`);
 
         // 1. Strip crossorigin from local stylesheet links so file:// double-click loads CSS cleanly
-        content = content.replace(/<link\b[^>]*\bhref=["']\.\/assets\/[^"']+\.css(?:\?[^"']*)?["'][^>]*>/gi, (tag) =>
+        content = content.replace(/<link\b[^>]*\bhref=["'](?:\.\/|\.\.\/)assets\/[^"']+\.css(?:\?[^"']*)?["'][^>]*>/gi, (tag) =>
             tag.replace(/\s+crossorigin(?:=["'][^"']*["'])?/gi, '')
         );
 
@@ -120,36 +122,50 @@ export async function fixLinks(folder) {
             content = content.replace('</head>', `    <link rel="stylesheet" href="./assets/vendor-plyr.css">\n</head>`);
         }
 
-        // 2. Replace static ES module script tags with dual-mode loader (classic IIFE on file://, ES modules on http(s)://)
+        // 2. Preserve modulepreload hints (with normalized path & no crossorigin) and replace ES module script tags with dual-mode loader
         const moduleSrcs = [];
-        content = content.replace(/<link\b[^>]*\brel=["']modulepreload["'][^>]*\bhref=["']([^"']+)["'][^>]*>\s*/gi, '');
+        content = content.replace(/<link\b([^>]*\brel=["']modulepreload["'][^>]*)>/gi, (match, attrs) => {
+            const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
+            if (!hrefMatch) return match;
+            const rawHref = hrefMatch[1];
+            const normalizedHref = rawHref.startsWith('/assets/')
+                ? rawHref.replace(/^\/assets\//, `${rootVar}assets/`)
+                : rawHref;
+            const cleanedAttrs = attrs
+                .replace(/\s+crossorigin(?:=["'][^"']*["'])?/gi, '')
+                .replace(/\bhref=["'][^"']+["']/i, `href="${normalizedHref}"`);
+            return `<link${cleanedAttrs}>`;
+        });
         content = content.replace(/<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>\s*/gi, (match, src) => {
-            if (src.startsWith('./assets/') || src.startsWith('/assets/')) {
-                moduleSrcs.push(src.replace(/^\/assets\//, './assets/'));
+            if (src.startsWith('./assets/') || src.startsWith('../assets/') || src.startsWith('/assets/')) {
+                moduleSrcs.push(src.replace(/^\/assets\//, `${rootVar}assets/`));
                 return '';
             }
             return match;
         });
 
         if (moduleSrcs.length > 0) {
-            let classicEntry = './assets/main.classic.js';
+            let classicEntry = `${rootVar}assets/main.classic.js`;
             if (moduleSrcs.some((s) => /\/auth\.js(?:$|\?)/.test(s))) {
-                classicEntry = './assets/auth.classic.js';
+                classicEntry = `${rootVar}assets/auth.classic.js`;
             } else if (moduleSrcs.some((s) => /\/home\.js(?:$|\?)/.test(s))) {
-                classicEntry = './assets/home.classic.js';
+                classicEntry = `${rootVar}assets/home.classic.js`;
             }
 
             const dualLoader =
                 `<script>(function(){` +
-                `var list=window.location.protocol==="file:"?["./data/static-data.js",${JSON.stringify(classicEntry)}]:${JSON.stringify(moduleSrcs)};` +
+                `var list=window.location.protocol==="file:"?[${JSON.stringify(`${rootVar}data/static-data.js`)},${JSON.stringify(classicEntry)}]:${JSON.stringify(moduleSrcs)};` +
+                `var target=document.body||document.head;` +
                 `for(var i=0;i<list.length;i++){` +
                 `var s=document.createElement("script");` +
                 `if(window.location.protocol!=="file:"){s.type="module";s.crossOrigin="";}` +
-                `s.src=list[i];s.async=false;s.defer=true;document.head.appendChild(s);` +
+                `s.src=list[i];s.async=false;s.defer=true;target.appendChild(s);` +
                 `}` +
                 `})();</script>`;
 
-            if (content.includes('</head>')) {
+            if (content.includes('</body>')) {
+                content = content.replace('</body>', `    ${dualLoader}\n</body>`);
+            } else if (content.includes('</head>')) {
                 content = content.replace('</head>', `    ${dualLoader}\n</head>`);
             } else {
                 content = `${content}\n${dualLoader}`;

@@ -155,7 +155,7 @@
             linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
         background-size: calc(100% / 12) 40px;
         padding: 40px 0; // Remove horizontal padding for perfect col alignment
-        border-radius: 16px;
+        border-radius: var(--xv-radius-card, 14px);
         background-color: rgba(0, 0, 0, 0.005);
         position: relative;
         overflow: hidden;

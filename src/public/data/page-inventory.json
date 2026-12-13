@@ -1,8 +1,8 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "generatedAt": "2026-12-12T18:26:40.000Z",
-  "totalSourcePages": 134,
-  "compiledPagesMatched": 134,
+  "totalSourcePages": 145,
+  "compiledPagesMatched": 145,
   "domains": [
     "account",
     "analytics",
@@ -67,6 +67,24 @@
       "domain": "error",
       "title": "503 Service Unavailable | XIVIG",
       "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "academy-course.html",
+      "sourcePath": "src/pages/learning/academy-course.html",
+      "domain": "learning",
+      "title": "Course overview — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "academy.html",
+      "sourcePath": "src/pages/learning/academy.html",
+      "domain": "learning",
+      "title": "XIVIG Academy — Practical courses for product teams",
+      "layout": "learner-layout",
       "parentCategory": "Core",
       "compiledInDist": true
     },
@@ -161,6 +179,24 @@
       "compiledInDist": true
     },
     {
+      "route": "blog-calendar.html",
+      "sourcePath": "src/pages/content/blog-calendar.html",
+      "domain": "content",
+      "title": "Editorial Calendar",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-campaigns.html",
+      "sourcePath": "src/pages/content/blog-campaigns.html",
+      "domain": "content",
+      "title": "Newsletter Campaigns",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
       "route": "blog-categories.html",
       "sourcePath": "src/pages/content/blog-categories.html",
       "domain": "content",
@@ -170,19 +206,55 @@
       "compiledInDist": true
     },
     {
+      "route": "blog-comments.html",
+      "sourcePath": "src/pages/content/blog-comments.html",
+      "domain": "content",
+      "title": "Comment Moderation",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-dashboard.html",
+      "sourcePath": "src/pages/content/blog-dashboard.html",
+      "domain": "content",
+      "title": "Editorial Dashboard",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
       "route": "blog-detail.html",
       "sourcePath": "src/pages/content/blog-detail.html",
       "domain": "content",
-      "title": "Blog Details",
-      "layout": "admin-layout",
-      "parentCategory": "Content",
+      "title": "XIVIG Journal — Article",
+      "layout": "home-layout",
+      "parentCategory": "Core",
       "compiledInDist": true
     },
     {
       "route": "blog-list.html",
       "sourcePath": "src/pages/content/blog-list.html",
       "domain": "content",
-      "title": "Blog List",
+      "title": "Blog Posts",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-media.html",
+      "sourcePath": "src/pages/content/blog-media.html",
+      "domain": "content",
+      "title": "Media Library",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-settings.html",
+      "sourcePath": "src/pages/content/blog-settings.html",
+      "domain": "content",
+      "title": "Blog Settings",
       "layout": "admin-layout",
       "parentCategory": "Content",
       "compiledInDist": true
@@ -194,6 +266,24 @@
       "title": "Blog Studio",
       "layout": "admin-layout",
       "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-subscribers.html",
+      "sourcePath": "src/pages/content/blog-subscribers.html",
+      "domain": "content",
+      "title": "Newsletter Subscribers",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog.html",
+      "sourcePath": "src/pages/content/blog.html",
+      "domain": "content",
+      "title": "XIVIG Journal — Ideas for better digital work",
+      "layout": "home-layout",
+      "parentCategory": "Core",
       "compiledInDist": true
     },
     {
@@ -299,7 +389,7 @@
       "route": "course-dashboard.html",
       "sourcePath": "src/pages/learning/course-dashboard.html",
       "domain": "learning",
-      "title": "Course Dashboard",
+      "title": "Course Admin Dashboard",
       "layout": "admin-layout",
       "parentCategory": "Learning",
       "compiledInDist": true
@@ -317,9 +407,18 @@
       "route": "course-interface.html",
       "sourcePath": "src/pages/learning/course-interface.html",
       "domain": "learning",
-      "title": "Course Player",
-      "layout": "admin-layout",
-      "parentCategory": "Learning",
+      "title": "Course Player — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-learner-dashboard.html",
+      "sourcePath": "src/pages/learning/course-learner-dashboard.html",
+      "domain": "learning",
+      "title": "My Learning — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
       "compiledInDist": true
     },
     {
@@ -335,7 +434,7 @@
       "route": "course-studio.html",
       "sourcePath": "src/pages/learning/course-studio.html",
       "domain": "learning",
-      "title": "Course Studio",
+      "title": "Course Studio & Analytics",
       "layout": "admin-layout",
       "parentCategory": "Learning",
       "compiledInDist": true
@@ -440,6 +539,15 @@
       "compiledInDist": true
     },
     {
+      "route": "ecommerce-dashboard.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-dashboard.html",
+      "domain": "ecommerce",
+      "title": "Ecommerce Dashboard",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
       "route": "ecommerce-edit-product.html",
       "sourcePath": "src/pages/ecommerce/ecommerce-edit-product.html",
       "domain": "ecommerce",
@@ -471,15 +579,6 @@
       "sourcePath": "src/pages/ecommerce/ecommerce-orders.html",
       "domain": "ecommerce",
       "title": "Order List",
-      "layout": "admin-layout",
-      "parentCategory": "Ecommerce",
-      "compiledInDist": true
-    },
-    {
-      "route": "ecommerce-product-analytics.html",
-      "sourcePath": "src/pages/ecommerce/ecommerce-product-analytics.html",
-      "domain": "ecommerce",
-      "title": "Product Analytics",
       "layout": "admin-layout",
       "parentCategory": "Ecommerce",
       "compiledInDist": true
@@ -1226,7 +1325,7 @@
       "route": "xivig.html",
       "sourcePath": "src/pages/showcase/xivig.html",
       "domain": "showcase",
-      "title": "XIVIG v1.1.1 // Bootstrap 5.3 Admin UI Suite",
+      "title": "XIVIG v1.1.2 // Bootstrap 5.3 Admin UI Suite",
       "layout": "home-layout",
       "parentCategory": "Core",
       "compiledInDist": true

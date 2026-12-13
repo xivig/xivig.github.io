@@ -14,6 +14,7 @@ import { fixLinks } from './replace-links.js';
 import { validateDirectory } from '../verify/check-links.js';
 import { optimizeImagesTo } from './optimize-images.js';
 import { generateStandaloneDashboards } from '../standalone/generate.js';
+import { generateHomeSite } from '../home/generate.js';
 import { generatePageInventory } from '../verify/page-inventory.js';
 import { getPackageMeta, resolveBuildTimestamp, resolveFileLastUpdated } from '../lib/build-meta.js';
 import { scanSourcePages } from '../lib/page-router.js';
@@ -25,6 +26,7 @@ const srcDir = path.join(rootDir, 'src');
 const stageDir = path.join(rootDir, '.build-stage');
 const distDir = path.join(rootDir, 'dist');
 const docsDir = path.join(rootDir, 'docs');
+const homeDir = path.join(rootDir, 'home');
 const standaloneDir = path.join(rootDir, 'standalone-dashboards');
 
 async function runBatched(items, limit, worker) {
@@ -306,6 +308,11 @@ async function copyStandaloneDashboards() {
     }
 }
 
+async function copyHomeBrandSite() {
+    console.log('🏠 [7.6/8] Exporting standalone Multi-Page Brand Website to home/...');
+    await generateHomeSite({ distDir, outDir: homeDir });
+}
+
 async function writeStaticFeedsAndManifest(targetDir, routes, buildManifest) {
     const dataDir = path.join(targetDir, 'data');
     await fsp.mkdir(dataDir, { recursive: true });
@@ -352,7 +359,10 @@ async function generateManifestsAndSeo(durationMs) {
     const distHtmlFiles = fs.existsSync(distDir)
         ? fs.readdirSync(distDir).filter((n) => n.endsWith('.html')).sort()
         : [];
-    const distRoutes = Array.from(new Set([...distHtmlFiles, 'documentation/index.html'])).sort();
+    const distHomeFiles = fs.existsSync(path.join(distDir, 'home'))
+        ? fs.readdirSync(path.join(distDir, 'home')).filter((n) => n.endsWith('.html')).sort().map((n) => `home/${n}`)
+        : [];
+    const distRoutes = Array.from(new Set([...distHtmlFiles, ...distHomeFiles, 'documentation/index.html'])).sort();
 
     // Bundle size & gzip telemetry for JS/CSS assets
     const assetsDir = path.join(distDir, 'assets');
@@ -426,14 +436,15 @@ async function generateManifestsAndSeo(durationMs) {
 }
 
 async function runQualityGate() {
-    console.log('🛡️  [8/8] Running Quality Gate on dist/ and docs/...');
-    const [distResult, docsResult] = await Promise.all([
+    console.log('🛡️  [8/8] Running Quality Gate on dist/, docs/, and home/...');
+    const [distResult, docsResult, homeResult] = await Promise.all([
         validateDirectory(distDir, { checkAssets: true }),
         validateDirectory(docsDir, { checkAssets: true }),
+        validateDirectory(homeDir, { checkAssets: true }),
     ]);
 
     let failed = false;
-    for (const [label, res] of [['dist', distResult], ['docs', docsResult]]) {
+    for (const [label, res] of [['dist', distResult], ['docs', docsResult], ['home', homeResult]]) {
         if (res.brokenLinks.length > 0) {
             failed = true;
             console.error(`   ❌ ${res.brokenLinks.length} broken links found in ${label}:`);
@@ -450,7 +461,7 @@ async function runQualityGate() {
         throw new Error('Quality gate failed due to broken references.');
     }
 
-    console.log(`   ✅ 100% Validated: ${distResult.totalHtml} views in dist/ and ${docsResult.totalHtml} views in docs/. Zero broken references.`);
+    console.log(`   ✅ 100% Validated: ${distResult.totalHtml} views in dist/, ${docsResult.totalHtml} views in docs/, and ${homeResult.totalHtml} views in home/. Zero broken references.`);
     return { htmlCount: docsResult.totalHtml };
 }
 
@@ -471,6 +482,7 @@ export async function runFullBuild() {
         await copyStandaloneDashboards();
         await copyDocumentationSite();
         const telemetry = await generateManifestsAndSeo(Date.now() - startTime);
+        await copyHomeBrandSite();
         const { htmlCount } = await runQualityGate();
 
         const duration = ((Date.now() - startTime) / 1000).toFixed(2);

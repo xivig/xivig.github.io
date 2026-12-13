@@ -56,6 +56,32 @@ export default class NotificationService {
         });
     }
 
+    static async toast(message, icon = 'info', timer = 2600) {
+        try {
+            const Swal = await getSwal();
+            const safeIcon = ['success', 'error', 'warning', 'info', 'question'].includes(icon) ? icon : 'info';
+            return Swal.fire({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer,
+                timerProgressBar: true,
+                icon: safeIcon,
+                title: String(message || ''),
+                customClass: {
+                    popup: 'xivig-swal-popup xivig-swal-toast',
+                    title: 'xivig-swal-title'
+                },
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer);
+                    toast.addEventListener('mouseleave', Swal.resumeTimer);
+                }
+            });
+        } catch {
+            return null;
+        }
+    }
+
     static async confirm(title, text, confirmText = 'Yes, proceed!') {
         const Swal = await getSwal();
         return Swal.fire({

@@ -3,17 +3,17 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 20862,
+    "sizeBytes": 20506,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "ACCESSIBILITY_VERIFICATION.md",
     "path": "./guides/ACCESSIBILITY_VERIFICATION.md",
     "title": "XIVIG WCAG 2.2 AA Keyboard & Screen-Reader Verification Guide",
-    "sizeBytes": 4719,
+    "sizeBytes": 4743,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "API_REFERENCE.md",
@@ -21,15 +21,15 @@
     "title": "XIVIG JavaScript & Runtime API Reference",
     "sizeBytes": 6973,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "BROWSER_COMPATIBILITY.md",
     "path": "./guides/BROWSER_COMPATIBILITY.md",
     "title": "Browser Compatibility & Runtime Matrix",
-    "sizeBytes": 3693,
+    "sizeBytes": 3707,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "BUILD_SYSTEM_GUIDE.md",
@@ -37,15 +37,15 @@
     "title": "Build System & Workflow Guide",
     "sizeBytes": 7316,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "COMPONENT_API.md",
     "path": "./guides/COMPONENT_API.md",
     "title": "XIVIG Component API Documentation",
-    "sizeBytes": 7996,
+    "sizeBytes": 8006,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "DESIGN_SYSTEM.md",
@@ -53,7 +53,7 @@
     "title": "XIVIG Unified Design System & Component Architecture",
     "sizeBytes": 3980,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "GEMINI.md",
@@ -61,7 +61,7 @@
     "title": "Xivig Admin Template - AI Assistant Guide",
     "sizeBytes": 3119,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "GULP_WORKFLOW_GUIDE.md",
@@ -69,7 +69,7 @@
     "title": "Modern Task Workflow Guide (Vite 8 + Node ESM)",
     "sizeBytes": 1850,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "HTML_STRUCTURE.md",
@@ -77,7 +77,7 @@
     "title": "HTML Directory Structure & Navigation Guide",
     "sizeBytes": 2457,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "JS_ARCHITECTURE.md",
@@ -85,7 +85,7 @@
     "title": "JavaScript Architecture & Modularization Guide",
     "sizeBytes": 4193,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "LARAVEL_IMPLEMENTATION.md",
@@ -93,7 +93,7 @@
     "title": "Laravel Implementation Guide: Xivig Admin Template",
     "sizeBytes": 3901,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "LARAVEL_TEMPLATE_CREATION.md",
@@ -101,15 +101,15 @@
     "title": "Laravel Template Creation Process",
     "sizeBytes": 9690,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "RELEASES.md",
     "path": "./guides/RELEASES.md",
     "title": "XIVIG Release History & Versioned Notes",
-    "sizeBytes": 5078,
+    "sizeBytes": 6484,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "ROOT_DIRECTORY.md",
@@ -117,7 +117,7 @@
     "title": "Root Directory Organization Guide",
     "sizeBytes": 1493,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "SCSS_ARCHITECTURE.md",
@@ -125,7 +125,7 @@
     "title": "SCSS Architecture & Indexing Guide",
     "sizeBytes": 3013,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "TEMPLATE_CREATION.md",
@@ -133,7 +133,7 @@
     "title": "Template Creation & Development Guide",
     "sizeBytes": 5304,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "TROUBLESHOOTING.md",
@@ -141,7 +141,7 @@
     "title": "XIVIG Troubleshooting FAQ",
     "sizeBytes": 4261,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   },
   {
     "file": "UTILITY_SCRIPTS.md",
@@ -149,6 +149,6 @@
     "title": "Tasks & Utility Scripts Documentation",
     "sizeBytes": 2667,
     "lastUpdated": "2026-12-12T18:26:40.000Z",
-    "version": "v1.1.1"
+    "version": "v1.1.2"
   }
 ]

@@ -117,6 +117,13 @@ test('6. Production Dist & Docs Quality Gate: Link & Asset Integrity', async () 
     assert.equal(docsResult.brokenAssets.length, 0, `Found broken asset references in ./docs: ${JSON.stringify(docsResult.brokenAssets)}`);
     assert.equal(docsResult.missingAlt.length, 0, `Found missing img alt attributes in ./docs: ${JSON.stringify(docsResult.missingAlt)}`);
     assert.equal(docsResult.unsecuredLinks.length, 0, `Found unsecured target=_blank links in ./docs: ${JSON.stringify(docsResult.unsecuredLinks)}`);
+
+    const homeResult = await validateDirectory('./home', { checkAssets: true });
+    assert.equal(homeResult.totalHtml, 8, `Expected 8 multi-page brand views in ./home, found ${homeResult.totalHtml}`);
+    assert.equal(homeResult.brokenLinks.length, 0, `Found broken internal links in ./home: ${JSON.stringify(homeResult.brokenLinks)}`);
+    assert.equal(homeResult.brokenAssets.length, 0, `Found broken asset references in ./home: ${JSON.stringify(homeResult.brokenAssets)}`);
+    assert.equal(homeResult.missingAlt.length, 0, `Found missing img alt attributes in ./home: ${JSON.stringify(homeResult.missingAlt)}`);
+    assert.equal(homeResult.unsecuredLinks.length, 0, `Found unsecured target=_blank links in ./home: ${JSON.stringify(homeResult.unsecuredLinks)}`);
 });
 
 test('7. Clean Repository Structure: Single src/ Root, dist/ Admin App & docs/ Dedicated Documentation GitHub Page', () => {
@@ -152,6 +159,19 @@ test('7. Clean Repository Structure: Single src/ Root, dist/ Admin App & docs/ D
     assert.equal(fs.existsSync(path.resolve('docs/calendar.html')), false, 'docs/ must contain solely Documentation; Admin App belongs in dist/');
     assert.equal(fs.existsSync(path.resolve('docs/assets')), false, 'docs/ must not contain Admin App assets/');
     assert.equal(fs.existsSync(path.resolve('docs/documentation')), false, 'docs/ should serve documentation directly at root, not nested docs/documentation/');
+
+    // Dedicated multi-page brand website: src/home/ -> dist/home/ & standalone home/
+    for (const page of ['index.html', 'features.html', 'about.html', 'pricing.html', 'contact.html', 'docs.html', 'learning-paths.html', 'instructors.html']) {
+        assert.equal(fs.existsSync(path.resolve('src/home', page)), true, `src/home/${page} must exist`);
+        assert.equal(fs.existsSync(path.resolve('dist/home', page)), true, `dist/home/${page} must exist`);
+        assert.equal(fs.existsSync(path.resolve('home', page)), true, `home/${page} must exist`);
+    }
+    assert.equal(fs.existsSync(path.resolve('home/.nojekyll')), true, 'home/.nojekyll required for GitHub Pages');
+    assert.equal(fs.existsSync(path.resolve('home/sitemap.xml')), true, 'home/sitemap.xml required');
+    assert.equal(fs.existsSync(path.resolve('home/robots.txt')), true, 'home/robots.txt required');
+    assert.equal(fs.existsSync(path.resolve('home/assets/home.css')), true, 'home/assets/home.css required');
+    assert.equal(fs.existsSync(path.resolve('home/assets/home.classic.js')), true, 'home/assets/home.classic.js required for file://');
+    assert.equal(fs.existsSync(path.resolve('home/data/static-data.js')), true, 'home/data/static-data.js required for file://');
 });
 
 test('8. Next-Gen Build Artifacts: Telemetry Manifest, Complete Guides Index, Sitemap & Robots', () => {

@@ -11,7 +11,7 @@
         width: 100%;
         padding: 3rem;
         background: #fff;
-        border-radius: 1.5rem;
+        border-radius: var(--xv-radius-card, 14px);
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         text-align: center;
     }
@@ -39,7 +39,7 @@
         width: 100%;
         padding: 4rem 2rem;
         background: #fff;
-        border-radius: 2rem;
+        border-radius: var(--xv-radius-card, 14px);
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         text-align: center;
     }
@@ -69,7 +69,7 @@
         width: 100%;
         padding: 4rem;
         background: #fff;
-        border-radius: 2.5rem;
+        border-radius: var(--xv-radius-card, 14px);
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         text-align: center;
     }

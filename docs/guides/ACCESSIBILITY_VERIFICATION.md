@@ -13,7 +13,7 @@ npm run ci
 ```
 
 This verifies across Light & Dark themes (`320px`–`1440px` viewports):
-- Valid `<html lang>`, `<title>`, single `<main>` landmark, and zero missing `<img alt>` attributes across all `134` compiled routes.
+- Valid `<html lang>`, `<title>`, single `<main>` landmark, and zero missing `<img alt>` attributes across all compiled routes in the current page inventory.
 - Label association on every visible `<button>`, `<a>`, `<input>`, `<select>`, and `<textarea>`.
 - Minimum `>= 4.5:1` computed text contrast in both **Porcelain Light** and **Obsidian Dark**.
 - Reduced-motion preference parity (`prefers-reduced-motion: reduce` collapses CSS transitions to `<= 2ms`).

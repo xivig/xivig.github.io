@@ -193,9 +193,11 @@ test('Theme Studio Schema: handles legacy v2 migrations, oversize payloads, inva
 });
 
 test('PWA & Docs Versioning: versioned sw.js cache recovery handlers and release-specific docs exist', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
+    const versionTag = `v${pkg.version}`;
     const sw = fs.readFileSync(path.resolve('src/public/sw.js'), 'utf8');
     assert.match(sw, /const CACHE_PREFIX = 'xivig-shell-'/);
-    assert.match(sw, /const CACHE_VERSION = 'v1\.1\.1'/);
+    assert.ok(sw.includes(`const CACHE_VERSION = '${versionTag}'`), `Expected sw.js to match ${versionTag}`);
     assert.match(sw, /SKIP_WAITING/);
     assert.match(sw, /PURGE_STALE_CACHES/);
     assert.match(sw, /isCacheableResponse/);
@@ -203,11 +205,11 @@ test('PWA & Docs Versioning: versioned sw.js cache recovery handlers and release
 
     const docsHtml = fs.readFileSync(path.resolve('docs/index.html'), 'utf8');
     const docsApp = fs.readFileSync(path.resolve('docs/app.js'), 'utf8');
-    assert.match(docsHtml, /value="v1\.1\.1"/);
+    assert.ok(docsHtml.includes(`value="${versionTag}"`), `Expected docs/index.html to include ${versionTag}`);
     assert.match(docsHtml, /id="doc-version-snapshot"/);
     assert.match(docsHtml, /id="release-versions"/);
     assert.match(docsHtml, /ACCESSIBILITY_VERIFICATION\.md/);
-    assert.match(docsApp, /v1\.1\.1/);
+    assert.ok(docsApp.includes(versionTag), `Expected docs/app.js to include ${versionTag}`);
     assert.ok(fs.existsSync(path.resolve('docs/guides/RELEASES.md')));
     assert.ok(fs.existsSync(path.resolve('docs/guides/ACCESSIBILITY_VERIFICATION.md')));
 });

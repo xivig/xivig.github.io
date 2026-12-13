@@ -308,15 +308,15 @@ const App = {
             const { initCommerceOperationsPage } = await import('./pages/commerce-operations.js');
             initCommerceOperationsPage();
         });
+        mountWhen(document.getElementById('ecommerceDashboardRoot'), async () => {
+            const { initEcommerceDashboardPage } = await import('./pages/ecommerce-dashboard.js');
+            initEcommerceDashboardPage();
+        });
 
         // 15b. Content Management System (Blog CMS)
         mountWhen(document.getElementById('blogListRoot'), async () => {
             const { initBlogListPage } = await import('./pages/cms-ui.js');
             initBlogListPage();
-        });
-        mountWhen(document.getElementById('blogDetailRoot'), async () => {
-            const { initBlogDetailPage } = await import('./pages/cms-ui.js');
-            initBlogDetailPage();
         });
         mountWhen(document.getElementById('blogStudioRoot'), async () => {
             const { initBlogStudioPage } = await import('./pages/cms-ui.js');
@@ -324,17 +324,25 @@ const App = {
         });
 
         // 15c. Learning Management System (Courses, Assessments, Certificates & Analytics)
-        mountWhen(document.getElementById('courseDashboardRoot'), async () => {
-            const { initCourseDashboardPage } = await import('./pages/lms-ui.js');
-            initCourseDashboardPage();
+        mountWhen(document.getElementById('courseAdminDashboardRoot'), async () => {
+            const { initCourseAdminDashboardPage } = await import('./pages/lms-ui.js');
+            initCourseAdminDashboardPage();
         });
         mountWhen(document.getElementById('courseInterfaceRoot'), async () => {
             const { initCourseInterfacePage } = await import('./pages/lms-ui.js');
             initCourseInterfacePage();
         });
         mountWhen(document.getElementById('courseStudioRoot'), async () => {
-            const { initCourseStudioPage } = await import('./pages/lms-ui.js');
-            initCourseStudioPage();
+            const root = document.getElementById('courseStudioRoot');
+            try {
+                const { initCourseStudioPage } = await import('./pages/lms-ui.js');
+                initCourseStudioPage();
+            } catch (error) {
+                console.error('Course Studio initialization failed:', error);
+                if (root) {
+                    root.innerHTML = '<div class="card border rounded-4 p-4 p-lg-5"><span class="text-danger fw-semibold small text-uppercase">Course Studio could not load</span><h2 class="h5 fw-bold mt-2">The editor failed to initialize</h2><p class="text-muted mb-0">Reload the page. If the issue continues, check the browser console for the initialization error.</p></div>';
+                }
+            }
         });
 
         // 15d. Section F: Projects, Users & Deployments Management
@@ -512,7 +520,7 @@ const App = {
             }
         });
 
-        // 26b. Product Analytics (ApexCharts interactive telemetry)
+        // 26b. Ecommerce Dashboard Product Analytics (ApexCharts interactive telemetry)
         mountWhen(document.getElementById('productSalesTrendChart') || document.getElementById('categoryDonutChart'), async () => {
             try {
                 const { initProductAnalyticsPage } = await import('./pages/product-analytics.js');
@@ -523,11 +531,34 @@ const App = {
         });
 
         // 26c. Extended Section Modules (Content, Learning, Projects, Users, Pipeline, Analytics, Tables)
-        mountWhen(document.querySelector('#blogCategoriesRoot, #blogAuthorsRoot, #blogTrafficTrendChart, #courseCatalogRoot, #courseInstructorsRoot, #courseStudentsRoot, #projectTimelineRoot, #projectBudgetChart, #userRolesRoot, #userActivityRoot, #pipelineEnvironmentsRoot, #pipelineWebhooksRoot, #audienceChannelChart, #conversionFunnelChart, #realtimeFeedBody, #editableTableRoot'), async () => {
+        mountWhen(document.querySelector('#blogDashboardRoot, #blogCategoriesRoot, #blogAuthorsRoot, #blogCommentsRoot, #blogMediaRoot, #blogSettingsRoot'), async () => {
+            try {
+                const blog = await import('./pages/blog-admin.js');
+                blog.initBlogDashboardPage();
+                blog.initBlogCategoriesAdminPage();
+                blog.initBlogAuthorsAdminPage();
+                blog.initBlogCommentsPage();
+                blog.initBlogMediaPage();
+                blog.initBlogSettingsPage();
+            } catch (e) {
+                console.error("Blog administration init error:", e);
+            }
+        });
+
+        mountWhen(document.querySelector('#blogCalendarRoot, #blogSubscribersRoot, #blogCampaignsRoot'), async () => {
+            try {
+                const workflows = await import('./pages/blog-workflows.js');
+                workflows.initBlogCalendarPage();
+                workflows.initBlogSubscribersPage();
+                workflows.initBlogCampaignsPage();
+            } catch (e) {
+                console.error('Blog workflow initialization error:', e);
+            }
+        });
+
+        mountWhen(document.querySelector('#blogTrafficTrendChart, #courseCatalogRoot, #courseInstructorsRoot, #courseStudentsRoot, #projectTimelineRoot, #projectReportsRoot, #projectBudgetChart, #userRolesRoot, #userActivityRoot, #pipelineEnvironmentsRoot, #pipelineWebhooksRoot, #audienceChannelChart, #conversionFunnelChart, #realtimeFeedBody, #editableTableRoot'), async () => {
             try {
                 const mods = await import('./pages/section-modules.js');
-                mods.initBlogCategoriesPage();
-                mods.initBlogAuthorsPage();
                 mods.initBlogAnalyticsPage();
                 mods.initCourseCatalogPage();
                 mods.initCourseInstructorsPage();

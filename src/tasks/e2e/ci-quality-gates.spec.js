@@ -17,6 +17,14 @@ const CORE_ROUTES = [
     '/form-builder.html',
     '/report-builder.html',
     '/login.html',
+    '/home/index.html',
+    '/home/features.html',
+    '/home/about.html',
+    '/home/pricing.html',
+    '/home/contact.html',
+    '/home/docs.html',
+    '/home/learning-paths.html',
+    '/home/instructors.html',
     '/standalone-dashboards/index.html',
     '/documentation/index.html',
 ];
@@ -57,6 +65,7 @@ function contrastRatio(fgArr, bgArr) {
 
 test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 Standalone Apps)', () => {
     test('Responsive Browser Matrix: 5 viewports (320px-1440px) zero overflow & layout sanity', async ({ page }) => {
+        test.setTimeout(90_000);
         for (const vp of RESPONSIVE_VIEWPORTS) {
             await page.setViewportSize({ width: vp.width, height: vp.height });
             for (const route of CORE_ROUTES) {
@@ -99,6 +108,14 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
         const auditRoutes = [
             '/index.html',
             '/login.html',
+            '/home/index.html',
+            '/home/features.html',
+            '/home/about.html',
+            '/home/pricing.html',
+            '/home/contact.html',
+            '/home/docs.html',
+            '/home/learning-paths.html',
+            '/home/instructors.html',
             '/component-playground.html',
             '/form-builder.html',
             '/ui-modals.html',
@@ -345,12 +362,12 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
         }
     });
 
-    test('Full 134-Page Inventory Audit: UI consistency, WCAG landmarks/alt/headings & zero JS/404 errors', async ({ page }) => {
+    test('Full Source Page Inventory Audit: UI consistency, WCAG landmarks/alt/headings & zero JS/404 errors', async ({ page }) => {
         test.setTimeout(120_000);
         const invRes = await page.goto('/data/page-inventory.json', { waitUntil: 'load' });
         const inventory = await invRes.json();
-        expect(inventory.totalSourcePages).toBe(134);
-        expect(inventory.compiledPagesMatched).toBe(134);
+        expect(inventory.totalSourcePages).toBeGreaterThan(0);
+        expect(inventory.compiledPagesMatched).toBe(inventory.totalSourcePages);
 
         await page.setViewportSize({ width: 1280, height: 800 });
 
@@ -389,5 +406,201 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
             expect(diag.imgsMissingAlt, `Images without alt on /${entry.route}`).toBe(0);
             expect(diag.overflow, `Desktop horizontal overflow on /${entry.route}`).toBe(false);
         }
+    });
+
+    test('Multi-Page Brand Website (home/): navigation, pricing toggle, contact form & offline file:// execution', async ({ page }) => {
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        await page.goto('/home/index.html', { waitUntil: 'load' });
+        await expect(page.locator('h1')).toContainText('Next Generation');
+        const navNonBlocking = await page.evaluate(() => {
+            const navRect = document.getElementById('mainNav')?.getBoundingClientRect();
+            const mainRect = document.getElementById('main-content')?.getBoundingClientRect();
+            const heroImg = document.querySelector('header#home img');
+            const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href') || '');
+            return {
+                navBottom: navRect?.bottom || 0,
+                mainTop: mainRect?.top || 0,
+                heroLoading: heroImg?.getAttribute('loading'),
+                hasFancyboxCss: stylesheets.some((s) => s.includes('fancybox')),
+                hasFontAwesomeCss: stylesheets.some((s) => s.includes('font-awesome')),
+            };
+        });
+        expect(navNonBlocking.navBottom).toBeLessThanOrEqual(navNonBlocking.mainTop + 1);
+        expect(navNonBlocking.heroLoading).toBe('eager');
+        expect(navNonBlocking.hasFancyboxCss).toBe(false);
+        expect(navNonBlocking.hasFontAwesomeCss).toBe(false);
+        await expect(page.locator('#academyHomeRoot a[href^="../academy-course.html"]').first()).toBeVisible();
+        await expect(page.locator('#blogHomeRoot a[href^="../blog-detail.html"]').first()).toBeVisible();
+
+        // Navigate across dedicated brand pages
+        await page.locator('#navbarNav a[href="features.html"]').click();
+        await expect(page).toHaveURL(/\/home\/features\.html$/);
+        await expect(page.locator('h1')).toContainText('Ship Faster');
+
+        await page.locator('#navbarNav a[href="about.html"]').click();
+        await expect(page).toHaveURL(/\/home\/about\.html$/);
+        await expect(page.locator('h1')).toContainText('Engineered for Velocity');
+
+        await page.locator('#navbarNav a[href="pricing.html"]').click();
+        await expect(page).toHaveURL(/\/home\/pricing\.html$/);
+        await page.waitForLoadState('load');
+        await expect(page.locator('#price-pro')).toHaveText('29');
+        await page.locator('.pricing-toggle-btn[data-type="annual"]').click();
+        await expect(page.locator('#price-pro')).toHaveText('22');
+
+        await page.locator('#navbarNav a[href="contact.html"]').click();
+        await expect(page).toHaveURL(/\/home\/contact\.html$/);
+        await page.locator('#contactFullName').fill('Taylor Morgan');
+        await page.locator('#contactEmail').fill('taylor@xivig.dev');
+        await page.locator('#contactMessage').fill('Testing multi-page brand contact inquiry flow.');
+        await page.locator('#brandContactForm button[type="submit"]').click();
+        await expect(page.locator('#brandContactSuccess')).toBeVisible();
+
+        await page.locator('#navbarNav a[href="docs.html"]').click();
+        await expect(page).toHaveURL(/\/home\/docs\.html$/);
+        await expect(page.locator('h1')).toContainText('XIVIG Architecture');
+        await page.locator('#homeDocFilter').fill('Porcelain');
+        await expect(page.locator('#design-tokens')).toBeVisible();
+        await expect(page.locator('#quick-start')).toHaveClass(/d-none/);
+
+        // Verify Blog and Academy share the exact same brand header grammar + rich content + hash scrolling
+        await page.locator('#navbarNav a[href="../blog.html"]').click();
+        await expect(page).toHaveURL(/\/blog\.html$/);
+        await expect(page.locator('#navbarNav a[href="home/docs.html"]')).toBeVisible();
+        await expect(page.locator('#publicBlogResults article')).toHaveCount(6);
+
+        await page.locator('#publicBlogResults article a').first().click();
+        await expect(page).toHaveURL(/\/blog-detail\.html\?slug=/);
+        await expect(page.locator('.journal-article-sidebar nav a').first()).toBeVisible();
+        await expect(page.locator('.journal-comments')).toBeVisible();
+
+        await page.goto('/academy.html#instructors', { waitUntil: 'load' });
+        await expect(page.locator('#navbarNav a[href="home/index.html"]')).toBeVisible();
+        await expect(page.locator('#navbarNav a[href="home/docs.html"]')).toBeVisible();
+        await expect(page.locator('#instructors')).toBeInViewport();
+
+        await page.goto('/home/index.html#academy', { waitUntil: 'load' });
+        await expect(page.locator('#academy')).toBeInViewport();
+
+        await page.goto('/home/learning-paths.html', { waitUntil: 'load' });
+        await expect(page.locator('h1')).toContainText('Learning Paths');
+        await expect(page.locator('#learningPathsRoot article')).toHaveCount(4);
+        await page.locator('[data-path-track="Cloud & DevOps"]').click();
+        await expect(page.locator('#learningPathsRoot article')).toHaveCount(1);
+
+        await page.goto('/home/instructors.html', { waitUntil: 'load' });
+        await expect(page.locator('h1')).toContainText('Systems Architects');
+        await expect(page.locator('#instructorsDirectoryRoot article')).toHaveCount(6);
+        await page.locator('#instructorSearchInput').fill('Marcus Vance');
+        await expect(page.locator('#instructorsDirectoryRoot article')).toHaveCount(1);
+
+        // Offline file:// execution check on standalone root home/
+        const offlineHomeUrl = 'file:///' + path.resolve('home/index.html').replace(/\\/g, '/');
+        await page.goto(offlineHomeUrl, { waitUntil: 'load' });
+        await expect(page.locator('h1')).toContainText('Next Generation');
+        await expect(page.locator('#academyHomeRoot')).toContainText('View course');
+        await expect(page.locator('#blogHomeRoot article')).toHaveCount(3);
+
+        expect(pageErrors, 'JS errors on multi-page brand site').toEqual([]);
+    });
+
+    test('Course Admin Backend: Dashboard, Catalog, Studio Draft Preservation, Students & Full Instructor CRUD', async ({ page }) => {
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(String(err)));
+
+        // 1. Course Admin Dashboard
+        await page.goto('/course-dashboard.html', { waitUntil: 'load' });
+        await expect(page.locator('#courseAdminDashboardRoot')).toContainText('Learning operations');
+        await expect(page.locator('a[href="course-catalog.html"]').first()).toBeVisible();
+
+        // 2. Course Catalog (filter + duplicate course)
+        await page.goto('/course-catalog.html', { waitUntil: 'load' });
+        await expect(page.locator('#courseCatalogRoot')).toContainText('Course portfolio');
+        const initialCards = await page.locator('[data-cat-duplicate]').count();
+        await page.locator('[data-cat-duplicate]').first().click();
+        await expect(page.locator('[data-cat-duplicate]')).toHaveCount(initialCards + 1);
+
+        // 3. Course Studio ?id= opens Builder and preserves unsaved fields when adding a module
+        await page.goto('/course-studio.html?id=crs-1', { waitUntil: 'load' });
+        await expect(page.locator('#lmsStudioBuilder')).not.toHaveClass(/d-none/);
+        await page.locator('#lmsCourseTitle').fill('Preserved Course Draft Title');
+        await page.locator('#lmsAddModule').click();
+        await expect(page.locator('#lmsCourseTitle')).toHaveValue('Preserved Course Draft Title');
+
+        // 4. Learners & Enrollments page
+        await page.goto('/course-students.html', { waitUntil: 'load' });
+        await expect(page.locator('#courseStudentsRoot')).toContainText('Enrollment registry');
+        await expect(page.locator('#exportEnrollmentsCsv')).toBeVisible();
+
+        // 5. Full Instructor CRUD (Create, Edit, Search, and sync with Course Studio Instructors tab)
+        await page.goto('/course-instructors.html', { waitUntil: 'load' });
+        await page.locator('#instCrudName').fill('Dr. Maya Lin');
+        await page.locator('#instCrudTitle').fill('Staff Systems Architect');
+        await page.locator('#instCrudSpecInput').fill('Cloud Security');
+        await page.locator('#instCrudEmail').fill('maya@xivig.dev');
+        await page.locator('#lmsInstructorAddForm button[type="submit"]').click();
+        await expect(page.locator('#courseInstructorsRoot')).toContainText('Dr. Maya Lin');
+
+        await page.locator('#instCrudSearch').fill('Maya Lin');
+        await expect(page.locator('#courseInstructorsRoot article')).toHaveCount(1);
+        await page.locator('[data-instructor-edit]').first().click();
+        await page.locator('#instCrudTitle').fill('Chief Security Architect');
+        await page.locator('#lmsInstructorAddForm button[type="submit"]').click();
+        await expect(page.locator('#courseInstructorsRoot')).toContainText('Chief Security Architect');
+
+        await page.goto('/course-studio.html?tab=instructors', { waitUntil: 'load' });
+        await expect(page.locator('#lmsStudioInstructors')).toContainText('Dr. Maya Lin');
+
+        expect(pageErrors, 'JS errors across Course Admin pages').toEqual([]);
+    });
+
+    test('Projects Dashboard: Full List, Details, Create/Edit, Timeline & Live Budget Reports', async ({ page }) => {
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(String(err)));
+
+        // 1. Project List (KPIs, Grid/Table toggle, filters, clone)
+        await page.goto('/project-list.html', { waitUntil: 'load' });
+        await expect(page.locator('#prjKpiTotal')).toHaveText('6');
+        await page.locator('[data-prj-view="table"]').click();
+        await expect(page.locator('#projectListRoot table tbody tr')).toHaveCount(6);
+        await page.locator('[data-prj-view="grid"]').click();
+
+        // 2. Project Add & redirect to Project Details
+        await page.goto('/project-add.html', { waitUntil: 'load' });
+        await page.locator('#prjNameInput').fill('Quantum Edge Observability');
+        await page.locator('#prjClientInput').fill('HyperScale Corp');
+        await page.locator('#prjPrioritySelect').selectOption('Critical', { force: true });
+        await page.locator('#prjBudgetInput').fill('$120,000');
+        await page.locator('#prjSpentInput').fill('45000');
+        await page.locator('#projectEditorForm button[type="submit"]').click();
+        await expect(page).toHaveURL(/\/project-details\.html\?id=/);
+        await expect(page.locator('#projectDetailsRoot h1')).toContainText('Quantum Edge Observability');
+
+        // 3. Project Details milestone toggle & activity note
+        await page.locator('#prjNewMilestoneInput').fill('Canary SLA Sign-off');
+        await page.locator('#prjAddMilestoneForm button[type="submit"]').click();
+        await expect(page.locator('#prjMilestonesList')).toContainText('Canary SLA Sign-off');
+        await page.locator('#prjActivityInput').fill('Deployment readiness approved.');
+        await page.locator('#prjActivityForm button[type="submit"]').click();
+        await expect(page.locator('#projectDetailsRoot')).toContainText('Deployment readiness approved.');
+
+        // 4. Project Edit preserves and updates fields
+        await page.goto('/project-edit.html?id=prj-1', { waitUntil: 'load' });
+        await expect(page.locator('#prjNameInput')).toHaveValue('XIVIG Unified Design System v3');
+
+        // 5. Project Timeline renders live roadmaps and checkpoints
+        await page.goto('/project-timeline.html', { waitUntil: 'load' });
+        await expect(page.locator('#projectTimelineRoot')).toContainText('Quantum Edge Observability');
+        await expect(page.locator('#projectTimelineRoot')).toContainText('Upcoming Checkpoints');
+
+        // 6. Project Budget & Reports computes live financials and renders charts
+        await page.goto('/project-reports.html', { waitUntil: 'load' });
+        await expect(page.locator('#projectReportsRoot')).toContainText('Quantum Edge Observability');
+        await expect(page.locator('#projectBudgetChart')).toBeVisible();
+        await expect(page.locator('#projectStatusChart')).toBeVisible();
+
+        expect(pageErrors, 'JS errors across Project Dashboard pages').toEqual([]);
     });
 });

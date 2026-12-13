@@ -47,7 +47,11 @@ async function collectFiles(dir) {
 }
 
 export async function auditCompiledBundleSecurity(projectRoot = rootDir) {
-    const scanDirs = [path.join(projectRoot, 'dist'), path.join(projectRoot, 'docs')];
+    const scanDirs = [
+        path.join(projectRoot, 'dist'),
+        path.join(projectRoot, 'docs'),
+        path.join(projectRoot, 'home'),
+    ];
     const findings = [];
     let filesScanned = 0;
 

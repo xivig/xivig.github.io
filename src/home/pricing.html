@@ -1,0 +1,154 @@
+{{#> home-layout title="Pricing & Licensing — XIVIG Enterprise UI" description="Transparent licensing plans for XIVIG: Starter, Pro, and Enterprise tiers with full source access and comparison matrix." isHomeSite=true navPricing=true homeBase="" portalBase="../" bodyClass="home-brand-page" }}
+
+    <!-- PRICING HERO -->
+    <header class="hero-section mt-0 position-relative overflow-hidden">
+        <div class="hero-ambient-glow hero-ambient-glow--1"></div>
+        <div class="hero-ambient-glow hero-ambient-glow--2"></div>
+        <div class="container position-relative z-2 text-center">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-3">
+                <span class="badge bg-primary rounded-pill px-2 py-0.5 extra-small fw-bold">LICENSING</span>
+                <span class="text-primary small fw-bold">Transparent Plans</span>
+            </div>
+            <h1 class="display-4 fw-black text-dark mb-3 lh-sm">Simple, <span class="text-gradient">Transparent Licensing</span></h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 620px;">
+                Choose the tier that matches your team size and deployment scope. Released under GPL-3.0 for open-source evaluation, with commercial &amp; custom support tiers.
+            </p>
+
+            <!-- Interactive Billing Toggle (wired to pricing.js) -->
+            <div class="d-inline-flex align-items-center gap-2 p-1.5 glass-card rounded-pill shadow-sm" role="group" aria-label="Billing cycle toggle">
+                <button type="button" class="btn btn-primary rounded-pill px-4 py-2 fw-bold pricing-toggle-btn active" data-type="monthly">Monthly Billing</button>
+                <button type="button" class="btn btn-outline-primary border-0 rounded-pill px-4 py-2 fw-bold pricing-toggle-btn" data-type="annual">Annual <span class="badge bg-success bg-opacity-15 text-success ms-1">Save 20%</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRICING TIERS -->
+    <section class="py-100 section-theme-light border-top border-bottom border-secondary border-opacity-10">
+        <div class="container">
+            <div class="row g-4 justify-content-center align-items-stretch">
+                <!-- Starter / Community -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-5 h-100 border-0 shadow-sm hover-up text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <h2 class="h4 fw-black text-dark mb-2">Community</h2>
+                            <p class="text-muted small">Open-source starter for personal and GPL-3.0 projects.</p>
+                            <div class="display-5 fw-black text-dark my-4">$<span id="price-starter">0</span><span class="fs-6 text-muted fw-bold">/mo</span></div>
+                            <ul class="list-unstyled mb-5 text-secondary extra-small text-start d-grid gap-3">
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Full Compiled HTML Suite</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Sass 7-1 &amp; Unified CSS Tokens</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Vite 8 + Sharp Build Pipeline</li>
+                                <li class="text-muted opacity-75"><i class="bi bi-x-circle me-2" aria-hidden="true"></i> Priority Architectural Support</li>
+                            </ul>
+                        </div>
+                        <a href="../index.html" class="btn btn-outline-primary rounded-pill xv-btn-fit mx-auto px-4 py-3 fw-bold border-2">Launch Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Pro -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-5 h-100 border-primary border-2 shadow-2xl hover-up text-center position-relative d-flex flex-column justify-content-between">
+                        <div class="position-absolute top-0 start-50 translate-middle">
+                            <span class="badge rounded-pill bg-primary px-4 py-2 shadow-primary fw-black text-uppercase">Most Popular</span>
+                        </div>
+                        <div>
+                            <h2 class="h4 fw-black text-dark mb-2 mt-2">Pro Team</h2>
+                            <p class="text-muted small">For growing product teams shipping SaaS dashboards.</p>
+                            <div class="display-5 fw-black text-primary my-4">$<span id="price-pro">29</span><span class="fs-6 text-muted fw-bold">/mo</span></div>
+                            <ul class="list-unstyled mb-5 text-secondary extra-small text-start d-grid gap-3">
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Everything in Community</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> All 7 Standalone App Exports</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Laravel Blade Scaffold Generator</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Priority Email &amp; Release Updates</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary rounded-pill xv-btn-fit mx-auto px-4 py-3 fw-black shadow-primary">Choose Pro Team</a>
+                    </div>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-5 h-100 border-0 shadow-sm hover-up text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <h2 class="h4 fw-black text-dark mb-2">Enterprise</h2>
+                            <p class="text-muted small">Bespoke implementation, SLA &amp; architectural review.</p>
+                            <div class="display-5 fw-black text-dark my-4">$<span id="price-enterprise">99</span><span class="fs-6 text-muted fw-bold">/mo</span></div>
+                            <ul class="list-unstyled mb-5 text-secondary extra-small text-start d-grid gap-3">
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Custom Component Engineering</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Dedicated Architectural Review</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> Backend API Integration Support</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2" aria-hidden="true"></i> White-Label Token Configuration</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-outline-primary rounded-pill xv-btn-fit mx-auto px-4 py-3 fw-bold border-2">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE COMPARISON MATRIX -->
+    <section class="py-100">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="h2 fw-black text-dark mb-2">Plan Comparison Matrix</h2>
+                <p class="text-secondary mb-0">Inspect included capabilities across every tier.</p>
+            </div>
+            <div class="glass-card p-3 p-md-4 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-borderless align-middle mb-0">
+                        <thead>
+                            <tr class="border-bottom border-secondary border-opacity-15">
+                                <th scope="col" class="py-3 text-dark fw-bold">Capability</th>
+                                <th scope="col" class="py-3 text-center text-dark fw-bold">Community</th>
+                                <th scope="col" class="py-3 text-center text-primary fw-bold">Pro Team</th>
+                                <th scope="col" class="py-3 text-center text-dark fw-bold">Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small text-secondary">
+                            <tr class="border-bottom border-secondary border-opacity-10">
+                                <td class="py-3 fw-medium text-dark">Bootstrap 5.3 + Sass 7-1 Design System</td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                            </tr>
+                            <tr class="border-bottom border-secondary border-opacity-10">
+                                <td class="py-3 fw-medium text-dark">7 Standalone Micro-App Exports</td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                            </tr>
+                            <tr class="border-bottom border-secondary border-opacity-10">
+                                <td class="py-3 fw-medium text-dark">Laravel Blade &amp; Route Generator</td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                            </tr>
+                            <tr class="border-bottom border-secondary border-opacity-10">
+                                <td class="py-3 fw-medium text-dark">Priority Support &amp; Upgrade Guidance</td>
+                                <td class="text-center text-muted">—</td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 fw-medium text-dark">Custom Component &amp; API Integration Consulting</td>
+                                <td class="text-center text-muted">—</td>
+                                <td class="text-center text-muted">—</td>
+                                <td class="text-center"><i class="bi bi-check-lg text-success" aria-label="Included"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="glass-card p-5 text-center shadow-lg mt-5">
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1.5 small fw-bold text-uppercase tracking-widest mb-3">Custom Rollouts</span>
+                <h2 class="display-6 fw-black text-dark mb-3">Need Multi-Team Licensing or White-Label Tokens?</h2>
+                <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">Talk with our architects for custom component libraries, Laravel portal integration, or team training workshops.</p>
+                <div class="xv-btn-fit-row mx-auto">
+                    <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-primary">Contact Sales</a>
+                    <a href="features.html" class="btn btn-outline-primary btn-lg rounded-pill px-4 py-3 fw-bold">Explore Features</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{{/home-layout}}

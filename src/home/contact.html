@@ -1,0 +1,133 @@
+{{#> home-layout title="Contact XIVIG — Sales, Support & Architecture" description="Connect with the XIVIG team for enterprise licensing, custom architecture consulting, or technical support." isHomeSite=true navContact=true homeBase="" portalBase="../" bodyClass="home-brand-page" }}
+
+    <!-- CONTACT HERO -->
+    <header class="hero-section mt-0 position-relative overflow-hidden">
+        <div class="hero-ambient-glow hero-ambient-glow--1"></div>
+        <div class="hero-ambient-glow hero-ambient-glow--2"></div>
+        <div class="container position-relative z-2 text-center">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-3">
+                <span class="badge bg-primary rounded-pill px-2 py-0.5 extra-small fw-bold">CONTACT</span>
+                <span class="text-primary small fw-bold">Sales, Support &amp; Architecture</span>
+            </div>
+            <h1 class="display-4 fw-black text-dark mb-3 lh-sm">Connect with <span class="text-gradient">XIVIG</span></h1>
+            <p class="lead text-secondary mx-auto mb-0" style="max-width: 620px;">
+                Have questions about enterprise deployment, Laravel integration, or custom design system engineering? Send us a message or explore our self-serve resources.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTACT FORM & CHANNELS -->
+    <section class="py-100 section-theme-light border-top border-bottom border-secondary border-opacity-10">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-7">
+                    <div class="glass-card p-4 p-md-5 shadow-lg">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
+                            <div>
+                                <h2 class="h3 fw-black text-dark mb-1">Send an Inquiry</h2>
+                                <p class="small text-secondary mb-0">Static UI preview form — validates client-side without external submission.</p>
+                            </div>
+                            <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1.5 extra-small fw-bold">DEMO FORM</span>
+                        </div>
+
+                        <form id="brandContactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contactFullName" class="form-label small fw-bold text-dark">Full Name</label>
+                                    <input type="text" id="contactFullName" name="fullName" class="form-control modern-input rounded-4 px-3 py-2.5" placeholder="Alex Rivera" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label small fw-bold text-dark">Work Email</label>
+                                    <input type="email" id="contactEmail" name="email" class="form-control modern-input rounded-4 px-3 py-2.5" placeholder="alex@company.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactTopic" class="form-label small fw-bold text-dark">Inquiry Topic</label>
+                                    <select id="contactTopic" name="topic" class="form-select modern-input rounded-4 px-3 py-2.5">
+                                        <option value="enterprise">Enterprise Licensing</option>
+                                        <option value="architecture">Architecture &amp; Custom Components</option>
+                                        <option value="laravel">Laravel Scaffold Integration</option>
+                                        <option value="support">Technical Support</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactTeamSize" class="form-label small fw-bold text-dark">Team Size</label>
+                                    <select id="contactTeamSize" name="teamSize" class="form-select modern-input rounded-4 px-3 py-2.5">
+                                        <option value="1-5">1–5 Engineers</option>
+                                        <option value="6-25">6–25 Engineers</option>
+                                        <option value="26-100">26–100 Engineers</option>
+                                        <option value="100+">100+ Engineers</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label small fw-bold text-dark">Project Scope</label>
+                                    <textarea id="contactMessage" name="message" class="form-control modern-input rounded-4 px-3 py-2.5" rows="5" placeholder="Tell us about your target stack, timeline, and dashboard requirements..." required></textarea>
+                                </div>
+                                <div class="col-12 pt-2 d-flex justify-content-center">
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-primary fw-black text-uppercase tracking-wider xv-btn-fit">
+                                        <i class="bi bi-send-fill" aria-hidden="true"></i> Submit Inquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="brandContactSuccess" class="text-center d-none py-5" role="status" aria-live="polite">
+                            <div class="icon-box mb-4 bg-success bg-opacity-10 d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px;">
+                                <i class="bi bi-check-lg fs-2 text-success" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h4 fw-black text-dark mb-2">Inquiry Preview Dispatched</h3>
+                            <p class="text-secondary small mb-4">Thank you for testing the XIVIG contact workflow. In production, wire this handler to <code>window.XIVIG_API_BASE_URL</code>.</p>
+                            <button type="button" id="brandContactReset" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Send Another Message</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="d-grid gap-4">
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="icon-shape bg-primary bg-opacity-10 text-primary rounded-3 p-2.5">
+                                    <i class="bi bi-book fs-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h6 fw-bold text-dark mb-0">Documentation Portal</h3>
+                                    <span class="extra-small text-muted">Setup, SCSS tokens, Vite &amp; Laravel guides</span>
+                                </div>
+                            </div>
+                            <a href="../documentation/index.html" class="btn btn-sm btn-outline-primary rounded-pill mt-2 px-3 fw-semibold">Browse Docs <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+                        </div>
+
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="icon-shape bg-info bg-opacity-10 text-info rounded-3 p-2.5">
+                                    <i class="bi bi-life-preserver fs-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h6 fw-bold text-dark mb-0">Help Desk &amp; Knowledgebase</h3>
+                                    <span class="extra-small text-muted">Answers to common setup and theming questions</span>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <a href="../help-support.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Help Desk</a>
+                                <a href="../faq.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">FAQ</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="icon-shape bg-success bg-opacity-10 text-success rounded-3 p-2.5">
+                                    <i class="bi bi-github fs-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h6 fw-bold text-dark mb-0">Open Source Repository</h3>
+                                    <span class="extra-small text-muted">Issues, releases, and security advisories</span>
+                                </div>
+                            </div>
+                            <a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill mt-2 px-3 fw-semibold">Open GitHub <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{{/home-layout}}

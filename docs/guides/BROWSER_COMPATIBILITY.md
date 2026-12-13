@@ -9,7 +9,7 @@ XIVIG compiles targeting **ECMAScript 2022 (`target: 'es2022'`)** in Vite 8 alon
 | Browser / Platform | HTTP / HTTPS (`ES2022`) | Offline `file://` (`IIFE`) | Tested Widths & Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Google Chrome** (Chromium 115+) | Full Support | Full Support | CI Playwright Chromium (`1280px` & `390px`) | Primary CI test engine (`deploy.yml`). |
-| **Microsoft Edge** (Chromium 115+) | Full Support | Full Support | Local CDP Verification (`320px`–`1920px`) | Verified across `47` routes × `3` viewports, `190` matrix checks, and `134`-page sweep. |
+| **Microsoft Edge** (Chromium 115+) | Full Support | Full Support | Local CDP Verification (`320px`–`1920px`) | Verified across `47` routes × `3` viewports, `190` matrix checks, and the full source-page inventory. |
 | **Mozilla Firefox** (115 ESR / Latest) | Full Support | Full Support | Supported (`ES2022`, CSS custom properties, Flexbox/Grid) | Uses native Web APIs without proprietary Chromium extensions. |
 | **Apple Safari** (macOS / iOS 16.4+) | Full Support | Supported (Local Files enabled) | Supported (`backdrop-filter`, `dvh`, CSS variables) | Safe fallbacks provided when `BroadcastChannel` or `localStorage` is restricted. |
 | **Mobile Chrome / Android WebView** | Full Support | Full Support | `320px`, `360px`, `375px`, `390px`, `430px` | Tested for `0` horizontal overflow and responsive offcanvas sidebar drawer. |

@@ -113,11 +113,11 @@
         margin: 0;
     }
 
-    /* Navigation Item (40px row height, 8px radius) */
+    /* Navigation Item (40px row height, pill radius) */
     &__item {
         position: relative;
         margin: 2px 12px;
-        border-radius: 8px;
+        border-radius: var(--xv-radius-pill, 999px);
         transition: var(--transition-elite);
 
         // Active State (restrained tinted fill + 3px left marker)
@@ -166,22 +166,22 @@
         color: var(--sidebar-text, #94A3B8);
         font-weight: 500;
         font-size: 0.84375rem; /* 13.5px */
-        border-radius: 8px;
+        border-radius: var(--xv-radius-pill, 999px);
         transition: var(--transition-elite);
         position: relative;
         overflow: hidden;
 
-        // 3px Left Active Indicator
+        // Rounded Left Active Indicator
         &::before {
             content: '';
             position: absolute;
-            left: 0;
+            left: 8px;
             top: 50%;
             transform: translateY(-50%) scaleY(0);
             width: 3px;
-            height: 20px;
+            height: 16px;
             background: var(--xv-brand, #4059E8);
-            border-radius: 0 3px 3px 0;
+            border-radius: var(--xv-radius-pill, 999px);
             transition: var(--transition-elite);
             z-index: 2;
         }
@@ -307,7 +307,7 @@
         color: #94A3B8;
         font-size: 0.8125rem; /* 13px */
         font-weight: 500;
-        border-radius: 6px;
+        border-radius: var(--xv-radius-pill, 999px);
         transition: var(--transition-elite);
         position: relative;
 
@@ -548,6 +548,7 @@ html[data-bs-theme="light"]:not([data-sidebar="dark"]) .sidebar {
         &--active,
         &.active {
             color: var(--xv-brand, #4059E8) !important;
+            background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.1) !important;
             font-weight: 700;
         }
     }
@@ -739,8 +740,8 @@ body:not([data-menu-icon]) {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 10px;
-    border-radius: 7px;
+    padding: 5px 12px;
+    border-radius: var(--xv-radius-pill, 999px);
     color: var(--sidebar-text, #9CA3AF);
     text-decoration: none;
     font-size: 0.78rem;

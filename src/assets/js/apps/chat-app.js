@@ -52,12 +52,12 @@ export const initChatApp = () => {
                             </div>
                         </div>
 
-                        <div class="list-group list-group-flush flex-grow-1 overflow-auto" id="chatThreadsList">
+                        <div class="list-group list-group-flush flex-grow-1 overflow-auto p-2 d-flex flex-column gap-1" id="chatThreadsList">
                             ${filteredChats.length === 0 ? `<div class="p-4 text-center text-muted fs-13">No matching conversations</div>` : filteredChats.map((c) => {
                                 const last = c.messages?.[c.messages.length - 1];
                                 const active = c.id === activeChat?.id;
                                 return `
-                                <button type="button" class="list-group-item list-group-item-action border-0 p-3 text-start d-flex align-items-center gap-3 ${active ? 'bg-primary-subtle' : 'bg-transparent'}" data-chat-id="${escapeHtml(c.id)}">
+                                <button type="button" class="chat__contact list-group-item list-group-item-action p-3 text-start d-flex align-items-center gap-3 ${active ? 'is-active' : 'bg-transparent'}" data-chat-id="${escapeHtml(c.id)}">
                                     <div class="position-relative flex-shrink-0">
                                         <img src="${escapeHtml(resolveCmsAsset(c.avatar, 'avatar-01.jpg'))}" alt="${escapeHtml(c.name)}" class="rounded-circle object-fit-cover" width="44" height="44">
                                         <span class="position-absolute bottom-0 end-0 rounded-circle border border-2 border-white ${c.status === 'online' ? 'bg-success' : 'bg-warning'}" style="width:11px;height:11px;"></span>
