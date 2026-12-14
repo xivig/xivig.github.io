@@ -7,6 +7,92 @@ export function initLandingPage() {
     const html = document.documentElement;
     const themeToggle = document.getElementById('themeToggleLanding') || document.querySelector('.theme-toggle-eye');
 
+    const getScopedKey = (base) => {
+        const appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
+        return appScope ? `${base}__${appScope}` : base;
+    };
+
+    const resolveEffectiveTheme = (mode) => {
+        if (mode === 'auto') {
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        return mode === 'dark' ? 'dark' : 'light';
+    };
+
+    const readPersistedTheme = () => {
+        try {
+            const rawV3 = localStorage.getItem(getScopedKey('xivig_studio_config_v3'));
+            if (rawV3) {
+                const parsedV3 = JSON.parse(rawV3);
+                const atm = parsedV3?.settings?.atmosphere;
+                if (atm === 'light' || atm === 'dark' || atm === 'auto') {
+                    return resolveEffectiveTheme(atm);
+                }
+            }
+            const rawV2 = localStorage.getItem(getScopedKey('xivig_studio_config_v2'));
+            if (rawV2) {
+                const parsedV2 = JSON.parse(rawV2);
+                if (parsedV2?.atmosphere) {
+                    return resolveEffectiveTheme(parsedV2.atmosphere);
+                }
+            }
+            const flat = localStorage.getItem(getScopedKey('xivig-global-theme'));
+            if (flat) return resolveEffectiveTheme(flat);
+        } catch {
+            // Fall back cleanly to DOM attribute or light
+        }
+        return html.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+    };
+
+    const persistThemeSelection = (nextTheme) => {
+        try {
+            localStorage.setItem(getScopedKey('xivig-global-theme'), nextTheme);
+            localStorage.setItem('xivig_docs_theme_v1', nextTheme);
+
+            const v3Key = getScopedKey('xivig_studio_config_v3');
+            const rawV3 = localStorage.getItem(v3Key);
+            if (rawV3) {
+                const parsedV3 = JSON.parse(rawV3);
+                if (parsedV3 && typeof parsedV3 === 'object' && parsedV3.settings && typeof parsedV3.settings === 'object') {
+                    parsedV3.settings.atmosphere = nextTheme;
+                    parsedV3.settings.layoutPreset = 'custom';
+                    parsedV3.updatedAt = new Date().toISOString();
+                    const serialized = JSON.stringify(parsedV3);
+                    localStorage.setItem(v3Key, serialized);
+                    if (typeof BroadcastChannel !== 'undefined') {
+                        try {
+                            const ch = new BroadcastChannel(getScopedKey('xivig_studio_sync_v1'));
+                            ch.postMessage(parsedV3);
+                            ch.close();
+                        } catch {
+                            // Ignore broadcast errors
+                        }
+                    }
+                }
+            }
+
+            const v2Key = getScopedKey('xivig_studio_config_v2');
+            const rawV2 = localStorage.getItem(v2Key);
+            if (rawV2) {
+                const parsedV2 = JSON.parse(rawV2);
+                if (parsedV2 && typeof parsedV2 === 'object') {
+                    parsedV2.atmosphere = nextTheme;
+                    localStorage.setItem(v2Key, JSON.stringify(parsedV2));
+                }
+            }
+        } catch {
+            // Ignore storage restrictions
+        }
+    };
+
+    const applyLandingTheme = (theme) => {
+        const effective = resolveEffectiveTheme(theme);
+        html.setAttribute('data-bs-theme', effective);
+        html.style.colorScheme = effective;
+        html.style.backgroundColor = effective === 'dark' ? '#080b0e' : '#ffffff';
+        updateToggleUI(effective);
+    };
+
     const updateToggleUI = (theme) => {
         if (!themeToggle) return;
         const darkIcon = themeToggle.querySelector('.theme-icon-dark');
@@ -17,35 +103,43 @@ export function initLandingPage() {
             lightIcon?.classList.remove('d-none');
             themeToggle.setAttribute('title', 'Switch to Light Mode');
             themeToggle.setAttribute('aria-label', 'Switch to Light Mode');
+            themeToggle.setAttribute('aria-pressed', 'true');
         } else {
             darkIcon?.classList.remove('d-none');
             lightIcon?.classList.add('d-none');
             themeToggle.setAttribute('title', 'Switch to Dark Mode');
             themeToggle.setAttribute('aria-label', 'Switch to Dark Mode');
+            themeToggle.setAttribute('aria-pressed', 'false');
         }
     };
 
     if (themeToggle) {
-        // Synchronize with existing theme from html attribute or localStorage
-        const activeTheme = html.getAttribute('data-bs-theme') || localStorage.getItem('xivig-global-theme') || 'light';
-        html.setAttribute('data-bs-theme', activeTheme);
-        updateToggleUI(activeTheme);
+        // Synchronize with studio v3 / global theme from <head>
+        const activeTheme = readPersistedTheme();
+        applyLandingTheme(activeTheme);
 
         themeToggle.addEventListener('click', (e) => {
             e.preventDefault();
-            const currentTheme = html.getAttribute('data-bs-theme') || 'light';
+            const currentTheme = html.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
             const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-            html.setAttribute('data-bs-theme', nextTheme);
-            localStorage.setItem('xivig-global-theme', nextTheme);
-            updateToggleUI(nextTheme);
+            applyLandingTheme(nextTheme);
+            persistThemeSelection(nextTheme);
         });
 
         // Cross-tab synchronization
         window.addEventListener('storage', (e) => {
-            if (e.key === 'xivig-global-theme' && e.newValue) {
-                html.setAttribute('data-bs-theme', e.newValue);
-                updateToggleUI(e.newValue);
+            if (e.key === getScopedKey('xivig-global-theme') && e.newValue) {
+                applyLandingTheme(e.newValue);
+            } else if (e.key === getScopedKey('xivig_studio_config_v3') && e.newValue) {
+                try {
+                    const parsed = JSON.parse(e.newValue);
+                    if (parsed?.settings?.atmosphere) {
+                        applyLandingTheme(parsed.settings.atmosphere);
+                    }
+                } catch {
+                    // Ignore malformed sync payload
+                }
             }
         });
     }

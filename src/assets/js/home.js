@@ -198,6 +198,21 @@ async function init404Recovery() {
         const current = html.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
         const next = current === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-bs-theme', next);
+        html.style.colorScheme = next;
+        try {
+            localStorage.setItem('xivig-global-theme', next);
+            const rawV3 = localStorage.getItem('xivig_studio_config_v3');
+            if (rawV3) {
+                const parsedV3 = JSON.parse(rawV3);
+                if (parsedV3?.settings) {
+                    parsedV3.settings.atmosphere = next;
+                    parsedV3.settings.layoutPreset = 'custom';
+                    localStorage.setItem('xivig_studio_config_v3', JSON.stringify(parsedV3));
+                }
+            }
+        } catch {
+            // Ignore storage errors
+        }
     });
 
     let navItems = [];

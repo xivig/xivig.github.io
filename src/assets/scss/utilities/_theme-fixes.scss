@@ -204,7 +204,7 @@
         }
     }
 
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.landing-footer__input):not(.header__search-input),
     select,
     textarea {
         background-color: var(--bg-subtle, #1A1D26) !important;
@@ -218,12 +218,17 @@
 
     .input-group > .form-control,
     .input-group > .form-select,
-    .input-group > .input-group-text {
+    .input-group > .input-group-text,
+    .landing-footer__input-group > .landing-footer__input,
+    .header__search-wrapper > .header__search-input {
         background-color: transparent !important;
+        box-shadow: none !important;
     }
 
     .input-group > .form-control,
-    .input-group > .form-select {
+    .input-group > .form-select,
+    .landing-footer__input-group > .landing-footer__input,
+    .header__search-wrapper > .header__search-input {
         border-color: transparent !important;
     }
 

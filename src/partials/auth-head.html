@@ -33,6 +33,7 @@
                 ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                 : savedTheme;
             document.documentElement.setAttribute('data-bs-theme', effectiveTheme);
+            document.documentElement.style.colorScheme = effectiveTheme;
             document.documentElement.setAttribute('dir', (studio && studio.direction) === 'rtl' ? 'rtl' : 'ltr');
             document.documentElement.setAttribute('data-radius', (studio && studio.radius) || localStorage.getItem('xivig-radius-preset') || 'balanced');
             document.documentElement.setAttribute('data-surface', (studio && studio.surface) || localStorage.getItem('xivig-surface-contrast') || 'subtle');

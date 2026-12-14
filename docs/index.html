@@ -12,8 +12,15 @@
   <script>
     (function(){
       try {
-        var t = localStorage.getItem('xivig-global-theme') || localStorage.getItem('xivig_docs_theme_v1') || 'light';
-        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        var rawV3 = localStorage.getItem('xivig_studio_config_v3');
+        var v3 = rawV3 ? JSON.parse(rawV3) : null;
+        var t = (v3 && v3.settings && v3.settings.atmosphere) || localStorage.getItem('xivig-global-theme') || localStorage.getItem('xivig_docs_theme_v1') || 'light';
+        if (t === 'auto') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        var mode = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+        document.documentElement.style.colorScheme = mode;
       } catch (e) {}
     })();
   </script>

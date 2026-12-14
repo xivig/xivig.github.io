@@ -37,6 +37,7 @@
                 ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                 : savedTheme;
             root.setAttribute('data-bs-theme', effectiveTheme);
+            root.style.colorScheme = effectiveTheme;
 
             const sidebarMode = (studio && studio.sidebarMode) || localStorage.getItem(k('xivig-sidebar-mode')) || 'auto';
             const effectiveSidebar = sidebarMode === 'auto' ? effectiveTheme : sidebarMode;

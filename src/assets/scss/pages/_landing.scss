@@ -980,6 +980,7 @@ body.home-layout {
         background: var(--landing-bg);
         border: 1px solid var(--glass-card-border);
         border-radius: 999px;
+        overflow: hidden;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
         &:focus-within {
@@ -991,21 +992,31 @@ body.home-layout {
     &__input {
         flex: 1 1 auto;
         min-width: 0;
+        min-height: 0;
         background: transparent !important;
-        border: none !important;
+        background-color: transparent !important;
+        border: 0 !important;
         box-shadow: none !important;
         color: var(--landing-text-main) !important;
         font-size: 0.92rem;
         padding: 9px 12px 9px 18px;
-        border-radius: 999px !important;
+        border-radius: 0 !important;
+
+        [dir="rtl"] & {
+            padding: 9px 18px 9px 12px;
+        }
 
         &::placeholder {
             color: var(--landing-text-muted);
             opacity: 0.8;
         }
 
-        &:focus {
-            border: none !important;
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: 0 !important;
             box-shadow: none !important;
             outline: none;
         }

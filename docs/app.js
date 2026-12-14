@@ -187,32 +187,55 @@
     });
   });
 
-  const applyTheme = (theme) => {
-    const mode = theme === 'light' ? 'light' : 'dark';
+  const resolveDocTheme = (raw) => {
+    if (raw === 'auto') {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return raw === 'dark' ? 'dark' : 'light';
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    const mode = resolveDocTheme(theme);
     document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.style.colorScheme = mode;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f8fafc' : '#070b14');
     if (themeToggle) {
       themeToggle.textContent = mode === 'light' ? '☾ Obsidian Dark' : '☀ Porcelain Light';
       themeToggle.setAttribute('aria-pressed', String(mode === 'light'));
     }
+    if (!persist) return;
     try {
       localStorage.setItem(THEME_KEY, mode);
       localStorage.setItem('xivig-global-theme', mode);
+      const rawV3 = localStorage.getItem('xivig_studio_config_v3');
+      if (rawV3) {
+        const parsedV3 = JSON.parse(rawV3);
+        if (parsedV3 && typeof parsedV3 === 'object' && parsedV3.settings && typeof parsedV3.settings === 'object') {
+          parsedV3.settings.atmosphere = mode;
+          parsedV3.settings.layoutPreset = 'custom';
+          parsedV3.updatedAt = new Date().toISOString();
+          localStorage.setItem('xivig_studio_config_v3', JSON.stringify(parsedV3));
+        }
+      }
     } catch {}
   };
 
   let savedTheme = 'light';
   try {
-    const stored = localStorage.getItem('xivig-global-theme') || localStorage.getItem(THEME_KEY);
-    if (stored === 'light' || stored === 'dark') savedTheme = stored;
+    const rawV3 = localStorage.getItem('xivig_studio_config_v3');
+    const v3 = rawV3 ? JSON.parse(rawV3) : null;
+    const stored = (v3 && v3.settings && v3.settings.atmosphere)
+      || localStorage.getItem('xivig-global-theme')
+      || localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark' || stored === 'auto') savedTheme = stored;
   } catch {}
-  applyTheme(savedTheme);
+  applyTheme(savedTheme, false);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next);
+      applyTheme(next, true);
     });
   }
 
