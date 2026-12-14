@@ -22,7 +22,7 @@
   const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
-  const CURRENT_DOC_VERSION = 'v1.1.2';
+  const CURRENT_DOC_VERSION = 'v1.1.3';
   const sidebarVerPill = document.querySelector('#sidebar-ver-pill');
   const snapshotKicker = document.querySelector('#doc-snapshot-kicker');
   const snapshotTitle = document.querySelector('#doc-snapshot-title');
@@ -32,9 +32,24 @@
   const snapshotChanges = document.querySelector('#doc-snapshot-changes');
 
   const VERSION_META = {
-    'v1.1.2': {
+    'v1.1.3': {
       current: true,
-      label: 'v1.1.2 (Current)',
+      label: 'v1.1.3 (Current)',
+      title: 'XIVIG v1.1.3 — Functional Audit, Starters & Ecosystem Hardening',
+      pipeline: 'Vite 8 · Node 22 · Sharp',
+      ciCommand: 'npm run ci + verify:reproducible',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.3',
+      summary: 'Playwright 7-area functional audit suite, runnable starter projects, pluggable REST/Laravel data adapter, guided docs tracks, Extension SDK, and File Manager / RBAC / mobile sidebar fixes.',
+      changes: [
+        'Added 7-area Playwright Functional Audit suite (CRUD persistence, forms, Demo vs Live REST auth, RBAC, 390px mobile drawer, keyboard navigation, and file:// execution).',
+        'Fixed File Manager SweetAlert2 lazy-load prompt, RBAC Quick Links route leak, Porcelain mobile sidebar opacity, and Home Docs filter race.',
+        'Shipped 3 standalone Vite starter templates (minimal-admin, rest-api-admin, brand-landing), createResourceAdapter, guided doc tracks, and Extension SDK.',
+        'Upgraded PWA shell cache to xivig-shell-v1.1.3 and eliminated gitignored artifact assumptions from clean-checkout unit tests.',
+      ],
+    },
+    'v1.1.2': {
+      current: false,
+      label: 'v1.1.2 Archive',
       title: 'XIVIG v1.1.2 — Brand Site, Dashboards & Rounded UI',
       pipeline: 'Vite 8 · Node 22 · Sharp',
       ciCommand: 'npm run ci + verify:reproducible',

@@ -4,7 +4,16 @@ Canonical changelog and build matrix across XIVIG releases. Select any release i
 
 ---
 
-## v1.1.2 — Brand Website, Full Dashboards & Rounded UI Design System (Current)
+## v1.1.3 — Functional Audit, Starters & Ecosystem Hardening (Current)
+
+- **7-Area Playwright Functional Audit (`src/tasks/e2e/functional-audit.spec.js`)**: Verifies CRUD persistence across reload, live validation, Demo vs Live REST auth with `starters/rest-api-admin/server.mjs`, RBAC route guards, mobile `390x844` drawer/dropdown geometry, keyboard accessibility, and offline `file://` IIFE execution.
+- **Interaction & UI Fixes**: Fixed File Manager SweetAlert2 lazy-load prompts (`NotificationService.prompt`), filtered restricted RBAC routes out of Sidebar `PINNED`/`RECENT` quick links, layered an opaque base under the Porcelain mobile sidebar, and eliminated the `home/docs.html` filter hydration race.
+- **Starter Ecosystem & Backend Adapters**: Added 3 standalone Vite starters (`minimal-admin`, `rest-api-admin`, `brand-landing`), `npm run starter:create`, `createResourceAdapter`, Laravel API stub generation, `EXTENSION_SDK.md`, `STARTER_PROJECTS.md`, `REAL_EXAMPLES.md`, and `MIGRATION_GUIDE.md`.
+- **Clean-Checkout CI & Cache Bump**: Removed `.gitignore`d `laravel-generated/` pre-check coupling in unit tests, upgraded PWA cache to `xivig-shell-v1.1.3`, and aligned `GPL-3.0-only` attribution.
+
+---
+
+## v1.1.2 — Brand Website, Full Dashboards & Rounded UI Design System
 
 - **Multi-Page Brand Website (`src/home/` → `home/`)**: Dedicated 8-page brand site (`index.html`, `features.html`, `about.html`, `pricing.html`, `contact.html`, `docs.html`, `learning-paths.html`, `instructors.html`) with shared header/footer grammar, non-blocking smooth navigation, zero-FOUC dropdowns, and centered equal-width button groups (`.xv-btn-fit-row` / `.xv-btn-fit-stack`).
 - **Course Admin & Public Academy/Journal Suite**: Full Instructor CRUD, unified learner & journal sidebars, course studio draft preservation, and rich multi-article Blog/Journal + Academy experiences.

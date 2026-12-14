@@ -460,6 +460,7 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
 
         await page.locator('#navbarNav a[href="docs.html"]').click();
         await expect(page).toHaveURL(/\/home\/docs\.html$/);
+        await page.waitForLoadState('load');
         await expect(page.locator('h1')).toContainText('XIVIG Architecture');
         await page.locator('#homeDocFilter').fill('Porcelain');
         await expect(page.locator('#design-tokens')).toBeVisible();

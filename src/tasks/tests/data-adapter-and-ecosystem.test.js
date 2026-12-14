@@ -113,8 +113,7 @@ test('Ecosystem & Guided Docs: contributing, templates, Extension SDK & guided t
     '.github/ISSUE_TEMPLATE/feature_request.yml',
     '.github/PULL_REQUEST_TEMPLATE.md',
     'docs/guides/EXTENSION_SDK.md',
-    'laravel-generated/routes/api.php',
-    'laravel-generated/app/Http/Controllers/Api/XivigApiController.php',
+    'src/tasks/laravel/generate.js',
   ];
   for (const rel of requiredPaths) {
     assert.equal(fs.existsSync(path.resolve(rel)), true, `Missing ecosystem/Laravel file: ${rel}`);

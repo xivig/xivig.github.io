@@ -135,6 +135,7 @@ export function initLandingPage() {
         };
 
         docFilterInput.addEventListener('input', (e) => applyDocFilter(e.target.value));
+        if (docFilterInput.value) applyDocFilter(docFilterInput.value);
         document.addEventListener('keydown', (e) => {
             if (
                 e.key === '/'

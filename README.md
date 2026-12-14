@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.2`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.3`)
 
-[![Release](https://img.shields.io/badge/release-v1.1.2-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.3-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,7 +17,14 @@
 
 ---
 
-## ✨ What's New in v1.1.2 — Brand Site, Dashboards & Rounded UI
+## ✨ What's New in v1.1.3 — Functional Audit, Starters & Ecosystem Hardening
+
+- **Playwright Functional Audit Suite (`src/tasks/e2e/functional-audit.spec.js`)**: End-to-end verification across CRUD reload persistence, form validation, Demo vs Live REST authentication, RBAC route guards, mobile `390x844` drawer/dropdown flows, keyboard accessibility (`Ctrl+K`, `Escape`, focus restore), and `file://` execution.
+- **UI & Security Fixes**: Fixed File Manager SweetAlert2 lazy-load prompts (`NotificationService.prompt`), blocked restricted routes from Sidebar `PINNED`/`RECENT` quick links, fixed Porcelain mobile sidebar top opacity & `.sidebar__close`, and resolved the `home/docs.html` filter hydration race.
+- **Starter Ecosystem, REST/Laravel Adapters & Guided Docs**: Shipped 3 runnable Vite starters (`minimal-admin`, `rest-api-admin`, `brand-landing`), `npm run starter:create`, `createResourceAdapter`, Laravel API stubs, guided learning tracks, `EXTENSION_SDK.md`, `STARTER_PROJECTS.md`, `REAL_EXAMPLES.md`, and `MIGRATION_GUIDE.md`.
+- **Clean-Checkout CI & PWA Cache (`xivig-shell-v1.1.3`)**: Hardened clean-checkout unit tests and bumped release/SW cache parity to `v1.1.3`.
+
+### Previous in `v1.1.2` — Brand Site, Dashboards & Rounded UI
 
 - **Dedicated Multi-Page Brand Website (`src/home/` → `home/`)**: Launched an 8-page brand site (`Features`, `About`, `Pricing`, `Contact`, `Docs`, `Learning Paths`, `Instructors`) with shared glass-navbar grammar, zero-FOUC navigation, bold brand wordmark, and centered fit-to-max-text button clusters (`.xv-btn-fit-row` / `.xv-btn-fit-stack`).
 - **Course Admin, Instructor CRUD & Editorial Suites**: Delivered complete Course Admin backend + Instructor CRUD, Academy public catalog/learning paths/instructors pages, and expanded multi-article Blog/Journal + learner dashboard sidebars.

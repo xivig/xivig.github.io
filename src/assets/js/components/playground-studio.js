@@ -20,6 +20,7 @@ export const COMPONENT_PROPERTY_SCHEMA = Object.freeze([
 
 const COMPONENT_CHANGELOG = Object.freeze({
     default: [
+        { version: 'v1.1.3', date: '2026-12-14', notes: 'Playwright functional audit fixes, RBAC quick-link filtering, mobile sidebar Porcelain opacity, starter templates, REST data adapter, and clean-checkout CI hardening.' },
         { version: 'v1.1.2', date: '2026-12-14', notes: 'Unified multi-page home/ brand site, Course Admin & Instructor CRUD, Full Projects Dashboard, and rounded hover/selected UI grammar.' },
         { version: 'v1.1.1', date: '2026-12-12', notes: 'Verified all 25 interactive components in E2E, hardened Extension permission boundaries, PWA cache recovery, and RTL accessibility.' },
         { version: 'v1.1.0', date: '2026-12-12', notes: 'Hardened reproducible build determinism, full 134-page WCAG 2.2 AA E2E verification, and cross-component regression parity.' },

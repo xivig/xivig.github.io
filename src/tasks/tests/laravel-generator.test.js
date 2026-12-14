@@ -61,4 +61,7 @@ test('Laravel Generator: exports layouts, partials, Blade views, controller, rou
     const sidebarBlade = fs.readFileSync(path.resolve('laravel-generated/resources/views/partials/sidebar.blade.php'), 'utf8');
     assert.ok(sidebarBlade.includes("{{ url('/') }}"), 'Generated sidebar.blade.php should link root via url("/")');
     assert.ok(sidebarBlade.includes("{{ url('/calendar') }}"), 'Generated sidebar.blade.php should link routes via url()');
+
+    const apiRoutesPhp = fs.readFileSync(path.resolve('laravel-generated/routes/api.php'), 'utf8');
+    assert.ok(apiRoutesPhp.includes('XivigApiController'), 'Generated routes/api.php should reference XivigApiController');
 });
