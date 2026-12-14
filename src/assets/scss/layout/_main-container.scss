@@ -18,7 +18,8 @@
     padding-bottom: 2rem !important;
     width: auto !important;
     transition: var(--transition-elite);
-    overflow-x: hidden !important;
+    overflow-x: hidden;
+    overflow-x: clip !important;
 
     [data-bs-theme="dark"] & {
         background:

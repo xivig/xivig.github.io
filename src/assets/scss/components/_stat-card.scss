@@ -25,6 +25,7 @@
         left: 0;
         right: 0;
         height: 2px;
+        border-radius: var(--xv-radius-card, 14px) var(--xv-radius-card, 14px) 0 0;
         background: transparent;
         transition: background 0.4s ease;
     }

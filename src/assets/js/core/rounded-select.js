@@ -190,9 +190,22 @@ function enhanceSelect(select) {
 
     const dropdown = new Dropdown(toggle, {
         popperConfig(defaultConfig) {
+            const existingModifiers = Array.isArray(defaultConfig?.modifiers)
+                ? defaultConfig.modifiers.filter((m) => m?.name !== 'preventOverflow')
+                : [];
             return {
                 ...defaultConfig,
-                strategy: 'fixed'
+                strategy: 'fixed',
+                modifiers: [
+                    ...existingModifiers,
+                    {
+                        name: 'preventOverflow',
+                        options: {
+                            boundary: typeof document !== 'undefined' ? document.documentElement : 'clippingParents',
+                            padding: 8
+                        }
+                    }
+                ]
             };
         }
     });
@@ -266,11 +279,37 @@ function enhanceSelect(select) {
     }
 
     // Match menu width to trigger button on open and highlight selected option
-    const hostCardSelector = '.card-box, .card, .xivig-card, .stat-card';
+    const hostCardSelector = [
+        '.card-box',
+        '.card',
+        '.xivig-card',
+        '.xv-card',
+        '.stat-card',
+        '.glass-card',
+        '.glass-box',
+        '.kanban-card',
+        '.task-row-card',
+        '.da-card',
+        '.page-header',
+        '.dashboard-pod',
+        '.dashboard-widget-card',
+        '.file-manager__wrapper',
+        '.overflow-hidden'
+    ].join(', ');
+    let activeHosts = [];
+
     toggle.addEventListener('show.bs.dropdown', () => {
-        const hostCard = toggle.closest(hostCardSelector);
-        if (hostCard) {
-            hostCard.classList.add('xv-select-host-active');
+        activeHosts = [];
+        let cur = toggle.parentElement;
+        while (cur && cur !== document.body) {
+            if (cur.matches?.(hostCardSelector)) {
+                cur.classList.add('xv-select-host-active', 'xv-dropdown-open');
+                activeHosts.push(cur);
+            }
+            cur = cur.parentElement;
+        }
+        if (activeHosts.length > 0) {
+            void toggle.offsetWidth;
         }
         const rect = toggle.getBoundingClientRect();
         if (rect.width > 0) {
@@ -280,6 +319,13 @@ function enhanceSelect(select) {
 
     toggle.addEventListener('shown.bs.dropdown', () => {
         dropdown.update();
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(() => {
+                if (toggle.getAttribute('aria-expanded') === 'true') {
+                    dropdown.update();
+                }
+            });
+        }
         const activeBtn = menu.querySelector('.xv-select__option.active:not(:disabled)') ||
             menu.querySelector('.xv-select__option:not(:disabled)');
         if (activeBtn) {
@@ -288,10 +334,10 @@ function enhanceSelect(select) {
     });
 
     toggle.addEventListener('hidden.bs.dropdown', () => {
-        const hostCard = toggle.closest(hostCardSelector);
-        if (hostCard) {
-            hostCard.classList.remove('xv-select-host-active');
-        }
+        activeHosts.forEach((host) => {
+            host.classList.remove('xv-select-host-active', 'xv-dropdown-open');
+        });
+        activeHosts = [];
     });
 
     // Keyboard navigation on trigger button when closed

@@ -287,6 +287,12 @@ body.home-layout {
             pointer-events: none;
             transform: translateY(8px) scale(0.975);
             transform-origin: 24% top;
+
+            [dir="rtl"] & {
+                left: auto;
+                right: -0.65rem;
+                transform-origin: 76% top;
+            }
             transition:
                 opacity 0.18s ease,
                 transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),

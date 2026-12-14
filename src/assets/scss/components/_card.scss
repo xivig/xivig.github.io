@@ -15,8 +15,8 @@
     &:hover {
         transform: translateY(-2px);
         background: var(--card-bg);
-        box-shadow: var(--card-shadow-hover);
-        border-color: var(--xivig-primary-glow);
+        box-shadow: var(--card-shadow-hover), 0 0 0 1px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14);
+        border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.48);
     }
 }
 
@@ -216,6 +216,6 @@ h5, .h5, .card-title {
 
 .card-box,
 .stat-card {
-    border: 1px solid var(--xv-border, #E6EBF3) !important;
+    border: var(--xv-border-width, 1px) solid var(--xv-border, #E6EBF3);
     border-radius: var(--xv-radius-card, 14px) !important;
 }

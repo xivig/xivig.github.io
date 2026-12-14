@@ -324,4 +324,161 @@ test.describe('XIVIG v1.1.1 Comprehensive Verification Suite', () => {
         expect((a11yInfo.chartLabel || '').length).toBeGreaterThan(5);
         expect(a11yInfo.dataTablesCount).toBeGreaterThanOrEqual(2);
     });
+
+    test('Sidebar active vs expanded separation: Light & Dark themes avoid .active/.show collision and height jump', async ({ page }) => {
+        await page.goto('/ecommerce-products.html', { waitUntil: 'load' });
+
+        // Leaf page link has aria-current="page" and .active, while ancestor dropdowns get .is-ancestor-active
+        const leafLink = page.locator('#accordion-menu a.sidebar__sub-link[href="ecommerce-products.html"]');
+        await expect(leafLink).toHaveAttribute('aria-current', 'page');
+        await expect(leafLink).toHaveClass(/active/);
+
+        const commerceItem = leafLink.locator('xpath=ancestor::li[contains(@class,"sidebar__item--has-dropdown")][1]');
+        await expect(commerceItem).toHaveClass(/show/);
+        await expect(commerceItem).toHaveClass(/active/);
+        await expect(commerceItem).toHaveClass(/is-ancestor-active/);
+
+        // Expand a non-active sibling group (Dashboard) and verify its background differs cleanly from the active leaf pill
+        const dashboardItem = page.locator('#accordion-menu li.sidebar__item--has-dropdown').first();
+        await dashboardItem.locator('> a.sidebar__link').click();
+        await expect(dashboardItem).toHaveClass(/show/);
+        await expect(dashboardItem).not.toHaveClass(/active/);
+
+        const geometry = await page.evaluate(() => {
+            const activeLink = document.querySelector('#accordion-menu a.sidebar__sub-link[href="ecommerce-products.html"]');
+            const ancestorLink = document.querySelector('#accordion-menu li.sidebar__item--has-dropdown.active > a.sidebar__link');
+            const expandedOnlyLink = document.querySelector('#accordion-menu li.sidebar__item--has-dropdown.show:not(.active) > a.sidebar__link');
+            const plainLink = document.querySelector('#accordion-menu li.sidebar__item:not(.active):not(.show) > a.sidebar__link');
+            return {
+                ancestorHeight: ancestorLink ? Math.round(ancestorLink.getBoundingClientRect().height) : 0,
+                plainHeight: plainLink ? Math.round(plainLink.getBoundingClientRect().height) : 0,
+                ancestorBg: ancestorLink ? getComputedStyle(ancestorLink).backgroundColor : '',
+                expandedOnlyBg: expandedOnlyLink ? getComputedStyle(expandedOnlyLink).backgroundColor : '',
+                leafBg: activeLink ? getComputedStyle(activeLink).backgroundColor : '',
+            };
+        });
+        expect(geometry.ancestorHeight).toBe(geometry.plainHeight);
+        expect(geometry.ancestorBg).not.toBe(geometry.expandedOnlyBg);
+        expect(geometry.leafBg).not.toBe(geometry.expandedOnlyBg);
+
+        // Repeat visual separation check under Dark theme
+        await page.locator('#header-theme-toggle').click();
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+        const darkBg = await page.evaluate(() => {
+            const ancestorLink = document.querySelector('#accordion-menu li.sidebar__item--has-dropdown.active > a.sidebar__link');
+            const expandedOnlyLink = document.querySelector('#accordion-menu li.sidebar__item--has-dropdown.show:not(.active) > a.sidebar__link');
+            return {
+                ancestorBg: ancestorLink ? getComputedStyle(ancestorLink).backgroundColor : '',
+                expandedOnlyBg: expandedOnlyLink ? getComputedStyle(expandedOnlyLink).backgroundColor : '',
+            };
+        });
+        expect(darkBg.ancestorBg).not.toBe(darkBg.expandedOnlyBg);
+    });
+
+    test('Clipped dropdowns fix: overflow-hidden cards and table-responsive action menus render unclipped', async ({ page }) => {
+        for (const spec of [
+            { route: '/basic-table.html', triggerSelector: '.table-responsive [data-bs-toggle="dropdown"]' },
+            { route: '/datatable.html', triggerSelector: '.card.overflow-hidden [data-bs-toggle="dropdown"]' },
+            { route: '/ecommerce-products.html', triggerSelector: '#productsTable [data-bs-toggle="dropdown"]' },
+        ]) {
+            await page.goto(spec.route, { waitUntil: 'load' });
+            const trigger = page.locator(spec.triggerSelector).last();
+            await trigger.scrollIntoViewIfNeeded();
+            await trigger.click();
+
+            const openMenu = trigger.locator('xpath=ancestor::div[contains(@class,"dropdown")][1]//ul[contains(@class,"dropdown-menu") and contains(@class,"show")]');
+            await expect(openMenu).toBeVisible();
+
+            const boxCheck = await openMenu.evaluate((menuEl) => {
+                const rect = menuEl.getBoundingClientRect();
+                const style = getComputedStyle(menuEl);
+                const hostCard = menuEl.closest('.card, .card-box');
+                const hostOverflow = hostCard ? getComputedStyle(hostCard).overflow : 'visible';
+                return {
+                    position: style.position,
+                    width: Math.round(rect.width),
+                    height: Math.round(rect.height),
+                    top: Math.round(rect.top),
+                    bottom: Math.round(rect.bottom),
+                    hostOverflow,
+                };
+            });
+
+            expect(boxCheck.position, `Expected fixed Popper strategy on ${spec.route}`).toBe('fixed');
+            expect(boxCheck.height, `Dropdown menu unexpectedly compressed/clipped on ${spec.route}`).toBeGreaterThan(45);
+            expect(boxCheck.width).toBeGreaterThan(100);
+            expect(boxCheck.hostOverflow).toBe('visible');
+
+            // Verify alignment relative to trigger (no fixed-containing-block offset shift) & z-index stacking
+            const alignment = await trigger.evaluate((btn) => {
+                const trigRect = btn.getBoundingClientRect();
+                const dd = btn.closest('.dropdown, .btn-group');
+                const menuEl = dd?.querySelector('.dropdown-menu.show');
+                const menuRect = menuEl ? menuEl.getBoundingClientRect() : null;
+                const hostCard = btn.closest('.card, .card-box, .stat-card');
+                const ddStyle = dd ? getComputedStyle(dd) : null;
+                const menuStyle = menuEl ? getComputedStyle(menuEl) : null;
+                const hostStyle = hostCard ? getComputedStyle(hostCard) : null;
+                return {
+                    isEnd: menuEl?.classList.contains('dropdown-menu-end') || false,
+                    dxRight: menuRect ? Math.abs(menuRect.right - trigRect.right) : 999,
+                    dxLeft: menuRect ? Math.abs(menuRect.left - trigRect.left) : 999,
+                    verticalGap: menuRect ? (menuRect.top >= trigRect.bottom - 4 ? menuRect.top - trigRect.bottom : trigRect.top - menuRect.bottom) : 999,
+                    menuZ: Number(menuStyle?.zIndex || 0),
+                    wrapperZ: Number(ddStyle?.zIndex || 0),
+                    hostZ: Number(hostStyle?.zIndex || 0),
+                };
+            });
+            expect(alignment.isEnd ? alignment.dxRight : alignment.dxLeft, `Misaligned dropdown on ${spec.route}`).toBeLessThanOrEqual(16);
+            expect(alignment.verticalGap, `Dropdown vertically detached on ${spec.route}`).toBeLessThanOrEqual(24);
+            expect(alignment.menuZ).toBeGreaterThanOrEqual(1095);
+            expect(alignment.wrapperZ).toBeGreaterThanOrEqual(1092);
+            expect(alignment.hostZ).toBeGreaterThanOrEqual(1090);
+        }
+    });
+
+    test('Rounded-corner card hover highlight & dropdown vs accordion stacking isolation', async ({ page }) => {
+        for (const spec of [
+            { route: '/ui-cards.html', selector: '#cards-infrastructure .card.xivig-card.xv-card' },
+            { route: '/ui-cards-hover.html', selector: '[data-hover-section="glass"] .da-card' },
+            { route: '/index.html', selector: '.stat-card' },
+        ]) {
+            await page.goto(spec.route, { waitUntil: 'load' });
+            const card = page.locator(spec.selector).first();
+            await card.scrollIntoViewIfNeeded();
+            await expect(card).toBeVisible();
+
+            const before = await card.evaluate((el) => {
+                const s = getComputedStyle(el);
+                return {
+                    borderRadius: parseFloat(s.borderTopLeftRadius || '0'),
+                    borderColor: s.borderColor,
+                    boxShadow: s.boxShadow,
+                };
+            });
+            expect(before.borderRadius, `Expected rounded card radius on ${spec.route}`).toBeGreaterThanOrEqual(12);
+
+            await card.hover();
+            await page.waitForTimeout(280);
+            const after = await card.evaluate((el) => {
+                const s = getComputedStyle(el);
+                return {
+                    borderRadius: parseFloat(s.borderTopLeftRadius || '0'),
+                    borderColor: s.borderColor,
+                    boxShadow: s.boxShadow,
+                };
+            });
+            expect(after.borderRadius).toBeGreaterThanOrEqual(12);
+            expect(after.boxShadow !== before.boxShadow || after.borderColor !== before.borderColor, `Expected rounded-corner hover highlight change on ${spec.route}`).toBe(true);
+        }
+
+        // Verify non-dropdown [aria-expanded="true"] (accordion) card does NOT collide at z-index 1090
+        await page.goto('/ui-accordion.html', { waitUntil: 'load' });
+        const accHostZ = await page.evaluate(() => {
+            const expandedBtn = document.querySelector('.card [data-bs-toggle="collapse"][aria-expanded="true"]');
+            const hostCard = expandedBtn?.closest('.card');
+            return hostCard ? getComputedStyle(hostCard).zIndex : 'auto';
+        });
+        expect(accHostZ).not.toBe('1090');
+    });
 });

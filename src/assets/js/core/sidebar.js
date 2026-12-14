@@ -415,6 +415,14 @@ export async function initSidebar() {
         const currentPage = normalizeRoutePath(window.location.pathname);
         const allLinks = menu.querySelectorAll('.sidebar__link, .sidebar__sub-link');
 
+        // Clear prior active markers so role/branding re-renders never leave stale collisions
+        menu.querySelectorAll('.active, .is-ancestor-active').forEach((el) => {
+            el.classList.remove('active', 'is-ancestor-active');
+        });
+        menu.querySelectorAll('[aria-current="page"]').forEach((el) => {
+            el.removeAttribute('aria-current');
+        });
+
         allLinks.forEach((link) => {
             const href = link.getAttribute('href');
             if (!href || href === '#' || href.startsWith('javascript:')) return;
@@ -426,14 +434,16 @@ export async function initSidebar() {
                 link.setAttribute('aria-current', 'page');
                 if (link.classList.contains('sidebar__sub-link')) {
                     link.classList.add('active');
+                    link.parentElement?.classList.add('active');
                     let parentItem = link.closest('.sidebar__sub-item--has-dropdown, .sidebar__item--has-dropdown');
                     while (parentItem) {
-                        parentItem.classList.add('show', 'active');
+                        parentItem.classList.add('show', 'active', 'is-ancestor-active');
                         const parentTrigger = parentItem.querySelector(':scope > a[aria-expanded]');
                         if (parentTrigger) parentTrigger.setAttribute('aria-expanded', 'true');
                         parentItem = parentItem.parentElement?.closest('.sidebar__sub-item--has-dropdown, .sidebar__item--has-dropdown');
                     }
                 } else {
+                    link.classList.add('active');
                     link.parentElement?.classList.add('active');
                 }
             }

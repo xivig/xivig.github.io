@@ -63,8 +63,9 @@
     border-radius: var(--xv-radius-pill, 999px);
 }
 
-// Maintain the indicator bar
-.sidebar__item.active > .sidebar__link::before {
+// Maintain the indicator bar cleanly for active leaves and collapsed active branches
+.sidebar__item.active:not(.sidebar__item--has-dropdown) > .sidebar__link::before,
+.sidebar__item.active.sidebar__item--has-dropdown:not(.show) > .sidebar__link::before {
     background: var(--elite-primary) !important;
     transform: translateY(-50%) scaleY(1) !important;
 }

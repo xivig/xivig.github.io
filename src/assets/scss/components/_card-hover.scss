@@ -11,7 +11,8 @@
 .da-card:hover,
 .da-card:focus-within {
     transform: translateY(-6px);
-    box-shadow: var(--card-shadow-hover);
+    border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.48);
+    box-shadow: var(--card-shadow-hover), 0 0 0 1px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14);
 }
 
 /* Photo Container */

@@ -54,16 +54,27 @@
     color: var(--xv-text, #111827);
     transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
+    &:hover {
+        border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.42);
+        box-shadow: var(--card-shadow-hover, var(--xv-shadow-md)), 0 0 0 1px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.12);
+    }
+
     &--elevated {
         box-shadow: var(--xv-shadow-md);
+    }
+
+    &--static:hover {
+        border-color: var(--xv-border, #E6EBF3);
+        box-shadow: var(--xv-shadow-xs);
+        transform: none;
     }
 
     &--interactive {
         cursor: pointer;
 
         &:hover {
-            border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.45);
-            box-shadow: var(--xv-shadow-md);
+            border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.5);
+            box-shadow: var(--card-shadow-hover, var(--xv-shadow-md)), 0 0 0 1px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.16);
             transform: translateY(-2px);
         }
 

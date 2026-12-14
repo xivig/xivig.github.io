@@ -313,14 +313,14 @@
 
 /* 3. Cards & Surfaces (14px Radius, 1px Border, 20–24px Padding) */
 .card {
-    background-color: var(--xv-surface, #FFFFFF) !important;
-    border: 1px solid var(--xv-border, #E5EAF2) !important;
+    background-color: var(--xv-surface, #FFFFFF);
+    border: var(--xv-border-width, 1px) solid var(--xv-border, #E5EAF2);
     border-radius: var(--xv-radius-card, 14px) !important;
-    box-shadow: var(--card-shadow) !important;
+    box-shadow: var(--card-shadow);
     margin-bottom: 24px;
     position: relative;
     background-clip: border-box;
-    transition: var(--transition-elite);
+    transition: background-color 0.25s ease, border-color 0.22s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
     .card-header {
         background: transparent !important;
@@ -897,10 +897,14 @@ textarea.rounded-3 {
         text-overflow: ellipsis;
         white-space: nowrap;
         text-align: left;
+
+        [dir="rtl"] & {
+            text-align: right;
+        }
     }
 
     &__menu {
-        z-index: 1085 !important;
+        z-index: 1095 !important;
         max-height: 260px;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -926,6 +930,10 @@ textarea.rounded-3 {
         overflow: hidden;
         text-overflow: ellipsis;
 
+        [dir="rtl"] & {
+            text-align: right;
+        }
+
         &:hover,
         &:focus-visible {
             background-color: rgba(var(--xv-brand-rgb, 114, 103, 239), 0.08);
@@ -948,19 +956,65 @@ textarea.rounded-3 {
     margin: 0 0.35rem;
 }
 
+[dir="rtl"] .dropdown-menu {
+    text-align: right;
+}
+
+.dropdown-menu.show,
+.xv-select__menu.show {
+    z-index: 1095 !important;
+}
+
+.dropdown:has(> .dropdown-menu.show),
+.dropdown:has(> [data-bs-toggle="dropdown"][aria-expanded="true"]),
+.btn-group:has(> .dropdown-menu.show),
+.btn-group:has(> [data-bs-toggle="dropdown"][aria-expanded="true"]),
+.dropup:has(> .dropdown-menu.show),
+.dropend:has(> .dropdown-menu.show),
+.dropstart:has(> .dropdown-menu.show),
+.xv-select:has(> .xv-select__menu.show),
+.xv-select:has(> [aria-expanded="true"]) {
+    position: relative;
+    z-index: 1092 !important;
+}
+
 .card:has(.dropdown-menu.show),
 .card:has(.xv-select__menu.show),
 .card:has(.show > .dropdown-menu),
-.card:has([aria-expanded="true"]),
+.card:has([data-bs-toggle="dropdown"][aria-expanded="true"]),
 .card-box:has(.dropdown-menu.show),
 .card-box:has(.xv-select__menu.show),
-.card-box:has([aria-expanded="true"]),
-.xivig-card:has([aria-expanded="true"]),
+.card-box:has([data-bs-toggle="dropdown"][aria-expanded="true"]),
+.xivig-card:has(.dropdown-menu.show),
+.xivig-card:has(.xv-select__menu.show),
+.xivig-card:has([data-bs-toggle="dropdown"][aria-expanded="true"]),
+.xv-card:has(.dropdown-menu.show),
+.xv-card:has(.xv-select__menu.show),
+.glass-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.glass-box:has(.dropdown-menu.show, .xv-select__menu.show),
+.da-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.kanban-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.task-row-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.page-header:has(.dropdown-menu.show),
+.page-header:has(.xv-select__menu.show),
+.stat-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.dashboard-pod:has(.dropdown-menu.show, .xv-select__menu.show),
+.dashboard-widget-card:has(.dropdown-menu.show, .xv-select__menu.show),
+.file-manager__wrapper:has(.dropdown-menu.show, .xv-select__menu.show),
+.overflow-hidden:has(.dropdown-menu.show, .xv-select__menu.show),
+.xv-dropdown-open,
 .xv-select-host-active {
     z-index: 1090 !important;
+    overflow: visible !important;
     transform: none !important;
     transition: none !important;
     backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    perspective: none !important;
+    will-change: auto !important;
+    contain: none !important;
+    clip-path: none !important;
 }
 
 [data-bs-theme="dark"] {

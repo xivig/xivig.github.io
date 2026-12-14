@@ -1,10 +1,41 @@
 /* --- Theme Consistency Fixes --- */
-.card {
-    background-color: var(--card-bg) !important;
-    border-color: var(--card-border) !important;
-    border-width: var(--xv-border-width, 1px) !important;
+.card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-danger"]):not([class*="bg-dark"]):not([class*="bg-warning"]):not([class*="bg-info"]):not(.bg-gradient) {
+    background-color: var(--card-bg);
     color: var(--text-main);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.card:not(.border-0):not([class*="card-outline-"]) {
+    border-color: var(--card-border);
+    border-width: var(--xv-border-width, 1px);
+}
+
+.card {
+    border-radius: var(--xv-radius-card, 14px) !important;
+    transition: background-color 0.25s ease, border-color 0.22s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:not(.xv-card--static):not(.dashboard-toolbar):not(.dashboard-widget-card):not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-danger"]):not([class*="bg-dark"]):hover,
+.card-box:not(.dashboard-toolbar):not(.dashboard-widget-card):hover,
+.xv-card:not(.xv-card--static):not(.dashboard-toolbar):not(.dashboard-widget-card):hover,
+.xivig-card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-danger"]):not([class*="bg-dark"]):hover,
+.stat-card:hover,
+.da-card:hover,
+.card-minimal:hover {
+    border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.48) !important;
+    box-shadow: var(--card-shadow-hover), 0 0 0 1px rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14) !important;
+}
+
+[data-bs-theme="dark"] {
+    .card:not(.xv-card--static):not(.dashboard-toolbar):not(.dashboard-widget-card):not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-danger"]):not([class*="bg-dark"]):hover,
+    .card-box:not(.dashboard-toolbar):not(.dashboard-widget-card):hover,
+    .xv-card:not(.xv-card--static):not(.dashboard-toolbar):not(.dashboard-widget-card):hover,
+    .xivig-card:not([class*="bg-primary"]):not([class*="bg-success"]):not([class*="bg-danger"]):not([class*="bg-dark"]):hover,
+    .stat-card:hover,
+    .da-card:hover,
+    .card-minimal:hover {
+        border-color: rgba(var(--xv-brand-rgb, 114, 103, 239), 0.56) !important;
+        box-shadow: var(--card-shadow-hover), 0 0 0 1px rgba(var(--xv-brand-rgb, 114, 103, 239), 0.22) !important;
+    }
 }
 
 .table > :not(caption) > * > * {

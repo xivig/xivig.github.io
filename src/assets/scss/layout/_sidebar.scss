@@ -131,31 +131,59 @@
         border-radius: var(--xv-radius-pill, 999px);
         transition: var(--transition-elite);
 
-        // Active State (restrained tinted fill + 3px left marker)
+        // Expanded State (Non-active Accordion Open — subtle surface so .active branches never collide)
+        &.show:not(.active) {
+            & > .sidebar__link {
+                color: #FFFFFF;
+                background-color: rgba(255, 255, 255, 0.045);
+
+                &::after {
+                    transform: translateY(-50%) rotate(180deg);
+                    opacity: 0.9;
+                }
+            }
+
+            & > .sidebar__submenu-wrapper {
+                grid-template-rows: 1fr;
+                margin-bottom: 4px;
+            }
+        }
+
+        // Active Leaf Item (no submenu) vs Active Ancestor Dropdown
         &.active > .sidebar__link {
             background-color: var(--xv-sidebar-active, rgba(var(--xv-brand-rgb, 64, 89, 232), 0.16));
-            border: 1px solid rgba(var(--xv-brand-rgb, 64, 89, 232), 0.24);
+            border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.28);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
             color: #F3F4F6 !important;
             font-weight: 600;
-
-            &::before {
-                transform: translateY(-50%) scaleY(1);
-            }
 
             .sidebar__icon {
                 color: var(--xv-brand, #4059E8);
             }
         }
 
-        // Expanded State (Accordion Open)
-        &.show {
+        // Show left indicator bar on direct active links or collapsed active groups (no dual bar while child is visible)
+        &.active:not(.sidebar__item--has-dropdown) > .sidebar__link::before,
+        &.active.sidebar__item--has-dropdown:not(.show) > .sidebar__link::before {
+            transform: translateY(-50%) scaleY(1);
+        }
+
+        // Expanded Active Parent Branch (preserves active identity clearly without clobbering child leaf pill)
+        &.active.show {
             & > .sidebar__link {
-                color: #FFFFFF;
+                background-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.11);
+                border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.22);
+                color: #FFFFFF !important;
+
+                &::before {
+                    transform: translateY(-50%) scaleY(0.65);
+                    opacity: 0.72;
+                }
 
                 &::after {
                     transform: translateY(-50%) rotate(180deg);
-                    opacity: 0.9;
+                    opacity: 0.95;
+                    color: var(--xv-brand, #4059E8);
                 }
             }
 
@@ -170,13 +198,14 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 8px 14px;
+        padding: 8px 14px 8px 16px;
         min-height: var(--xv-nav-row-height, 40px);
         height: var(--xv-nav-row-height, 40px);
         text-decoration: none;
         color: var(--sidebar-text, #94A3B8);
         font-weight: 500;
         font-size: 0.84375rem; /* 13.5px */
+        border: 1px solid transparent;
         border-radius: var(--xv-radius-pill, 999px);
         transition: var(--transition-elite);
         position: relative;
@@ -186,7 +215,7 @@
         &::before {
             content: '';
             position: absolute;
-            left: 8px;
+            left: 6px;
             top: 50%;
             transform: translateY(-50%) scaleY(0);
             width: 3px;
@@ -263,21 +292,11 @@
         position: relative;
         margin: 1px 0;
 
-        &.active > .sidebar__sub-link {
-            color: var(--xv-brand, #4059E8) !important;
-            font-weight: 600;
-            background-color: rgba(64, 89, 232, 0.08);
-
-            &::before {
-                background-color: var(--xv-brand, #4059E8);
-                opacity: 1;
-                transform: scale(1.2);
-            }
-        }
-
-        &.show {
+        // Expanded Nested Submenu Folder (non-active)
+        &.show:not(.active) {
             & > .sidebar__sub-link {
                 color: #FFFFFF;
+                background-color: rgba(255, 255, 255, 0.04);
 
                 &::after {
                     transform: translateY(-50%) rotate(180deg);
@@ -287,6 +306,45 @@
 
             & > .sidebar__submenu-wrapper {
                 grid-template-rows: 1fr;
+            }
+        }
+
+        // Expanded Nested Folder holding active child (branch indicator only; leaf keeps solid active pill)
+        &--has-dropdown.active.show,
+        &.is-ancestor-active.show {
+            & > .sidebar__sub-link {
+                color: #E2E8F0 !important;
+                background-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.07);
+                font-weight: 600;
+
+                &::before {
+                    background-color: var(--xv-brand, #4059E8);
+                    opacity: 0.75;
+                }
+
+                &::after {
+                    transform: translateY(-50%) rotate(180deg);
+                    opacity: 0.95;
+                    color: var(--xv-brand, #4059E8);
+                }
+            }
+
+            & > .sidebar__submenu-wrapper {
+                grid-template-rows: 1fr;
+            }
+        }
+
+        // Current Active Submenu Leaf Link
+        &.active:not(.sidebar__sub-item--has-dropdown) > .sidebar__sub-link,
+        & > .sidebar__sub-link.active {
+            color: var(--xv-brand, #4059E8) !important;
+            font-weight: 700;
+            background-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.14);
+
+            &::before {
+                background-color: var(--xv-brand, #4059E8);
+                opacity: 1;
+                transform: translateY(-50%) scale(1.35);
             }
         }
 
@@ -509,7 +567,7 @@ html[data-bs-theme="light"]:not([data-sidebar="dark"]) .sidebar {
         &--active,
         &.active {
             background: #FFFFFF !important;
-            border: 1px solid var(--xv-border, #E6EBF3) !important;
+            border-color: var(--xv-border, #E6EBF3) !important;
             box-shadow: 0 2px 8px rgba(16, 27, 51, 0.05) !important;
             color: #0F172A !important;
             font-weight: 600;
@@ -520,9 +578,16 @@ html[data-bs-theme="light"]:not([data-sidebar="dark"]) .sidebar {
         }
     }
 
+    // Light Mode Expanded (non-active) vs Active Parent Branch
+    .sidebar__item.show:not(.active) > .sidebar__link {
+        color: #0F172A !important;
+        background-color: #F1F5FB !important;
+        border-color: transparent !important;
+    }
+
     .sidebar__item.active > .sidebar__link {
         background: #FFFFFF !important;
-        border: 1px solid var(--xv-border, #E6EBF3) !important;
+        border-color: var(--xv-border, #E6EBF3) !important;
         box-shadow: 0 2px 8px rgba(16, 27, 51, 0.05) !important;
         color: #0F172A !important;
         font-weight: 600;
@@ -532,18 +597,29 @@ html[data-bs-theme="light"]:not([data-sidebar="dark"]) .sidebar {
         }
     }
 
-    .sidebar__item.show > .sidebar__link {
-        color: #0F172A !important;
-        background-color: #F1F5FB !important;
-    }
-
-    .sidebar__sub-item.show > .sidebar__sub-link {
-        color: #0F172A !important;
-    }
-
-    .sidebar__sub-item.active > .sidebar__sub-link {
-        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.08) !important;
+    .sidebar__item--has-dropdown.active.show > .sidebar__link {
+        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.06) !important;
+        border-color: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.2) !important;
+        box-shadow: none !important;
         color: var(--xv-brand, #4059E8) !important;
+    }
+
+    .sidebar__sub-item.show:not(.active) > .sidebar__sub-link {
+        color: #0F172A !important;
+        background-color: #F4F7FC !important;
+    }
+
+    .sidebar__sub-item--has-dropdown.active.show > .sidebar__sub-link,
+    .sidebar__sub-item.is-ancestor-active.show > .sidebar__sub-link {
+        color: #0F172A !important;
+        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.05) !important;
+        font-weight: 600;
+    }
+
+    .sidebar__sub-item.active:not(.sidebar__sub-item--has-dropdown) > .sidebar__sub-link {
+        background: rgba(var(--xv-brand-rgb, 64, 89, 232), 0.1) !important;
+        color: var(--xv-brand, #4059E8) !important;
+        font-weight: 700;
     }
 
     .sidebar__sub-link {
@@ -700,10 +776,14 @@ body:not([data-menu-icon]) {
         border-left: 1px solid var(--xv-border, rgba(255, 255, 255, 0.06));
     }
 
+    .sidebar__link {
+        padding: 8px 16px 8px 14px;
+    }
+
     .sidebar__link::before {
         left: auto;
-        right: 0;
-        border-radius: 3px 0 0 3px;
+        right: 6px;
+        border-radius: var(--xv-radius-pill, 999px);
     }
 
     .sidebar__item--has-dropdown > .sidebar__link,
