@@ -1,15 +1,15 @@
 # Template Creation & Development Guide
 
-This guide details the architecture and workflow for developing the **Xivig Admin Template**. It is intended for developers who want to extend the template, create new components, or understand the underlying build system.
+This guide details the architecture and workflow for developing inside the **Xivig Admin Template** (`src/`). It is intended for developers extending the template, creating new pages or components, or customizing the Vite 8 + Node build pipeline.
 
 ---
 
 ## 1. Core Philosophy
 
 The Xivig template is built on three pillars:
-1.  **Modularity:** Every piece of UI (HTML, CSS, JS) is broken into small, reusable modules.
-2.  **Explicit Execution:** JavaScript logic is only executed on pages where the target elements exist.
-3.  **Modern Tooling:** A hybrid approach using **Vite** for rapid development (HMR) and **Gulp** for industrial-grade post-processing and optimization.
+1. **Modularity:** UI markup, Sass 7-1 styles, and ES2022 modules are broken into small, reusable units.
+2. **Explicit Execution:** Page JavaScript initializes via dynamic `import()` only when its root DOM element exists.
+3. **Zero-Gulp Pipeline:** **Vite 8** handles HMR and ES2022/IIFE bundling while native **Node.js ESM + Sharp** tasks in `src/tasks/` handle image optimization, flattening, link auditing, and static exports.
 
 ---
 
@@ -17,133 +17,89 @@ The Xivig template is built on three pillars:
 
 | Path | Description |
 | :--- | :--- |
-| `app/pages/` | **HTML Source**: Where your `.html` files live. |
-| `app/src/partials/` | **Handlebars Components**: Reusable snippets (header, footer, head). |
-| `app/src/scss/` | **Styles**: Modular SCSS (7-1 pattern). |
-| `app/src/scripts/` | **Logic**: Modular ES6 JavaScript. |
-| `app/src/images/` | **Media**: Source images before optimization. |
-| `public/` | **Static**: Files copied directly to the build root (fonts, data). |
+| `src/pages/` | **HTML Source**: Categorized `.html` views (basenames must be unique across domains). |
+| `src/home/` | **Brand Website**: Source pages for the 8-page brand site (`dist/home/` and `home/`). |
+| `src/partials/` | **Handlebars Partials**: Shared layouts (`admin-layout.html`, `auth-layout.html`, `home-layout.html`) and shell partials. |
+| `src/assets/scss/` | **Styles**: Modular Sass 7-1 architecture (`@use` / `@forward`). |
+| `src/assets/js/` | **Logic**: Entry bundles (`main.js`, `auth.js`, `home.js`) + `core/`, `components/`, `pages/`. |
+| `src/assets/images/` | **Media**: Source images converted to WebP/AVIF during build. |
+| `src/public/` | **Static**: Files copied directly to build root (`data/*.json`, `sw.js`, `manifest.webmanifest`). |
 
 ---
 
 ## 3. The Templating System (Handlebars)
 
-We use `vite-plugin-handlebars` to provide layout and partial support.
+`vite-plugin-handlebars` compiles layouts and partials during both `npm run dev` and `npm run build`.
 
 ### 3.1 Layouts
-Layouts are defined in `app/src/partials/`. They use the `{{> @partial-block }}` tag to inject page content.
-
-**Example Layout (`home-layout.html`):**
-```html
-<!DOCTYPE html>
-<html>
-<head>{{> head title=title }}</head>
-<body>
-    {{> header }}
-    <main>{{> @partial-block }}</main>
-    {{> footer }}
-    {{> scripts }}
-</body>
-</html>
-```
-
-### 3.2 Creating a Page
-In `app/pages/`, create a new HTML file and wrap it in a layout:
+Layouts live in `src/partials/` and inject page markup via `{{> @partial-block }}`.
 
 ```html
-{{#> home-layout title="My New Page" }}
-    <section>
-        <h1>Content goes here</h1>
-    </section>
-{{/home-layout}}
+{{#> admin-layout title="My New Page" parentTitle="Operations" description="Custom workspace page." }}
+  <section class="card-box p-4">
+    <h1 class="h4 fw-bold mb-2">Content goes here</h1>
+    <div id="myFeatureRoot" aria-live="polite"></div>
+  </section>
+{{/admin-layout}}
 ```
 
 ---
 
 ## 4. Styling Architecture (SCSS)
 
-Our SCSS follows the **7-1 Pattern**, managed in `app/src/scss/main.scss`.
+Styles follow the **7-1 Pattern**, managed in `src/assets/scss/main.scss` (Admin) and `src/assets/scss/home-bundle.scss` (Brand/Academy).
 
-1.  **Abstracts**: Variables, tokens, and mixins.
-2.  **Base**: Reset, typography, and global styles.
-3.  **Layout**: High-level structure (Sidebar, Navbar).
-4.  **Components**: Modular UI elements (Buttons, Cards, Modals).
-5.  **Pages**: One-off styles for specific views.
-6.  **Utilities**: Helper classes and theme-specific overrides.
-7.  **Vendors**: Third-party plugin overrides.
+1. `base/` — Tokens (`_tokens.scss`), variables, mixins, reset, typography, and modular UI primitives.
+2. `components/` — Cards, charts, Kanban, modals, forms, tables.
+3. `layout/` — Sidebar, header, footer, responsive drawers.
+4. `pages/` — View-specific styles (`_landing.scss`, `_public-academy.scss`, etc.).
+5. `utilities/` — Contrast/theme fixes and helpers.
+6. `vendors/` — Selective Bootstrap 5.3 imports (`_bootstrap-admin.scss`, `_bootstrap-home.scss`).
 
 **To add a new style:**
-1.  Create a file in the appropriate folder (e.g., `components/_card-custom.scss`).
-2.  Import it in the folder's `_index.scss`.
-3.  Ensure the folder is `@use`-ed in `main.scss`.
+1. Create a partial in the appropriate folder (e.g. `src/assets/scss/components/_card-custom.scss`).
+2. Forward it in that folder's `_index.scss`.
+3. Confirm the folder is `@use`-ed in `src/assets/scss/main.scss`.
 
 ---
 
 ## 5. Interactive Architecture (JavaScript)
 
-We use ES6 Modules and a functional "Initialization Pattern".
-
-### 5.1 The Initialization Pattern
-Every module should export an `init` function that includes a safety check:
+Every page module exports an `init*` function guarded by its target root element, and `src/assets/js/main.js` loads it dynamically:
 
 ```javascript
-// app/src/scripts/components/my-feature.js
-export const initMyFeature = () => {
-    const container = document.getElementById('my-feature-container');
-    if (!container) return; // Silent exit if not on current page
-
-    // Feature logic here...
-};
+// src/assets/js/pages/my-feature.js
+export function initMyFeature() {
+  const container = document.getElementById('myFeatureRoot');
+  if (!container) return;
+  // Feature logic...
+}
 ```
 
-### 5.2 The Entry Point (`main.js`)
-All modules are imported and executed in `app/src/main.js`.
+In `src/assets/js/main.js`:
 
 ```javascript
-import { initMyFeature } from './scripts/components/my-feature.js';
-
-document.addEventListener("DOMContentLoaded", () => {
-    initMyFeature();
-    // ... other initializations
-});
+if (document.getElementById('myFeatureRoot')) {
+  import('./pages/my-feature.js').then((m) => m.initMyFeature());
+}
 ```
 
 ---
 
-## 6. The Build Pipeline
+## 6. The Build Pipeline (`src/tasks/build/index.js`)
 
-We use a hybrid pipeline for maximum efficiency.
-
-### 6.1 Vite (Development)
-Handles the dev server and Hot Module Replacement (HMR).
-- **Run:** `npm run dev`
-- **Config:** `vite.config.js`
-
-### 6.2 Gulp (Production)
-Orchestrates the final build process:
-1.  **Clean**: Deletes old `dist` and `exports`.
-2.  **Vite Build**: Triggers the standard Vite compilation.
-3.  **Image Optimization**: Uses `sharp` to compress images and create WebP versions.
-4.  **HTML Processing**: Moves pages from `app/pages` to the root for clean URLs.
-5.  **Link Fixing**: Automatically adjusts asset paths in the compiled HTML.
-6.  **Vendor Copy**: Syncs required `node_modules` to the `dist/plugins` folder.
+1. **Clean**: Removes stale `.build-stage`, `dist`, and `exports`.
+2. **Vite 8 Build**: Compiles ES2022 bundles and split classic IIFE fallbacks for offline `file://`.
+3. **Sharp Optimization**: Generates WebP & AVIF assets cleanly.
+4. **Flatten & Normalize**: Flattens `src/pages/*/*.html` into `dist/*.html` and rewrites links/cache tags.
+5. **Exports & Indexing**: Generates `docs/` indexes, `standalone-dashboards/`, and `home/`.
+6. **Quality Gate**: Validates zero broken links, broken assets, or missing `img[alt]` attributes.
 
 ---
 
-## 7. Creating a New Feature: Step-by-Step
+## 7. Best Practices
 
-1.  **HTML**: Create a partial in `app/src/partials/` if reusable, or add it to a page in `app/pages/`.
-2.  **SCSS**: Create a new file in `app/src/scss/components/` and import it.
-3.  **JS**: Create a module in `app/src/scripts/components/`, export an `init` function, and call it in `main.js`.
-4.  **Images**: Place any new images in `app/src/images/`. They will be optimized during the build.
-5.  **Verify**: Run `npm run dev` to see your changes in real-time.
-6.  **Build**: Run `npm run build` to generate the production-ready `dist` folder.
-
----
-
-## 8. Best Practices
-
--   **Naming**: Use `kebab-case` for all files and folders.
--   **Selectors**: Use IDs for JS targets (`#my-element`) and classes for styling (`.my-element`).
--   **Images**: Always provide high-resolution source images; the build pipeline handles optimization.
--   **Performance**: Avoid importing large libraries globally in `main.js` if they are only needed on one page. Use dynamic imports where possible.
+- **Naming**: Use `kebab-case` for all files and unique basenames across `src/pages/`.
+- **Navigation**: Author sidebar items directly in `src/partials/sidebar.html` using flat `href="page-name.html"` destinations.
+- **Security**: Sanitize dynamic strings with `escapeHtml()` and URLs with `sanitizeUrl()` (`src/assets/js/core/security.js`).
+- **Verification**: Run `npm run build && npm test && npm run lint:links` before committing.

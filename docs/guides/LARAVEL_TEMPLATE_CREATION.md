@@ -1,71 +1,42 @@
 # Laravel Template Creation Process
 
-This document outlines the process used to convert the core frontend repository into the Laravel-specific version found in `resources/views`. This serves as a guide for maintaining and extending the Laravel template.
+This document outlines how `src/tasks/laravel/generate.js` (`npm run laravel:generate`) transforms the compiled `dist/` frontend into `laravel-generated/`.
 
 ---
 
 ## 1. Architectural Mapping
 
-The conversion follows a 1:1 mapping from the Handlebars/HTML structure to Laravel's Blade engine.
+The generator converts compiled HTML pages, partials, layouts, and assets into Laravel Blade templates, routes, and controllers:
 
-| Frontend Component | Laravel/Blade Location |
+| Frontend Source / Output | Generated Laravel Location |
 | :--- | :--- |
-| `app/src/partials/` | `resources/views/partials/` |
-| `app/src/partials/*-layout.html` | `resources/views/templates/*/layout.blade.php` |
-| `app/pages/` | `resources/views/pages/` |
-| Asset Paths (`/app/src/`) | `{{ asset('...') }}` |
+| `src/partials/{admin,auth,home}-layout.html` | `laravel-generated/resources/views/layouts/{admin,auth,home}.blade.php` |
+| `src/partials/{head,header,sidebar,footer}.html` | `laravel-generated/resources/views/partials/*.blade.php` |
+| `src/pages/**` → `dist/*.html` | `laravel-generated/resources/views/pages/**` |
+| `dist/assets/`, `dist/images/`, `dist/data/` | `laravel-generated/public/{assets,images,data}/` |
+| Page & REST API controllers | `laravel-generated/app/Http/Controllers/{XivigPageController,Api/XivigApiController}.php` |
+| Web & API routes | `laravel-generated/routes/{web,api}.php` |
 
 ### 1.1 Directory Tree Mapping
 
-A visual representation of how the source frontend structure maps to the final Laravel implementation:
-
 ```text
-Frontend Source (Gulp/Vite)         Laravel Implementation (Blade/Vite)
-├── app/
-│   ├── pages/                      ├── resources/views/pages/
-│   │   ├── xivig.html -------------->  ├── xivig.blade.php
-│   │   └── ecommerce/ -------------->  └── ecommerce/
-│   └── src/
-│       ├── partials/               ├── resources/views/partials/
-│       │   ├── head.html ----------->  ├── head.blade.php
-│       │   ├── header.html --------->  ├── header.blade.php
-│       │   └── home-layout.html ---->  └── resources/views/layouts/home.blade.php
-│       ├── scss/ ------------------->  ├── resources/scss/
-│       ├── scripts/ ---------------->  ├── resources/js/ (app.js)
-│       └── images/ ----------------->  └── public/assets/
-├── public/ ------------------------->  └── public/
-└── package.json -------------------->  └── package.json (Merged Dependencies)
+Frontend Source (Vite 8 + Node ESM)      Generated Laravel Output (laravel-generated/)
+├── src/                                 ├── app/Http/Controllers/
+│   ├── pages/                           │   ├── XivigPageController.php
+│   ├── partials/                        │   └── Api/XivigApiController.php
+│   ├── assets/                          ├── config/xivig_views.php
+│   └── tasks/laravel/generate.js        ├── routes/{web,api}.php
+├── dist/ (compiled static output)       ├── resources/views/
+│   └── *.html + assets/                 │   ├── layouts/{admin,auth,home}.blade.php
+└── package.json                         │   ├── partials/*.blade.php
+                                         │   └── pages/**/*.blade.php
+                                         └── public/{assets,images,data}/
 ```
 
 ### 1.2 Asset Organization
 
-Laravel assets are divided into two categories: **Processed Resources** (via Vite) and **Static Assets** (via Public).
-
-#### Processed Resources (`resources/`)
-These files are compiled, minified, and versioned by Vite.
-- **Styles (`resources/scss/`)**: The modular SCSS architecture. The entry point is `main.scss`.
-- **Scripts (`resources/js/`)**: ES6 modules. The entry point is `app.js` (which orchestrates all `init` functions).
-- **Usage in Blade**: 
-  ```html
-  @vite(['resources/scss/main.scss', 'resources/js/app.js'])
-  ```
-
-#### Static Assets (`public/`)
-These files are served directly by the web server without processing. We use a **Categorized Asset Model** to keep layouts isolated:
-
-- **Directory Structure**:
-  - `public/assets/admin/`: JS, CSS, and Images for the main dashboard.
-  - `public/assets/home/`: JS, CSS, and Images for the landing page.
-  - `public/assets/auth/`: JS, CSS, and Images for login/register pages.
-- **Usage in Blade**:
-  ```html
-  <!-- Images -->
-  <img src="{{ asset('assets/admin/images/logo.png') }}">
-
-  <!-- Minified Standalone JS/CSS -->
-  <link rel="stylesheet" href="{{ asset('assets/admin/css/vendor-core.css') }}">
-  <script src="{{ asset('assets/admin/js/main.js') }}"></script>
-  ```
+- **Static / Compiled Assets (`public/`)**: Generated views reference compiled Vite 8 assets cleanly via `{{ asset('assets/main.css') }}`, `{{ asset('assets/main.js') }}`, and `{{ asset('images/logo.png') }}`.
+- **Laravel Vite Integration (Optional)**: If compiling SCSS/JS inside an existing Laravel repository with `laravel-vite-plugin`, copy `src/assets/scss/` and `src/assets/js/` into `resources/` and use `@vite(['resources/scss/main.scss', 'resources/js/app.js'])`.
 
 ---
 
@@ -114,8 +85,8 @@ Each page in `resources/views/pages/` follows this structure:
 ```
 
 ### 3.3 Step 3: Asset Path Localization
-Static paths in the original HTML were converted to use Laravel's `asset()` helper to ensure they resolve correctly regardless of the URL structure.
-- **Example:** `<img src="/app/src/images/logo.png">` became `<img src="{{ asset('assets/logo.webp') }}">`.
+Static paths in compiled `dist/` HTML are automatically converted to Laravel's `asset()` helper so they resolve cleanly from any route:
+- **Example:** `<img src="./images/logo.png">` becomes `<img src="{{ asset('images/logo.png') }}">`.
 
 ---
 
@@ -208,30 +179,17 @@ The template conversion has generated standardized layouts and over 50+ applicat
     -   Includes `profile.blade.php`, `dashboard-v2.blade.php`, `login.blade.php`, and more.
     -   Each page automatically extends its corresponding standalone layout.
 
-> **Note:** If you need to refresh these views from the frontend source in the future, you can use the conversion tool located at `tasks/utils/convert-to-laravel.py`.
+> **Note:** Regenerate the entire scaffold from `dist/` at any time with `npm run laravel:generate` (`src/tasks/laravel/generate.js`).
 
 ---
 
 ## 7. Automation & Routing Details
 
-To make the template truly functional in a Laravel environment, we have provided additional automation scripts and route examples.
+The Node generator (`npm run laravel:generate`) emits categorized assets, `routes/web.php`, `routes/api.php`, `app/Http/Controllers/XivigPageController.php`, and `app/Http/Controllers/Api/XivigApiController.php` directly inside `laravel-generated/`.
 
-### 7.1 Asset Organization Script
-Because the Blade templates use categorized asset paths (e.g., `assets/admin/images/`), you need to organize your static files. Use the provided Python script:
+### 7.1 Asset Export (`npm run build:laravel`)
+`src/tasks/laravel/export-assets.js` mirrors categorized JS/CSS/image assets into `laravel-generated/public/` cleanly without Python or Gulp scripts.
 
-**Run:**
-```bash
-python tasks/utils/organize-laravel-assets.py
-```
-**What it does:**
-1.  Creates categorized folders in `public/assets/` (admin, home, auth).
-2.  Copies all images from the frontend source to these folders.
-3.  Copies minified CSS/JS from the `dist/` folder to the appropriate public assets directory.
-
-### 7.2 Sample Routes File
-A complete `web.php` route file is available at `resources/laravel/web.php`. It includes:
-- **Explicit Routes:** For main pages and categories (Ecommerce, Blog, Auth).
-- **Dynamic Fallback:** A smart route that automatically maps any `{path}.html` request to the corresponding Blade view in `resources/views/pages/`.
-
-**Implementation:**
-Copy the content of `resources/laravel/web.php` into your Laravel project's `routes/web.php`.
+### 7.2 Generated Routes (`routes/web.php` & `routes/api.php`)
+- **Explicit Page Routes (`routes/web.php`):** Named routes (`xivig.*`) for every compiled view plus 404 fallback.
+- **API Stubs (`routes/api.php`):** `/api/health`, `/api/auth/login`, and resource endpoints compatible with `XivigDataAdapter`.

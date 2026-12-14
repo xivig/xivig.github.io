@@ -20,13 +20,65 @@
                 <li class="nav-item"><a class="nav-link px-lg-2 px-xl-3{{#if navFeatures}} active{{/if}}" href="{{homeBase}}features.html"{{#if navFeatures}} aria-current="page"{{/if}}>Features</a></li>
                 <li class="nav-item"><a class="nav-link px-lg-2 px-xl-3{{#if navAbout}} active{{/if}}" href="{{homeBase}}about.html"{{#if navAbout}} aria-current="page"{{/if}}>About</a></li>
                 <li class="nav-item dropdown home-academy-nav-item">
-                    <a class="nav-link px-lg-2 px-xl-3{{#if navAcademy}} active{{/if}}" href="{{portalBase}}academy.html"{{#if navAcademy}} aria-current="page"{{/if}}>Academy</a>
-                    <button type="button" class="nav-link dropdown-toggle dropdown-toggle-split px-2 border-0 bg-transparent" id="academyNavDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Academy submenu"></button>
-                    <ul class="dropdown-menu dropdown-menu-start shadow-sm border-0 rounded-4 p-2" aria-labelledby="academyNavDropdown">
-                        <li><a class="dropdown-item rounded-3 py-2" href="{{portalBase}}course-learner-dashboard.html"><i class="bi bi-mortarboard me-2 text-primary" aria-hidden="true"></i>My learning</a></li>
-                        <li><a class="dropdown-item rounded-3 py-2" href="{{portalBase}}academy.html"><i class="bi bi-collection-play me-2 text-primary" aria-hidden="true"></i>Explore courses</a></li>
-                        <li><a class="dropdown-item rounded-3 py-2" href="{{homeBase}}learning-paths.html"><i class="bi bi-stars me-2 text-primary" aria-hidden="true"></i>Learning paths</a></li>
-                        <li><a class="dropdown-item rounded-3 py-2" href="{{homeBase}}instructors.html"><i class="bi bi-people me-2 text-primary" aria-hidden="true"></i>Meet instructors</a></li>
+                    <a class="nav-link home-academy-link px-lg-2 px-xl-3{{#if navAcademy}} active{{/if}}" href="{{portalBase}}academy.html"{{#if navAcademy}} aria-current="page"{{/if}}>Academy</a>
+                    <button type="button" class="nav-link home-academy-toggle dropdown-toggle dropdown-toggle-split border-0 bg-transparent" id="academyNavDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Academy submenu">
+                        <svg class="home-academy-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                            <path d="M2.75 4.5L6 7.75L9.25 4.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-start home-academy-menu" aria-labelledby="academyNavDropdown">
+                        <li class="home-academy-menu__header" role="presentation">
+                            <span class="home-academy-menu__eyebrow">XIVIG Academy</span>
+                            <span class="home-academy-menu__badge">4 Tracks</span>
+                        </li>
+                        <li>
+                            <a class="dropdown-item home-academy-menu__item" href="{{portalBase}}academy.html">
+                                <span class="home-academy-menu__icon home-academy-menu__icon--indigo" aria-hidden="true"><i class="bi bi-collection-play"></i></span>
+                                <span class="home-academy-menu__copy">
+                                    <span class="home-academy-menu__title">Explore courses</span>
+                                    <span class="home-academy-menu__desc">Browse hands-on engineering &amp; UI courses</span>
+                                </span>
+                                <i class="bi bi-arrow-right-short home-academy-menu__arrow" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item home-academy-menu__item" href="{{homeBase}}learning-paths.html">
+                                <span class="home-academy-menu__icon home-academy-menu__icon--violet" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                                <span class="home-academy-menu__copy">
+                                    <span class="home-academy-menu__title">Learning paths</span>
+                                    <span class="home-academy-menu__desc">Structured role &amp; architecture tracks</span>
+                                </span>
+                                <i class="bi bi-arrow-right-short home-academy-menu__arrow" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item home-academy-menu__item" href="{{homeBase}}instructors.html">
+                                <span class="home-academy-menu__icon home-academy-menu__icon--cyan" aria-hidden="true"><i class="bi bi-people"></i></span>
+                                <span class="home-academy-menu__copy">
+                                    <span class="home-academy-menu__title">Meet instructors</span>
+                                    <span class="home-academy-menu__desc">Learn from principal systems architects</span>
+                                </span>
+                                <i class="bi bi-arrow-right-short home-academy-menu__arrow" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item home-academy-menu__item" href="{{portalBase}}course-learner-dashboard.html">
+                                <span class="home-academy-menu__icon home-academy-menu__icon--emerald" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
+                                <span class="home-academy-menu__copy">
+                                    <span class="home-academy-menu__title">My learning</span>
+                                    <span class="home-academy-menu__desc">Resume active lessons &amp; certificates</span>
+                                </span>
+                                <i class="bi bi-arrow-right-short home-academy-menu__arrow" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li class="home-academy-menu__footer" role="presentation">
+                            <span class="home-academy-menu__footer-label">Quick tracks</span>
+                            <div class="home-academy-menu__tracks">
+                                <a class="home-academy-menu__track" href="{{portalBase}}academy.html?category=UI%2FUX%20Design">UI/UX</a>
+                                <a class="home-academy-menu__track" href="{{portalBase}}academy.html?category=Cloud%20Architecture">Cloud</a>
+                                <a class="home-academy-menu__track" href="{{portalBase}}academy.html?category=Vanilla%20JS%20%26%20DOM">Vanilla JS</a>
+                            </div>
+                        </li>
                     </ul>
                 </li>
                 <li class="nav-item"><a class="nav-link px-lg-2 px-xl-3{{#if navBlog}} active{{/if}}" href="{{portalBase}}blog.html"{{#if navBlog}} aria-current="page"{{/if}}>Blog</a></li>

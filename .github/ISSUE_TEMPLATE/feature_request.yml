@@ -1,0 +1,29 @@
+name: Feature or Integration Request
+description: Propose an integration, starter template, DX improvement, or extension capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Growth Pillar
+      options:
+        - Product Quality & A11y
+        - Developer Adoption (Starters / Docs / Migrations)
+        - Backend Integration (REST / Laravel Adapters)
+        - Ecosystem (Extensions / Theme Packages)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What real-world workflow is currently difficult or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true

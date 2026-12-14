@@ -16,8 +16,10 @@ test('Laravel Generator: exports layouts, partials, Blade views, controller, rou
 
     const requiredFiles = [
         'laravel-generated/routes/web.php',
+        'laravel-generated/routes/api.php',
         'laravel-generated/config/xivig_views.php',
         'laravel-generated/app/Http/Controllers/XivigPageController.php',
+        'laravel-generated/app/Http/Controllers/Api/XivigApiController.php',
         'laravel-generated/resources/views/layouts/admin.blade.php',
         'laravel-generated/resources/views/layouts/auth.blade.php',
         'laravel-generated/resources/views/layouts/home.blade.php',

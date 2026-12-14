@@ -7,7 +7,7 @@
 [![Handlebars](https://img.shields.io/badge/template-Handlebars-f0772b?style=flat&logo=handlebars.js)](https://handlebarsjs.com/)
 [![Sass](https://img.shields.io/badge/styles-Sass%207--1-CC6699?style=flat&logo=sass)](https://sass-lang.com/)
 
-**XIVIG** is a responsive Bootstrap 5.3 administrative UI template built around a clean **single `src/` source tree** and a canonical **`docs/` output** powered by **Vite 8 + Node + Sharp** (legacy Gulp removed).
+**XIVIG** is a modular enterprise admin UI platform for developers building real-world web applications—built on a **Bootstrap 5.3** foundation with **Vite 8 + Node + Sharp**, pluggable REST/Laravel adapters, and a **single `src/` source tree**.
 
 - **`src/`** holds all application views (`pages/`, `index.html`), assets (`assets/{images,js,scss}`), static JSON/data (`public/`), and build/verification tasks (`tasks/`).
 - **`dist/`** is the compiled, standalone Admin App static distribution generated cleanly by `npm run build` (`dist/*.html`, `dist/documentation/`, `dist/standalone-dashboards/`, HTTP & `file://` compatible). `.github/workflows/deploy.yml` builds `src/` → `dist/` and deploys it automatically to the `gh-pages` branch (`https://xivig.github.io/`), and `dist/` also serves as the source for `laravel-generated/`.
@@ -60,6 +60,21 @@ All Markdown guides live directly under `docs/guides/` (`docs/index.html` render
 ```bash
 npm run build
 npm run docs:preview
+```
+
+---
+
+### 🌱 Starter Projects, Real Examples & Migration Guides
+
+Start lean with `starters/` instead of copying 145+ demo pages, or read [Starter Projects](./docs/guides/STARTER_PROJECTS.md), [Real Examples](./docs/guides/REAL_EXAMPLES.md), and [Migration Guides](./docs/guides/MIGRATION_GUIDE.md):
+
+- `minimal-admin` — Minimal Vite 8 + Bootstrap 5.3 + Porcelain/Obsidian admin shell
+- `rest-api-admin` — Full-stack starter with Node 22 REST server (`server.mjs`), Vite `/api` proxy, live auth, and retry CRUD table
+- `brand-landing` — Multi-page Vite 8 + Handlebars brand & docs starter
+
+```bash
+npm run starter:create -- --list
+npm run starter:create -- --template=rest-api-admin --dir=../my-api-admin
 ```
 
 ---

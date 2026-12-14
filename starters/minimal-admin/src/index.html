@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Overview — XIVIG Starter</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('xivig-global-theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', theme === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./assets/scss/main.scss">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="xv-shell">
+    <aside class="xv-sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="xv-sidebar__brand">
+        <span class="xv-brand-dot" aria-hidden="true"></span>
+        <strong>XIVIG</strong>
+        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary">STARTER</span>
+      </div>
+
+      <nav class="xv-sidebar__nav">
+        <a class="xv-nav-link is-active" href="#overview" aria-current="page">
+          <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+          <span>Overview</span>
+        </a>
+        <a class="xv-nav-link" href="#activity">
+          <i class="bi bi-activity" aria-hidden="true"></i>
+          <span>Recent Activity</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="xv-main-wrap">
+      <header class="xv-header">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" id="sidebarToggle" class="btn btn-sm btn-outline-secondary rounded-pill d-lg-none" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+          <span class="fw-semibold small text-body-secondary">Minimal Admin Shell</span>
+        </div>
+        <button type="button" id="themeToggle" class="btn btn-sm btn-outline-secondary rounded-pill px-3" aria-label="Toggle light or dark theme">
+          <i class="bi bi-moon-stars me-1" aria-hidden="true"></i>
+          <span id="themeToggleLabel">Obsidian Dark</span>
+        </button>
+      </header>
+
+      <main id="main-content" class="xv-content container-fluid py-4 px-4" tabindex="-1">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" id="overview">
+          <div>
+            <span class="text-uppercase small fw-bold text-primary">Workspace</span>
+            <h1 class="h3 fw-bold mb-1">Overview</h1>
+            <p class="text-body-secondary mb-0 small">A clean starting point with Porcelain Light, Obsidian Dark, and responsive navigation.</p>
+          </div>
+          <button type="button" id="refreshBtn" class="btn btn-primary rounded-pill px-4">
+            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh Metrics
+          </button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="xv-card p-3">
+              <span class="small text-body-secondary">Active Users</span>
+              <div class="fs-3 fw-bold mt-1" id="metricUsers">2,480</div>
+              <span class="badge rounded-pill bg-success-subtle text-success mt-2">+12.4%</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="xv-card p-3">
+              <span class="small text-body-secondary">API Latency</span>
+              <div class="fs-3 fw-bold mt-1" id="metricLatency">42 ms</div>
+              <span class="badge rounded-pill bg-primary-subtle text-primary mt-2">P95 Healthy</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="xv-card p-3">
+              <span class="small text-body-secondary">Uptime (30d)</span>
+              <div class="fs-3 fw-bold mt-1">99.98%</div>
+              <span class="badge rounded-pill bg-info-subtle text-info mt-2">Nominal</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="xv-card p-3 p-md-4" id="activity">
+          <h2 class="h6 fw-bold mb-3">Recent Deployments</h2>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Release</th>
+                  <th>Environment</th>
+                  <th>Status</th>
+                  <th class="text-end">Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold">v1.4.2</td>
+                  <td>Production</td>
+                  <td><span class="badge rounded-pill bg-success-subtle text-success">Healthy</span></td>
+                  <td class="text-end text-body-secondary">38s</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">v1.4.3-rc1</td>
+                  <td>Staging</td>
+                  <td><span class="badge rounded-pill bg-primary-subtle text-primary">Verified</span></td>
+                  <td class="text-end text-body-secondary">41s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

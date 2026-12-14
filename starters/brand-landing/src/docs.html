@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs — XIVIG Brand Starter</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('xivig-global-theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/scss/home.scss">
+</head>
+<body>
+  {{> header }}
+  <main class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <h1 class="h2 fw-bold mb-1">Starter Documentation</h1>
+        <p class="text-body-secondary mb-0">Filter topics below or add new Markdown/HTML sections.</p>
+      </div>
+      <input type="search" id="docFilter" class="form-control rounded-pill" style="max-width: 260px;" placeholder="Filter topics...">
+    </div>
+    <div class="d-grid gap-3">
+      <article id="quick-start" class="card p-4 rounded-4" data-topic="quick start install vite">
+        <h2 class="h5 fw-bold">Quick Start</h2>
+        <pre class="bg-dark text-light p-3 rounded-3 mb-0"><code>npm install && npm run dev</code></pre>
+      </article>
+      <article id="examples" class="card p-4 rounded-4" data-topic="examples partials handlebars">
+        <h2 class="h5 fw-bold">Adding a Page</h2>
+        <p class="mb-0 text-body-secondary">Create an HTML file under <code>src/</code>, include <code>&#123;&#123;&gt; header &#125;&#125;</code>, and register it in <code>vite.config.js</code>.</p>
+      </article>
+    </div>
+  </main>
+  {{> footer }}
+  <script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

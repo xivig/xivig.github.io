@@ -1,0 +1,23 @@
+{
+  "name": "xivig-rest-api-admin-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Full-stack REST-backed XIVIG Admin starter with Node 22 HTTP API server, live auth, AbortController client, skeleton/retry states, and CRUD table.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "api": "node server.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0",
+    "vite": "^8.0.10"
+  }
+}

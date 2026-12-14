@@ -1,140 +1,83 @@
 # Laravel Implementation Guide: Xivig Admin Template
 
-This guide provides a comprehensive, step-by-step process for integrating the **Xivig Admin Template** into a Laravel application. Much of the Blade conversion has already been initiated in `resources/views`.
+This guide explains how to export **XIVIG** into a complete Laravel Blade scaffold via `npm run laravel:generate` and integrate it into an application repository.
 
 ---
 
-## 1. Environment Setup
+## 1. Automated Scaffold Generation (`laravel-generated/`)
 
-### 1.1 Fresh Laravel Installation (Optional)
-If you are moving this into a new project:
+XIVIG includes a built-in generator (`src/tasks/laravel/generate.js`) that transforms compiled `dist/` HTML views and assets into a structured Laravel package inside `laravel-generated/`:
+
+```bash
+npm run build
+npm run laravel:generate
+# Or run both together:
+npm run build:all
+```
+
+Generated structure inside `laravel-generated/`:
+- `resources/views/layouts/{admin,auth,home}.blade.php` — Master Blade layouts with `@yield('content')` and `@csrf` meta tag
+- `resources/views/partials/` — Extracted sidebar, header, and footer Blade partials
+- `resources/views/pages/**` — 111 categorized `.blade.php` views
+- `app/Http/Controllers/XivigPageController.php` — Route controller mapping views cleanly
+- `routes/web.php` — Pre-wired named routes
+- `public/` — Categorized compiled JS, CSS, images, and static data assets
+
+---
+
+## 2. Integrating into a Fresh or Existing Laravel App
+
+### 2.1 Create a Laravel Project (Optional)
 ```bash
 composer create-project laravel/laravel my-xivig-admin
 cd my-xivig-admin
 ```
 
-### 1.2 Merge Dependencies
-Your `package.json` currently has many frontend dependencies (ApexCharts, ECharts, Bootstrap, etc.). Ensure these are present in your Laravel project's `package.json`.
-
-Run:
-```bash
-npm install
-```
+### 2.2 Copy Generated Views, Routes & Public Assets
+1. Copy `laravel-generated/resources/views/*` into your Laravel app's `resources/views/`.
+2. Copy `laravel-generated/app/Http/Controllers/XivigPageController.php` into `app/Http/Controllers/`.
+3. Merge `laravel-generated/routes/web.php` into your `routes/web.php` behind authentication middleware where appropriate.
+4. Copy `laravel-generated/public/*` into your Laravel app's `public/` directory (or wire your Vite 8 pipeline with `laravel-vite-plugin` if compiling SCSS/JS inside Laravel).
 
 ---
 
-## 2. Asset Management (Vite & Laravel)
+## 3. Blade Usage Example
 
-Laravel uses the `laravel-vite-plugin`. You need to bridge the gap between your current `app/src` structure and Laravel's expected structure.
+In `resources/views/pages/dashboard.blade.php`:
 
-### 2.1 Recommended Directory Structure
-Move your assets to the `resources` directory if they aren't already there:
-- `app/src/scss/` -> `resources/scss/`
-- `app/src/scripts/` -> `resources/js/`
-- `app/src/images/` -> `public/images/` (for static access) or `resources/images/` (for Vite processing)
-
-### 2.2 Update `vite.config.js`
-Replace your current Vite configuration with the Laravel-optimized version:
-
-```javascript
-import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
-import path from 'path';
-
-export default defineConfig({
-    plugins: [
-        laravel({
-            input: [
-                'resources/scss/main.scss', 
-                'resources/js/app.js' // Point to your main entry file
-            ],
-            refresh: true,
-        }),
-    ],
-    resolve: {
-        alias: {
-            '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
-            '@': path.resolve(__dirname, 'resources/js'),
-        },
-    },
-});
-```
-
----
-
-## 3. Blade Architecture
-
-The repository already contains initial Blade layouts in `resources/views/layouts` and partials in `resources/views/partials`.
-
-### 3.1 Existing Layouts
-- `layouts.home`: Use for landing pages.
-- `layouts.admin`: Use for the main dashboard area.
-- `layouts.auth`: Use for login/register pages.
-
-### 3.2 Usage Example
-In your page views (e.g., `resources/views/pages/dashboard.blade.php`):
 ```php
 @extends('layouts.admin')
 
-@section('title', 'Dashboard | Xivig')
+@section('title', 'Dashboard | XIVIG')
 
 @section('content')
     <div class="container-fluid">
-        <!-- Dashboard Content -->
+        <div class="card-box p-4">
+            <h1 class="h4 fw-bold mb-2">Welcome, {{ auth()->user()->name ?? 'Architect' }}</h1>
+            <p class="text-muted mb-0">Backed by Laravel routes and CSRF-protected API requests.</p>
+        </div>
     </div>
 @endsection
 ```
 
 ---
 
-## 4. Completing the Migration
+## 4. Wiring Live Endpoints & Auth
 
-### 4.1 Routing (`routes/web.php`)
-Map your Blade views to routes:
+1. Keep `<meta name="csrf-token" content="{{ csrf_token() }}">` in `layouts/admin.blade.php` and `layouts/auth.blade.php`. XIVIG's `apiClient` (`src/assets/js/core/api-client.js`) reads this meta tag automatically and sends `X-CSRF-TOKEN` + `X-Requested-With: XMLHttpRequest` on every request.
+2. Configure `window.XIVIG_AUTH_CONFIG` before `main.js` / `auth.js` loads to submit auth forms via JSON `POST` or use standard Laravel Blade forms with `@csrf`.
+3. Protect non-public routes in `routes/web.php`:
 
 ```php
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('pages.xivig'); // Your landing page
-})->name('home');
-
-Route::get('/dashboard', function () {
-    return view('pages.dashboard');
-})->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', [XivigPageController::class, 'index'])->name('dashboard');
+});
 ```
 
-### 4.2 Image Paths
-The current HTML uses paths like `/app/src/images/`. In Laravel/Blade, update these to use the `asset()` helper:
-
-**Old:**
-`<img src="/app/src/images/logo.png">`
-
-**New (after moving to public/images):**
-`<img src="{{ asset('images/logo.png') }}">`
-
 ---
 
-## 5. Development Workflow
-
-1. **Terminal 1 (PHP Server):**
-   ```bash
-   php artisan serve
-   ```
-2. **Terminal 2 (Vite HMR):**
-   ```bash
-   npm run dev
-   ```
-3. **Production Build:**
-   ```bash
-   npm run build
-   ```
-
----
-
-## 6. Checklist for Production
-- [ ] Ensure all forms have `@csrf`.
-- [ ] Move any remaining static pages from `app/pages` to `resources/views/pages`.
-- [ ] Replace Handlebars-style `{{> partial}}` with Blade `@include('partials.partial')`.
-- [ ] Check `resources/js/app.js` (formerly `main.js`) for any hardcoded URL paths that need updating.
-- [ ] Validate that all SCSS variables are correctly imported in `main.scss`.
+## 5. Production Checklist
+- [ ] Run `npm run build:all` so `dist/` and `laravel-generated/` stay synchronized.
+- [ ] Ensure every mutating form includes `@csrf` or uses `apiClient` with `<meta name="csrf-token">`.
+- [ ] Replace demo `localStorage` stores with Eloquent models, FormRequest validation, and Laravel Policies.
+- [ ] Run `npm test` (which includes `laravel-generator.test.js`) before shipping.

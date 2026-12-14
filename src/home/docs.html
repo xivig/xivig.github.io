@@ -79,6 +79,8 @@
                             <a class="nav-link" href="#component-api"><span class="home-doc-index">05</span> Component API</a>
                             <a class="nav-link" href="#browser-support"><span class="home-doc-index">06</span> Browser &amp; Offline</a>
                             <a class="nav-link" href="#docs-faq"><span class="home-doc-index">07</span> Troubleshooting FAQ</a>
+                            <a class="nav-link" href="#starter-projects"><span class="home-doc-index">08</span> Starters &amp; Examples</a>
+                            <a class="nav-link" href="#migration-guides"><span class="home-doc-index">09</span> Migration Guides</a>
                         </nav>
 
                         <div id="homeDocFilterEmpty" class="small text-muted text-center py-3 d-none">
@@ -299,6 +301,63 @@ npm run dev</code></pre>
                                 </div>
                             </div>
                         </div>
+                    </article>
+
+                    <!-- 08 Starter Projects & Real Examples -->
+                    <article id="starter-projects" class="home-doc-section glass-card p-4 p-md-5 shadow-sm" data-doc-topic="starter projects minimal admin rest api brand landing examples">
+                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1 extra-small fw-bold mb-2">08 · STARTERS &amp; EXAMPLES</span>
+                        <h2 class="h3 fw-black text-dark mb-3">Starter Projects &amp; Real Integration Examples</h2>
+                        <p class="text-secondary mb-4">Start lean with 3 runnable templates in <code>starters/</code> instead of cloning 145+ demo pages, or copy end-to-end REST, auth, and ECharts recipes.</p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-4 border border-secondary border-opacity-15 h-100">
+                                    <h3 class="h6 fw-bold text-dark mb-1"><code>minimal-admin</code></h3>
+                                    <p class="small text-secondary mb-0">Vite 8 + Bootstrap 5.3 shell with Porcelain/Obsidian theme hydration and zero demo bloat.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-4 border border-secondary border-opacity-15 h-100">
+                                    <h3 class="h6 fw-bold text-dark mb-1"><code>rest-api-admin</code></h3>
+                                    <p class="small text-secondary mb-0">Includes Node 22 REST server (<code>server.mjs</code>), Vite <code>/api</code> proxy, live auth, and retry CRUD table.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-4 border border-secondary border-opacity-15 h-100">
+                                    <h3 class="h6 fw-bold text-dark mb-1"><code>brand-landing</code></h3>
+                                    <p class="small text-secondary mb-0">Vite 8 + Handlebars partials, hover-intent nav dropdown, and filterable docs template.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="home-doc-code mb-3">
+                            <div class="home-doc-code__head">
+                                <span>bash</span>
+                                <button type="button" class="btn btn-sm btn-link text-light text-decoration-none p-0 home-doc-copy" aria-label="Copy starter scaffold command">
+                                    <i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy
+                                </button>
+                            </div>
+                            <pre><code>npm run starter:create -- --list
+npm run starter:create -- --template=rest-api-admin --dir=../my-api-admin</code></pre>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="../documentation/index.html#guide=STARTER_PROJECTS.md" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Starter Projects Guide</a>
+                            <a href="../documentation/index.html#guide=REAL_EXAMPLES.md" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Real Examples Cookbook</a>
+                        </div>
+                    </article>
+
+                    <!-- 09 Migration Guides -->
+                    <article id="migration-guides" class="home-doc-section glass-card p-4 p-md-5 shadow-sm" data-doc-topic="migration upgrade gulp jquery bootstrap 4 v1.0 v1.1.2 laravel production">
+                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-1 extra-small fw-bold mb-2">09 · MIGRATION GUIDES</span>
+                        <h2 class="h3 fw-black text-dark mb-3">Upgrade &amp; Migration Checklists</h2>
+                        <p class="text-secondary mb-4">Structured migration paths for upgrading XIVIG <code>v1.0.x → v1.1.2</code>, replacing Gulp/jQuery/BS4 templates, or moving from Demo Mode to REST &amp; Laravel backends.</p>
+                        <ul class="small text-secondary mb-4 d-grid gap-2">
+                            <li><strong>XIVIG v1.0.x → v1.1.2:</strong> Single <code>src/</code> root, DOM-first <code>parseSidebarDom</code>, Studio schema <code>v3</code> auto-migration, and scoped <code>ExtensionRegistry</code>.</li>
+                            <li><strong>Gulp / BS4 / jQuery → XIVIG:</strong> Vite 8 + Node ESM tasks, <code>data-bs-*</code> attributes, <code>apiClient</code>, and <code>escapeHtml</code> XSS guards.</li>
+                            <li><strong>Demo Mode → Production:</strong> Configure <code>XIVIG_API_BASE_URL</code> &amp; <code>XIVIG_AUTH_CONFIG</code> or export Blade scaffolds via <code>npm run laravel:generate</code>.</li>
+                        </ul>
+                        <a href="../documentation/index.html#guide=MIGRATION_GUIDE.md" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Open Migration Guide <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
                     </article>
                 </div>
             </div>

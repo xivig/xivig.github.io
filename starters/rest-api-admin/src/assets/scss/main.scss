@@ -1,0 +1,25 @@
+@import "bootstrap/scss/bootstrap";
+
+:root {
+  --xv-brand: #4059e8;
+  --xv-canvas: #f6f8fc;
+  --xv-surface: #ffffff;
+  --xv-border: #e6ebf3;
+}
+
+[data-bs-theme="dark"] {
+  --xv-canvas: #0b0e14;
+  --xv-surface: #141821;
+  --xv-border: #242a38;
+}
+
+body {
+  background: var(--xv-canvas);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.xv-card {
+  background: var(--xv-surface);
+  border: 1px solid var(--xv-border);
+  border-radius: 14px;
+}

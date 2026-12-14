@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a UI, build pipeline, accessibility, or runtime bug in XIVIG
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue. Please provide clear reproduction steps.
+  - type: input
+    id: route
+    attributes:
+      label: Affected Page / File / Command
+      placeholder: "e.g. home/index.html, src/assets/js/home.js, npm run build"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Runtime Environment
+      options:
+        - Vite Dev Server (npm run dev)
+        - Production Build (dist/ via HTTP)
+        - Offline File Protocol (file://)
+        - Laravel Generated (laravel-generated/)
+        - Starter Project (starters/)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Click / hover ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Node.js & Browser Version
+      placeholder: "e.g. Node 22.x, Chrome 131 / Edge 131"

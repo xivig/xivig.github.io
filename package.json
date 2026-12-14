@@ -38,7 +38,8 @@
     "build:laravel": "node src/tasks/laravel/export-assets.js",
     "laravel:generate": "node src/tasks/laravel/generate.js",
     "standalone:generate": "node src/tasks/standalone/generate.js",
-    "dashboards:generate": "node src/tasks/standalone/generate.js"
+    "dashboards:generate": "node src/tasks/standalone/generate.js",
+    "starter:create": "node src/tasks/starter/create.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

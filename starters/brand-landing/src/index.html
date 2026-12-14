@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XIVIG Brand Starter</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('xivig-global-theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/scss/home.scss">
+</head>
+<body>
+  {{> header }}
+  <main class="container py-5">
+    <section class="py-5 text-center">
+      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3">STARTER TEMPLATE</span>
+      <h1 class="display-4 fw-bold mb-3">Ship Focused Product Docs &amp; Landing Pages.</h1>
+      <p class="lead text-body-secondary mx-auto mb-4" style="max-width: 600px;">
+        Clean Handlebars partials, Vite 8 bundling, hover-intent navigation, and instant Porcelain/Obsidian theming.
+      </p>
+      <a href="./docs.html" class="btn btn-primary btn-lg rounded-pill px-4">Read Documentation</a>
+    </section>
+  </main>
+  {{> footer }}
+  <script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

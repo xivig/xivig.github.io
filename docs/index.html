@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official XIVIG Elite documentation: setup, architecture, Porcelain &amp; Obsidian visual systems, build pipeline, Laravel scaffold, and automated gh-pages CI.">
+  <meta name="description" content="XIVIG Documentation — Guided onboarding, starter projects, REST/Laravel adapters, Studio tokens, and Extension SDK for the modular enterprise admin UI platform.">
   <meta name="theme-color" content="#101B33">
   <title>Documentation · XIVIG Elite Architect</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -77,7 +77,10 @@
           <summary class="nav-heading"><span>01 · Get Started</span><span class="nav-chevron" aria-hidden="true">⌄</span></summary>
           <div class="nav-group-links">
             <a class="nav-link active" href="#overview">Overview</a>
+            <a class="nav-link" href="#guided-paths">Guided paths</a>
             <a class="nav-link" href="#quick-start">Quick start</a>
+            <a class="nav-link" href="#starter-projects">Starter projects</a>
+            <a class="nav-link" href="#real-examples">Real examples</a>
             <a class="nav-link" href="#requirements">Requirements</a>
           </div>
         </details>
@@ -107,6 +110,7 @@
           <summary class="nav-heading"><span>04 · Integration</span><span class="nav-chevron" aria-hidden="true">⌄</span></summary>
           <div class="nav-group-links">
             <a class="nav-link" href="#laravel">Laravel scaffold</a>
+            <a class="nav-link" href="#migration-guides">Migration guides</a>
             <a class="nav-link" href="#security">Security model</a>
           </div>
         </details>
@@ -173,20 +177,46 @@
       </section>
 
       <section class="hero" id="overview" data-title="Overview">
-        <div class="eyebrow"><span class="pulse"></span> ELITE ARCHITECT EDITION</div>
-        <h1>Build with <span>XIVIG Elite.</span></h1>
-        <p class="hero-copy">Architecture, Porcelain Light &amp; Obsidian Dark design systems, Vite 8 build pipeline, Laravel Blade generation, and automated GitHub Pages CI — documented cleanly in one fast, offline-ready portal.</p>
+        <div class="eyebrow"><span class="pulse"></span> MODULAR ENTERPRISE ADMIN UI PLATFORM</div>
+        <h1>Build real apps with <span>XIVIG.</span></h1>
+        <p class="hero-copy">A modular enterprise admin UI platform for developers building real-world web applications—pairing XIVIG Studio tokens, pluggable REST/Laravel adapters, and lean starter projects on a Bootstrap 5.3 + Vite 8 foundation.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#quick-start">Get started <span>→</span></a>
-          <a class="button secondary" href="#architecture-guides">Browse <span id="hero-guides-count">19</span> Guides</a>
+          <a class="button primary" href="#guided-paths">Choose a path <span>→</span></a>
+          <a class="button secondary" href="#starter-projects">Starter projects</a>
+          <a class="button secondary" href="#architecture-guides">Browse <span id="hero-guides-count">23</span> Guides</a>
           <a class="button secondary" href="#api-reference">API Reference</a>
-          <a class="button secondary" href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </div>
         <div class="hero-stats" aria-label="Architecture highlights">
-          <div class="stat-card"><strong>135 Views</strong><span>FLATTENED HTTP + FILE://</span></div>
-          <div class="stat-card"><strong>Vite 8 + Sharp</strong><span>ZERO-GULP PIPELINE</span></div>
+          <div class="stat-card"><strong>3 Starters</strong><span>LEAN VITE 8 SCAFFOLDS</span></div>
+          <div class="stat-card"><strong>REST + Laravel</strong><span>PLUGGABLE DATA ADAPTER</span></div>
           <div class="stat-card"><strong>25 Components</strong><span>WCAG 2.2 AA &amp; STUDIO v3</span></div>
-          <div class="stat-card"><strong>Unit + E2E CI</strong><span>AUTOMATED QUALITY GATE</span></div>
+          <div class="stat-card"><strong>72+ Tests + E2E</strong><span>AUTOMATED QUALITY GATE</span></div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="guided-paths" data-title="Guided learning paths">
+        <div class="section-kicker">00 — GUIDED LEARNING PATHS</div>
+        <h2>Start by what you are building</h2>
+        <p>Don't read all 20+ manuals upfront. Pick the path that matches your goal today:</p>
+        <div class="info-grid">
+          <article>
+            <span class="tile-icon">01</span>
+            <h3>Start a Lean New App</h3>
+            <p>Scaffold a minimal Vite 8 shell in seconds without 145+ demo pages, then add only the views you need.</p>
+            <p style="margin-top:10px;"><button type="button" class="copy" data-open-guide="STARTER_PROJECTS.md">1. Starter Projects →</button> <button type="button" class="copy" data-open-guide="TEMPLATE_CREATION.md">2. Page Authoring →</button></p>
+          </article>
+          <article>
+            <span class="tile-icon">02</span>
+            <h3>Connect REST or Laravel</h3>
+            <p>Swap demo <code>localStorage</code> stores for live API endpoints via <code>XivigDataAdapter</code>, <code>XIVIG_AUTH_CONFIG</code>, and Laravel API stubs.</p>
+            <p style="margin-top:10px;"><button type="button" class="copy" data-open-guide="REAL_EXAMPLES.md">1. Real Examples →</button> <button type="button" class="copy" data-open-guide="LARAVEL_IMPLEMENTATION.md">2. Laravel Guide →</button></p>
+          </article>
+          <article>
+            <span class="tile-icon">03</span>
+            <h3>Customize &amp; Migrate</h3>
+            <p>Upgrade from v1.0.x or Gulp/jQuery, build Studio theme packages, and ship scoped extensions safely.</p>
+            <p style="margin-top:10px;"><button type="button" class="copy" data-open-guide="MIGRATION_GUIDE.md">1. Migration Guide →</button> <button type="button" class="copy" data-open-guide="EXTENSION_SDK.md">2. Extension SDK →</button></p>
+          </article>
         </div>
       </section>
 
@@ -216,6 +246,51 @@ npm run dev</code></pre>
           <div><b>2</b><span><strong>Develop in Vite</strong><small>Instant HMR on <code>src/</code></small></span></div>
           <div><b>3</b><span><strong>Build &amp; Verify</strong><small>Compiles <code>dist/</code> + tests</small></span></div>
         </div>
+      </section>
+
+      <section class="doc-section" id="starter-projects" data-title="Starter projects">
+        <div class="section-kicker">01B — STARTER PROJECTS</div>
+        <h2>Starter projects (<code>starters/</code>)</h2>
+        <p>Skip the 145-page showcase when starting a focused app. Scaffold one of 3 clean, self-contained starters with <code>npm run starter:create</code>.</p>
+        <div class="info-grid">
+          <article>
+            <h3>Minimal Admin (<code>minimal-admin</code>)</h3>
+            <p>Clean Vite 8 + Bootstrap 5.3 shell with Porcelain/Obsidian theme hydration, collapsible sidebar, and KPI overview.</p>
+          </article>
+          <article>
+            <h3>REST API Admin (<code>rest-api-admin</code>)</h3>
+            <p>Full-stack starter with Node 22 REST server (<code>server.mjs</code>), Vite <code>/api</code> proxy, live auth, skeleton, and retry CRUD table.</p>
+          </article>
+          <article>
+            <h3>Brand &amp; Docs (<code>brand-landing</code>)</h3>
+            <p>Vite 8 + Handlebars partials, sticky glass navbar with hover-intent dropdown, theme persistence, and filterable docs.</p>
+          </article>
+        </div>
+        <div class="code-head">
+          <span>BASH · SCAFFOLD STARTER</span>
+          <button type="button" class="copy" data-copy="npm run starter:create -- --list&#10;npm run starter:create -- --template=rest-api-admin --dir=../my-api-admin">Copy</button>
+        </div>
+        <pre><code>npm run starter:create -- --list
+npm run starter:create -- --template=rest-api-admin --dir=../my-api-admin</code></pre>
+        <p><button type="button" class="button secondary" data-open-guide="STARTER_PROJECTS.md">Open Starter Projects Guide →</button></p>
+      </section>
+
+      <section class="doc-section" id="real-examples" data-title="Real examples">
+        <div class="section-kicker">01C — REAL EXAMPLES</div>
+        <h2>Real-world integration examples</h2>
+        <p>Copy-ready patterns wired directly to XIVIG's runtime APIs (<code>apiClient</code>, <code>XivigUI</code>, <code>escapeHtml</code>, tree-shaken ECharts, and <code>ExtensionRegistry</code>).</p>
+        <div class="code-head">
+          <span>JAVASCRIPT · LIVE REST TABLE WITH SKELETON &amp; RETRY</span>
+          <button type="button" class="copy" data-copy="containerEl.innerHTML = XivigUI.renderSkeletonHtml({ type: 'table', rows: 4 });&#10;try {&#10;  const { items = [] } = await apiClient.get('/api/orders?page=1');&#10;  renderRows(items);&#10;} catch (err) {&#10;  containerEl.innerHTML = XivigUI.renderErrorStateHtml({ code: 'HTTP_' + (err.status || 'NET'), retryId: 'retryOrders' });&#10;}">Copy</button>
+        </div>
+        <pre><code>containerEl.innerHTML = XivigUI.renderSkeletonHtml({ type: 'table', rows: 4 });
+try {
+  const { items = [] } = await apiClient.get('/api/orders?page=1');
+  renderRows(items);
+} catch (err) {
+  containerEl.innerHTML = XivigUI.renderErrorStateHtml({ code: 'HTTP_' + (err.status || 'NET'), retryId: 'retryOrders' });
+}</code></pre>
+        <p><button type="button" class="button secondary" data-open-guide="REAL_EXAMPLES.md">Open All 5 Real-World Examples →</button></p>
       </section>
 
       <section class="doc-section" id="requirements" data-title="Requirements">
@@ -257,7 +332,14 @@ npm run dev</code></pre>
       <section class="doc-section" id="architecture-guides" data-title="Architecture guides">
         <div class="section-kicker">03B — MARKDOWN MANUALS</div>
         <h2>Architecture guides (<code>docs/guides/</code>)</h2>
-        <p>Select any guide below to render the full formatted manual inline — works seamlessly over HTTPS and local double-clicked <code>file://</code> browsing.</p>
+        <p>Filter manuals by onboarding track or select any guide below to read inline over HTTP or offline <code>file://</code>.</p>
+        <div class="guide-pills" id="guide-track-filters" role="group" aria-label="Filter guides by learning track">
+          <button type="button" class="guide-pill is-active" data-guide-track="all">All Guides</button>
+          <button type="button" class="guide-pill" data-guide-track="start">Start Lean</button>
+          <button type="button" class="guide-pill" data-guide-track="backend">REST &amp; Laravel</button>
+          <button type="button" class="guide-pill" data-guide-track="customize">Tokens &amp; Extensions</button>
+          <button type="button" class="guide-pill" data-guide-track="ops">Architecture &amp; QA</button>
+        </div>
         <div class="guide-pills" id="guide-pills-bar" role="tablist" aria-label="Select documentation guide"></div>
         <div class="info-grid" id="architecture-guides-grid">
           <article><h3><a href="./guides/BUILD_SYSTEM_GUIDE.md">Build System Guide</a></h3><p>Vite 8 bundling, Sharp WebP optimization, and output workflows.</p></article>
@@ -433,6 +515,25 @@ npm run dev</code></pre>
         </ul>
       </section>
 
+      <section class="doc-section" id="migration-guides" data-title="Migration guides">
+        <div class="section-kicker">12B — UPGRADES &amp; MIGRATION</div>
+        <h2>Migration guides</h2>
+        <p>Clear checklists for upgrading across XIVIG releases, moving off Gulp/jQuery/Bootstrap 4 templates, or transitioning from Demo Mode to REST/Laravel backends.</p>
+        <div class="md-table-wrap">
+          <table class="md-table">
+            <thead>
+              <tr><th>Migration Path</th><th>Key Changes</th><th>Verification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>XIVIG v1.0.x → v1.1.2</strong></td><td>Single <code>src/</code> root, DOM-first <code>parseSidebarDom</code>, Studio schema <code>v3</code>, scoped <code>ExtensionRegistry</code></td><td><code>npm run build &amp;&amp; npm test</code></td></tr>
+              <tr><td><strong>Gulp / BS4 / jQuery → XIVIG</strong></td><td>Vite 8 + Node ESM, <code>data-bs-*</code> attributes, <code>apiClient</code> + <code>escapeHtml</code></td><td><code>npm run lint:links</code></td></tr>
+              <tr><td><strong>Demo Mode → REST / Laravel</strong></td><td>Set <code>XIVIG_API_BASE_URL</code> &amp; <code>XIVIG_AUTH_CONFIG</code> or run <code>npm run laravel:generate</code></td><td><code>npm run test:e2e</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><button type="button" class="button secondary" data-open-guide="MIGRATION_GUIDE.md">Open Full Migration Guides →</button></p>
+      </section>
+
       <section class="doc-section" id="security" data-title="Security model">
         <div class="section-kicker">13 — SECURITY</div>
         <h2>Security notes</h2>
@@ -577,10 +678,13 @@ window.XIVIG_AUTH_CONFIG = {
     <aside class="toc" aria-label="On this page">
       <span>ON THIS PAGE</span>
       <a href="#quick-start" class="active">Quick start</a>
+      <a href="#starter-projects">Starter projects</a>
+      <a href="#real-examples">Real examples</a>
       <a href="#project-structure">Project structure</a>
       <a href="#architecture-guides">All Guides</a>
       <a href="#development">Development</a>
       <a href="#build">Build pipeline</a>
+      <a href="#migration-guides">Migration guides</a>
       <a href="#quality">Quality gate</a>
       <a href="#api-reference">API reference</a>
       <a href="#component-api">Component API</a>

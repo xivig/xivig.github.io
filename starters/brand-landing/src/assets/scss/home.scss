@@ -1,0 +1,22 @@
+@import "bootstrap/scss/bootstrap";
+
+.xv-glass-nav {
+  backdrop-filter: blur(12px);
+  background: rgba(var(--bs-body-bg-rgb), 0.88);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.xv-hover-dropdown {
+  display: inline-flex;
+  align-items: center;
+
+  @media (min-width: 992px) {
+    position: relative;
+
+    &.is-hover-open > .dropdown-menu,
+    &:hover > .dropdown-menu {
+      display: block;
+      margin-top: 0;
+    }
+  }
+}

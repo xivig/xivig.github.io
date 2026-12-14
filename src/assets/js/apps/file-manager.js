@@ -259,8 +259,8 @@ export const initFileManager = () => {
                                                         ? `<img src="${escapeHtml(resolveCmsAsset(f.url, 'dashboard-banner.png'))}" alt="${escapeHtml(f.name)}">`
                                                         : `<i class="bi ${meta.icon} text-${meta.accent}"></i>`}
                                                     <div class="file-item__actions">
-                                                        <button type="button" class="btn btn-light btn-sm rounded-circle p-0 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 28px; height: 28px;" data-fm-rename="${escapeHtml(f.id)}" title="Rename" aria-label="Rename ${escapeHtml(f.name)}"><i class="bi bi-pencil extra-small"></i></button>
-                                                        <button type="button" class="btn btn-light btn-sm rounded-circle text-danger p-0 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 28px; height: 28px;" data-fm-del="${escapeHtml(f.id)}" title="Delete" aria-label="Delete ${escapeHtml(f.name)}"><i class="bi bi-trash extra-small"></i></button>
+                                                        <button type="button" class="btn file-item__action-btn" data-fm-rename="${escapeHtml(f.id)}" title="Rename" aria-label="Rename ${escapeHtml(f.name)}"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                                                        <button type="button" class="btn file-item__action-btn file-item__action-btn--danger" data-fm-del="${escapeHtml(f.id)}" title="Delete" aria-label="Delete ${escapeHtml(f.name)}"><i class="bi bi-trash" aria-hidden="true"></i></button>
                                                     </div>
                                                 </div>
                                                 <div class="file-item__name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>

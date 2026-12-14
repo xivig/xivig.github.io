@@ -12,6 +12,7 @@ Define these globals before `main.js` loads to connect an external API backend, 
 | :--- | :--- | :--- | :--- |
 | `window.XIVIG_ROOT` | `string` | `'./'` | Relative asset/data root injected automatically across compiled `dist/*.html` views (`src/assets/js/core/static-data.js`). |
 | `window.XIVIG_API_BASE_URL` | `string` | `''` | Prefix prepended to relative endpoints passed to `apiClient` (`src/assets/js/core/api-client.js`). |
+| `window.XIVIG_DATA_CONFIG` | `object` | `{ mode: 'local', endpoints: {} }` | Switches `data-adapter.js` resources (`orders`, `courses`, `posts`, `projects`) between local demo storage and live REST endpoints (`mode: 'rest'`). |
 | `window.XIVIG_PROTOTYPE_MODE` | `boolean` | `true` | Enables safe demo mock handling when `apiClient.request()` targets placeholder routes (`#`, `/`). |
 | `window.XIVIG_AUTH_CONFIG` | `object` | `{ mode: 'demo', endpoints: {} }` | Switches `auth-demo.js` from static demo flows to live POST requests (`mode: 'live'`). |
 | `window.XIVIG_UPLOAD_URL` | `string` | `'#'` | Upload target consumed by Dropzone workflows (`src/assets/js/forms/form-plugins.js`). |
@@ -45,6 +46,29 @@ await apiClient.delete('/api/products/42');
 | `put` | `put(endpoint, body, options)` | Serializes non-`FormData` / non-string `body` as JSON and sends `PUT`. |
 | `delete` | `delete(endpoint, options)` | Sends `DELETE`. |
 | `initCsrf` | `initCsrf()` | Reads `meta[name="csrf-token"]` into default headers. |
+
+---
+
+## 2b. Pluggable Data Adapter (`src/assets/js/core/data-adapter.js`)
+
+Provides a unified async CRUD contract (`list`, `get`, `create`, `update`, `remove`) that runs against `localStorage` in `mode: 'local'` and against live REST endpoints (via `apiClient`) in `mode: 'rest'`:
+
+```javascript
+import { createResourceAdapter } from './core/data-adapter.js';
+
+window.XIVIG_DATA_CONFIG = {
+  mode: 'rest',
+  baseUrl: 'https://api.example.com',
+  endpoints: { orders: '/api/orders' },
+};
+
+const ordersAdapter = createResourceAdapter({
+  resource: 'orders',
+  storageKey: 'xivig_orders_v1',
+});
+
+const items = await ordersAdapter.list({ q: 'northwind' });
+```
 
 ---
 

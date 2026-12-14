@@ -422,6 +422,110 @@ function generateConfigViewsPhp(pageEntries) {
     return lines.join('\n');
 }
 
+function generateApiControllerPhp() {
+    return `<?php
+
+namespace App\\Http\\Controllers\\Api;
+
+use App\\Http\\Controllers\\Controller;
+use Illuminate\\Http\\JsonResponse;
+use Illuminate\\Http\\Request;
+
+class XivigApiController extends Controller
+{
+    public function health(): JsonResponse
+    {
+        return response()->json([
+            'ok' => true,
+            'service' => 'xivig-laravel-api',
+            'timestamp' => now()->toIso8601String(),
+        ]);
+    }
+
+    public function login(Request $request): JsonResponse
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:6'],
+        ]);
+
+        // Replace with Auth::attempt($credentials) or Sanctum token issuance
+        return response()->json([
+            'user' => ['email' => $credentials['email']],
+            'redirect' => url('/'),
+        ]);
+    }
+
+    public function index(Request $request, string $resource): JsonResponse
+    {
+        // Replace with Eloquent query / API Resource pagination per $resource
+        return response()->json([
+            'resource' => $resource,
+            'query' => $request->query('q', ''),
+            'items' => [],
+        ]);
+    }
+
+    public function store(Request $request, string $resource): JsonResponse
+    {
+        $payload = $request->all();
+
+        // Replace with FormRequest validation & Model::create($payload)
+        return response()->json([
+            'resource' => $resource,
+            'created' => $payload,
+        ], 201);
+    }
+
+    public function update(Request $request, string $resource, string $id): JsonResponse
+    {
+        // Replace with Model::findOrFail($id)->update(...)
+        return response()->json([
+            'resource' => $resource,
+            'id' => $id,
+            'updated' => $request->all(),
+        ]);
+    }
+
+    public function destroy(string $resource, string $id): JsonResponse
+    {
+        // Replace with Model::findOrFail($id)->delete()
+        return response()->json([
+            'resource' => $resource,
+            'deleted' => $id,
+        ]);
+    }
+}
+`;
+}
+
+function generateApiRoutesPhp() {
+    return `<?php
+
+use App\\Http\\Controllers\\Api\\XivigApiController;
+use Illuminate\\Support\\Facades\\Route;
+
+/*
+|--------------------------------------------------------------------------
+| XIVIG Generated API Routes (Compatible with window.XIVIG_DATA_CONFIG)
+|--------------------------------------------------------------------------
+| Pair with XivigDataAdapter (mode: 'rest') and XIVIG_AUTH_CONFIG.
+*/
+
+Route::get('/health', [XivigApiController::class, 'health'])->name('xivig.api.health');
+Route::post('/auth/login', [XivigApiController::class, 'login'])->name('xivig.api.login');
+
+Route::prefix('{resource}')
+    ->where('resource', 'orders|products|courses|posts|projects|users')
+    ->group(function () {
+        Route::get('/', [XivigApiController::class, 'index'])->name('xivig.api.index');
+        Route::post('/', [XivigApiController::class, 'store'])->name('xivig.api.store');
+        Route::put('/{id}', [XivigApiController::class, 'update'])->name('xivig.api.update');
+        Route::delete('/{id}', [XivigApiController::class, 'destroy'])->name('xivig.api.destroy');
+    });
+`;
+}
+
 export async function generateLaravelFromDist(options = {}) {
     const sourceDir = path.resolve(rootDir, options.sourceDir || options.docsDir || 'dist');
     const outputDir = path.resolve(rootDir, options.outputDir || 'laravel-generated');
@@ -440,7 +544,7 @@ export async function generateLaravelFromDist(options = {}) {
 
     await fsp.rm(outputDir, { recursive: true, force: true });
     await Promise.all([
-        fsp.mkdir(path.join(outputDir, 'app/Http/Controllers'), { recursive: true }),
+        fsp.mkdir(path.join(outputDir, 'app/Http/Controllers/Api'), { recursive: true }),
         fsp.mkdir(path.join(outputDir, 'config'), { recursive: true }),
         fsp.mkdir(path.join(outputDir, 'routes'), { recursive: true }),
         fsp.mkdir(path.join(outputDir, 'resources/views/layouts'), { recursive: true }),
@@ -535,6 +639,11 @@ export async function generateLaravelFromDist(options = {}) {
         'utf8'
     );
     await fsp.writeFile(
+        path.join(outputDir, 'app/Http/Controllers/Api/XivigApiController.php'),
+        generateApiControllerPhp(),
+        'utf8'
+    );
+    await fsp.writeFile(
         path.join(outputDir, 'config/xivig_views.php'),
         generateConfigViewsPhp(pageEntries),
         'utf8'
@@ -542,6 +651,11 @@ export async function generateLaravelFromDist(options = {}) {
     await fsp.writeFile(
         path.join(outputDir, 'routes/web.php'),
         generateRoutesPhp(pageEntries),
+        'utf8'
+    );
+    await fsp.writeFile(
+        path.join(outputDir, 'routes/api.php'),
+        generateApiRoutesPhp(),
         'utf8'
     );
 
@@ -593,7 +707,9 @@ export async function generateLaravelFromDist(options = {}) {
         layouts: ['layouts.admin', 'layouts.auth', 'layouts.home'],
         partials: ['partials.header', 'partials.sidebar', 'partials.right-sidebar', 'partials.footer'],
         routesFile: 'routes/web.php',
+        apiRoutesFile: 'routes/api.php',
         controller: 'app/Http/Controllers/XivigPageController.php',
+        apiController: 'app/Http/Controllers/Api/XivigApiController.php',
     };
     await fsp.writeFile(path.join(outputDir, 'artisan-manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
@@ -606,10 +722,11 @@ export async function generateLaravelFromDist(options = {}) {
         '',
         '1. Copy the generated directories into your Laravel project root:',
         '   - `app/Http/Controllers/XivigPageController.php` -> `app/Http/Controllers/`',
+        '   - `app/Http/Controllers/Api/XivigApiController.php` -> `app/Http/Controllers/Api/`',
         '   - `config/xivig_views.php` -> `config/`',
         '   - `resources/views/*` -> `resources/views/`',
         '   - `public/*` -> `public/`',
-        '   - Merge `routes/web.php` into your application `routes/web.php` (or `require __DIR__.\'/xivig.php\';`).',
+        '   - Merge `routes/web.php` and `routes/api.php` into your application routes.',
         '',
         '2. Ensure your Laravel `.env` `APP_URL` matches your local dev server (`php artisan serve`).',
         '',

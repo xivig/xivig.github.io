@@ -364,6 +364,32 @@
 
   const guides = Array.isArray(window.XIVIG_GUIDES_DATA) ? window.XIVIG_GUIDES_DATA : [];
   const pillsBar = document.querySelector('#guide-pills-bar');
+  const trackFiltersBar = document.querySelector('#guide-track-filters');
+  const GUIDE_TRACKS = {
+    'README.md': 'start',
+    'STARTER_PROJECTS.md': 'start',
+    'TEMPLATE_CREATION.md': 'start',
+    'HTML_STRUCTURE.md': 'start',
+    'REAL_EXAMPLES.md': 'backend',
+    'API_REFERENCE.md': 'backend',
+    'LARAVEL_IMPLEMENTATION.md': 'backend',
+    'LARAVEL_TEMPLATE_CREATION.md': 'backend',
+    'DESIGN_SYSTEM.md': 'customize',
+    'SCSS_ARCHITECTURE.md': 'customize',
+    'COMPONENT_API.md': 'customize',
+    'EXTENSION_SDK.md': 'customize',
+    'MIGRATION_GUIDE.md': 'customize',
+    'JS_ARCHITECTURE.md': 'ops',
+    'BUILD_SYSTEM_GUIDE.md': 'ops',
+    'GULP_WORKFLOW_GUIDE.md': 'ops',
+    'ACCESSIBILITY_VERIFICATION.md': 'ops',
+    'BROWSER_COMPATIBILITY.md': 'ops',
+    'TROUBLESHOOTING.md': 'ops',
+    'ROOT_DIRECTORY.md': 'ops',
+    'UTILITY_SCRIPTS.md': 'ops',
+    'RELEASES.md': 'ops',
+    'GEMINI.md': 'ops',
+  };
   const guidesGrid = document.querySelector('#architecture-guides-grid');
   const sideGuidesNav = document.querySelector('#sidebar-guides-nav');
   const topActions = document.querySelector('#doc-top-actions');
@@ -638,6 +664,7 @@
       guidesGrid.replaceChildren();
       guides.forEach((g) => {
         const card = document.createElement('article');
+        card.dataset.guideTrack = GUIDE_TRACKS[g.file] || 'ops';
         const h3 = document.createElement('h3');
         const a = document.createElement('a');
         a.href = g.path;
@@ -652,6 +679,26 @@
         meta.textContent = `${formatDate(g.lastUpdated)} · ${estimateReadMin(g.content)} min read · ${formatKb(g.content)}`;
         card.append(h3, desc, meta);
         guidesGrid.appendChild(card);
+      });
+    }
+
+    if (trackFiltersBar) {
+      trackFiltersBar.querySelectorAll('[data-guide-track]').forEach((trackBtn) => {
+        trackBtn.addEventListener('click', () => {
+          const track = trackBtn.dataset.guideTrack || 'all';
+          trackFiltersBar.querySelectorAll('[data-guide-track]').forEach((b) => b.classList.toggle('is-active', b === trackBtn));
+          if (pillsBar) {
+            pillsBar.querySelectorAll('[data-guide-file]').forEach((pill) => {
+              const gTrack = GUIDE_TRACKS[pill.dataset.guideFile] || 'ops';
+              pill.hidden = track !== 'all' && gTrack !== track;
+            });
+          }
+          if (guidesGrid) {
+            guidesGrid.querySelectorAll('article').forEach((card) => {
+              card.hidden = track !== 'all' && card.dataset.guideTrack !== track;
+            });
+          }
+        });
       });
     }
 

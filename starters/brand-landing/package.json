@@ -1,0 +1,23 @@
+{
+  "name": "xivig-brand-landing-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Vite 8 + Handlebars multi-page brand & docs starter with glassmorphic sticky nav, hover dropdown, and theme persistence.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0",
+    "vite": "^8.0.10",
+    "vite-plugin-handlebars": "^2.0.0"
+  }
+}

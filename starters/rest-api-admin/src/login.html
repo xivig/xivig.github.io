@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — XIVIG REST Starter</title>
+  <link rel="stylesheet" href="./assets/scss/main.scss">
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <main class="xv-card p-4 p-md-5" style="width: 100%; max-width: 420px;">
+    <a href="./index.html" class="small text-decoration-none d-inline-block mb-3">← Back to Orders</a>
+    <h1 class="h4 fw-bold mb-1">Live Backend Sign In</h1>
+    <p class="small text-body-secondary mb-4">Submits to <code>POST /api/auth/login</code>.</p>
+    <form id="liveLoginForm" novalidate>
+      <div class="mb-3">
+        <label for="loginEmail" class="form-label small fw-semibold">Work Email</label>
+        <input type="email" id="loginEmail" class="form-control" required value="architect@xivig.dev">
+      </div>
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label small fw-semibold">Password</label>
+        <input type="password" id="loginPassword" class="form-control" required value="secret123">
+      </div>
+      <div id="loginAlert" class="alert d-none py-2 small" role="alert"></div>
+      <button type="submit" class="btn btn-primary w-100 rounded-pill">Sign In</button>
+    </form>
+  </main>
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

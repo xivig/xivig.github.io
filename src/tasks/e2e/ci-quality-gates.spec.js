@@ -484,6 +484,21 @@ test.describe('XIVIG CI Quality Gates (Responsive, WCAG 2.2 AA, Visual & All 7 S
         await page.goto('/home/index.html#academy', { waitUntil: 'load' });
         await expect(page.locator('#academy')).toBeInViewport();
 
+        // Academy dropdown opens smoothly on hover, stays open over menu, and supports click/Escape
+        const academyItem = page.locator('.home-academy-nav-item');
+        const academyMenu = academyItem.locator('.home-academy-menu');
+        await academyItem.locator('.home-academy-link').hover();
+        await expect(academyMenu).toBeVisible();
+        await expect(academyMenu).toHaveCSS('opacity', '1');
+        await academyMenu.locator('.home-academy-menu__item').first().hover();
+        await expect(academyMenu).toBeVisible();
+        await page.mouse.move(20, 20);
+        await expect(academyMenu).toHaveCSS('visibility', 'hidden');
+        await page.locator('#academyNavDropdown').click();
+        await expect(academyMenu).toHaveClass(/\bshow\b/);
+        await page.keyboard.press('Escape');
+        await expect(academyMenu).not.toHaveClass(/\bshow\b/);
+
         await page.goto('/home/learning-paths.html', { waitUntil: 'load' });
         await expect(page.locator('h1')).toContainText('Learning Paths');
         await expect(page.locator('#learningPathsRoot article')).toHaveCount(4);
