@@ -18,3 +18,4 @@ Thumbs.db
 scratch/
 test-results/
 playwright-report/
+starters/**/.data/

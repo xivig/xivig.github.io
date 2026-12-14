@@ -3,6 +3,7 @@ name: Build, Verify & Deploy to gh-pages
 on:
   push:
     branches: ["main"]
+    tags: ["v*"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -42,17 +43,17 @@ jobs:
         run: npm run verify:reproducible
 
       - name: Package & Attest Release Artifact Provenance
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         run: tar -czf xivig-dist.tar.gz -C dist .
 
       - name: Attest Build Provenance
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: xivig-dist.tar.gz
 
       - name: Upload Verified Build Archive
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: actions/upload-artifact@v7
         with:
           name: xivig-dist-bundle
@@ -60,7 +61,7 @@ jobs:
           retention-days: 30
 
       - name: Remove Temporary Archive Before Deploy
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         run: rm -f xivig-dist.tar.gz
 
       - name: Deploy Production Build

@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import http from 'node:http';
+import os from 'node:os';
+import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
@@ -152,40 +154,97 @@ test.describe('XIVIG Functional Audit Suite (CRUD Persistence, Forms, Auth, RBAC
         expect(capturedAuthRequest?.body?.email).toBe('live@xivig.dev');
         await page.unroute('**/api/auth/login');
 
-        // C. Verify starters/rest-api-admin/server.mjs live HTTP API endpoints
-        const apiProc = spawn(process.execPath, [path.resolve('starters/rest-api-admin/server.mjs')], {
-            env: { ...process.env, API_PORT: '4189' },
-            stdio: ['ignore', 'pipe', 'pipe'],
-        });
-        try {
-            await new Promise((resolve, reject) => {
+        // C. Verify starters/rest-api-admin/server.mjs live HTTP API, RBAC, pagination, and disk persistence across restarts
+        const tmpDbDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'xivig-api-db-'));
+        const tmpDbPath = path.join(tmpDbDir, 'orders.json');
+        const startStarterServer = (extraEnv = {}) => {
+            const proc = spawn(process.execPath, [path.resolve('starters/rest-api-admin/server.mjs')], {
+                env: { ...process.env, API_PORT: '4189', XIVIG_ORDERS_DB: tmpDbPath, ...extraEnv },
+                stdio: ['ignore', 'pipe', 'pipe'],
+            });
+            const ready = new Promise((resolve, reject) => {
                 const timer = setTimeout(() => reject(new Error('Starter API server startup timeout')), 5000);
-                apiProc.stdout.on('data', (chunk) => {
+                proc.stdout.on('data', (chunk) => {
                     if (String(chunk).includes('listening')) {
                         clearTimeout(timer);
                         resolve();
                     }
                 });
             });
+            return { proc, ready };
+        };
+
+        let srv = startStarterServer({ XIVIG_API_REQUIRE_AUTH: '1' });
+        let createdOrderId = '';
+        try {
+            await srv.ready;
 
             const healthRes = await fetch('http://127.0.0.1:4189/api/health').then((r) => r.json());
             expect(healthRes.ok).toBe(true);
+            expect(healthRes.requireAuth).toBe(true);
+
+            // Unauthenticated request blocked with 401 when XIVIG_API_REQUIRE_AUTH=1
+            const unauthRes = await fetch('http://127.0.0.1:4189/api/orders');
+            expect(unauthRes.status).toBe(401);
+
+            // Viewer session can read but is blocked with 403 on write/delete mutations
+            const viewerLogin = await fetch('http://127.0.0.1:4189/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: 'viewer@xivig.dev', password: 'secret123', role: 'viewer' }),
+            }).then((r) => r.json());
+            expect(viewerLogin.user.role).toBe('viewer');
+
+            const viewerRead = await fetch('http://127.0.0.1:4189/api/orders?page=1&pageSize=2', {
+                headers: { Authorization: `Bearer ${viewerLogin.token}` },
+            });
+            expect(viewerRead.status).toBe(200);
+            const paged = await viewerRead.json();
+            expect(paged.items.length).toBe(2);
+            expect(paged.totalPages).toBeGreaterThanOrEqual(2);
+
+            const viewerWrite = await fetch('http://127.0.0.1:4189/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${viewerLogin.token}` },
+                body: JSON.stringify({ customer: 'Blocked Viewer Corp', total: 500 }),
+            });
+            expect(viewerWrite.status).toBe(403);
+
+            // Admin session creates persisted order
+            const adminLogin = await fetch('http://127.0.0.1:4189/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: 'architect@xivig.dev', password: 'secret123', role: 'admin' }),
+            }).then((r) => r.json());
 
             const createRes = await fetch('http://127.0.0.1:4189/api/orders', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminLogin.token}` },
                 body: JSON.stringify({ customer: 'Playwright Audit Corp', total: 1999 }),
             });
             expect(createRes.status).toBe(201);
             const created = await createRes.json();
+            createdOrderId = created.id;
 
-            const listRes = await fetch('http://127.0.0.1:4189/api/orders?q=Playwright').then((r) => r.json());
-            expect(listRes.items.some((i) => i.id === created.id)).toBe(true);
+            // Restart server and verify order persists on disk + existing token remains valid
+            srv.proc.kill();
+            await new Promise((r) => setTimeout(r, 250));
+            srv = startStarterServer({ XIVIG_API_REQUIRE_AUTH: '1' });
+            await srv.ready;
 
-            const delRes = await fetch(`http://127.0.0.1:4189/api/orders/${created.id}`, { method: 'DELETE' });
+            const persistedList = await fetch('http://127.0.0.1:4189/api/orders?q=Playwright', {
+                headers: { Authorization: `Bearer ${adminLogin.token}` },
+            }).then((r) => r.json());
+            expect(persistedList.items.some((i) => i.id === createdOrderId)).toBe(true);
+
+            const delRes = await fetch(`http://127.0.0.1:4189/api/orders/${createdOrderId}`, {
+                method: 'DELETE',
+                headers: { Authorization: `Bearer ${adminLogin.token}` },
+            });
             expect(delRes.status).toBe(200);
         } finally {
-            apiProc.kill();
+            srv.proc.kill();
+            await fsp.rm(tmpDbDir, { recursive: true, force: true });
         }
 
         expect(pageErrors).toEqual([]);

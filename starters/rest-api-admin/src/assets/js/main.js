@@ -1,4 +1,4 @@
-import { apiClient, escapeHtml } from './api.js';
+import { apiClient, escapeHtml, setStoredToken } from './api.js';
 
 const ordersState = document.getElementById('ordersState');
 const orderCount = document.getElementById('orderCount');
@@ -8,15 +8,39 @@ const simulateErrorBtn = document.getElementById('simulateErrorBtn');
 const createOrderForm = document.getElementById('createOrderForm');
 const formFeedback = document.getElementById('formFeedback');
 const liveLoginForm = document.getElementById('liveLoginForm');
+const sessionRoleBadge = document.getElementById('sessionRoleBadge');
+const logoutBtn = document.getElementById('logoutBtn');
+let currentPage = 1;
+const pageSize = 5;
 
-async function loadOrders({ fail = false } = {}) {
+async function syncSessionHeader() {
+  if (!sessionRoleBadge) return;
+  try {
+    const res = await apiClient.get('/api/auth/session', { retries: 0 });
+    if (res.user) {
+      sessionRoleBadge.textContent = `${res.user.email} (${res.user.role})`;
+      logoutBtn?.classList.remove('d-none');
+    } else {
+      sessionRoleBadge.textContent = res.requireAuth ? 'Signed out' : 'Anonymous starter mode';
+      logoutBtn?.classList.add('d-none');
+    }
+  } catch {
+    sessionRoleBadge.textContent = 'Session expired';
+  }
+}
+
+async function loadOrders({ fail = false, page = currentPage } = {}) {
   if (!ordersState) return;
   ordersState.innerHTML = '<div class="placeholder-glow py-3"><span class="placeholder col-12 mb-2"></span><span class="placeholder col-9"></span></div>';
 
   try {
     const q = encodeURIComponent(orderSearch?.value || '');
-    const data = await apiClient.get(`/api/orders?q=${q}${fail ? '&fail=1' : ''}`);
-    if (orderCount) orderCount.textContent = `${data.total} orders`;
+    const data = await apiClient.get(
+      `/api/orders?q=${q}&page=${page}&pageSize=${pageSize}${fail ? '&fail=1' : ''}`,
+      fail ? { retries: 0 } : {}
+    );
+    currentPage = data.page || 1;
+    if (orderCount) orderCount.textContent = `${data.total} orders (page ${currentPage}/${data.totalPages || 1})`;
 
     if (!data.items.length) {
       ordersState.innerHTML = '<div class="text-center text-body-secondary py-4 small">No orders match this filter.</div>';
@@ -39,12 +63,24 @@ async function loadOrders({ fail = false } = {}) {
             `).join('')}
           </tbody>
         </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pt-3">
+        <button type="button" id="prevOrdersPageBtn" class="btn btn-sm btn-outline-secondary rounded-pill" ${currentPage <= 1 ? 'disabled' : ''}>Prev</button>
+        <span class="small text-body-secondary">Page ${currentPage} of ${data.totalPages || 1}</span>
+        <button type="button" id="nextOrdersPageBtn" class="btn btn-sm btn-outline-secondary rounded-pill" ${currentPage >= (data.totalPages || 1) ? 'disabled' : ''}>Next</button>
       </div>`;
+
+    document.getElementById('prevOrdersPageBtn')?.addEventListener('click', () => loadOrders({ page: Math.max(1, currentPage - 1) }));
+    document.getElementById('nextOrdersPageBtn')?.addEventListener('click', () => loadOrders({ page: currentPage + 1 }));
 
     ordersState.querySelectorAll('[data-delete-id]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        await apiClient.delete(`/api/orders/${encodeURIComponent(btn.dataset.deleteId)}`);
-        await loadOrders();
+        try {
+          await apiClient.delete(`/api/orders/${encodeURIComponent(btn.dataset.deleteId)}`);
+          await loadOrders();
+        } catch (err) {
+          if (formFeedback) formFeedback.textContent = err.message;
+        }
       });
     });
   } catch (err) {
@@ -57,9 +93,19 @@ async function loadOrders({ fail = false } = {}) {
   }
 }
 
-orderSearch?.addEventListener('input', () => loadOrders());
+orderSearch?.addEventListener('input', () => {
+  currentPage = 1;
+  loadOrders({ page: 1 });
+});
 reloadBtn?.addEventListener('click', () => loadOrders());
 simulateErrorBtn?.addEventListener('click', () => loadOrders({ fail: true }));
+
+logoutBtn?.addEventListener('click', async () => {
+  await apiClient.post('/api/auth/logout', {}).catch(() => {});
+  setStoredToken('');
+  await syncSessionHeader();
+  await loadOrders();
+});
 
 createOrderForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -69,7 +115,7 @@ createOrderForm?.addEventListener('submit', async (e) => {
     const created = await apiClient.post('/api/orders', { customer, total });
     if (formFeedback) formFeedback.textContent = `Created ${created.id}`;
     createOrderForm.reset();
-    await loadOrders();
+    await loadOrders({ page: 1 });
   } catch (err) {
     if (formFeedback) formFeedback.textContent = err.message;
   }
@@ -80,13 +126,15 @@ liveLoginForm?.addEventListener('submit', async (e) => {
   const alertEl = document.getElementById('loginAlert');
   const email = document.getElementById('loginEmail')?.value;
   const password = document.getElementById('loginPassword')?.value;
+  const role = document.getElementById('loginRole')?.value || 'admin';
   try {
-    const res = await apiClient.post('/api/auth/login', { email, password });
+    const res = await apiClient.post('/api/auth/login', { email, password, role });
+    if (res.token) setStoredToken(res.token);
     if (alertEl) {
       alertEl.className = 'alert alert-success py-2 small';
-      alertEl.textContent = `Signed in as ${res.user.email}. Redirecting...`;
+      alertEl.textContent = `Signed in as ${res.user.email} (${res.user.role}). Redirecting...`;
     }
-    setTimeout(() => { window.location.href = './index.html'; }, 600);
+    setTimeout(() => { window.location.href = './index.html'; }, 500);
   } catch (err) {
     if (alertEl) {
       alertEl.className = 'alert alert-danger py-2 small';
@@ -95,4 +143,7 @@ liveLoginForm?.addEventListener('submit', async (e) => {
   }
 });
 
-if (ordersState) loadOrders();
+if (ordersState) {
+  syncSessionHeader();
+  loadOrders();
+}

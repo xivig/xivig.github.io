@@ -20,6 +20,14 @@
         <label for="loginPassword" class="form-label small fw-semibold">Password</label>
         <input type="password" id="loginPassword" class="form-control" required value="secret123">
       </div>
+      <div class="mb-3">
+        <label for="loginRole" class="form-label small fw-semibold">Session Role (Server RBAC)</label>
+        <select id="loginRole" class="form-select">
+          <option value="admin" selected>Admin (Full CRUD)</option>
+          <option value="editor">Editor (Create &amp; Update)</option>
+          <option value="viewer">Viewer (Read-Only · 403 on Mutations)</option>
+        </select>
+      </div>
       <div id="loginAlert" class="alert d-none py-2 small" role="alert"></div>
       <button type="submit" class="btn btn-primary w-100 rounded-pill">Sign In</button>
     </form>

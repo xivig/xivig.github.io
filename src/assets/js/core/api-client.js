@@ -33,7 +33,7 @@ class XivigApiClient {
     }
 
     /**
-     * Centralized request handler with timeout and error mapping
+     * Centralized request handler with idempotent retry/backoff, 401 session-expiry hook, and timeout mapping
      */
     async request(endpoint, options = {}) {
         this.initCsrf();
@@ -55,49 +55,122 @@ class XivigApiClient {
             };
         }
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), this.config.timeout);
+        const method = String(options.method || 'GET').toUpperCase();
+        const isIdempotent = method === 'GET' || method === 'HEAD';
+        const maxRetries = Number.isFinite(Number(options.retries))
+            ? Math.max(0, Number(options.retries))
+            : (isIdempotent ? 2 : 0);
+        const retryDelayMs = Number.isFinite(Number(options.retryDelayMs))
+            ? Math.max(0, Number(options.retryDelayMs))
+            : 200;
+        const timeoutMs = Number.isFinite(Number(options.timeout))
+            ? Math.max(100, Number(options.timeout))
+            : this.config.timeout;
+        const transientStatuses = new Set([502, 503, 504]);
 
+        for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+            try {
+                const headers = { ...this.config.headers, ...(options.headers || {}) };
+
+                // If body is FormData, let browser set Content-Type with boundary
+                if (options.body instanceof FormData) {
+                    delete headers['Content-Type'];
+                }
+
+                const fetchOptions = { ...options };
+                delete fetchOptions.retries;
+                delete fetchOptions.retryDelayMs;
+                delete fetchOptions.timeout;
+                delete fetchOptions.silent;
+                delete fetchOptions.skipAuthRedirect;
+
+                const response = await fetch(url, {
+                    ...fetchOptions,
+                    method,
+                    headers,
+                    signal: options.signal || controller.signal
+                });
+
+                clearTimeout(timeoutId);
+
+                let data;
+                const contentType = response.headers?.get?.('content-type') || '';
+                if (contentType.includes('application/json')) {
+                    data = await response.json();
+                } else {
+                    data = await response.text();
+                }
+
+                if (!response.ok) {
+                    const error = new Error(data?.message || `HTTP ${response.status}: Request failed`);
+                    error.status = response.status;
+                    error.data = data;
+
+                    if (attempt < maxRetries && transientStatuses.has(response.status)) {
+                        await new Promise((r) => setTimeout(r, retryDelayMs * (attempt + 1)));
+                        continue;
+                    }
+
+                    if (response.status === 401) {
+                        this.handleUnauthorized(error, endpoint, options);
+                    }
+                    throw error;
+                }
+
+                return {
+                    ok: true,
+                    status: response.status,
+                    data
+                };
+            } catch (err) {
+                clearTimeout(timeoutId);
+                const isTransientError = !err?.status && (err?.name === 'AbortError' || err instanceof TypeError);
+                if (attempt < maxRetries && isTransientError && !options.signal?.aborted) {
+                    await new Promise((r) => setTimeout(r, retryDelayMs * (attempt + 1)));
+                    continue;
+                }
+                if (!options.silent) {
+                    this.handleError(err, endpoint);
+                }
+                throw err;
+            }
+        }
+    }
+
+    /**
+     * Handle expired or unauthorized (401) session responses uniformly
+     */
+    handleUnauthorized(error, endpoint, options = {}) {
+        if (typeof window === 'undefined') return;
+        const authCfg = window.XIVIG_AUTH_CONFIG;
         try {
-            const headers = { ...this.config.headers, ...(options.headers || {}) };
-            
-            // If body is FormData, let browser set Content-Type with boundary
-            if (options.body instanceof FormData) {
-                delete headers['Content-Type'];
+            if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('xivig:session-expired', {
+                    detail: { status: 401, endpoint, message: error?.message || 'Session expired' }
+                }));
             }
-
-            const response = await fetch(url, {
-                ...options,
-                headers,
-                signal: controller.signal
-            });
-
-            clearTimeout(timeoutId);
-
-            let data;
-            const contentType = response.headers.get('content-type') || '';
-            if (contentType.includes('application/json')) {
-                data = await response.json();
-            } else {
-                data = await response.text();
+        } catch {
+            // Ignore CustomEvent issues in restricted test environments
+        }
+        if (typeof authCfg?.onUnauthorized === 'function') {
+            try {
+                authCfg.onUnauthorized(error, endpoint);
+            } catch {
+                // Keep API rejection intact if custom handler throws
             }
-
-            if (!response.ok) {
-                const error = new Error(data?.message || `HTTP ${response.status}: Request failed`);
-                error.status = response.status;
-                error.data = data;
-                throw error;
-            }
-
-            return {
-                ok: true,
-                status: response.status,
-                data
-            };
-        } catch (err) {
-            clearTimeout(timeoutId);
-            this.handleError(err, endpoint);
-            throw err;
+        }
+        if (
+            !options.skipAuthRedirect &&
+            typeof authCfg?.loginUrl === 'string' &&
+            authCfg.loginUrl.trim() &&
+            !/^\s*(javascript|data|vbscript):/i.test(authCfg.loginUrl) &&
+            window.location &&
+            !window.location.href.includes(authCfg.loginUrl)
+        ) {
+            window.location.href = authCfg.loginUrl;
         }
     }
 

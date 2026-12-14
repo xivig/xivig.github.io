@@ -82,34 +82,68 @@ export function createResourceAdapter({
         getMode() {
             return isRestAdapterMode(resource) ? 'rest' : 'local';
         },
-        async list(params = {}) {
+        async list(params = {}, requestOptions = {}) {
+            const paged = await this.listPaginated(params, requestOptions);
+            return paged.items;
+        },
+        async listPaginated(params = {}, requestOptions = {}) {
+            const requestedPage = Math.max(1, Number(params.page) || 1);
+            const requestedPageSize = Number(params.pageSize) > 0 ? Number(params.pageSize) : 0;
+
             if (isRestAdapterMode(resource)) {
                 const url = `${resolveEndpoint(resource, endpoint)}${buildQuery(params)}`;
-                const body = extractPayload(await apiClient.get(url));
-                const list = Array.isArray(body) ? body : (Array.isArray(body?.items) ? body.items : []);
-                return list.map(normalize);
+                const body = extractPayload(await apiClient.get(url, requestOptions));
+                const rawList = Array.isArray(body) ? body : (Array.isArray(body?.items) ? body.items : []);
+                const items = rawList.map(normalize);
+                const total = Number.isFinite(Number(body?.total))
+                    ? Number(body.total)
+                    : (Number.isFinite(Number(body?.meta?.total)) ? Number(body.meta.total) : items.length);
+                const page = Number.isFinite(Number(body?.page))
+                    ? Number(body.page)
+                    : (Number.isFinite(Number(body?.meta?.page)) ? Number(body.meta.page) : requestedPage);
+                const pageSize = Number.isFinite(Number(body?.pageSize))
+                    ? Number(body.pageSize)
+                    : (Number.isFinite(Number(body?.meta?.pageSize)) ? Number(body.meta.pageSize) : (requestedPageSize || items.length || 10));
+                const totalPages = Number.isFinite(Number(body?.totalPages))
+                    ? Number(body.totalPages)
+                    : Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
+                return { items, total, page, pageSize, totalPages };
             }
+
             let items = readLocalCollection(scopedKey, seed).map(normalize);
             const q = String(params.q || '').trim().toLowerCase();
             if (q) {
                 items = items.filter((item) => JSON.stringify(item).toLowerCase().includes(q));
             }
-            return items;
+            const total = items.length;
+            if (requestedPageSize > 0) {
+                const totalPages = Math.max(1, Math.ceil(total / requestedPageSize));
+                const safePage = Math.min(requestedPage, totalPages);
+                const start = (safePage - 1) * requestedPageSize;
+                return {
+                    items: items.slice(start, start + requestedPageSize),
+                    total,
+                    page: safePage,
+                    pageSize: requestedPageSize,
+                    totalPages,
+                };
+            }
+            return { items, total, page: 1, pageSize: Math.max(1, total), totalPages: 1 };
         },
-        async get(id) {
+        async get(id, requestOptions = {}) {
             if (isRestAdapterMode(resource)) {
                 const url = `${resolveEndpoint(resource, endpoint)}/${encodeURIComponent(id)}`;
-                return normalize(extractPayload(await apiClient.get(url)));
+                return normalize(extractPayload(await apiClient.get(url, requestOptions)));
             }
             const items = readLocalCollection(scopedKey, seed);
             const found = items.find((item) => String(item[idField]) === String(id));
             if (!found) throw new Error(`${resource} item "${id}" not found.`);
             return normalize(found);
         },
-        async create(payload = {}) {
+        async create(payload = {}, requestOptions = {}) {
             if (isRestAdapterMode(resource)) {
                 const url = resolveEndpoint(resource, endpoint);
-                return normalize(extractPayload(await apiClient.post(url, payload)));
+                return normalize(extractPayload(await apiClient.post(url, payload, requestOptions)));
             }
             const items = readLocalCollection(scopedKey, seed);
             const generatedId = payload[idField] || `${resource.slice(0, 3).toUpperCase()}-${Date.now().toString(36)}`;
@@ -118,10 +152,10 @@ export function createResourceAdapter({
             writeLocalCollection(scopedKey, items);
             return created;
         },
-        async update(id, patch = {}) {
+        async update(id, patch = {}, requestOptions = {}) {
             if (isRestAdapterMode(resource)) {
                 const url = `${resolveEndpoint(resource, endpoint)}/${encodeURIComponent(id)}`;
-                return normalize(extractPayload(await apiClient.put(url, patch)));
+                return normalize(extractPayload(await apiClient.put(url, patch, requestOptions)));
             }
             const items = readLocalCollection(scopedKey, seed);
             const idx = items.findIndex((item) => String(item[idField]) === String(id));
@@ -130,10 +164,10 @@ export function createResourceAdapter({
             writeLocalCollection(scopedKey, items);
             return items[idx];
         },
-        async remove(id) {
+        async remove(id, requestOptions = {}) {
             if (isRestAdapterMode(resource)) {
                 const url = `${resolveEndpoint(resource, endpoint)}/${encodeURIComponent(id)}`;
-                return extractPayload(await apiClient.delete(url));
+                return extractPayload(await apiClient.delete(url, requestOptions));
             }
             const items = readLocalCollection(scopedKey, seed);
             const next = items.filter((item) => String(item[idField]) !== String(id));

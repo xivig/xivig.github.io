@@ -106,6 +106,97 @@ test('Data Adapter: rest mode dispatches HTTP CRUD via apiClient', async () => {
   });
 });
 
+test('Data Adapter: listPaginated preserves server metadata & local slicing', async () => {
+  await withMockBrowserGlobals(async () => {
+    const seed = [
+      { id: 'ORD-1', customer: 'Alpha' },
+      { id: 'ORD-2', customer: 'Beta' },
+      { id: 'ORD-3', customer: 'Gamma' },
+      { id: 'ORD-4', customer: 'Delta' },
+      { id: 'ORD-5', customer: 'Epsilon' },
+    ];
+    const localAdapter = createResourceAdapter({ resource: 'orders', storageKey: 'test_paginated_orders', seed });
+    const page2 = await localAdapter.listPaginated({ page: 2, pageSize: 2 });
+    assert.equal(page2.total, 5);
+    assert.equal(page2.page, 2);
+    assert.equal(page2.totalPages, 3);
+    assert.deepEqual(page2.items.map((x) => x.id), ['ORD-3', 'ORD-4']);
+
+    globalThis.window.XIVIG_DATA_CONFIG = { mode: 'rest', endpoints: { orders: '/api/orders' } };
+    globalThis.fetch = async (url) => {
+      assert.equal(url, '/api/orders?page=2&pageSize=2');
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json' },
+        json: async () => ({ items: [{ id: 'ORD-3' }], total: 5, page: 2, pageSize: 2, totalPages: 3 }),
+      };
+    };
+    const restPage = await localAdapter.listPaginated({ page: 2, pageSize: 2 });
+    assert.equal(restPage.total, 5);
+    assert.equal(restPage.totalPages, 3);
+    assert.equal(restPage.items[0].id, 'ORD-3');
+  });
+});
+
+test('API Client: retries transient GET 503, skips mutation retry, and dispatches 401 session expiry', async () => {
+  await withMockBrowserGlobals(async () => {
+    const events = [];
+    let unauthorizedCalled = false;
+    globalThis.window.dispatchEvent = (evt) => events.push(evt.type);
+    globalThis.window.XIVIG_AUTH_CONFIG = {
+      onUnauthorized: () => { unauthorizedCalled = true; },
+    };
+
+    const { apiClient } = await import('../../assets/js/core/api-client.js');
+
+    let getCalls = 0;
+    globalThis.fetch = async () => {
+      getCalls += 1;
+      if (getCalls === 1) {
+        return {
+          ok: false,
+          status: 503,
+          headers: { get: () => 'application/json' },
+          json: async () => ({ message: 'Temporary overload' }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json' },
+        json: async () => ({ ok: true }),
+      };
+    };
+
+    const res = await apiClient.get('/api/health', { retryDelayMs: 5, silent: true });
+    assert.equal(res.data.ok, true);
+    assert.equal(getCalls, 2);
+
+    let postCalls = 0;
+    globalThis.fetch = async () => {
+      postCalls += 1;
+      return {
+        ok: false,
+        status: 503,
+        headers: { get: () => 'application/json' },
+        json: async () => ({ message: 'No retry for POST' }),
+      };
+    };
+    await assert.rejects(() => apiClient.post('/api/orders', { total: 10 }, { retryDelayMs: 5, silent: true }), /No retry for POST/);
+    assert.equal(postCalls, 1);
+
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 401,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ message: 'Token expired' }),
+    });
+    await assert.rejects(() => apiClient.get('/api/orders', { retries: 0, silent: true }), /Token expired/);
+    assert.equal(unauthorizedCalled, true);
+  });
+});
+
 test('Ecosystem & Guided Docs: contributing, templates, Extension SDK & guided tracks exist', () => {
   const requiredPaths = [
     'CONTRIBUTING.md',
