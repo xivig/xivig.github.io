@@ -39,8 +39,8 @@ jobs:
       - name: Install Playwright Chromium Browser
         run: npx playwright install --with-deps chromium
 
-      - name: Verify Clean-Install Parity & Complete Quality Gates
-        run: npm run verify:clean -- --check-only && npm run ci && npm run verify:laravel -- --require-php
+      - name: Run Complete Quality Gates & Verify Clean-Install + PHP Laravel
+        run: npm run ci && npm run verify:clean -- --check-only && npm run verify:laravel -- --require-php
 
       - name: Verify Starter Project Installations & Builds
         run: npm run verify:starters
