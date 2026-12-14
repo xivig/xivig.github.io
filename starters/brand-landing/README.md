@@ -12,3 +12,10 @@ A clean Vite 8 + Handlebars multi-page brand starter featuring:
 npm install
 npm run dev
 ```
+
+Build and preview for production:
+
+```bash
+npm run build
+npm run preview
+```

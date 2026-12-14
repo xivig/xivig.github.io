@@ -19,3 +19,10 @@ Terminal 2 (Vite dev server on port 3000 with `/api` proxy):
 ```bash
 npm run dev
 ```
+
+Build for production:
+
+```bash
+npm run build
+npm run preview
+```

@@ -17,6 +17,8 @@ test('Starters Catalog: all 3 starter projects exist with valid Vite config and 
     assert.ok(pkg.scripts?.build, `${s.id} must define build script`);
     assert.equal(fs.existsSync(path.join(s.path, 'vite.config.js')), true, `${s.id} must include vite.config.js`);
     assert.equal(fs.existsSync(path.join(s.path, 'README.md')), true, `${s.id} must include README.md`);
+    assert.equal(fs.existsSync(path.join(s.path, 'src/New Text Document.txt')), false, `${s.id} must not contain stray placeholder files`);
+    assert.equal(fs.existsSync(path.join(s.path, 'src/welcome.html')), false, `${s.id} must not contain orphan welcome.html duplicate`);
   }
 });
 

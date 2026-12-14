@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import handlebars from 'vite-plugin-handlebars';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = fs.realpathSync.native(path.dirname(fileURLToPath(import.meta.url)));
 
 export default defineConfig({
   root: path.resolve(__dirname, 'src'),
