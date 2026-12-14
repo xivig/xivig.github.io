@@ -130,8 +130,10 @@ export async function initSidebar() {
 
     const renderQuickLinks = () => {
         if (!quickLinksContainer) return;
-        const favorites = getFavoritePages();
-        const recents = getRecentPages().slice(0, 4);
+        const currentRole = getDemoRole();
+        const isAllowedQuickLink = (item) => !findRouteRestriction(rawConfigCache, item?.path, currentRole).restricted;
+        const favorites = getFavoritePages().filter(isAllowedQuickLink);
+        const recents = getRecentPages().filter(isAllowedQuickLink).slice(0, 4);
         const currentPage = normalizeRoutePath(window.location.pathname);
 
         if (favorites.length === 0 && recents.length === 0) {

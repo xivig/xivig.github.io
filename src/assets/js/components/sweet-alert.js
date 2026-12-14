@@ -6,7 +6,12 @@ async function getSwal() {
         swalPromise = Promise.all([
             import('sweetalert2'),
             import('sweetalert2/dist/sweetalert2.min.css'),
-        ]).then(([mod]) => mod.default);
+        ]).then(([mod]) => {
+            if (typeof window !== 'undefined' && !window.Swal) {
+                window.Swal = mod.default;
+            }
+            return mod.default;
+        });
     }
     return swalPromise;
 }
@@ -92,6 +97,21 @@ export default class NotificationService {
             showCancelButton: true,
             confirmButtonText: confirmText,
             reverseButtons: true
+        });
+    }
+
+    static async prompt(title, { inputValue = '', inputPlaceholder = '', confirmText = 'Save', validator = null } = {}) {
+        const Swal = await getSwal();
+        return Swal.fire({
+            ...this.baseConfig,
+            title,
+            input: 'text',
+            inputValue,
+            inputPlaceholder,
+            showCancelButton: true,
+            confirmButtonText: confirmText,
+            confirmButtonColor: '#4059E8',
+            ...(validator ? { inputValidator: validator } : {}),
         });
     }
 

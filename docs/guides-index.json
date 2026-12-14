@@ -4,7 +4,7 @@
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
     "sizeBytes": 21229,
-    "lastUpdated": "2026-12-13T19:22:47.000Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -20,7 +20,7 @@
     "path": "./guides/API_REFERENCE.md",
     "title": "XIVIG JavaScript & Runtime API Reference",
     "sizeBytes": 8025,
-    "lastUpdated": "2026-12-12T14:59:57.000Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -60,7 +60,7 @@
     "path": "./guides/EXTENSION_SDK.md",
     "title": "Extension & Theme Package SDK",
     "sizeBytes": 2851,
-    "lastUpdated": "2026-12-14T06:35:17.903Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -100,7 +100,7 @@
     "path": "./guides/LARAVEL_IMPLEMENTATION.md",
     "title": "Laravel Implementation Guide: Xivig Admin Template",
     "sizeBytes": 3459,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -108,7 +108,7 @@
     "path": "./guides/LARAVEL_TEMPLATE_CREATION.md",
     "title": "Laravel Template Creation Process",
     "sizeBytes": 8606,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -116,7 +116,7 @@
     "path": "./guides/MIGRATION_GUIDE.md",
     "title": "XIVIG Migration Guides",
     "sizeBytes": 4695,
-    "lastUpdated": "2026-12-14T06:22:50.921Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -124,7 +124,7 @@
     "path": "./guides/REAL_EXAMPLES.md",
     "title": "Real-World Integration Examples",
     "sizeBytes": 6948,
-    "lastUpdated": "2026-12-14T06:22:50.899Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -156,7 +156,7 @@
     "path": "./guides/STARTER_PROJECTS.md",
     "title": "XIVIG Starter Projects",
     "sizeBytes": 3155,
-    "lastUpdated": "2026-12-14T06:22:50.878Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {
@@ -164,7 +164,7 @@
     "path": "./guides/TEMPLATE_CREATION.md",
     "title": "Template Creation & Development Guide",
     "sizeBytes": 4673,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-14T06:58:35.000Z",
     "version": "v1.1.2"
   },
   {

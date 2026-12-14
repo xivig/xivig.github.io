@@ -420,27 +420,17 @@ export const initFileManager = () => {
 
         root.querySelector('#fmAddFolderBtn')?.addEventListener('click', async () => {
             const folderTitle = `Workspace-${folders.length + 1}`;
-            if (window.Swal?.fire) {
-                const res = await window.Swal.fire({
-                    title: 'Create Folder',
-                    input: 'text',
-                    inputValue: folderTitle,
-                    inputPlaceholder: 'Enter folder name...',
-                    showCancelButton: true,
-                    confirmButtonText: 'Create',
-                    confirmButtonColor: '#4059E8',
-                    inputValidator: (val) => (!String(val || '').trim() ? 'Folder name is required.' : undefined),
-                });
-                if (!res?.isConfirmed) return;
-                const cleanName = String(res.value).trim();
-                createFileFolder(cleanName);
-                activeFolder = cleanName;
-                NotificationService.toast(`Folder "${cleanName}" created.`, 'success');
-                render();
-                return;
-            }
-            createFileFolder(folderTitle);
-            NotificationService.toast(`Folder "${folderTitle}" created.`, 'success');
+            const res = await NotificationService.prompt('Create Folder', {
+                inputValue: folderTitle,
+                inputPlaceholder: 'Enter folder name...',
+                confirmText: 'Create',
+                validator: (val) => (!String(val || '').trim() ? 'Folder name is required.' : undefined),
+            });
+            if (!res?.isConfirmed) return;
+            const cleanName = String(res.value).trim();
+            createFileFolder(cleanName);
+            activeFolder = cleanName;
+            NotificationService.toast(`Folder "${cleanName}" created.`, 'success');
             render();
         });
 
@@ -487,26 +477,15 @@ export const initFileManager = () => {
                 const fid = btn.getAttribute('data-fm-rename');
                 const target = loadAppsState().files.find((f) => f.id === fid);
                 if (!target) return;
-                const suggested = `renamed-${target.name}`;
-                if (window.Swal?.fire) {
-                    const res = await window.Swal.fire({
-                        title: 'Rename Asset',
-                        input: 'text',
-                        inputValue: target.name,
-                        showCancelButton: true,
-                        confirmButtonText: 'Save Name',
-                        confirmButtonColor: '#4059E8',
-                        inputValidator: (val) => (!String(val || '').trim() ? 'File name cannot be empty.' : undefined),
-                    });
-                    if (!res?.isConfirmed) return;
-                    const nextName = String(res.value).trim();
-                    renameFileAsset(fid, nextName);
-                    NotificationService.toast(`Renamed to "${nextName}".`, 'success');
-                    render();
-                    return;
-                }
-                renameFileAsset(fid, suggested);
-                NotificationService.toast(`Renamed to "${suggested}".`, 'success');
+                const res = await NotificationService.prompt('Rename Asset', {
+                    inputValue: target.name,
+                    confirmText: 'Save Name',
+                    validator: (val) => (!String(val || '').trim() ? 'File name cannot be empty.' : undefined),
+                });
+                if (!res?.isConfirmed) return;
+                const nextName = String(res.value).trim();
+                renameFileAsset(fid, nextName);
+                NotificationService.toast(`Renamed to "${nextName}".`, 'success');
                 render();
             });
         });
