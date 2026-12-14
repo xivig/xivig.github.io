@@ -220,7 +220,8 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 - **[Component API Reference](./docs/guides/COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./docs/guides/BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
 - **[Accessibility Verification Guide](./docs/guides/ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
-- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.1.2` through `v1.0.0`) synced with the interactive documentation portal selector.
+- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.1.3` through `v1.0.0`) synced with the interactive documentation portal selector.
+- **[v1.2.0 Production Readiness Milestone](./docs/guides/MILESTONE_V1_2_0.md)**: 7-gate stabilization policy (clean-install, CRUD persistence, REST + Laravel PHP validation, security/RBAC, 10-viewport WCAG/responsive checks, starter builds, and release artifact verification).
 - **[Troubleshooting FAQ](./docs/guides/TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 
 ### Build & Automation
@@ -249,7 +250,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 | `npm run dev` | Starts Vite 8 dev server (`root: src/`) with HMR and flat route resolution |
 | `npm run build` | Supported production build: compiles ES2022 + classic `file://` bundles, WebP images, flat HTML into `dist/` & `docs/` |
 | `npm run build:vite` | Diagnostic raw Vite bundle compile check only (unflattened output; use `npm run build` for production deployment) |
-| `npm run ci` | Full verification suite: `build` + `audit:dist` + `test` + `lint:links` + `audit:security` + `audit:license` + `verify:reproducible` + `test:e2e` + `test:browser` |
+| `npm run ci` | Full verification suite: `build` + `audit:dist` + `test` + `verify:laravel` + `lint:links` + `audit:security` + `audit:license` + `verify:reproducible` + `verify:release-artifact` + `test:e2e` + `test:browser` |
 | `npm run build:all` | Builds `dist/` + `docs/` and then generates `laravel-generated/` from `dist/` |
 | `npm run build:analyze` | Same as `npm run build` plus raw/gzip bundle telemetry table |
 | `npm run laravel:generate` | Generates full Laravel Blade/Controller/Routes scaffold into `laravel-generated/` from `dist/` |
@@ -263,6 +264,11 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 | `npm run audit:dist` | Scans compiled `dist/` & `docs/` bundles for secrets, `javascript:` URIs & unallowlisted scripts |
 | `npm run audit:license` | Validates `GPL-3.0-only` parity, SPDX dependency tree, asset packs & `THIRD_PARTY_NOTICES.md` |
 | `npm run verify:reproducible` | Runs two consecutive clean builds under `SOURCE_DATE_EPOCH` & compares SHA-256 across all binaries |
+| `npm run verify:clean` | Audits `package.json`/`package-lock.json` parity, Node/npm engines, and executes a clean scratch build |
+| `npm run verify:laravel` | Runs `php -l` syntax, `config/xivig_views.php` execution, Blade balance, and `public/` asset checks on `laravel-generated/` |
+| `npm run verify:starters` | Independently scaffolds, `npm install`s, and `npm run build`s all 3 templates under `starters/` |
+| `npm run verify:release-artifact` | Validates `dist/` manifest/inventory parity, SHA-256 digests, and archive integrity |
+| `npm run verify:production-readiness` | Executes all 7 Production Readiness release gates end-to-end |
 | `npm run audit:security` | Checks dependency tree against `npm audit --audit-level=high` |
 | `npm run lint:links` | Validates internal links, assets, `img[alt]`, and `target="_blank"` security across `dist/` & `docs/` |
 | `npm run preview` | Locally previews the compiled `dist/` Admin App build |

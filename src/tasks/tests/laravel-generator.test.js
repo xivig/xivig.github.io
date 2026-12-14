@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { generateLaravelFromDist } from '../laravel/generate.js';
+import { verifyLaravelIntegration } from '../verify/verify-laravel.js';
 
 test('Laravel Generator: exports layouts, partials, Blade views, controller, routes & assets from dist/', async () => {
     const manifest = await generateLaravelFromDist({
@@ -64,4 +65,8 @@ test('Laravel Generator: exports layouts, partials, Blade views, controller, rou
 
     const apiRoutesPhp = fs.readFileSync(path.resolve('laravel-generated/routes/api.php'), 'utf8');
     assert.ok(apiRoutesPhp.includes('XivigApiController'), 'Generated routes/api.php should reference XivigApiController');
+
+    const audit = await verifyLaravelIntegration({ sourceDir: 'dist', outputDir: 'laravel-generated', requirePhp: false });
+    assert.ok(audit.bladeFilesChecked >= 105, `Expected >= 105 validated Blade files, got ${audit.bladeFilesChecked}`);
+    assert.ok(audit.uniqueAssetsVerified >= 2, 'Expected Laravel public assets to be verified on disk');
 });

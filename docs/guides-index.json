@@ -3,8 +3,8 @@
     "file": "README.md",
     "path": "./guides/README.md",
     "title": "Project Overview (README)",
-    "sizeBytes": 22440,
-    "lastUpdated": "2026-12-14T08:04:57.000Z",
+    "sizeBytes": 23397,
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -12,7 +12,7 @@
     "path": "./guides/ACCESSIBILITY_VERIFICATION.md",
     "title": "XIVIG WCAG 2.2 AA Keyboard & Screen-Reader Verification Guide",
     "sizeBytes": 4796,
-    "lastUpdated": "2026-12-13T19:22:47.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -20,7 +20,7 @@
     "path": "./guides/API_REFERENCE.md",
     "title": "XIVIG JavaScript & Runtime API Reference",
     "sizeBytes": 8025,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -28,7 +28,7 @@
     "path": "./guides/BROWSER_COMPATIBILITY.md",
     "title": "Browser Compatibility & Runtime Matrix",
     "sizeBytes": 3755,
-    "lastUpdated": "2026-12-13T19:22:47.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -36,7 +36,7 @@
     "path": "./guides/BUILD_SYSTEM_GUIDE.md",
     "title": "Build System & Workflow Guide",
     "sizeBytes": 7316,
-    "lastUpdated": "2026-12-12T17:33:25.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -44,7 +44,7 @@
     "path": "./guides/COMPONENT_API.md",
     "title": "XIVIG Component API Documentation",
     "sizeBytes": 8137,
-    "lastUpdated": "2026-12-13T19:22:47.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -52,7 +52,7 @@
     "path": "./guides/DESIGN_SYSTEM.md",
     "title": "XIVIG Unified Design System & Component Architecture",
     "sizeBytes": 3980,
-    "lastUpdated": "2026-12-12T13:32:28.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -60,7 +60,7 @@
     "path": "./guides/EXTENSION_SDK.md",
     "title": "Extension & Theme Package SDK",
     "sizeBytes": 2938,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -68,7 +68,7 @@
     "path": "./guides/GEMINI.md",
     "title": "Xivig Admin Template - AI Assistant Guide",
     "sizeBytes": 3119,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -76,7 +76,7 @@
     "path": "./guides/GULP_WORKFLOW_GUIDE.md",
     "title": "Modern Task Workflow Guide (Vite 8 + Node ESM)",
     "sizeBytes": 1850,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -84,7 +84,7 @@
     "path": "./guides/HTML_STRUCTURE.md",
     "title": "HTML Directory Structure & Navigation Guide",
     "sizeBytes": 2457,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -92,7 +92,7 @@
     "path": "./guides/JS_ARCHITECTURE.md",
     "title": "JavaScript Architecture & Modularization Guide",
     "sizeBytes": 4193,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -100,7 +100,7 @@
     "path": "./guides/LARAVEL_IMPLEMENTATION.md",
     "title": "Laravel Implementation Guide: Xivig Admin Template",
     "sizeBytes": 3542,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -108,7 +108,7 @@
     "path": "./guides/LARAVEL_TEMPLATE_CREATION.md",
     "title": "Laravel Template Creation Process",
     "sizeBytes": 8606,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -116,7 +116,15 @@
     "path": "./guides/MIGRATION_GUIDE.md",
     "title": "XIVIG Migration Guides",
     "sizeBytes": 4758,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
+    "version": "v1.1.3"
+  },
+  {
+    "file": "MILESTONE_V1_2_0.md",
+    "path": "./guides/MILESTONE_V1_2_0.md",
+    "title": "XIVIG `v1.2.0` — Production Readiness Milestone",
+    "sizeBytes": 3859,
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -124,7 +132,7 @@
     "path": "./guides/REAL_EXAMPLES.md",
     "title": "Real-World Integration Examples",
     "sizeBytes": 7149,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -132,7 +140,7 @@
     "path": "./guides/RELEASES.md",
     "title": "XIVIG Release History & Versioned Notes",
     "sizeBytes": 7762,
-    "lastUpdated": "2026-12-14T08:04:57.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -140,7 +148,7 @@
     "path": "./guides/ROOT_DIRECTORY.md",
     "title": "Root Directory Organization Guide",
     "sizeBytes": 1493,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -148,7 +156,7 @@
     "path": "./guides/SCSS_ARCHITECTURE.md",
     "title": "SCSS Architecture & Indexing Guide",
     "sizeBytes": 3013,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -156,7 +164,7 @@
     "path": "./guides/STARTER_PROJECTS.md",
     "title": "XIVIG Starter Projects",
     "sizeBytes": 3220,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -164,7 +172,7 @@
     "path": "./guides/TEMPLATE_CREATION.md",
     "title": "Template Creation & Development Guide",
     "sizeBytes": 4778,
-    "lastUpdated": "2026-12-14T06:58:35.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -172,7 +180,7 @@
     "path": "./guides/TROUBLESHOOTING.md",
     "title": "XIVIG Troubleshooting FAQ",
     "sizeBytes": 4261,
-    "lastUpdated": "2026-12-12T17:33:25.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   },
   {
@@ -180,7 +188,7 @@
     "path": "./guides/UTILITY_SCRIPTS.md",
     "title": "Tasks & Utility Scripts Documentation",
     "sizeBytes": 2667,
-    "lastUpdated": "2026-12-12T11:14:01.000Z",
+    "lastUpdated": "2026-12-12T18:26:40.000Z",
     "version": "v1.1.3"
   }
 ]
