@@ -1,8 +1,8 @@
 import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C as n,I as r,T as i,g as a,y as o}from"./cms-store.js";var s=e=>{let t=new Date(e);return Number.isNaN(t.getTime())?`Recently`:t.toLocaleDateString(void 0,{month:`long`,day:`numeric`,year:`numeric`})},c=e=>t(e,`dashboard-banner.png`),l=e=>`${typeof document<`u`&&document.body?.dataset?.portalBase||``}${e}`,u=e=>{let t=typeof document<`u`&&document.body?.dataset?.homeBase;return`${t===void 0?`home/`:t}${e}`};function d(e,t,n=`name`){let r=document.head.querySelector(`meta[${n}="${e}"]`);r||(r=document.createElement(`meta`),r.setAttribute(n,e),document.head.append(r)),r.content=t}function f(e){return String(e||`X`).split(/\s+/).map(e=>e[0]).slice(0,2).join(``).toUpperCase()}function p(t,n){let r=l(`blog-detail.html?slug=${encodeURIComponent(t.slug)}`);return`<article class="journal-card glass-card h-100"><a class="journal-card__image" href="${r}"><img src="${e(c(t.featuredImage))}" alt="${e(t.title)}" loading="lazy"><span>${e(t.category||`Journal`)}</span></a><div class="journal-card__body"><div class="journal-meta"><span>${s(t.publishedAt)}</span><span>${Number(t.readMinutes)||4} min read</span></div><h2><a href="${r}">${e(t.title)}</a></h2><p>${e(t.excerpt||``)}</p><div class="journal-card__footer"><span class="journal-author">${e(n?.name||`XIVIG Editorial`)}</span><a href="${r}" aria-label="Read ${e(t.title)}"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div></div></article>`}function m(){let e=document.getElementById(`blogHomeRoot`);if(!e)return;let t=a(),n=new Map((t.authors||[]).map(e=>[e.id,e])),r=(t.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)).slice(0,3);e.innerHTML=r.length?`<div class="row g-4">${r.map(e=>`<div class="col-md-6 col-xl-4">${p(e,n.get(e.authorId))}</div>`).join(``)}</div>`:`<div class="journal-empty"><i class="bi bi-journal-text"></i><p>No articles have been published yet.</p></div>`}function h(){let t=document.getElementById(`publicBlogListRoot`);if(!t)return;let r=``,i=`all`,o=1,l=()=>{let n=a(),u=new Map((n.authors||[]).map(e=>[e.id,e])),f=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),m=Array.from(new Set(f.map(e=>e.category).filter(Boolean))),h=f.filter(e=>i!==`all`&&e.category!==i?!1:!r||[e.title,e.excerpt,e.category,...e.tags||[]].join(` `).toLowerCase().includes(r.toLowerCase())),g=f[0],_=g?u.get(g.authorId):null,v=n.blogSettings||{},y=Math.min(50,Math.max(1,Number(v.postsPerPage)||10)),b=Math.max(1,Math.ceil(h.length/y));o=Math.min(o,b);let x=(o-1)*y,S=h.slice(x,x+y);document.title=`${v.siteName||`XIVIG Journal`} — Ideas for digital teams`,d(`description`,v.description||`Practical notes on design systems, frontend engineering, and building better digital products.`),t.innerHTML=`
-            <header class="hero-section mt-0 position-relative overflow-hidden pb-5">
+            <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>
-                <div class="container position-relative z-2 py-4">
+                <div class="container position-relative z-2">
                     <div class="row align-items-center g-5">
                         <div class="col-lg-6">
                             <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-3">
@@ -19,18 +19,42 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                                 ${g?`<a href="blog-detail.html?slug=${encodeURIComponent(g.slug)}" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-primary">Read Featured Story <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>`:``}
                                 <a href="#journal-archive" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">Browse All Articles</a>
                             </div>
-                            <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-10">
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${f.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Deep Guides</p>
+                            <div class="hero-metrics" role="region" aria-label="Journal highlights">
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--primary" aria-hidden="true">
+                                            <i class="bi bi-journal-richtext"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${f.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Deep Guides</p>
+                                        <p class="hero-metrics__sub">Engineering &amp; Craft</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${m.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Topic Tracks</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--cyan" aria-hidden="true">
+                                            <i class="bi bi-tags"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${m.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Topic Tracks</p>
+                                        <p class="hero-metrics__sub">Curated Disciplines</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${(n.authors||[]).length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Contributors</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--emerald" aria-hidden="true">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${(n.authors||[]).length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Contributors</p>
+                                        <p class="hero-metrics__sub">Practitioner Voices</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -117,10 +141,10 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                     </div>
                 </div>
             </section>`,t.querySelector(`#publicBlogSearch`)?.addEventListener(`input`,e=>{r=e.target.value,o=1,l();let n=t.querySelector(`#publicBlogSearch`);n?.focus(),n?.setSelectionRange(r.length,r.length)}),t.querySelectorAll(`[data-blog-topic]`).forEach(e=>e.addEventListener(`click`,()=>{i=e.dataset.blogTopic,o=1,l()})),t.querySelector(`#clearBlogFilters`)?.addEventListener(`click`,()=>{i=`all`,r=``,l()}),t.querySelector(`#blogPagePrevious`)?.addEventListener(`click`,()=>{o=Math.max(1,o-1),l(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})}),t.querySelector(`#blogPageNext`)?.addEventListener(`click`,()=>{o=Math.min(b,o+1),l(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})})};l(),n(l)}function g(){let e=document.getElementById(`blogNewsletterForm`);if(!e)return;let t=e.querySelector(`[name="email"]`),n=e.querySelector(`[name="consentConfirmed"]`),r=document.getElementById(`blogNewsletterFeedback`),o=e.querySelector(`button[type="submit"]`);a().blogSettings?.newsletterEnabled===!1?(e.setAttribute(`aria-disabled`,`true`),t.disabled=!0,n.disabled=!0,o.disabled=!0,r&&(r.textContent=`Newsletter sign-ups are currently closed.`)):e.addEventListener(`submit`,a=>{if(a.preventDefault(),e.reportValidity()){o.disabled=!0;try{let a=i(t.value,n.checked);r&&(r.textContent=a.alreadySubscribed?`This email is already subscribed.`:`You’re subscribed. Thanks for joining the digest.`),e.reset()}catch(e){r&&(r.textContent=e.message||`We could not save your subscription. Please try again.`)}finally{o.disabled=!1}}})}function _(){let t=document.getElementById(`publicBlogArticleRoot`);if(!t)return;let i=``,l=new URLSearchParams(window.location.search),p=()=>{let n=a(),m=l.get(`slug`),h=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),g=m?h.find(e=>e.slug===m):h[0];if(!g){document.title=`Article not found — XIVIG Journal`,t.innerHTML=`<section class="container py-5"><div class="journal-not-found glass-card"><span class="journal-kicker">404 · ARTICLE NOT FOUND</span><h1>This story isn’t available.</h1><p>It may have been moved or unpublished. Browse the latest articles instead.</p><a href="blog.html" class="btn btn-primary rounded-pill px-4">Back to the journal</a></div></section>`;return}let _=new Map((n.authors||[]).map(e=>[e.id,e])).get(g.authorId),v=(n.comments||[]).filter(e=>e.postId===g.id&&e.status===`approved`).sort((e,t)=>Number(e.createdAt)-Number(t.createdAt)),y=h.filter(e=>e.id!==g.id).slice(0,3),b=n.blogSettings||{},x=new DOMParser().parseFromString(o(g.contentMarkdown||g.excerpt||``),`text/html`),S=new Set,C=Array.from(x.body.querySelectorAll(`h2, h3, h4, h5`)).map((e,t)=>{let n=e.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/^-|-$/g,``)||`section-${t+1}`,r=n,i=2;for(;S.has(r);)r=`${n}-${i++}`;return S.add(r),e.id=r,{id:r,title:e.textContent.trim()}}),w=x.body.innerHTML,T=String(b.seoTitleTemplate||``).trim(),E=g.seo?.title||(T?T.replace(/%title%/gi,g.title):`${g.title} — ${b.siteName||`XIVIG Journal`}`),D=g.seo?.description||g.excerpt||b.description||``;if(document.title=E,d(`description`,D),d(`og:title`,E,`property`),d(`og:description`,D,`property`),b.baseUrl)try{let e=document.head.querySelector(`link[rel="canonical"]`);e||(e=document.createElement(`link`),e.rel=`canonical`,document.head.append(e)),e.href=new URL(`blog-detail.html?slug=${encodeURIComponent(g.slug)}`,`${b.baseUrl.replace(/\/$/,``)}/`).href}catch{}t.innerHTML=`
-            <header class="hero-section mt-0 position-relative overflow-hidden pb-5">
+            <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>
-                <div class="container position-relative z-2 py-3">
+                <div class="container position-relative z-2">
                     <nav class="journal-breadcrumb" aria-label="Breadcrumb">
                         <a href="${u(`index.html`)}">XIVIG</a>
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>

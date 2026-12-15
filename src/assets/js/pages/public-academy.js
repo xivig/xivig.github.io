@@ -97,18 +97,42 @@ export function initPublicAcademyCatalog() {
                                     <i class="bi bi-people" aria-hidden="true"></i>Meet the Instructors
                                 </a>
                             </div>
-                            <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-10">
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${courses.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Published Courses</p>
+                            <div class="hero-metrics" role="region" aria-label="Academy highlights">
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--primary" aria-hidden="true">
+                                            <i class="bi bi-collection-play"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${courses.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Published Courses</p>
+                                        <p class="hero-metrics__sub">Hands-On Curriculum</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${categories.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Disciplines</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--cyan" aria-hidden="true">
+                                            <i class="bi bi-compass"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${categories.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Disciplines</p>
+                                        <p class="hero-metrics__sub">Focused Tracks</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${activeInstructors.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Faculty Leads</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--emerald" aria-hidden="true">
+                                            <i class="bi bi-people-fill"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${activeInstructors.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Faculty Leads</p>
+                                        <p class="hero-metrics__sub">Systems Architects</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

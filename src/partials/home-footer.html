@@ -1,178 +1,208 @@
 <!-- ELITE BRAND SHOWCASE FOOTER -->
 <footer class="landing-footer">
-    <div class="container">
-        
-        <!-- Pre-Footer Newsletter & Trust Banner -->
-        <div class="landing-footer__newsletter-box">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">WEEKLY ARCHITECT DIGEST</span>
-                        <span class="text-secondary small">&bull; Zero Spam</span>
-                    </div>
-                    <h3 class="fw-black text-dark mb-2">Stay Ahead of Modern Web Architecture.</h3>
-                    <p class="text-secondary mb-0 small" style="max-width: 580px; line-height: 1.6;">
-                        Receive weekly production releases, performance benchmarks, Glassmorphic component drops, and Vite + Sass optimization patterns.
-                    </p>
-                </div>
-                <div class="col-lg-5">
-                    <form id="blogNewsletterForm">
-                        <div class="landing-footer__input-group">
-                            <label class="visually-hidden" for="blogNewsletterEmail">Email address</label>
-                            <input type="email" class="form-control landing-footer__input" id="blogNewsletterEmail" name="email" placeholder="architect@company.com" maxlength="160" required autocomplete="email">
-                            <button class="btn landing-footer__submit-btn d-inline-flex align-items-center justify-content-center gap-2" type="submit">
-                                <span>Join Digest</span>
-                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <div class="form-check mt-2.5">
-                            <input class="form-check-input" type="checkbox" id="blogNewsletterConsent" name="consentConfirmed" required>
-                            <label class="form-check-label text-secondary" for="blogNewsletterConsent" style="font-size: 0.78rem;">I agree to receive the XIVIG Journal email digest. I can unsubscribe at any time.</label>
-                        </div>
-                    </form>
-                    <p class="small mt-2 mb-0" id="blogNewsletterFeedback" role="status" aria-live="polite"></p>
-                    <div class="d-flex flex-wrap align-items-center gap-3 mt-2.5 text-secondary" style="font-size: 0.78rem;">
-                        <span><i class="bi bi-shield-check text-success me-1"></i> 100% Privacy</span>
-                        <span><i class="bi bi-check2 text-primary me-1"></i> Instant Unsubscribe</span>
-                        <span><i class="bi bi-people text-info me-1"></i> Open-Source GPL-3.0 Release</span>
-                    </div>
-                </div>
-            </div>
+  <div class="container">
+
+    <!-- Pre-Footer Newsletter & Trust Banner -->
+    <div class="landing-footer__newsletter-box">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">WEEKLY
+              ARCHITECT DIGEST</span>
+            <span class="text-secondary small">&bull; Zero Spam</span>
+          </div>
+          <h3 class="fw-black text-dark mb-2">Stay Ahead of Modern Web Architecture.</h3>
+          <p class="text-secondary mb-0 small" style="max-width: 580px; line-height: 1.6;">
+            Receive weekly production releases, performance benchmarks, Glassmorphic component drops, and Vite + Sass
+            optimization patterns.
+          </p>
         </div>
-
-        <!-- Main Footer Navigation Columns -->
-        <div class="row g-4 g-lg-5">
-            <!-- 1. Brand & Telemetry Column -->
-            <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
-                <a class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{homeBase}}index.html">
-                    <img src="/assets/images/logo.png" alt="XIVIG" width="38" height="38" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.4));">
-                    <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
-                    <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-2 py-0.5 extra-small fw-bold ms-1">UI TEMPLATE</span>
-                </a>
-                <p class="landing-footer__desc mb-3" style="max-width: 360px;">
-                    A responsive Bootstrap 5.3 admin template featuring modular ES2022 JavaScript, 134 compiled views, and a Vite 8 + Sass build pipeline.
-                </p>
-
-                <!-- Static Demo Notice Pill -->
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-25 mb-4">
-                    <span class="pulse-beacon-emerald" aria-hidden="true"></span>
-                    <span class="text-primary fw-bold extra-small" style="letter-spacing: 0.04em;">STATIC UI PREVIEW &bull; SAMPLE DATA</span>
-                </div>
-
-                <!-- Social Action Pills -->
-                <div class="d-flex align-items-center gap-2.5 mb-4">
-                    <a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="GitHub Repository" aria-label="GitHub Repository"><i class="bi bi-github"></i></a>
-                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="X / Twitter" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="Discord Community" aria-label="Discord"><i class="bi bi-discord"></i></a>
-                </div>
-
-                <!-- Architectural Specs Pills -->
-                <div class="d-flex flex-wrap gap-1.5 text-secondary">
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">Vite 8</span>
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">Sass 7-1</span>
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">ES6 Modules</span>
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">GPL-3.0 License</span>
-                </div>
+        <div class="col-lg-5">
+          <form id="blogNewsletterForm">
+            <div class="landing-footer__input-group">
+              <label class="visually-hidden" for="blogNewsletterEmail">Email address</label>
+              <input type="email" class="form-control landing-footer__input" id="blogNewsletterEmail" name="email"
+                placeholder="architect@company.com" maxlength="160" required autocomplete="email">
+              <button
+                class="btn landing-footer__submit-btn d-inline-flex align-items-center justify-content-center gap-2"
+                type="submit">
+                <span>Join Digest</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
             </div>
-
-            <!-- 2. Platform Modules Column -->
-            <div class="col-lg-2 col-md-3 col-6">
-                <h6 class="landing-footer__heading">Platform</h6>
-                <ul class="landing-footer__list">
-                    <li><a href="{{portalBase}}index.html" class="landing-footer__link">Dashboard v1</a></li>
-                    <li><a href="{{portalBase}}dashboard-v2.html" class="landing-footer__link">Dashboard v2</a></li>
-                    <li><a href="{{portalBase}}ecommerce-products.html" class="landing-footer__link">E-Commerce</a></li>
-                    <li>
-                        <a href="{{portalBase}}kanban.html" class="landing-footer__link">
-                            <span>Kanban Board</span>
-                            <span class="landing-footer__badge landing-footer__badge--primary">NEW</span>
-                        </a>
-                    </li>
-                    <li><a href="{{portalBase}}task-manager.html" class="landing-footer__link">Task Manager</a></li>
-                    <li><a href="{{portalBase}}calendar.html" class="landing-footer__link">Calendar Hub</a></li>
-                    <li><a href="{{portalBase}}chat.html" class="landing-footer__link">Team Chat (Demo)</a></li>
-                </ul>
+            <div class="form-check mt-2.5">
+              <input class="form-check-input" type="checkbox" id="blogNewsletterConsent" name="consentConfirmed"
+                required>
+              <label class="form-check-label text-secondary" for="blogNewsletterConsent" style="font-size: 0.78rem;">I
+                agree to receive the XIVIG Journal email digest. I can unsubscribe at any time.</label>
             </div>
-
-            <!-- 3. Design System Column -->
-            <div class="col-lg-2 col-md-3 col-6">
-                <h6 class="landing-footer__heading">Design System</h6>
-                <ul class="landing-footer__list">
-                    <li>
-                        <a href="{{portalBase}}ui-cards.html" class="landing-footer__link">
-                            <span>Cards Catalog</span>
-                            <span class="landing-footer__badge landing-footer__badge--warning">HOT</span>
-                        </a>
-                    </li>
-                    <li><a href="{{portalBase}}ui-cards-hover.html" class="landing-footer__link">Hover Effects</a></li>
-                    <li><a href="{{portalBase}}ui-buttons.html" class="landing-footer__link">Action Buttons</a></li>
-                    <li><a href="{{portalBase}}datatable.html" class="landing-footer__link">Data Tables</a></li>
-                    <li><a href="{{portalBase}}apexcharts.html" class="landing-footer__link">ApexCharts</a></li>
-                    <li><a href="{{portalBase}}form-wizard.html" class="landing-footer__link">Form Wizard</a></li>
-                    <li><a href="{{portalBase}}ui-modals.html" class="landing-footer__link">Modals &amp; Alerts</a></li>
-                </ul>
-            </div>
-
-            <!-- 4. Engineering & DevOps Column -->
-            <div class="col-lg-2 col-md-3 col-6">
-                <h6 class="landing-footer__heading">Engineering</h6>
-                <ul class="landing-footer__list">
-                    <li><a href="{{homeBase}}docs.html" class="landing-footer__link">Technical Docs</a></li>
-                    <li><a href="{{portalBase}}documentation/index.html" class="landing-footer__link">Guides Portal</a></li>
-                    <li><a href="{{portalBase}}blog.html" class="landing-footer__link">XIVIG Journal</a></li>
-                    <li><a href="{{portalBase}}academy.html" class="landing-footer__link">XIVIG Academy</a></li>
-                    <li><a href="{{homeBase}}learning-paths.html" class="landing-footer__link">Learning Paths</a></li>
-                    <li><a href="{{homeBase}}instructors.html" class="landing-footer__link">Meet Instructors</a></li>
-                    <li>
-                        <a href="{{portalBase}}releases.html" class="landing-footer__link">
-                            <span>Releases</span>
-                            <span class="landing-footer__badge landing-footer__badge--success">v1.1.3</span>
-                        </a>
-                    </li>
-                    <li><a href="{{portalBase}}build-history.html" class="landing-footer__link">Build History</a></li>
-                    <li><a href="{{portalBase}}system-metrics.html" class="landing-footer__link">Telemetry &amp; SLA</a></li>
-                    <li><a href="{{portalBase}}sitemap.html" class="landing-footer__link">All Template Pages</a></li>
-                </ul>
-            </div>
-
-            <!-- 5. Ecosystem & Resources Column -->
-            <div class="col-lg-2 col-md-3 col-6">
-                <h6 class="landing-footer__heading">Brand Site</h6>
-                <ul class="landing-footer__list">
-                    <li><a href="{{homeBase}}index.html" class="landing-footer__link">Brand Home</a></li>
-                    <li><a href="{{homeBase}}features.html" class="landing-footer__link">Features &amp; Showcase</a></li>
-                    <li><a href="{{homeBase}}about.html" class="landing-footer__link">About XIVIG</a></li>
-                    <li><a href="{{homeBase}}pricing.html" class="landing-footer__link">Pricing &amp; Plans</a></li>
-                    <li><a href="{{homeBase}}contact.html" class="landing-footer__link">Contact Sales</a></li>
-                    <li><a href="{{portalBase}}faq.html" class="landing-footer__link">Knowledgebase</a></li>
-                    <li><a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer" class="landing-footer__link">GitHub Repo</a></li>
-                </ul>
-            </div>
+          </form>
+          <p class="small mt-2 mb-0" id="blogNewsletterFeedback" role="status" aria-live="polite"></p>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-2.5 text-secondary" style="font-size: 0.78rem;">
+            <span><i class="bi bi-shield-check text-success me-1"></i> 100% Privacy</span>
+            <span><i class="bi bi-check2 text-primary me-1"></i> Instant Unsubscribe</span>
+            <span><i class="bi bi-people text-info me-1"></i> Open-Source GPL-3.0 Release</span>
+          </div>
         </div>
-
-        <!-- Bottom Legal & Telemetry Strip -->
-        <div class="landing-footer__bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-            <div>
-                &copy; 2026 <strong class="text-dark">XIVIG</strong>. Enterprise Admin Dashboard &amp; UI Framework (<a href="https://github.com/xivig/xivig.github.io/releases/tag/v1.1.3" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-semibold">v1.1.3 Release Notes</a> · Sample Data). Released under GPL-3.0 License.
-            </div>
-            <div class="d-flex flex-wrap align-items-center gap-3.5">
-                <a href="{{portalBase}}system-metrics.html" class="text-secondary text-decoration-none extra-small d-inline-flex align-items-center gap-1.5">
-                    <span>Simulated Metrics (Demo)</span>
-                </a>
-                <span class="text-secondary opacity-30">&bull;</span>
-                <a href="{{portalBase}}faq.html" class="text-secondary text-decoration-none extra-small">FAQ</a>
-                <span class="text-secondary opacity-30">&bull;</span>
-                <a href="{{portalBase}}help-support.html" class="text-secondary text-decoration-none extra-small">Support</a>
-                <span class="text-secondary opacity-30">&bull;</span>
-                <a href="{{homeBase}}docs.html" class="text-secondary text-decoration-none extra-small">Docs</a>
-                <span class="text-secondary opacity-30">&bull;</span>
-                <a href="#main-content" class="footer-back-to-top btn btn-sm rounded-pill px-3 py-1 extra-small fw-bold d-inline-flex align-items-center gap-1 text-decoration-none">
-                    <i class="bi bi-arrow-up"></i>
-                    <span>Top</span>
-                </a>
-            </div>
-        </div>
-
+      </div>
     </div>
+
+    <!-- Main Footer Navigation Columns -->
+    <div class="row g-4 g-lg-5">
+      <!-- 1. Brand & Telemetry Column -->
+      <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
+        <a class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{homeBase}}index.html">
+          <img src="/assets/images/logo.png" alt="XIVIG" width="38" height="38"
+            style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.4));">
+          <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
+          <span
+            class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20px-2 py-0.5 extra-small fw-bold ms-1">UI
+            TEMPLATE</span>
+        </a>
+        <p class="landing-footer__desc mb-3" style="max-width: 360px;">
+          A responsive Bootstrap 5.3 admin template featuring modular ES2022 JavaScript, 134 compiled views, and a Vite
+          8 + Sass build pipeline.
+        </p>
+
+        <!-- Static Demo Notice Pill -->
+        <div
+          class="d-inline-flex align-items-center gap-2px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-25 mb-4">
+          <span class="pulse-beacon-emerald" aria-hidden="true"></span>
+          <span class="text-primary fw-bold extra-small" style="letter-spacing: 0.04em;">STATIC UI PREVIEW &bull; SAMPLE
+            DATA</span>
+        </div>
+
+        <!-- Social Action Pills -->
+        <div class="d-flex align-items-center gap-2.5 mb-4">
+          <a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer"
+            class="footer-social-pill" title="GitHub Repository" aria-label="GitHub Repository"><i
+                                                                                                  class="bi bi-github"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill"
+            title="X / Twitter" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill"
+            title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill"
+            title="Discord Community" aria-label="Discord"><i class="bi bi-discord"></i></a>
+        </div>
+
+        <!-- Architectural Specs Pills -->
+        <div class="d-flex flex-wrap gap-1.5 text-secondary">
+          <span
+            class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">Vite
+            8</span>
+          <span
+            class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">Sass
+            7-1</span>
+          <span
+            class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">ES6
+            Modules</span>
+          <span
+            class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-15 extra-small">GPL-3.0
+            License</span>
+        </div>
+      </div>
+
+      <!-- 2. Platform Modules Column -->
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="landing-footer__heading">Platform</h6>
+        <ul class="landing-footer__list">
+          <li><a href="{{portalBase}}index.html" class="landing-footer__link">Dashboard v1</a></li>
+          <li><a href="{{portalBase}}dashboard-v2.html" class="landing-footer__link">Dashboard v2</a></li>
+          <li><a href="{{portalBase}}ecommerce-products.html" class="landing-footer__link">E-Commerce</a></li>
+          <li>
+            <a href="{{portalBase}}kanban.html" class="landing-footer__link">
+              <span>Kanban Board</span>
+              <span class="landing-footer__badge landing-footer__badge--primary">NEW</span>
+            </a>
+          </li>
+          <li><a href="{{portalBase}}task-manager.html" class="landing-footer__link">Task Manager</a></li>
+          <li><a href="{{portalBase}}calendar.html" class="landing-footer__link">Calendar Hub</a></li>
+          <li><a href="{{portalBase}}chat.html" class="landing-footer__link">Team Chat (Demo)</a></li>
+        </ul>
+      </div>
+
+      <!-- 3. Design System Column -->
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="landing-footer__heading">Design System</h6>
+        <ul class="landing-footer__list">
+          <li>
+            <a href="{{portalBase}}ui-cards.html" class="landing-footer__link">
+              <span>Cards Catalog</span>
+              <span class="landing-footer__badge landing-footer__badge--warning">HOT</span>
+            </a>
+          </li>
+          <li><a href="{{portalBase}}ui-cards-hover.html" class="landing-footer__link">Hover Effects</a></li>
+          <li><a href="{{portalBase}}ui-buttons.html" class="landing-footer__link">Action Buttons</a></li>
+          <li><a href="{{portalBase}}datatable.html" class="landing-footer__link">Data Tables</a></li>
+          <li><a href="{{portalBase}}apexcharts.html" class="landing-footer__link">ApexCharts</a></li>
+          <li><a href="{{portalBase}}form-wizard.html" class="landing-footer__link">Form Wizard</a></li>
+          <li><a href="{{portalBase}}ui-modals.html" class="landing-footer__link">Modals &amp; Alerts</a></li>
+        </ul>
+      </div>
+
+      <!-- 4. Engineering & DevOps Column -->
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="landing-footer__heading">Engineering</h6>
+        <ul class="landing-footer__list">
+          <li><a href="{{homeBase}}docs.html" class="landing-footer__link">Technical Docs</a></li>
+          <li><a href="{{portalBase}}documentation/index.html" class="landing-footer__link">Guides Portal</a></li>
+          <li><a href="{{portalBase}}blog.html" class="landing-footer__link">XIVIG Journal</a></li>
+          <li><a href="{{portalBase}}academy.html" class="landing-footer__link">XIVIG Academy</a></li>
+          <li><a href="{{homeBase}}learning-paths.html" class="landing-footer__link">Learning Paths</a></li>
+          <li><a href="{{homeBase}}instructors.html" class="landing-footer__link">Meet Instructors</a></li>
+          <li>
+            <a href="{{portalBase}}releases.html" class="landing-footer__link">
+              <span>Releases</span>
+              <span class="landing-footer__badge landing-footer__badge--success">v1.1.3</span>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- 5. Ecosystem & Resources Column -->
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="landing-footer__heading">Brand Site</h6>
+        <ul class="landing-footer__list">
+          <li><a href="{{homeBase}}index.html" class="landing-footer__link">Brand Home</a></li>
+          <li><a href="{{homeBase}}features.html" class="landing-footer__link">Features &amp; Showcase</a></li>
+          <li><a href="{{homeBase}}about.html" class="landing-footer__link">About XIVIG</a></li>
+          <li><a href="{{homeBase}}pricing.html" class="landing-footer__link">Pricing &amp; Plans</a></li>
+          <li><a href="{{homeBase}}contact.html" class="landing-footer__link">Contact Sales</a></li>
+          <li><a href="{{portalBase}}faq.html" class="landing-footer__link">Knowledgebase</a></li>
+          <li><a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer"
+                class="landing-footer__link">GitHub Repo</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal & Telemetry Strip -->
+    <div class="landing-footer__bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div>
+        &copy; 2026 <strong class="text-dark">XIVIG</strong>. Enterprise Admin Dashboard &amp; UI Framework (<a
+                                                                                                               href="https://github.com/xivig/xivig.github.io/releases/tag/v1.1.3" target="_blank" rel="noopener noreferrer"
+                                                                                                               class="text-primary text-decoration-none fw-semibold">v1.1.3 Release Notes</a> · Sample Data). Released under
+        GPL-3.0 License.
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-3.5">
+        <a href="{{portalBase}}system-metrics.html"
+          class="text-secondary text-decoration-none extra-small d-inline-flex align-items-center gap-1.5">
+          <span>Simulated Metrics (Demo)</span>
+        </a>
+        <span class="text-secondary opacity-30">&bull;</span>
+        <a href="{{portalBase}}faq.html" class="text-secondary text-decoration-none extra-small">FAQ</a>
+        <span class="text-secondary opacity-30">&bull;</span>
+        <a href="{{portalBase}}help-support.html" class="text-secondary text-decoration-none extra-small">Support</a>
+        <span class="text-secondary opacity-30">&bull;</span>
+        <a href="{{homeBase}}docs.html" class="text-secondary text-decoration-none extra-small">Docs</a>
+        <span class="text-secondary opacity-30">&bull;</span>
+        <a href="#main-content"
+          class="footer-back-to-top btn btn-sm rounded-pill px-3 py-1 extra-small fw-bold d-inline-flex align-items-center gap-1 text-decoration-none">
+          <i class="bi bi-arrow-up"></i>
+          <span>Top</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
 </footer>

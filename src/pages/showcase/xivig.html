@@ -6,7 +6,7 @@
         <div class="hero-ambient-glow hero-ambient-glow--2"></div>
 
         <div class="container position-relative z-2">
-            <div class="row align-items-center g-5 min-vh-75 py-5">
+            <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-6">
                     <!-- Brand Version Badge -->
                     <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-4 shadow-sm">
@@ -21,7 +21,7 @@
                     </h1>
 
                     <!-- Showcase Subtitle -->
-                    <p class="lead text-secondary mb-5" style="max-width: 580px; line-height: 1.8;">
+                    <p class="lead text-secondary mb-4" style="max-width: 580px; line-height: 1.8;">
                         A Bootstrap 5.3 admin template combining modular ES2022 JavaScript, 134 compiled HTML views, Sass 7-1 styling, 25 reusable component systems, and a Vite 8 build pipeline.
                     </p>
 
@@ -39,18 +39,42 @@
                     </div>
 
                     <!-- Key Trust Indicators -->
-                    <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-10">
-                        <div class="col-4">
-                            <h4 class="fw-black text-dark mb-0">134</h4>
-                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Compiled Views</p>
+                    <div class="hero-metrics" role="region" aria-label="Platform highlights">
+                        <div class="hero-metrics__item">
+                            <div class="hero-metrics__head">
+                                <span class="hero-metrics__icon hero-metrics__icon--primary" aria-hidden="true">
+                                    <i class="bi bi-window-stack"></i>
+                                </span>
+                                <div class="hero-metrics__value">145<span class="hero-metrics__accent">+</span></div>
+                            </div>
+                            <div class="hero-metrics__copy">
+                                <p class="hero-metrics__label">Compiled Views</p>
+                                <p class="hero-metrics__sub">HTML &amp; 7 App Suites</p>
+                            </div>
                         </div>
-                        <div class="col-4">
-                            <h4 class="fw-black text-dark mb-0">5.3</h4>
-                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Bootstrap Core</p>
+                        <div class="hero-metrics__item">
+                            <div class="hero-metrics__head">
+                                <span class="hero-metrics__icon hero-metrics__icon--cyan" aria-hidden="true">
+                                    <i class="bi bi-bootstrap-fill"></i>
+                                </span>
+                                <div class="hero-metrics__value">5<span class="hero-metrics__accent">.3</span></div>
+                            </div>
+                            <div class="hero-metrics__copy">
+                                <p class="hero-metrics__label">Bootstrap Core</p>
+                                <p class="hero-metrics__sub">Sass 7-1 &amp; Vite 8</p>
+                            </div>
                         </div>
-                        <div class="col-4">
-                            <h4 class="fw-black text-dark mb-0">AA</h4>
-                            <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Light &amp; Dark</p>
+                        <div class="hero-metrics__item">
+                            <div class="hero-metrics__head">
+                                <span class="hero-metrics__icon hero-metrics__icon--emerald" aria-hidden="true">
+                                    <i class="bi bi-shield-check"></i>
+                                </span>
+                                <div class="hero-metrics__value">AA</div>
+                            </div>
+                            <div class="hero-metrics__copy">
+                                <p class="hero-metrics__label">WCAG 2.2 Target</p>
+                                <p class="hero-metrics__sub">Light &amp; Dark Themes</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -577,23 +601,33 @@
     </section>
 
     <!-- FLAGSHIP CTA BANNER -->
-    <section id="contact-cta" class="py-100 section-theme-light border-top border-secondary border-opacity-10">
+    <section id="contact-cta" class="py-3 py-md-4 section-theme-light border-top border-secondary border-opacity-10">
         <div class="container">
-            <div class="glass-card p-5 text-center shadow-2xl border-0 cta-gradient-bg animate-float position-relative overflow-hidden">
-                <div class="icon-box mb-4 bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 80px; height: 80px;">
-                    <i class="bi bi-rocket-takeoff-fill fs-2 text-primary"></i>
-                </div>
-                <h2 class="display-4 fw-black mb-3 text-dark">Ready to Experience the <span class="text-gradient">Future?</span></h2>
-                <p class="lead text-secondary mb-5 mx-auto" style="max-width: 650px; line-height: 1.8;">
-                    Launch the live dashboard right now, or explore our documentation to integrate XIVIG into your next enterprise application.
-                </p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <a href="index.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-primary hover-up fw-black text-uppercase tracking-wider">
-                        <i class="bi bi-grid-fill me-2"></i> Launch Dashboard Demo
-                    </a>
-                    <button class="btn btn-outline-primary btn-lg rounded-pill px-5 py-3 fw-bold text-uppercase tracking-wider" data-bs-toggle="modal" data-bs-target="#contactModal">
-                        <i class="bi bi-send-fill me-2"></i> Contact Sales
-                    </button>
+            <div class="glass-card shadow-2xl border-0 cta-gradient-bg cta-banner-compact position-relative overflow-hidden">
+                <div class="row align-items-center g-3 g-lg-4">
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <div class="d-flex flex-column flex-sm-row align-items-center align-items-lg-center gap-3">
+                            <div class="icon-box bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm flex-shrink-0" style="width: 52px; height: 52px;">
+                                <i class="bi bi-rocket-takeoff-fill fs-4 text-primary" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h2 class="h3 fw-black mb-1 text-dark">Ready to Experience the <span class="text-gradient">Future?</span></h2>
+                                <p class="text-secondary small mb-0" style="max-width: 520px; line-height: 1.55;">
+                                    Launch the live dashboard right now, or explore our documentation to integrate XIVIG into your next enterprise application.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+                        <div class="xv-btn-fit-row">
+                            <a href="index.html" class="btn btn-primary rounded-pill px-4 py-2.5 shadow-primary hover-up fw-black text-uppercase tracking-wider">
+                                <i class="bi bi-grid-fill me-2" aria-hidden="true"></i> Launch Dashboard Demo
+                            </a>
+                            <button class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold text-uppercase tracking-wider" data-bs-toggle="modal" data-bs-target="#contactModal">
+                                <i class="bi bi-send-fill me-2" aria-hidden="true"></i> Contact Sales
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

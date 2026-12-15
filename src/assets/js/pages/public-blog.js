@@ -75,10 +75,10 @@ export function initPublicBlogPage() {
         setMetaContent('description', settings.description || 'Practical notes on design systems, frontend engineering, and building better digital products.');
 
         root.innerHTML = `
-            <header class="hero-section mt-0 position-relative overflow-hidden pb-5">
+            <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>
-                <div class="container position-relative z-2 py-4">
+                <div class="container position-relative z-2">
                     <div class="row align-items-center g-5">
                         <div class="col-lg-6">
                             <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-3">
@@ -95,18 +95,42 @@ export function initPublicBlogPage() {
                                 ${featured ? `<a href="blog-detail.html?slug=${encodeURIComponent(featured.slug)}" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-primary">Read Featured Story <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>` : ''}
                                 <a href="#journal-archive" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">Browse All Articles</a>
                             </div>
-                            <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-10">
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${posts.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Deep Guides</p>
+                            <div class="hero-metrics" role="region" aria-label="Journal highlights">
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--primary" aria-hidden="true">
+                                            <i class="bi bi-journal-richtext"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${posts.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Deep Guides</p>
+                                        <p class="hero-metrics__sub">Engineering &amp; Craft</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${categories.length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Topic Tracks</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--cyan" aria-hidden="true">
+                                            <i class="bi bi-tags"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${categories.length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Topic Tracks</p>
+                                        <p class="hero-metrics__sub">Curated Disciplines</p>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <div class="h4 fw-black text-dark mb-0">${(state.authors || []).length}</div>
-                                    <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-0">Contributors</p>
+                                <div class="hero-metrics__item">
+                                    <div class="hero-metrics__head">
+                                        <span class="hero-metrics__icon hero-metrics__icon--emerald" aria-hidden="true">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </span>
+                                        <div class="hero-metrics__value">${(state.authors || []).length}</div>
+                                    </div>
+                                    <div class="hero-metrics__copy">
+                                        <p class="hero-metrics__label">Contributors</p>
+                                        <p class="hero-metrics__sub">Practitioner Voices</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -288,10 +312,10 @@ export function initPublicBlogArticlePage() {
         }
 
         root.innerHTML = `
-            <header class="hero-section mt-0 position-relative overflow-hidden pb-5">
+            <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>
-                <div class="container position-relative z-2 py-3">
+                <div class="container position-relative z-2">
                     <nav class="journal-breadcrumb" aria-label="Breadcrumb">
                         <a href="${homeHref('index.html')}">XIVIG</a>
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
