@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'xivig-shell-';
-const CACHE_VERSION = 'v1.1.3';
+const CACHE_VERSION = 'v1.1.4';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const PRECACHE_URLS = [
     './index.html',

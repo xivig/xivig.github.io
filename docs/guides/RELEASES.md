@@ -4,7 +4,15 @@ Canonical changelog and build matrix across XIVIG releases. Select any release i
 
 ---
 
-## v1.1.3 — Functional Audit, Starters & Ecosystem Hardening (Current)
+## v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity (Current)
+
+- **Glassmorphic Hero Metrics Dock (`.hero-metrics`)**: Upgraded hero trust/metric strips across `home/index.html`, `home/learning-paths.html`, `home/instructors.html`, `xivig.html`, `blog.html`, and `academy.html` with frosted glass containers, semantic icon chips, tabular numerals, hairline dividers, Porcelain/Obsidian theme parity, and mobile stacked rows.
+- **Compact Vertical Rhythm & Full-Width CTA Banner**: Removed stacked padding in `.hero-section`, tightened `.py-100` and `.landing-footer` vertical spacing, and converted `#contact-cta` into a full-width compact horizontal banner (`.cta-banner-compact`).
+- **Solid Brand-Token Footer CTA & Release Cache Parity**: Replaced the hardcoded gradient on `.landing-footer__submit-btn` with solid `var(--xv-brand)` / `var(--xv-brand-rgb)` tokens and upgraded PWA shell cache to `xivig-shell-v1.1.4`.
+
+---
+
+## v1.1.3 — Functional Audit, Starters & Ecosystem Hardening
 
 - **7-Area Playwright Functional Audit (`src/tasks/e2e/functional-audit.spec.js`)**: Verifies CRUD persistence across reload, live validation, Demo vs Live REST auth with `starters/rest-api-admin/server.mjs`, RBAC route guards, mobile `390x844` drawer/dropdown geometry, keyboard accessibility, and offline `file://` IIFE execution.
 - **Interaction & UI Fixes**: Fixed File Manager SweetAlert2 lazy-load prompts (`NotificationService.prompt`), filtered restricted RBAC routes out of Sidebar `PINNED`/`RECENT` quick links, layered an opaque base under the Porcelain mobile sidebar, and eliminated the `home/docs.html` filter hydration race.

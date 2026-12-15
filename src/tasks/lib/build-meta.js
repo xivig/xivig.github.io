@@ -14,7 +14,7 @@ const FALLBACK_ISO = '2026-12-12T00:00:00.000Z';
 export function getPackageMeta(projectRoot = defaultRootDir) {
     try {
         const pkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
-        const version = String(pkg.version || '1.1.3').trim();
+        const version = String(pkg.version || '1.1.4').trim();
         return {
             name: pkg.name || 'xivig-admin-panel',
             version,
@@ -24,8 +24,8 @@ export function getPackageMeta(projectRoot = defaultRootDir) {
     } catch {
         return {
             name: 'xivig-admin-panel',
-            version: '1.1.3',
-            tag: 'v1.1.3',
+            version: '1.1.4',
+            tag: 'v1.1.4',
             license: 'GPL-3.0-only',
         };
     }

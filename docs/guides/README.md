@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.3`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.4`)
 
-[![Release](https://img.shields.io/badge/release-v1.1.3-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.4-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,7 +17,13 @@
 
 ---
 
-## ✨ What's New in v1.1.3 — Functional Audit, Starters & Ecosystem Hardening
+## ✨ What's New in v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity
+
+- **Glassmorphic Hero Metrics Dock (`.hero-metrics`)**: Replaced raw text trust indicators with a frosted 3-column bento dock featuring semantic icon chips, tabular numerals, hairline dividers, Porcelain/Obsidian theme parity, and mobile row stacking across `home/`, `xivig.html`, `blog.html`, and `academy.html`.
+- **Tighter Vertical Pacing & Full-Width Compact CTA**: Eliminated stacked `.hero-section` padding, tightened `.py-100` and `.landing-footer` vertical rhythm, and converted `#contact-cta` into a full-width horizontal compact banner (`.cta-banner-compact`).
+- **Brand-Token Footer Submit Button & PWA Cache (`xivig-shell-v1.1.4`)**: Replaced the hardcoded gradient on `.landing-footer__submit-btn` with solid `var(--xv-brand)` / `var(--xv-brand-rgb)` tokens and bumped release/SW cache parity to `v1.1.4`.
+
+### Previous in `v1.1.3` — Functional Audit, Starters & Ecosystem Hardening
 
 - **Playwright Functional Audit Suite (`src/tasks/e2e/functional-audit.spec.js`)**: End-to-end verification across CRUD reload persistence, form validation, Demo vs Live REST authentication, RBAC route guards, mobile `390x844` drawer/dropdown flows, keyboard accessibility (`Ctrl+K`, `Escape`, focus restore), and `file://` execution.
 - **UI & Security Fixes**: Fixed File Manager SweetAlert2 lazy-load prompts (`NotificationService.prompt`), blocked restricted routes from Sidebar `PINNED`/`RECENT` quick links, fixed Porcelain mobile sidebar top opacity & `.sidebar__close`, and resolved the `home/docs.html` filter hydration race.
@@ -220,7 +226,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 - **[Component API Reference](./COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
 - **[Accessibility Verification Guide](./ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
-- **[Release History & Version Notes](./RELEASES.md)**: Structured release matrix (`v1.1.3` through `v1.0.0`) synced with the interactive documentation portal selector.
+- **[Release History & Version Notes](./RELEASES.md)**: Structured release matrix (`v1.1.4` through `v1.0.0`) synced with the interactive documentation portal selector.
 - **[v1.2.0 Production Readiness Milestone](./MILESTONE_V1_2_0.md)**: 7-gate stabilization policy (clean-install, CRUD persistence, REST + Laravel PHP validation, security/RBAC, 10-viewport WCAG/responsive checks, starter builds, and release artifact verification).
 - **[Troubleshooting FAQ](./TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 

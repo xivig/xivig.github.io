@@ -22,7 +22,7 @@
   const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
-  const CURRENT_DOC_VERSION = 'v1.1.3';
+  const CURRENT_DOC_VERSION = 'v1.1.4';
   const sidebarVerPill = document.querySelector('#sidebar-ver-pill');
   const snapshotKicker = document.querySelector('#doc-snapshot-kicker');
   const snapshotTitle = document.querySelector('#doc-snapshot-title');
@@ -32,9 +32,24 @@
   const snapshotChanges = document.querySelector('#doc-snapshot-changes');
 
   const VERSION_META = {
-    'v1.1.3': {
+    'v1.1.4': {
       current: true,
-      label: 'v1.1.3 (Current)',
+      label: 'v1.1.4 (Current)',
+      title: 'XIVIG v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity',
+      pipeline: 'Vite 8 · Node 22 · Sharp',
+      ciCommand: 'npm run ci + verify:reproducible',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.1.4',
+      summary: 'Glassmorphic .hero-metrics dock across Home, Showcase, Blog & Academy, tightened vertical section spacing, full-width compact CTA banner, solid brand-token footer submit CTA, and v1.1.4 release parity.',
+      changes: [
+        'Upgraded hero trust indicators to a glassmorphic .hero-metrics dock with semantic icon chips, hairline dividers, and responsive mobile rows across Home, Showcase, Blog, and Academy.',
+        'Removed stacked .hero-section padding and tightened .py-100 and .landing-footer vertical spacing across all brand pages.',
+        'Converted #contact-cta into a full-width horizontal compact banner (.cta-banner-compact) inside .container.',
+        'Replaced the hardcoded gradient on .landing-footer__submit-btn with solid var(--xv-brand) tokens and upgraded PWA shell cache to xivig-shell-v1.1.4.',
+      ],
+    },
+    'v1.1.3': {
+      current: false,
+      label: 'v1.1.3 Archive',
       title: 'XIVIG v1.1.3 — Functional Audit, Starters & Ecosystem Hardening',
       pipeline: 'Vite 8 · Node 22 · Sharp',
       ciCommand: 'npm run ci + verify:reproducible',
