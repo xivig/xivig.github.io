@@ -64,6 +64,9 @@
 | Surface | Live GitHub Pages URL | Source / Output |
 | :--- | :--- | :--- |
 | **Admin App Showcase (`index.html`)** | [https://xivig.github.io/](https://xivig.github.io/) | `src/` → `dist/` |
+| **Multi-Page Brand Website (`home/`)** | [https://xivig.github.io/home/](https://xivig.github.io/home/) | `src/home/` → `dist/home/` & `home/` |
+| **XIVIG Academy (`academy.html`)** | [https://xivig.github.io/academy.html](https://xivig.github.io/academy.html) | `src/pages/learning/academy.html` → `dist/academy.html` |
+| **XIVIG Journal (`blog.html`)** | [https://xivig.github.io/blog.html](https://xivig.github.io/blog.html) | `src/pages/content/blog.html` → `dist/blog.html` |
 | **Documentation Portal** | [https://xivig.github.io/documentation/](https://xivig.github.io/documentation/) | `docs/` → `dist/documentation/` |
 | **Component Playground** | [https://xivig.github.io/component-playground.html](https://xivig.github.io/component-playground.html) | `src/pages/ui-elements/component-playground.html` |
 | **Standalone Dashboards Hub (7 Apps)** | [https://xivig.github.io/standalone-dashboards/](https://xivig.github.io/standalone-dashboards/) | `standalone-dashboards/` → `dist/standalone-dashboards/` |
@@ -111,6 +114,7 @@ npm run starter:create -- --template=rest-api-admin --dir=../my-api-admin
 xivig.github.io/
 ├── src/                        # Single source directory containing all authored files
 │   ├── index.html              # Dashboard v1 entry view
+│   ├── home/                   # 8-page brand website templates (index, features, about, pricing, contact, docs, learning-paths, instructors)
 │   ├── assets/
 │   │   ├── images/             # Source images and UI graphics
 │   │   ├── js/                 # Entry scripts (`main.js`, `auth.js`, `home.js`) & modules (`apps/`, `components/`, `core/`, `pages/`)
@@ -119,19 +123,25 @@ xivig.github.io/
 │   ├── partials/               # Handlebars layouts, header, sidebar, footer
 │   ├── public/                 # Static runtime JSON feeds (`data/`) & images (`images/`)
 │   └── tasks/                  # Organized Vite/Node automation modules
-│       ├── build/              # index.js (-> dist/ & docs/), optimize-images.js, replace-links.js
+│       ├── build/              # index.js (-> dist/, docs/ & home/), optimize-images.js, replace-links.js
+│       ├── home/               # generate.js (dist/home/ -> standalone home/)
 │       ├── laravel/            # generate.js (dist/ -> laravel-generated/), export-assets.js
 │       ├── standalone/         # generate.js (dist/ -> standalone-dashboards/)
-│       ├── e2e/                # Playwright acceptance E2E suite (`production-acceptance.spec.js`)
-│       ├── verify/             # check-links.js, browser-verify.js, page-inventory.js
-│       └── tests/              # Automated Node test suite (60 tests across *.test.js)
+│       ├── starter/            # create.js (scaffolds starters/)
+│       ├── e2e/                # Playwright E2E suites (ci-quality-gates, functional-audit, production-readiness)
+│       ├── verify/             # check-links.js, browser-verify.js, check-reproducible.js, check-release-artifact.js, page-inventory.js
+│       └── tests/              # Automated Node test suites (16 *.test.js suites)
 ├── dist/                       # Compiled Admin App distribution (HTTP & file://, input to laravel-generated/)
-├── docs/                       # Canonical Documentation Portal (README + all 16 guides rendered)
+├── docs/                       # Canonical Documentation Portal (README + 24 Markdown guides rendered)
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
 │   ├── guides/                 # Rendered README.md & all architecture guides
 │   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
 ├── laravel-generated/          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
+├── home/                       # Standalone portable 8-page Brand Website exported from src/home/
+├── starters/                   # 3 runnable Vite 8 starter projects (minimal-admin, rest-api-admin, brand-landing)
+├── CHANGELOG.md                # Keep a Changelog version history (v1.0.0–v1.1.4)
 ├── package.json
+├── playwright.config.mjs       # Playwright CI & E2E browser configuration
 └── vite.config.js              # Configured with root: src/ -> outDir: dist/
 ```
 
@@ -226,6 +236,7 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 - **[Component API Reference](./COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
 - **[Accessibility Verification Guide](./ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
+- **[Changelog (Keep a Changelog)](./CHANGELOG.md)**: Root chronological change log (`[1.1.4]` down to `[1.0.0]`).
 - **[Release History & Version Notes](./RELEASES.md)**: Structured release matrix (`v1.1.4` through `v1.0.0`) synced with the interactive documentation portal selector.
 - **[v1.2.0 Production Readiness Milestone](./MILESTONE_V1_2_0.md)**: 7-gate stabilization policy (clean-install, CRUD persistence, REST + Laravel PHP validation, security/RBAC, 10-viewport WCAG/responsive checks, starter builds, and release artifact verification).
 - **[Troubleshooting FAQ](./TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
