@@ -63,7 +63,7 @@
     "@fullcalendar/timegrid": "^6.1.20",
     "air-datepicker": "^3.6.0",
     "apexcharts": "^5.10.6",
-    "bootstrap": "^5.3.8",
+    "bootstrap": "^5.3.9",
     "chart.js": "^4.5.1",
     "dayjs": "^1.11.20",
     "echarts": "^6.0.0",
