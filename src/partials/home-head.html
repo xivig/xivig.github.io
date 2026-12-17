@@ -47,7 +47,14 @@
 
             const savedAccent = (studio && studio.accentColor) || localStorage.getItem(k('xivig-accent-color')) || '#4059E8';
             if (savedAccent && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(savedAccent)) {
+                var hex = savedAccent.slice(1);
+                if (hex.length === 3) hex = hex.split('').map(function(x) { return x + x; }).join('');
+                var num = parseInt(hex, 16);
+                var rgb = ((num >> 16) & 255) + ', ' + ((num >> 8) & 255) + ', ' + (num & 255);
                 document.documentElement.style.setProperty('--xv-brand', savedAccent);
+                document.documentElement.style.setProperty('--xv-brand-rgb', rgb);
+                document.documentElement.style.setProperty('--elite-primary-rgb', rgb);
+                document.documentElement.style.setProperty('--bs-primary-rgb', rgb);
                 document.documentElement.style.setProperty('--elite-primary', savedAccent);
                 document.documentElement.style.setProperty('--xivig-primary', savedAccent);
                 document.documentElement.style.setProperty('--primary-accent', savedAccent);

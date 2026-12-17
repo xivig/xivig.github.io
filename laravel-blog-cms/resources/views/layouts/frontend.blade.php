@@ -135,7 +135,14 @@
 
                 const savedAccent = (studio && studio.accentColor) || localStorage.getItem(k('xivig-accent-color')) || '#4059E8';
                 if (savedAccent && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(savedAccent)) {
+                    var hex = savedAccent.slice(1);
+                    if (hex.length === 3) hex = hex.split('').map(function(x) { return x + x; }).join('');
+                    var num = parseInt(hex, 16);
+                    var rgb = ((num >> 16) & 255) + ', ' + ((num >> 8) & 255) + ', ' + (num & 255);
                     document.documentElement.style.setProperty('--xv-brand', savedAccent);
+                    document.documentElement.style.setProperty('--xv-brand-rgb', rgb);
+                    document.documentElement.style.setProperty('--elite-primary-rgb', rgb);
+                    document.documentElement.style.setProperty('--bs-primary-rgb', rgb);
                     document.documentElement.style.setProperty('--elite-primary', savedAccent);
                     document.documentElement.style.setProperty('--xivig-primary', savedAccent);
                     document.documentElement.style.setProperty('--primary-accent', savedAccent);
@@ -771,12 +778,15 @@
             <div class="landing-footer__newsletter-box">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 extra-small fw-bold">WEEKLY ARCHITECT DIGEST</span>
-                            <span class="text-secondary small">&bull; Zero Spam</span>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="landing-footer__eyebrow">
+                                <i class="bi bi-envelope-paper-fill" aria-hidden="true"></i>
+                                <span>Weekly Architect Digest</span>
+                            </span>
+                            <span class="text-secondary extra-small fw-semibold">&bull; Zero Spam</span>
                         </div>
-                        <h3 class="fw-black text-dark mb-2">Stay Ahead of Modern Web Architecture.</h3>
-                        <p class="text-secondary mb-0 small" style="max-width: 580px; line-height: 1.6;">
+                        <h3 class="h4 fw-black text-dark mb-1">Stay Ahead of Modern Web Architecture.</h3>
+                        <p class="text-secondary mb-0 small" style="max-width: 560px; line-height: 1.6;">
                             Subscribe to get notified about our latest published tutorials, Laravel CMS updates, and Glassmorphic component drops.
                         </p>
                     </div>
@@ -792,31 +802,31 @@
                                 </button>
                             </div>
                         </form>
-                        <div class="d-flex flex-wrap align-items-center gap-3 mt-2.5 text-secondary" style="font-size: 0.78rem;">
-                            <span><i class="bi bi-shield-check text-success me-1"></i> 100% Privacy</span>
-                            <span><i class="bi bi-check2 text-primary me-1"></i> Instant Unsubscribe</span>
-                            <span><i class="bi bi-people text-info me-1"></i> Enterprise Laravel CMS</span>
+                        <div class="landing-footer__trust-row">
+                            <span><i class="bi bi-shield-check text-success" aria-hidden="true"></i> 100% Privacy</span>
+                            <span><i class="bi bi-check2 text-primary" aria-hidden="true"></i> Instant Unsubscribe</span>
+                            <span><i class="bi bi-people text-info" aria-hidden="true"></i> Enterprise Laravel CMS</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="row g-4 g-lg-5">
-                <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
+                <div class="col-lg-4 col-md-12 mb-2 mb-lg-0">
                     <a class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{ url('/') }}">
-                        <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="38" height="38" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.4));">
+                        <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="36" height="36" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.38));">
                         <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
-                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-2 py-0.5 extra-small fw-bold ms-1">CMS</span>
+                        <span class="landing-footer__badge landing-footer__badge--primary ms-1">CMS</span>
                     </a>
-                    <p class="landing-footer__desc mb-3" style="max-width: 360px;">
+                    <p class="landing-footer__desc mb-3" style="max-width: 340px;">
                         A production-ready Enterprise Laravel Blog CMS combining XIVIG Bootstrap 5.3 glassmorphic design tokens with modular publishing architecture.
                     </p>
-                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-25 mb-4">
+                    <div class="landing-footer__status-pill">
                         <span class="pulse-beacon-emerald" aria-hidden="true"></span>
-                        <span class="text-primary fw-bold extra-small" style="letter-spacing: 0.04em;">LARAVEL 13 &bull; LIVE CMS</span>
+                        <span>Laravel 13 &bull; Live CMS</span>
                     </div>
                     @if($footerSocialLinks->isNotEmpty())
-                        <div class="d-flex align-items-center flex-wrap gap-2.5 mb-4" aria-label="Social Links">
+                        <div class="d-flex align-items-center flex-wrap gap-2.5 mb-3" aria-label="Social Links">
                             @foreach($footerSocialLinks as $social)
                                 <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}">
                                     <i class="bi {{ $social['icon'] }}" aria-hidden="true"></i>
@@ -824,6 +834,12 @@
                             @endforeach
                         </div>
                     @endif
+                    <div class="d-flex flex-wrap gap-1.5">
+                        <span class="landing-footer__spec-pill">Laravel 13</span>
+                        <span class="landing-footer__spec-pill">Vite 8</span>
+                        <span class="landing-footer__spec-pill">Sass 7-1</span>
+                        <span class="landing-footer__spec-pill">WCAG 2.2 AA</span>
+                    </div>
                 </div>
 
                 <div class="col-lg-2 col-md-3 col-6">
@@ -874,7 +890,7 @@
                 </div>
             </div>
 
-            <div class="landing-footer__bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+            <div class="landing-footer__bottom d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 text-center text-lg-start">
                 <div>
                     @if(!empty($footerCopyrightHtml))
                         {!! \Modules\Menu\Controllers\MenuController::sanitizeCopyrightHtml($footerCopyrightHtml) !!}
@@ -882,20 +898,20 @@
                         &copy; {{ date('Y') }} <strong class="text-dark">Enterprise CMS</strong> &amp; <strong class="text-dark">XIVIG</strong>. All rights reserved.
                     @endif
                 </div>
-                <div class="d-flex flex-wrap align-items-center gap-3.5">
+                <div class="landing-footer__bottom-nav">
                     @if($footerMenuItems->count() > 0)
                         @foreach($footerMenuItems as $fItem)
                             <a href="{{ $fItem->computed_url }}" target="{{ $fItem->target ?? '_self' }}" class="text-secondary text-decoration-none extra-small">{{ $fItem->title }}</a>
-                            <span class="text-secondary opacity-30">&bull;</span>
+                            <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
                         @endforeach
                     @else
                         <a href="{{ route('frontend.blog.index') }}" class="text-secondary text-decoration-none extra-small">Blog</a>
-                        <span class="text-secondary opacity-30">&bull;</span>
+                        <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
                         <a href="#contactModal" data-bs-toggle="modal" data-bs-target="#contactModal" class="text-secondary text-decoration-none extra-small">Support</a>
-                        <span class="text-secondary opacity-30">&bull;</span>
+                        <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
                     @endif
-                    <a href="#main-content" class="footer-back-to-top btn btn-sm rounded-pill px-3 py-1 extra-small fw-bold d-inline-flex align-items-center gap-1 text-decoration-none">
-                        <i class="bi bi-arrow-up"></i><span>Top</span>
+                    <a href="#main-content" class="footer-back-to-top btn btn-sm rounded-pill px-3 py-1 extra-small fw-bold d-inline-flex align-items-center gap-1 text-decoration-none ms-1">
+                        <i class="bi bi-arrow-up" aria-hidden="true"></i><span>Top</span>
                     </a>
                 </div>
             </div>
