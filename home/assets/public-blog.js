@@ -1,4 +1,4 @@
-import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C as n,I as r,T as i,g as a,y as o}from"./cms-store.js";var s=e=>{let t=new Date(e);return Number.isNaN(t.getTime())?`Recently`:t.toLocaleDateString(void 0,{month:`long`,day:`numeric`,year:`numeric`})},c=e=>t(e,`dashboard-banner.png`),l=e=>`${typeof document<`u`&&document.body?.dataset?.portalBase||``}${e}`,u=e=>{let t=typeof document<`u`&&document.body?.dataset?.homeBase;return`${t===void 0?`home/`:t}${e}`};function d(e,t,n=`name`){let r=document.head.querySelector(`meta[${n}="${e}"]`);r||(r=document.createElement(`meta`),r.setAttribute(n,e),document.head.append(r)),r.content=t}function f(e){return String(e||`X`).split(/\s+/).map(e=>e[0]).slice(0,2).join(``).toUpperCase()}function p(t,n){let r=l(`blog-detail.html?slug=${encodeURIComponent(t.slug)}`);return`<article class="journal-card glass-card h-100"><a class="journal-card__image" href="${r}"><img src="${e(c(t.featuredImage))}" alt="${e(t.title)}" loading="lazy"><span>${e(t.category||`Journal`)}</span></a><div class="journal-card__body"><div class="journal-meta"><span>${s(t.publishedAt)}</span><span>${Number(t.readMinutes)||4} min read</span></div><h2><a href="${r}">${e(t.title)}</a></h2><p>${e(t.excerpt||``)}</p><div class="journal-card__footer"><span class="journal-author">${e(n?.name||`XIVIG Editorial`)}</span><a href="${r}" aria-label="Read ${e(t.title)}"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div></div></article>`}function m(){let e=document.getElementById(`blogHomeRoot`);if(!e)return;let t=a(),n=new Map((t.authors||[]).map(e=>[e.id,e])),r=(t.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)).slice(0,3);e.innerHTML=r.length?`<div class="row g-4">${r.map(e=>`<div class="col-md-6 col-xl-4">${p(e,n.get(e.authorId))}</div>`).join(``)}</div>`:`<div class="journal-empty"><i class="bi bi-journal-text"></i><p>No articles have been published yet.</p></div>`}function h(){let t=document.getElementById(`publicBlogListRoot`);if(!t)return;let r=``,i=`all`,o=1,l=()=>{let n=a(),u=new Map((n.authors||[]).map(e=>[e.id,e])),f=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),m=Array.from(new Set(f.map(e=>e.category).filter(Boolean))),h=f.filter(e=>i!==`all`&&e.category!==i?!1:!r||[e.title,e.excerpt,e.category,...e.tags||[]].join(` `).toLowerCase().includes(r.toLowerCase())),g=f[0],_=g?u.get(g.authorId):null,v=n.blogSettings||{},y=Math.min(50,Math.max(1,Number(v.postsPerPage)||10)),b=Math.max(1,Math.ceil(h.length/y));o=Math.min(o,b);let x=(o-1)*y,S=h.slice(x,x+y);document.title=`${v.siteName||`XIVIG Journal`} — Ideas for digital teams`,d(`description`,v.description||`Practical notes on design systems, frontend engineering, and building better digital products.`),t.innerHTML=`
+import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C as n,I as r,T as i,g as a,y as o}from"./cms-store.js";var s=e=>{let t=new Date(e);return Number.isNaN(t.getTime())?`Recently`:t.toLocaleDateString(void 0,{month:`long`,day:`numeric`,year:`numeric`})},c=e=>t(e,`dashboard-banner.png`),l=e=>`${typeof document<`u`&&document.body?.dataset?.portalBase||``}${e}`,u=e=>{let t=typeof document<`u`&&document.body?.dataset?.homeBase;return`${t===void 0?`home/`:t}${e}`};function d(e,t,n=`name`){let r=document.head.querySelector(`meta[${n}="${e}"]`);r||(r=document.createElement(`meta`),r.setAttribute(n,e),document.head.append(r)),r.content=t}function f(e){return String(e||`X`).split(/\s+/).map(e=>e[0]).slice(0,2).join(``).toUpperCase()}function p(t,n){let r=l(`blog-detail.html?slug=${encodeURIComponent(t.slug)}`);return`<article class="journal-card glass-card h-100"><a class="journal-card__image" href="${r}"><img src="${e(c(t.featuredImage))}" alt="${e(t.title)}" loading="lazy"><span>${e(t.category||`Journal`)}</span></a><div class="journal-card__body"><div class="journal-meta"><span>${s(t.publishedAt)}</span><span>${Number(t.readMinutes)||4} min read</span></div><h2><a href="${r}">${e(t.title)}</a></h2><p>${e(t.excerpt||``)}</p><div class="journal-card__footer"><span class="journal-author">${e(n?.name||`XIVIG Editorial`)}</span><a href="${r}" aria-label="Read ${e(t.title)}"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div></div></article>`}function m(){let e=document.getElementById(`blogHomeRoot`);if(!e)return;let t=a(),n=new Map((t.authors||[]).map(e=>[e.id,e])),r=(t.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)).slice(0,3);e.innerHTML=r.length?`<div class="row g-4">${r.map(e=>`<div class="col-md-6 col-xl-4">${p(e,n.get(e.authorId))}</div>`).join(``)}</div>`:`<div class="journal-empty"><i class="bi bi-journal-text"></i><p>No articles have been published yet.</p></div>`}function h(){let t=document.getElementById(`publicBlogListRoot`);if(!t)return;let r=``,i=`all`,o=`all`,l=1,u=()=>{let n=a(),f=new Map((n.authors||[]).map(e=>[e.id,e])),m=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),h=Array.from(new Set(m.map(e=>e.category).filter(Boolean))),g=o===`all`?null:f.get(o),_=m.filter(e=>i!==`all`&&e.category!==i||o!==`all`&&e.authorId!==o?!1:!r||[e.title,e.excerpt,e.category,...e.tags||[]].join(` `).toLowerCase().includes(r.toLowerCase())),v=m[0],y=v?f.get(v.authorId):null,b=n.blogSettings||{},x=Math.min(50,Math.max(1,Number(b.postsPerPage)||10)),S=Math.max(1,Math.ceil(_.length/x));l=Math.min(l,S);let C=(l-1)*x,w=_.slice(C,C+x);document.title=`${b.siteName||`XIVIG Journal`} — Ideas for digital teams`,d(`description`,b.description||`Practical notes on design systems, frontend engineering, and building better digital products.`),t.innerHTML=`
             <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>
@@ -13,10 +13,10 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                                 Better Systems <span class="text-gradient">Start with Ideas.</span>
                             </h1>
                             <p class="lead text-secondary mb-4" style="max-width: 560px; line-height: 1.8;">
-                                ${e(v.description||`Practical perspectives on design systems, frontend engineering, security boundaries, and product craft.`)}
+                                ${e(b.description||`Practical perspectives on design systems, frontend engineering, security boundaries, and product craft.`)}
                             </p>
                             <div class="d-flex flex-wrap gap-3">
-                                ${g?`<a href="blog-detail.html?slug=${encodeURIComponent(g.slug)}" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-primary">Read Featured Story <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>`:``}
+                                ${v?`<a href="blog-detail.html?slug=${encodeURIComponent(v.slug)}" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-primary">Read Featured Story <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>`:``}
                                 <a href="#journal-archive" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold">Browse All Articles</a>
                             </div>
                             <div class="hero-metrics" role="region" aria-label="Journal highlights">
@@ -25,7 +25,7 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                                         <span class="hero-metrics__icon hero-metrics__icon--primary" aria-hidden="true">
                                             <i class="bi bi-journal-richtext"></i>
                                         </span>
-                                        <div class="hero-metrics__value">${f.length}</div>
+                                        <div class="hero-metrics__value">${m.length}</div>
                                     </div>
                                     <div class="hero-metrics__copy">
                                         <p class="hero-metrics__label">Deep Guides</p>
@@ -37,7 +37,7 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                                         <span class="hero-metrics__icon hero-metrics__icon--cyan" aria-hidden="true">
                                             <i class="bi bi-tags"></i>
                                         </span>
-                                        <div class="hero-metrics__value">${m.length}</div>
+                                        <div class="hero-metrics__value">${h.length}</div>
                                     </div>
                                     <div class="hero-metrics__copy">
                                         <p class="hero-metrics__label">Topic Tracks</p>
@@ -59,24 +59,24 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                             </div>
                         </div>
                         <div class="col-lg-6">
-                            ${g?`
+                            ${v?`
                             <article class="glass-card overflow-hidden shadow-2xl hover-up">
-                                <a href="blog-detail.html?slug=${encodeURIComponent(g.slug)}" class="d-block position-relative" style="aspect-ratio: 16/9; overflow: hidden;">
-                                    <img src="${e(c(g.featuredImage))}" alt="${e(g.title)}" class="w-100 h-100" style="object-fit: cover;">
-                                    <span class="badge bg-primary rounded-pill px-3 py-1.5 position-absolute top-0 start-0 m-3 fw-bold">FEATURED · ${e(g.category||`JOURNAL`)}</span>
+                                <a href="blog-detail.html?slug=${encodeURIComponent(v.slug)}" class="d-block position-relative" style="aspect-ratio: 16/9; overflow: hidden;">
+                                    <img src="${e(c(v.featuredImage))}" alt="${e(v.title)}" class="w-100 h-100" style="object-fit: cover;">
+                                    <span class="badge bg-primary rounded-pill px-3 py-1.5 position-absolute top-0 start-0 m-3 fw-bold">FEATURED · ${e(v.category||`JOURNAL`)}</span>
                                 </a>
                                 <div class="p-4">
                                     <div class="d-flex align-items-center justify-content-between text-muted extra-small mb-2">
-                                        <span>${s(g.publishedAt)}</span>
-                                        <span>${Number(g.readMinutes)||6} min read</span>
+                                        <span>${s(v.publishedAt)}</span>
+                                        <span>${Number(v.readMinutes)||6} min read</span>
                                     </div>
                                     <h2 class="h4 fw-black text-dark mb-2">
-                                        <a href="blog-detail.html?slug=${encodeURIComponent(g.slug)}" class="text-decoration-none text-dark">${e(g.title)}</a>
+                                        <a href="blog-detail.html?slug=${encodeURIComponent(v.slug)}" class="text-decoration-none text-dark">${e(v.title)}</a>
                                     </h2>
-                                    <p class="small text-secondary mb-3">${e(g.excerpt||``)}</p>
+                                    <p class="small text-secondary mb-3">${e(v.excerpt||``)}</p>
                                     <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary border-opacity-10">
-                                        <span class="small fw-semibold text-dark">${e(_?.name||`XIVIG Editorial`)}</span>
-                                        <a href="blog-detail.html?slug=${encodeURIComponent(g.slug)}" class="small fw-bold text-primary text-decoration-none">Read story <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+                                        <span class="small fw-semibold text-dark">${e(y?.name||`XIVIG Editorial`)}</span>
+                                        <a href="blog-detail.html?slug=${encodeURIComponent(v.slug)}" class="small fw-bold text-primary text-decoration-none">Read story <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
                                     </div>
                                 </div>
                             </article>`:``}
@@ -100,47 +100,71 @@ import{t as e}from"./security.js";import{r as t}from"./cms-assets.js";import{C a
                         </div>
 
                         <div class="journal-filters" role="group" aria-label="Filter articles by topic">
-                            ${[`all`,...m].map(t=>`<button type="button" data-blog-topic="${e(t)}" class="${i===t?`is-active`:``}">${t===`all`?`All topics`:e(t)}</button>`).join(``)}
+                            ${[`all`,...h].map(t=>`<button type="button" data-blog-topic="${e(t)}" class="${i===t?`is-active`:``}">${t===`all`?`All topics`:e(t)}</button>`).join(``)}
+                            ${g?`<button type="button" id="clearAuthorFilter" class="is-active"><i class="bi bi-person-check me-1" aria-hidden="true"></i>${e(g.name)} <i class="bi bi-x ms-1" aria-hidden="true"></i></button>`:``}
                         </div>
 
                         <div id="publicBlogResults" class="row g-4">
-                            ${S.map(e=>`<div class="col-md-6 col-xl-4">${p(e,u.get(e.authorId))}</div>`).join(``)||`<div class="col-12"><div class="journal-empty glass-card"><i class="bi bi-search" aria-hidden="true"></i><p>${f.length?`No stories match those filters.`:`The next story is in the works. Check back soon.`}</p>${f.length?`<button class="btn btn-outline-primary rounded-pill" id="clearBlogFilters">Clear filters</button>`:``}</div></div>`}
+                            ${w.map(e=>`<div class="col-md-6 col-xl-4">${p(e,f.get(e.authorId))}</div>`).join(``)||`<div class="col-12"><div class="journal-empty glass-card"><i class="bi bi-search" aria-hidden="true"></i><p>${m.length?`No stories match those filters.`:`The next story is in the works. Check back soon.`}</p>${m.length?`<button class="btn btn-outline-primary rounded-pill" id="clearBlogFilters">Clear filters</button>`:``}</div></div>`}
                         </div>
 
                         <div class="journal-count d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
-                            <span>${h.length?`Showing ${x+1}–${Math.min(x+y,h.length)} of ${h.length} articles`:`0 articles`}</span>
-                            ${b>1?`<nav class="d-flex align-items-center gap-2" aria-label="Journal pages"><button type="button" id="blogPagePrevious" class="btn btn-sm btn-outline-secondary rounded-pill" ${o===1?`disabled`:``}>Previous</button><span class="small">Page ${o} of ${b}</span><button type="button" id="blogPageNext" class="btn btn-sm btn-outline-secondary rounded-pill" ${o===b?`disabled`:``}>Next</button></nav>`:``}
+                            <span>${_.length?`Showing ${C+1}–${Math.min(C+x,_.length)} of ${_.length} articles`:`0 articles`}</span>
+                            ${S>1?`<nav class="d-flex align-items-center gap-2" aria-label="Journal pages"><button type="button" id="blogPagePrevious" class="btn btn-sm btn-outline-secondary rounded-pill" ${l===1?`disabled`:``}>Previous</button><span class="small">Page ${l} of ${S}</span><button type="button" id="blogPageNext" class="btn btn-sm btn-outline-secondary rounded-pill" ${l===S?`disabled`:``}>Next</button></nav>`:``}
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="py-100">
+            <section id="contributors" class="py-100">
                 <div class="container">
-                    <div class="text-center mb-5">
-                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 small fw-bold text-uppercase tracking-widest mb-3">Editorial Staff</span>
-                        <h2 class="display-6 fw-black text-dark mb-2">Meet the XIVIG Contributors</h2>
-                        <p class="text-secondary mx-auto mb-0" style="max-width: 580px;">Architects, writers, and systems engineers documenting how XIVIG is designed, tested, and shipped.</p>
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                        <div>
+                            <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 small fw-bold text-uppercase tracking-widest mb-2">Editorial Staff</span>
+                            <h2 class="display-6 fw-black text-dark mb-1">Meet the XIVIG Contributors</h2>
+                            <p class="text-secondary mb-0" style="max-width: 600px;">Click any contributor card to filter the journal archive by their published guides and tutorials.</p>
+                        </div>
+                        ${g?`<button type="button" id="resetContributorFilter" class="btn btn-outline-primary rounded-pill px-4 fw-bold"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Show All Contributors</button>`:``}
                     </div>
                     <div class="row g-4">
-                        ${(n.authors||[]).map(t=>`
-                        <div class="col-md-4">
-                            <article class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                        ${(n.authors||[]).map(t=>{let n=m.filter(e=>e.authorId===t.id),r=n.reduce((e,t)=>e+(Number(t.readMinutes)||4),0),i=new Set(n.map(e=>e.category).filter(Boolean)).size,a=o===t.id;return`
+                        <div class="col-md-6 col-lg-4">
+                            <article class="elite-section-card elite-author-card ${a?`is-active`:``}" data-blog-author-card="${e(t.id)}" role="button" tabindex="0" aria-pressed="${a?`true`:`false`}" aria-label="Filter articles by ${e(t.name)}">
                                 <div>
+                                    <div class="elite-section-card__top">
+                                        <span class="badge rounded-pill ${a?`bg-primary text-white`:`bg-primary bg-opacity-10 text-primary`} extra-small fw-bold px-2.5 py-1">
+                                            ${a?`ACTIVE FILTER`:e(t.role||`Contributor`)}
+                                        </span>
+                                        <span class="elite-section-card__meta-pill">
+                                            <i class="bi bi-journal-text text-primary" aria-hidden="true"></i>
+                                            <span>${n.length} ${n.length===1?`Article`:`Articles`}</span>
+                                        </span>
+                                    </div>
                                     <div class="d-flex align-items-center gap-3 mb-3">
-                                        <img src="${e(c(t.avatar))}" alt="${e(t.name)}" class="rounded-circle border border-2 border-primary border-opacity-25" width="56" height="56" style="object-fit: cover;">
-                                        <div>
-                                            <h3 class="h6 fw-black text-dark mb-0">${e(t.name)}</h3>
+                                        <div class="elite-author-card__avatar-wrap">
+                                            <img src="${e(c(t.avatar))}" alt="${e(t.name)}" class="elite-author-card__avatar" width="58" height="58">
+                                            <span class="elite-author-card__status-dot" title="Active Contributor"></span>
+                                        </div>
+                                        <div class="min-width-0">
+                                            <h3 class="h6 fw-black text-dark mb-0 text-truncate">${e(t.name)}</h3>
                                             <span class="extra-small fw-bold text-primary">${e(t.role||`Contributor`)}</span>
                                         </div>
                                     </div>
-                                    <p class="small text-secondary mb-0">${e(t.bio||`Engineering and design systems contributor at XIVIG.`)}</p>
+                                    <p class="small text-secondary mb-0" style="line-height: 1.65;">${e(t.bio||`Engineering and design systems contributor at XIVIG.`)}</p>
+                                    <div class="elite-author-card__stats">
+                                        <span class="elite-section-card__meta-pill"><i class="bi bi-clock text-info" aria-hidden="true"></i> ${r} min read</span>
+                                        <span class="elite-section-card__meta-pill"><i class="bi bi-tags text-success" aria-hidden="true"></i> ${i||1} Topic${i===1?``:`s`}</span>
+                                    </div>
+                                </div>
+                                <div class="elite-section-card__footer">
+                                    <span class="extra-small fw-semibold text-secondary">${a?`Showing contributor archive`:`Explore authored guides`}</span>
+                                    <span class="elite-section-card__action">${a?`Clear Filter`:`Filter Posts`}</span>
                                 </div>
                             </article>
-                        </div>`).join(``)}
+                        </div>`}).join(``)}
                     </div>
                 </div>
-            </section>`,t.querySelector(`#publicBlogSearch`)?.addEventListener(`input`,e=>{r=e.target.value,o=1,l();let n=t.querySelector(`#publicBlogSearch`);n?.focus(),n?.setSelectionRange(r.length,r.length)}),t.querySelectorAll(`[data-blog-topic]`).forEach(e=>e.addEventListener(`click`,()=>{i=e.dataset.blogTopic,o=1,l()})),t.querySelector(`#clearBlogFilters`)?.addEventListener(`click`,()=>{i=`all`,r=``,l()}),t.querySelector(`#blogPagePrevious`)?.addEventListener(`click`,()=>{o=Math.max(1,o-1),l(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})}),t.querySelector(`#blogPageNext`)?.addEventListener(`click`,()=>{o=Math.min(b,o+1),l(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})})};l(),n(l)}function g(){let e=document.getElementById(`blogNewsletterForm`);if(!e)return;let t=e.querySelector(`[name="email"]`),n=e.querySelector(`[name="consentConfirmed"]`),r=document.getElementById(`blogNewsletterFeedback`),o=e.querySelector(`button[type="submit"]`);a().blogSettings?.newsletterEnabled===!1?(e.setAttribute(`aria-disabled`,`true`),t.disabled=!0,n.disabled=!0,o.disabled=!0,r&&(r.textContent=`Newsletter sign-ups are currently closed.`)):e.addEventListener(`submit`,a=>{if(a.preventDefault(),e.reportValidity()){o.disabled=!0;try{let a=i(t.value,n.checked);r&&(r.textContent=a.alreadySubscribed?`This email is already subscribed.`:`You’re subscribed. Thanks for joining the digest.`),e.reset()}catch(e){r&&(r.textContent=e.message||`We could not save your subscription. Please try again.`)}finally{o.disabled=!1}}})}function _(){let t=document.getElementById(`publicBlogArticleRoot`);if(!t)return;let i=``,l=new URLSearchParams(window.location.search),p=()=>{let n=a(),m=l.get(`slug`),h=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),g=m?h.find(e=>e.slug===m):h[0];if(!g){document.title=`Article not found — XIVIG Journal`,t.innerHTML=`<section class="container py-5"><div class="journal-not-found glass-card"><span class="journal-kicker">404 · ARTICLE NOT FOUND</span><h1>This story isn’t available.</h1><p>It may have been moved or unpublished. Browse the latest articles instead.</p><a href="blog.html" class="btn btn-primary rounded-pill px-4">Back to the journal</a></div></section>`;return}let _=new Map((n.authors||[]).map(e=>[e.id,e])).get(g.authorId),v=(n.comments||[]).filter(e=>e.postId===g.id&&e.status===`approved`).sort((e,t)=>Number(e.createdAt)-Number(t.createdAt)),y=h.filter(e=>e.id!==g.id).slice(0,3),b=n.blogSettings||{},x=new DOMParser().parseFromString(o(g.contentMarkdown||g.excerpt||``),`text/html`),S=new Set,C=Array.from(x.body.querySelectorAll(`h2, h3, h4, h5`)).map((e,t)=>{let n=e.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/^-|-$/g,``)||`section-${t+1}`,r=n,i=2;for(;S.has(r);)r=`${n}-${i++}`;return S.add(r),e.id=r,{id:r,title:e.textContent.trim()}}),w=x.body.innerHTML,T=String(b.seoTitleTemplate||``).trim(),E=g.seo?.title||(T?T.replace(/%title%/gi,g.title):`${g.title} — ${b.siteName||`XIVIG Journal`}`),D=g.seo?.description||g.excerpt||b.description||``;if(document.title=E,d(`description`,D),d(`og:title`,E,`property`),d(`og:description`,D,`property`),b.baseUrl)try{let e=document.head.querySelector(`link[rel="canonical"]`);e||(e=document.createElement(`link`),e.rel=`canonical`,document.head.append(e)),e.href=new URL(`blog-detail.html?slug=${encodeURIComponent(g.slug)}`,`${b.baseUrl.replace(/\/$/,``)}/`).href}catch{}t.innerHTML=`
+            </section>`,t.querySelector(`#publicBlogSearch`)?.addEventListener(`input`,e=>{r=e.target.value,l=1,u();let n=t.querySelector(`#publicBlogSearch`);n?.focus(),n?.setSelectionRange(r.length,r.length)}),t.querySelectorAll(`[data-blog-topic]`).forEach(e=>e.addEventListener(`click`,()=>{i=e.dataset.blogTopic,l=1,u()})),t.querySelector(`#clearAuthorFilter`)?.addEventListener(`click`,()=>{o=`all`,l=1,u()}),t.querySelector(`#resetContributorFilter`)?.addEventListener(`click`,()=>{o=`all`,l=1,u()}),t.querySelectorAll(`[data-blog-author-card]`).forEach(e=>{let t=()=>{let t=e.dataset.blogAuthorCard||`all`;o=o===t?`all`:t,l=1,u(),document.getElementById(`journal-archive`)?.scrollIntoView({behavior:`smooth`,block:`start`})};e.addEventListener(`click`,t),e.addEventListener(`keydown`,e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),t())})}),t.querySelector(`#clearBlogFilters`)?.addEventListener(`click`,()=>{i=`all`,o=`all`,r=``,u()}),t.querySelector(`#blogPagePrevious`)?.addEventListener(`click`,()=>{l=Math.max(1,l-1),u(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})}),t.querySelector(`#blogPageNext`)?.addEventListener(`click`,()=>{l=Math.min(S,l+1),u(),t.querySelector(`.journal-listing`)?.scrollIntoView({behavior:`smooth`,block:`start`})})};u(),n(u)}function g(){let e=document.getElementById(`blogNewsletterForm`);if(!e)return;let t=e.querySelector(`[name="email"]`),n=e.querySelector(`[name="consentConfirmed"]`),r=document.getElementById(`blogNewsletterFeedback`),o=e.querySelector(`button[type="submit"]`);a().blogSettings?.newsletterEnabled===!1?(e.setAttribute(`aria-disabled`,`true`),t.disabled=!0,n.disabled=!0,o.disabled=!0,r&&(r.textContent=`Newsletter sign-ups are currently closed.`)):e.addEventListener(`submit`,a=>{if(a.preventDefault(),e.reportValidity()){o.disabled=!0;try{let a=i(t.value,n.checked);r&&(r.textContent=a.alreadySubscribed?`This email is already subscribed.`:`You’re subscribed. Thanks for joining the digest.`),e.reset()}catch(e){r&&(r.textContent=e.message||`We could not save your subscription. Please try again.`)}finally{o.disabled=!1}}})}function _(){let t=document.getElementById(`publicBlogArticleRoot`);if(!t)return;let i=``,l=new URLSearchParams(window.location.search),p=()=>{let n=a(),m=l.get(`slug`),h=(n.posts||[]).filter(e=>e.status===`published`).sort((e,t)=>Number(t.publishedAt||0)-Number(e.publishedAt||0)),g=m?h.find(e=>e.slug===m):h[0];if(!g){document.title=`Article not found — XIVIG Journal`,t.innerHTML=`<section class="container py-5"><div class="journal-not-found glass-card"><span class="journal-kicker">404 · ARTICLE NOT FOUND</span><h1>This story isn’t available.</h1><p>It may have been moved or unpublished. Browse the latest articles instead.</p><a href="blog.html" class="btn btn-primary rounded-pill px-4">Back to the journal</a></div></section>`;return}let _=new Map((n.authors||[]).map(e=>[e.id,e])).get(g.authorId),v=(n.comments||[]).filter(e=>e.postId===g.id&&e.status===`approved`).sort((e,t)=>Number(e.createdAt)-Number(t.createdAt)),y=h.filter(e=>e.id!==g.id).slice(0,3),b=n.blogSettings||{},x=new DOMParser().parseFromString(o(g.contentMarkdown||g.excerpt||``),`text/html`),S=new Set,C=Array.from(x.body.querySelectorAll(`h2, h3, h4, h5`)).map((e,t)=>{let n=e.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/^-|-$/g,``)||`section-${t+1}`,r=n,i=2;for(;S.has(r);)r=`${n}-${i++}`;return S.add(r),e.id=r,{id:r,title:e.textContent.trim()}}),w=x.body.innerHTML,T=String(b.seoTitleTemplate||``).trim(),E=g.seo?.title||(T?T.replace(/%title%/gi,g.title):`${g.title} — ${b.siteName||`XIVIG Journal`}`),D=g.seo?.description||g.excerpt||b.description||``;if(document.title=E,d(`description`,D),d(`og:title`,E,`property`),d(`og:description`,D,`property`),b.baseUrl)try{let e=document.head.querySelector(`link[rel="canonical"]`);e||(e=document.createElement(`link`),e.rel=`canonical`,document.head.append(e)),e.href=new URL(`blog-detail.html?slug=${encodeURIComponent(g.slug)}`,`${b.baseUrl.replace(/\/$/,``)}/`).href}catch{}t.innerHTML=`
             <header class="hero-section mt-0 position-relative overflow-hidden">
                 <div class="hero-ambient-glow hero-ambient-glow--1"></div>
                 <div class="hero-ambient-glow hero-ambient-glow--2"></div>

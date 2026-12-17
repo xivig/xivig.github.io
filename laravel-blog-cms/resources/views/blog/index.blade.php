@@ -445,35 +445,56 @@
 
                 <div class="row g-4">
                     @foreach($contributors->take(6) as $contributor)
+                        @php $isAuthorSelected = (string) request('author') === (string) $contributor->id; @endphp
                         <div class="col-md-6 col-lg-4">
-                            <div class="glass-card p-4 rounded-4 h-100 d-flex flex-column justify-content-between">
+                            <article class="elite-section-card elite-author-card {{ $isAuthorSelected ? 'is-active' : '' }}" onclick="window.location.href='{{ $isAuthorSelected ? route('frontend.blog.index') . '#journal-archive' : route('frontend.blog.index', ['author' => $contributor->id]) . '#journal-archive' }}'">
                                 <div>
+                                    <div class="elite-section-card__top">
+                                        <span class="badge rounded-pill {{ $isAuthorSelected ? 'bg-primary text-white' : 'bg-primary bg-opacity-10 text-primary' }} extra-small fw-bold px-2.5 py-1">
+                                            {{ $isAuthorSelected ? 'ACTIVE FILTER' : ($contributor->top_category ?: 'Editorial Staff') }}
+                                        </span>
+                                        <span class="elite-section-card__meta-pill">
+                                            <i class="bi bi-journal-text text-primary" aria-hidden="true"></i>
+                                            <span>{{ $contributor->published_posts_count }} {{ Str::plural('Article', $contributor->published_posts_count) }}</span>
+                                        </span>
+                                    </div>
                                     <div class="d-flex align-items-center gap-3 mb-3">
-                                        @if($contributor->avatar)
-                                            <img src="{{ $normalizeImg($contributor->avatar) }}" alt="{{ $contributor->name }}" class="rounded-circle object-fit-cover" width="52" height="52">
-                                        @else
-                                            <span class="journal-avatar" style="width: 52px; height: 52px; font-size: 1.15rem;">
-                                                {{ strtoupper(substr($contributor->name, 0, 1)) }}
-                                            </span>
-                                        @endif
-                                        <div>
-                                            <h3 class="h5 fw-bold mb-0">{{ $contributor->name }}</h3>
-                                            <span class="extra-small text-primary fw-semibold">{{ $contributor->top_category }}</span>
+                                        <div class="elite-author-card__avatar-wrap">
+                                            @if($contributor->avatar)
+                                                <img src="{{ $normalizeImg($contributor->avatar) }}" alt="{{ $contributor->name }}" class="elite-author-card__avatar" width="58" height="58">
+                                            @else
+                                                <span class="journal-avatar" style="width: 58px; height: 58px; font-size: 1.2rem;">
+                                                    {{ strtoupper(substr($contributor->name, 0, 1)) }}
+                                                </span>
+                                            @endif
+                                            <span class="elite-author-card__status-dot" title="Active Contributor"></span>
+                                        </div>
+                                        <div class="min-width-0">
+                                            <h3 class="h6 fw-black text-dark mb-0 text-truncate">{{ $contributor->name }}</h3>
+                                            <span class="extra-small text-primary fw-bold">{{ $contributor->top_category ?: 'Contributor' }}</span>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-3">
+                                    <p class="text-secondary small mb-0" style="line-height: 1.65;">
                                         {{ $contributor->bio ?: 'Publishing technical tutorials, architectural patterns, and design guidance on XIVIG CMS.' }}
                                     </p>
+                                    <div class="elite-author-card__stats">
+                                        <span class="elite-section-card__meta-pill">
+                                            <i class="bi bi-clock text-info" aria-hidden="true"></i> {{ $contributor->total_reading_minutes }} min read
+                                        </span>
+                                        <span class="elite-section-card__meta-pill">
+                                            <i class="bi bi-award text-warning" aria-hidden="true"></i> Verified Author
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary border-opacity-10">
+                                <div class="elite-section-card__footer">
                                     <span class="extra-small text-secondary fw-semibold">
-                                        {{ $contributor->published_posts_count }} {{ Str::plural('article', $contributor->published_posts_count) }} &bull; {{ $contributor->total_reading_minutes }} min
+                                        {{ $isAuthorSelected ? 'Showing contributor archive' : 'Explore authored posts' }}
                                     </span>
-                                    <a href="{{ route('frontend.blog.index', ['author' => $contributor->id]) }}#journal-archive" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
-                                        View posts
+                                    <a href="{{ $isAuthorSelected ? route('frontend.blog.index') . '#journal-archive' : route('frontend.blog.index', ['author' => $contributor->id]) . '#journal-archive' }}" class="elite-section-card__action" onclick="event.stopPropagation()">
+                                        {{ $isAuthorSelected ? 'Clear Filter' : 'Filter Posts' }}
                                     </a>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                     @endforeach
                 </div>

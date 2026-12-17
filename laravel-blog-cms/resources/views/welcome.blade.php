@@ -186,7 +186,7 @@
                 </div>
                 <div class="row g-4 mb-4">
                     <div class="col-lg-3 col-md-6">
-                        <div class="glass-card p-4 h-100 border-0 shadow-sm hover-up transition-all d-flex flex-column justify-content-between">
+                        <div class="elite-section-card">
                             <div>
                                 <div class="icon-box mb-4 bg-primary bg-opacity-10 text-primary rounded-4 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                     <i class="bi bi-speedometer fs-3" aria-hidden="true"></i>
@@ -213,7 +213,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
-                        <div class="glass-card p-4 h-100 border-0 shadow-sm hover-up transition-all d-flex flex-column justify-content-between">
+                        <div class="elite-section-card">
                             <div>
                                 <div class="icon-box mb-4 bg-info bg-opacity-10 text-info rounded-4 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                     <i class="bi bi-palette fs-3" aria-hidden="true"></i>
@@ -240,7 +240,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
-                        <div class="glass-card p-4 h-100 border-0 shadow-sm hover-up transition-all d-flex flex-column justify-content-between">
+                        <div class="elite-section-card">
                             <div>
                                 <div class="icon-box mb-4 bg-success bg-opacity-10 text-success rounded-4 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                     <i class="bi bi-layers fs-3" aria-hidden="true"></i>
@@ -267,7 +267,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
-                        <div class="glass-card p-4 h-100 border-0 shadow-sm hover-up transition-all d-flex flex-column justify-content-between">
+                        <div class="elite-section-card">
                             <div>
                                 <div class="icon-box mb-4 bg-warning bg-opacity-10 text-warning rounded-4 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                     <i class="bi bi-shield-check fs-3" aria-hidden="true"></i>
@@ -594,46 +594,85 @@
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-4">
-                        <div class="glass-card p-5 border-0 shadow-sm h-100 hover-up transition-all">
-                            <div class="d-flex align-items-center mb-4">
-                                <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-01.jpg') }}" class="rounded-circle me-3 border border-3 border-primary border-opacity-20 shadow-sm" width="56" height="56" alt="Robert Wilson">
-                                <div>
-                                    <h3 class="h6 mb-0 fw-black text-dark">Robert Wilson</h3>
-                                    <small class="text-primary fw-bold">Principal Systems Architect</small>
+                        <article class="elite-section-card elite-author-card">
+                            <div>
+                                <div class="elite-section-card__top">
+                                    <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary extra-small fw-bold px-2.5 py-1">SYSTEMS LEAD</span>
+                                    <span class="elite-section-card__meta-pill"><i class="bi bi-cpu text-primary" aria-hidden="true"></i> Architecture</span>
                                 </div>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="elite-author-card__avatar-wrap">
+                                        <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-01.jpg') }}" class="elite-author-card__avatar" width="58" height="58" alt="Robert Wilson">
+                                        <span class="elite-author-card__status-dot" title="Verified Architect"></span>
+                                    </div>
+                                    <div>
+                                        <h3 class="h6 mb-0 fw-black text-dark">Robert Wilson</h3>
+                                        <small class="text-primary fw-bold">Principal Systems Architect</small>
+                                    </div>
+                                </div>
+                                <p class="text-secondary fst-italic small mb-0" style="line-height: 1.7;">
+                                    "The level of polish in XIVIG is strong. Having modular pages with zero unstyled flash and fast loading streamlines client portal delivery."
+                                </p>
                             </div>
-                            <p class="text-secondary fst-italic mb-0" style="line-height: 1.7;">
-                                "The level of polish in XIVIG is strong. Having modular pages with zero unstyled flash and fast loading streamlines client portal delivery."
-                            </p>
-                        </div>
+                            <div class="elite-section-card__footer">
+                                <span class="extra-small fw-semibold text-secondary">Zero-FOUC Core</span>
+                                <a href="{{ route('frontend.features') }}" class="elite-section-card__action">Explore Pillars</a>
+                            </div>
+                        </article>
                     </div>
                     <div class="col-lg-4">
-                        <div class="glass-card p-5 border-0 shadow-sm h-100 hover-up transition-all">
-                            <div class="d-flex align-items-center mb-4">
-                                <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-02.jpg') }}" class="rounded-circle me-3 border border-3 border-primary border-opacity-20 shadow-sm" width="56" height="56" alt="Sarah Chen">
-                                <div>
-                                    <h3 class="h6 mb-0 fw-black text-dark">Sarah Chen</h3>
-                                    <small class="text-primary fw-bold">Head of Product Design</small>
+                        <article class="elite-section-card elite-author-card">
+                            <div>
+                                <div class="elite-section-card__top">
+                                    <span class="badge rounded-pill bg-info bg-opacity-10 text-info extra-small fw-bold px-2.5 py-1">DESIGN SYSTEMS</span>
+                                    <span class="elite-section-card__meta-pill"><i class="bi bi-palette text-info" aria-hidden="true"></i> WCAG AA</span>
                                 </div>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="elite-author-card__avatar-wrap">
+                                        <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-02.jpg') }}" class="elite-author-card__avatar" width="58" height="58" alt="Sarah Chen">
+                                        <span class="elite-author-card__status-dot" title="Verified Design Lead"></span>
+                                    </div>
+                                    <div>
+                                        <h3 class="h6 mb-0 fw-black text-dark">Sarah Chen</h3>
+                                        <small class="text-primary fw-bold">Head of Product Design</small>
+                                    </div>
+                                </div>
+                                <p class="text-secondary fst-italic small mb-0" style="line-height: 1.7;">
+                                    "The glassmorphic design system is deeply cohesive. It looks like a flagship SaaS product straight out of the box."
+                                </p>
                             </div>
-                            <p class="text-secondary fst-italic mb-0" style="line-height: 1.7;">
-                                "The glassmorphic design system is deeply cohesive. It looks like a flagship SaaS product straight out of the box."
-                            </p>
-                        </div>
+                            <div class="elite-section-card__footer">
+                                <span class="extra-small fw-semibold text-secondary">Porcelain &amp; Obsidian</span>
+                                <a href="{{ route('frontend.docs') }}" class="elite-section-card__action">Read Docs</a>
+                            </div>
+                        </article>
                     </div>
                     <div class="col-lg-4">
-                        <div class="glass-card p-5 border-0 shadow-sm h-100 hover-up transition-all">
-                            <div class="d-flex align-items-center mb-4">
-                                <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-03.jpg') }}" class="rounded-circle me-3 border border-3 border-primary border-opacity-20 shadow-sm" width="56" height="56" alt="James Peterson">
-                                <div>
-                                    <h3 class="h6 mb-0 fw-black text-dark">James Peterson</h3>
-                                    <small class="text-primary fw-bold">Senior Cloud Engineer</small>
+                        <article class="elite-section-card elite-author-card">
+                            <div>
+                                <div class="elite-section-card__top">
+                                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success extra-small fw-bold px-2.5 py-1">DEVOPS &amp; CI</span>
+                                    <span class="elite-section-card__meta-pill"><i class="bi bi-hdd-stack text-success" aria-hidden="true"></i> 7 Suites</span>
                                 </div>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="elite-author-card__avatar-wrap">
+                                        <img loading="lazy" decoding="async" src="{{ asset('assets/avatar-03.jpg') }}" class="elite-author-card__avatar" width="58" height="58" alt="James Peterson">
+                                        <span class="elite-author-card__status-dot" title="Verified Cloud Lead"></span>
+                                    </div>
+                                    <div>
+                                        <h3 class="h6 mb-0 fw-black text-dark">James Peterson</h3>
+                                        <small class="text-primary fw-bold">Senior Cloud Engineer</small>
+                                    </div>
+                                </div>
+                                <p class="text-secondary fst-italic small mb-0" style="line-height: 1.7;">
+                                    "Integrating the modular frontend design tokens with Laravel Blade and Vite solved our portal consistency and deployment headaches."
+                                </p>
                             </div>
-                            <p class="text-secondary fst-italic mb-0" style="line-height: 1.7;">
-                                "Integrating the modular frontend design tokens with Laravel Blade and Vite solved our portal consistency and deployment headaches."
-                            </p>
-                        </div>
+                            <div class="elite-section-card__footer">
+                                <span class="extra-small fw-semibold text-secondary">Editorial Contributors</span>
+                                <a href="{{ route('frontend.blog.index') }}#contributors" class="elite-section-card__action">View Journal</a>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
