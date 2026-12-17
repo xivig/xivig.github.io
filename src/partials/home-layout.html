@@ -14,7 +14,17 @@
     {{/unless}}
 
     <main id="main-content" tabindex="-1">
+        {{#unless hideHeader}}
+        <div class="landing-body-wrap">
+            <div class="container">
+                <div class="landing-body__shell">
+                    {{> @partial-block }}
+                </div>
+            </div>
+        </div>
+        {{else}}
         {{> @partial-block }}
+        {{/unless}}
     </main>
 
     {{#unless hideFooter}}

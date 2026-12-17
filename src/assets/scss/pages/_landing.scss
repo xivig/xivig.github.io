@@ -42,6 +42,10 @@ body.home-layout {
     overflow-y: visible;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:has(.landing-body__shell) {
+        background-color: var(--footer-bg);
+    }
 }
 
 .academy-home-section #academyHomeRoot:has(.journal-home-loading),
@@ -64,6 +68,14 @@ body.home-layout {
     border-bottom: 1px solid var(--glass-card-border);
     padding: 0.72rem 0;
     z-index: 1030;
+
+    &--shell {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: 0 !important;
+        padding: 14px 0 8px;
+    }
 
     .navbar-brand {
         color: var(--landing-text-main) !important;
@@ -1166,35 +1178,97 @@ body.home-layout {
 }
 
 /* ==========================================================================
+   XIVIG UNIFIED HEADER & BODY CONTENT SHELLS (WHITE ROUNDED CARD LAYOUT)
+   ========================================================================== */
+.landing-header__shell {
+    display: flex;
+    flex-wrap: inherit;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--glass-card-border);
+    border-radius: var(--xv-radius-card, 16px);
+    box-shadow: 0 10px 28px -16px rgba(15, 23, 42, 0.14);
+    padding: 0.62rem 24px;
+    overflow: visible;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+
+    [data-bs-theme="dark"] & {
+        background: rgba(15, 23, 42, 0.92);
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.58);
+    }
+
+    @media (max-width: 768px) {
+        padding: 0.58rem 16px;
+    }
+}
+
+.landing-body-wrap {
+    padding: 8px 0;
+}
+
+.landing-body__shell {
+    background: #ffffff;
+    border: 1px solid var(--glass-card-border);
+    border-radius: var(--xv-radius-card, 16px);
+    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.14);
+    overflow: clip;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+
+    [data-bs-theme="dark"] & {
+        background: rgba(15, 23, 42, 0.88);
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.58);
+    }
+
+    .container {
+        max-width: 100%;
+        padding-inline: 28px;
+
+        @media (max-width: 768px) {
+            padding-inline: 18px;
+        }
+    }
+
+    > header:first-child,
+    > section:first-child {
+        border-top: 0 !important;
+    }
+
+    > section:last-child {
+        border-bottom: 0 !important;
+    }
+}
+
+/* ==========================================================================
    XIVIG ELITE LANDING FOOTER ARCHITECTURE (3-TIER BENTO, SOLID TOKENS)
    ========================================================================== */
 .landing-footer {
     background-color: var(--footer-bg, #080c14) !important;
     position: relative;
-    padding: 32px 0 24px;
-    border-top: 1px solid var(--glass-card-border);
+    padding: 8px 0 28px;
+    border-top: 0;
     transition: background-color 0.3s ease, border-color 0.3s ease;
 
-    &__newsletter-box,
-    &__main-box,
-    &__bottom-bar {
-        background: var(--glass-card-bg);
+    &__shell {
+        background: #ffffff;
         border: 1px solid var(--glass-card-border);
         border-radius: var(--xv-radius-card, 16px);
-        backdrop-filter: blur(18px) saturate(160%);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
         box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.14);
+        overflow: hidden;
 
         [data-bs-theme="dark"] & {
-            background: rgba(15, 23, 42, 0.84);
+            background: rgba(15, 23, 42, 0.88);
             border-color: rgba(255, 255, 255, 0.08);
             box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.58);
         }
     }
 
     &__newsletter-box {
-        padding: 22px 26px;
-        margin-bottom: 18px;
+        padding: 24px 28px;
+        border-bottom: 1px solid var(--glass-card-border);
 
         @media (max-width: 768px) {
             padding: 18px 16px;
@@ -1202,8 +1276,8 @@ body.home-layout {
     }
 
     &__main-box {
-        padding: 26px 28px;
-        margin-bottom: 16px;
+        padding: 28px;
+        border-bottom: 1px solid var(--glass-card-border);
 
         @media (max-width: 768px) {
             padding: 22px 18px;
@@ -1211,12 +1285,12 @@ body.home-layout {
     }
 
     &__bottom-bar {
-        padding: 14px 22px;
+        padding: 16px 28px;
         font-size: 0.81rem;
         color: var(--landing-text-muted);
 
         @media (max-width: 768px) {
-            padding: 16px;
+            padding: 16px 18px;
         }
     }
 
@@ -1230,7 +1304,7 @@ body.home-layout {
     &__mini-window {
         border-radius: 12px;
         border: 1px solid var(--glass-card-border);
-        background: var(--landing-bg);
+        background: var(--section-light-bg);
         overflow: hidden;
         box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.2);
 

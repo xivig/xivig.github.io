@@ -431,8 +431,9 @@
 <body class="@yield('body_class', 'home-layout home-brand-page')" data-home-site="true" data-home-base="" data-portal-base="/">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <nav id="mainNav" class="navbar navbar-expand-lg glass-nav sticky-top" aria-label="Primary Brand Navigation">
+    <nav id="mainNav" class="navbar navbar-expand-lg glass-nav glass-nav--shell sticky-top" aria-label="Primary Brand Navigation">
         <div class="container">
+            <div class="landing-header__shell">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url('/') }}">
                 <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="34" height="34" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.45));">
                 <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
@@ -736,6 +737,7 @@
                     </li>
                 </ul>
             </div>
+            </div>
         </div>
     </nav>
 
@@ -770,11 +772,18 @@
     @endif
 
     <main id="main-content" tabindex="-1">
-        @yield('content')
+        <div class="landing-body-wrap">
+            <div class="container">
+                <div class="landing-body__shell">
+                    @yield('content')
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer class="landing-footer">
         <div class="container">
+            <div class="landing-footer__shell">
             <div class="landing-footer__newsletter-box">
                 <div class="row align-items-center g-4">
                     <div class="col-xl-4 col-lg-5">
@@ -958,6 +967,7 @@
                         <i class="bi bi-arrow-up" aria-hidden="true"></i><span>Top</span>
                     </a>
                 </div>
+            </div>
             </div>
         </div>
     </footer>
