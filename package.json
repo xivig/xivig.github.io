@@ -1,6 +1,6 @@
 {
   "name": "xivig-admin-panel",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Bootstrap 5 admin template powered by Vite 8, Dart Sass, Handlebars, Sharp, and Node tooling",
   "license": "GPL-3.0-only",
   "engines": {

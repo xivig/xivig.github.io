@@ -913,7 +913,7 @@
                             @empty
                                 <li><a href="{{ url('/') }}" class="landing-footer__link">Home</a></li>
                             @endforelse
-                            <li><a href="{{ url('/') }}#stats" class="landing-footer__link"><span>Telemetry</span><span class="landing-footer__badge landing-footer__badge--success">v1.1.4</span></a></li>
+                            <li><a href="{{ url('/') }}#stats" class="landing-footer__link"><span>Telemetry</span><span class="landing-footer__badge landing-footer__badge--success">v1.2.0</span></a></li>
                         </ul>
                     </div>
 

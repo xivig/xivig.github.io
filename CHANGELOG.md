@@ -4,6 +4,19 @@ All notable changes to **XIVIG Admin Panel** (`xivig-admin-panel`) are documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). See also [docs/guides/RELEASES.md](./docs/guides/RELEASES.md) for the interactive documentation portal release matrix.
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- **Full-Stack Laravel 13 Blog CMS (`laravel-blog-cms/`)**: Integrated modular front (`/`) and back (`/admin`) Laravel Blog CMS combining XIVIG design tokens with Blog, Category/Tag, Comment moderation, Media & Gallery management, Menu Builder, PageBuilder, Newsletter, Monetization, SEO (dynamic `sitemap.xml`, RSS, `robots.txt`, redirects), RBAC permission matrix, 2FA/Passkeys, Sanctum API, and standalone dashboard showcase routes.
+- **Unified Single-Shell Page Container (`.landing-content__shell`)**: Unified header navigation (`#mainNav.glass-nav--merged`), body content (`.landing-body__inner`), and footer (`.landing-footer`) inside a single rounded white card container (with dark Obsidian parity) across `home/`, showcase/blog/academy pages, and Laravel frontend Blade views.
+- **Solid 3-Tier Bento Footer**: Replaced the legacy footer with a 3-tier solid-palette bento footer (newsletter signup + mini CSS tokens window + CTA/navigation grid + utility/social bottom bar) without gradients or right arrows.
+- **Interactive Contributor & Elite Section Cards (`.elite-section-card` / `.elite-author-card`)**: Upgraded *Meet the XIVIG Contributors*, hero overview pillars, testimonials, and leadership cards with interactive filtering, live reading-time/article counters, keyboard accessibility, active status pills, and smooth hover transitions.
+
+### Changed
+- **Centered Animated Hamburger & Mobile Navigation Drawer**: Added animated `.xv-hamburger-btn` / `.xv-hamburger` toggle and centered collapsed mobile drawer navigation links, Academy dropdowns, and bottom theme/CTA actions across `src/partials/home-header.html` and `laravel-blog-cms/resources/views/layouts/frontend.blade.php`.
+- **Dark Mode Home Contrast Overrides**: Added `[data-bs-theme="dark"] body.home-layout` adaptive `color-mix()` contrast and subtle-pill fixes across `.text-primary`, `.text-gradient`, `.btn-outline-primary`, `.bg-*.bg-opacity-10`, `.floating-badge`, `.academy-course-card__meta`, and `.journal-meta`.
+- **Release & PWA Cache Parity**: Bumped package version, service worker shell cache (`xivig-shell-v1.2.0`), standalone suite fallbacks, documentation version switcher, and `THIRD_PARTY_NOTICES.md` to `v1.2.0`.
+
 ## [1.1.4] - 2026-12-15
 
 ### Added
@@ -61,6 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - **Initial Release**: Bootstrap 5.3 + Vite 8 + Dart Sass 7-1 + Handlebars enterprise admin template baseline.
 
+[1.2.0]: https://github.com/xivig/xivig.github.io/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/xivig/xivig.github.io/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/xivig/xivig.github.io/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/xivig/xivig.github.io/compare/v1.1.1...v1.1.2

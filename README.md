@@ -1,6 +1,6 @@
-# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.1.4`)
+# 🚀 XIVIG Admin Panel - Enterprise Quality Edition (`v1.2.0`)
 
-[![Release](https://img.shields.io/badge/release-v1.1.4-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
+[![Release](https://img.shields.io/badge/release-v1.2.0-4059E8?style=flat)](https://github.com/xivig/xivig.github.io/releases)
 [![Vite](https://img.shields.io/badge/bundler-Vite%208-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
 [![Node](https://img.shields.io/badge/pipeline-Node%20%2B%20Sharp-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 [![Bootstrap](https://img.shields.io/badge/ui%20kit-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com/)
@@ -17,7 +17,13 @@
 
 ---
 
-## ✨ What's New in v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity
+## ✨ What's New in v1.2.0 — Laravel 13 Blog CMS, Single-Shell Layout & Interactive Cards
+
+- **Full-Stack Laravel 13 Blog CMS (`laravel-blog-cms/`)**: Modular publishing frontend (`/`) and Admin Dashboard (`/admin`) with Blog/PageBuilder/Media/Menu/Newsletter/Monetization/SEO/RBAC modules styled with native XIVIG tokens.
+- **Single-Shell Bento Layout & 3-Tier Solid Footer**: Unified `#mainNav`, `<main>`, and `<footer class="landing-footer">` inside `.landing-content__shell` with solid-token bento tiers, centered animated mobile drawer (`.xv-hamburger`), and dark-mode WCAG AA contrast overrides.
+- **Interactive Contributors & Elite Section Cards**: Upgraded *Meet the XIVIG Contributors*, platform pillars, testimonials, and leadership rosters with live author filtering, reading-time telemetry badges, and PWA cache parity (`xivig-shell-v1.2.0`).
+
+### Previous in `v1.1.4` — Brand & Landing Polish, Compact Rhythm & Theme Parity
 
 - **Glassmorphic Hero Metrics Dock (`.hero-metrics`)**: Replaced raw text trust indicators with a frosted 3-column bento dock featuring semantic icon chips, tabular numerals, hairline dividers, Porcelain/Obsidian theme parity, and mobile row stacking across `home/`, `xivig.html`, `blog.html`, and `academy.html`.
 - **Tighter Vertical Pacing & Full-Width Compact CTA**: Eliminated stacked `.hero-section` padding, tightened `.py-100` and `.landing-footer` vertical rhythm, and converted `#contact-cta` into a full-width horizontal compact banner (`.cta-banner-compact`).
@@ -141,7 +147,7 @@ xivig.github.io/
 ├── laravel-generated/          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
 ├── home/                       # Standalone portable 8-page Brand Website exported from src/home/
 ├── starters/                   # 3 runnable Vite 8 starter projects (minimal-admin, rest-api-admin, brand-landing)
-├── CHANGELOG.md                # Keep a Changelog version history (v1.0.0–v1.1.4)
+├── CHANGELOG.md                # Keep a Changelog version history (v1.0.0–v1.2.0)
 ├── package.json
 ├── playwright.config.mjs       # Playwright CI & E2E browser configuration
 └── vite.config.js              # Configured with root: src/ -> outDir: dist/
@@ -238,8 +244,8 @@ Auto-generated from `standalone-dashboards/manifest.json` (**7 modules · 568 co
 - **[Component API Reference](./docs/guides/COMPONENT_API.md)**: `window.XivigUI` (`toast`, `initMultiSelect`, `mountPagination`, `renderAvatarHtml`, skeletons, empty/error helpers) & 25-component contracts.
 - **[Browser Compatibility Matrix](./docs/guides/BROWSER_COMPATIBILITY.md)**: Desktop/mobile engines, breakpoint matrix (`320px`–`1920px`), `file://` dual-mode support, and WCAG/Web Vitals targets.
 - **[Accessibility Verification Guide](./docs/guides/ACCESSIBILITY_VERIFICATION.md)**: WCAG 2.2 AA pure-keyboard matrix, focus trapping, ARIA live announcements, and screen-reader audit checklist.
-- **[Changelog (Keep a Changelog)](./CHANGELOG.md)**: Root chronological change log (`[1.1.4]` down to `[1.0.0]`).
-- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.1.4` through `v1.0.0`) synced with the interactive documentation portal selector.
+- **[Changelog (Keep a Changelog)](./CHANGELOG.md)**: Root chronological change log (`[1.2.0]` down to `[1.0.0]`).
+- **[Release History & Version Notes](./docs/guides/RELEASES.md)**: Structured release matrix (`v1.2.0` through `v1.0.0`) synced with the interactive documentation portal selector.
 - **[v1.2.0 Production Readiness Milestone](./docs/guides/MILESTONE_V1_2_0.md)**: 7-gate stabilization policy (clean-install, CRUD persistence, REST + Laravel PHP validation, security/RBAC, 10-viewport WCAG/responsive checks, starter builds, and release artifact verification).
 - **[Troubleshooting FAQ](./docs/guides/TROUBLESHOOTING.md)**: Node 22 requirements, `build` vs `build:vite`, Vite dev router status codes, offline `file://`, and GitHub Pages checks.
 

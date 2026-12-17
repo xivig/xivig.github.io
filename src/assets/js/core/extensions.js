@@ -257,7 +257,7 @@ XivigExtensions.register({
 XivigExtensions.register({
     id: 'pwa-offline-sync',
     name: 'Offline Shell Cache Worker',
-    version: '1.1.4',
+    version: '1.2.0',
     category: 'Performance',
     permissions: ['hooks:status', 'sw:cache'],
     description: 'Caches core shell stylesheets and manifest routes via Service Worker when served over HTTPS/localhost.',
@@ -270,7 +270,7 @@ XivigExtensions.register({
 XivigExtensions.register({
     id: 'rtl-auto-locale',
     name: 'Locale-Aware RTL Mirroring',
-    version: '1.1.4',
+    version: '1.2.0',
     category: 'Localization',
     permissions: ['hooks:status', 'i18n:direction'],
     description: 'Automatically switches layout direction to RTL when selecting Arabic (ar) in Studio or Admin Settings.',

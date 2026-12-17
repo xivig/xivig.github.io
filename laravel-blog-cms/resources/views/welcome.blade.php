@@ -7,7 +7,7 @@
         $homeSeoKeywords = \Illuminate\Support\Facades\Schema::hasTable('settings') ? \App\Models\Setting::getValue('seo_meta_keywords') : null;
     @endphp
     <title>{{ $homeSeoTitle ?: 'XIVIG — Modular Enterprise Admin UI & Laravel Blog CMS' }}</title>
-    <meta name="description" content="{{ $homeSeoDesc ?: 'XIVIG v1.1.4 — A modular enterprise admin UI platform and Laravel publishing engine powered by Vite, Sass tokens, and Bootstrap 5.3.' }}">
+    <meta name="description" content="{{ $homeSeoDesc ?: 'XIVIG v1.2.0 — A modular enterprise admin UI platform and Laravel publishing engine powered by Vite, Sass tokens, and Bootstrap 5.3.' }}">
     @if($homeSeoKeywords)
         <meta name="keywords" content="{{ $homeSeoKeywords }}">
     @endif
@@ -39,7 +39,7 @@
                 <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-6">
                         <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-20 mb-4 shadow-sm">
-                            <span class="badge bg-primary rounded-pill px-2.5 py-1 extra-small fw-bold">v1.1.4</span>
+                            <span class="badge bg-primary rounded-pill px-2.5 py-1 extra-small fw-bold">v1.2.0</span>
                             <span class="text-primary small fw-bold tracking-wide">Enterprise Laravel Blog CMS</span>
                             <i class="bi bi-arrow-right text-primary small" aria-hidden="true"></i>
                         </div>

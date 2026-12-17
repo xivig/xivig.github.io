@@ -20,6 +20,7 @@ export const COMPONENT_PROPERTY_SCHEMA = Object.freeze([
 
 const COMPONENT_CHANGELOG = Object.freeze({
     default: [
+        { version: 'v1.2.0', date: '2026-12-17', notes: 'Shipped full-stack Laravel 13 Blog CMS (laravel-blog-cms/), single-shell bento card layout, 3-tier solid footer, animated centered mobile drawer, and interactive contributor/section cards.' },
         { version: 'v1.1.4', date: '2026-12-15', notes: 'Upgraded glassmorphic hero-metrics dock across Home, Showcase, Blog & Academy, tightened vertical section spacing, full-width compact CTA banner, and solid brand-token footer submit CTA.' },
         { version: 'v1.1.3', date: '2026-12-14', notes: 'Playwright functional audit fixes, RBAC quick-link filtering, mobile sidebar Porcelain opacity, starter templates, REST data adapter, and clean-checkout CI hardening.' },
         { version: 'v1.1.2', date: '2026-12-14', notes: 'Unified multi-page home/ brand site, Course Admin & Instructor CRUD, Full Projects Dashboard, and rounded hover/selected UI grammar.' },

@@ -34,7 +34,7 @@ class DocumentationPostImporter
         [
             'file' => 'README.md',
             'slug' => 'xivig-project-overview-readme',
-            'title' => 'XIVIG Admin Panel — Project Overview & Enterprise Architecture (v1.1.4)',
+            'title' => 'XIVIG Admin Panel — Project Overview & Enterprise Architecture (v1.2.0)',
             'track' => 'Start Lean',
             'cover' => '/assets/blog-cover-architecture.svg',
             'tags' => ['XIVIG', 'Documentation', 'Start Lean', 'Bootstrap', 'Vite'],
@@ -210,7 +210,7 @@ class DocumentationPostImporter
         [
             'file' => 'RELEASES.md',
             'slug' => 'xivig-release-history-versioned-notes',
-            'title' => 'XIVIG Release History & Versioned Changelog (v1.0.1 – v1.1.4)',
+            'title' => 'XIVIG Release History & Versioned Changelog (v1.0.1 – v1.2.0)',
             'track' => 'Architecture & QA',
             'cover' => '/assets/blog-cover-devops.svg',
             'tags' => ['XIVIG', 'Documentation', 'Architecture & QA', 'Releases'],
@@ -470,7 +470,7 @@ class DocumentationPostImporter
         // Replace stacked shields.io external SVG badges in README with an offline-safe pill summary.
         $normalized = (string) preg_replace(
             '/^(?:\[!\[[^\]]+\]\(https:\/\/img\.shields\.io\/[^)]+\)\]\([^)]+\)\s*\n)+/m',
-            "> **Platform Stack:** Release `v1.1.4` · Vite 8 · Node + Sharp · Bootstrap 5.3 · Handlebars · Sass 7-1\n\n",
+            "> **Platform Stack:** Release `v1.2.0` · Vite 8 · Node + Sharp · Bootstrap 5.3 · Handlebars · Sass 7-1\n\n",
             $normalized
         );
 
@@ -489,7 +489,7 @@ class DocumentationPostImporter
         // Rewrite relative Markdown links inside the body to blog routes or GitHub repo blobs.
         $normalized = self::rewriteMarkdownLinks($normalized, $slugMap);
 
-        $versionLabel = e((string) ($meta['version'] ?? 'v1.1.4'));
+        $versionLabel = e((string) ($meta['version'] ?? 'v1.2.0'));
         $trackLabel = e((string) ($entry['track'] ?? 'Documentation'));
         $sourceFile = e((string) $entry['file']);
 

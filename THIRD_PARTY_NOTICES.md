@@ -4,7 +4,7 @@ This file is verified by `npm run audit:license` (`src/tasks/verify/check-licens
 
 ## 1. Repository Source Code License (`GPL-3.0-only`)
 
-- Authored XIVIG templates, Sass tokens, JavaScript modules, and automation scripts in `xivig-admin-panel` (v1.1.4) are licensed under the **GNU General Public License v3.0** (`GPL-3.0-only`; see [LICENSE](./LICENSE)).
+- Authored XIVIG templates, Sass tokens, JavaScript modules, and automation scripts in `xivig-admin-panel` (v1.2.0) are licensed under the **GNU General Public License v3.0** (`GPL-3.0-only`; see [LICENSE](./LICENSE)).
 - Third-party dependencies listed below retain their original upstream license terms.
 
 ## 2. Commercial / Source-Available Upstream Dependencies

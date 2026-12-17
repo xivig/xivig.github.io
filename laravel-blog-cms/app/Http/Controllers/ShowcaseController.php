@@ -46,7 +46,7 @@ class ShowcaseController extends Controller
         }
 
         return [
-            'version' => '1.1.4',
+            'version' => '1.2.0',
             'totalModules' => 7,
             'totalCompiledViews' => 568,
             'modules' => [],
@@ -99,7 +99,7 @@ class ShowcaseController extends Controller
         $modules = self::modules();
 
         return view('frontend.showcase', [
-            'version' => (string) ($manifest['version'] ?? '1.1.4'),
+            'version' => (string) ($manifest['version'] ?? '1.2.0'),
             'totalModules' => (int) ($manifest['totalModules'] ?? count($modules)),
             'totalCompiledViews' => (int) ($manifest['totalCompiledViews'] ?? 568),
             'modules' => $modules,

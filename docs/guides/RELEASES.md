@@ -4,7 +4,15 @@ Canonical changelog and build matrix across XIVIG releases. Select any release i
 
 ---
 
-## v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity (Current)
+## v1.2.0 — Laravel 13 Blog CMS, Single-Shell Layout & Interactive Cards (Current)
+
+- **Full-Stack Laravel 13 Blog CMS (`laravel-blog-cms/`)**: Modular publishing frontend (`/`) and Admin Dashboard (`/admin`) with Blog, Categories, Tags, Comment moderation, Media/Galleries, Menu Builder, PageBuilder, Newsletter, Monetization, SEO (`sitemap.xml`, RSS, `robots.txt`), RBAC permissions, 2FA/Passkeys, Sanctum API, and standalone dashboard showcase routes.
+- **Unified Single-Shell Bento Layout & 3-Tier Solid Footer**: Placed `#mainNav.glass-nav--merged`, `.landing-body__inner`, and `.landing-footer` inside `.landing-content__shell`, paired with a 3-tier solid-token bento footer (zero gradients, zero right arrows), animated centered `.xv-hamburger` mobile drawer, and adaptive dark-mode contrast overrides.
+- **Interactive Contributors & Elite Section Cards (`.elite-section-card`)**: Upgraded *Meet the XIVIG Contributors* (live author archive filter + reading time pills), Home platform pillars, Testimonials, and About leadership cards with `v1.2.0` / `xivig-shell-v1.2.0` release parity.
+
+---
+
+## v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity
 
 - **Glassmorphic Hero Metrics Dock (`.hero-metrics`)**: Upgraded hero trust/metric strips across `home/index.html`, `home/learning-paths.html`, `home/instructors.html`, `xivig.html`, `blog.html`, and `academy.html` with frosted glass containers, semantic icon chips, tabular numerals, hairline dividers, Porcelain/Obsidian theme parity, and mobile stacked rows.
 - **Compact Vertical Rhythm & Full-Width CTA Banner**: Removed stacked padding in `.hero-section`, tightened `.py-100` and `.landing-footer` vertical spacing, and converted `#contact-cta` into a full-width compact horizontal banner (`.cta-banner-compact`).

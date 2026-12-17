@@ -1,6 +1,6 @@
 # XIVIG — Modular Enterprise Admin UI & Laravel Blog CMS
 
-Full-stack **Laravel 13** Blog CMS implementing the **XIVIG v1.1.4** frontend showcase (`http://127.0.0.1:8000/`) and modular Admin Dashboard (`http://127.0.0.1:8000/admin`).
+Full-stack **Laravel 13** Blog CMS implementing the **XIVIG v1.2.0** frontend showcase (`http://127.0.0.1:8000/`) and modular Admin Dashboard (`http://127.0.0.1:8000/admin`).
 
 ---
 

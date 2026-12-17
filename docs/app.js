@@ -22,7 +22,7 @@
   const matchClearBtn = document.querySelector('#search-match-clear');
 
   const THEME_KEY = 'xivig_docs_theme_v1';
-  const CURRENT_DOC_VERSION = 'v1.1.4';
+  const CURRENT_DOC_VERSION = 'v1.2.0';
   const sidebarVerPill = document.querySelector('#sidebar-ver-pill');
   const snapshotKicker = document.querySelector('#doc-snapshot-kicker');
   const snapshotTitle = document.querySelector('#doc-snapshot-title');
@@ -32,9 +32,24 @@
   const snapshotChanges = document.querySelector('#doc-snapshot-changes');
 
   const VERSION_META = {
-    'v1.1.4': {
+    'v1.2.0': {
       current: true,
-      label: 'v1.1.4 (Current)',
+      label: 'v1.2.0 (Current)',
+      title: 'XIVIG v1.2.0 — Laravel 13 Blog CMS, Single-Shell Layout & Interactive Cards',
+      pipeline: 'Vite 8 · Node 22 · Sharp · Laravel 13',
+      ciCommand: 'npm run ci + verify:reproducible',
+      url: 'https://github.com/xivig/xivig.github.io/releases/tag/v1.2.0',
+      summary: 'Full-stack Laravel 13 Blog CMS integration, single-shell header/body/footer bento container, 3-tier solid footer, centered animated mobile drawer, dark-mode contrast fixes, and interactive contributor/section cards.',
+      changes: [
+        'Integrated full-stack Laravel 13 Blog CMS (laravel-blog-cms/) with modular frontend (/) and Admin Dashboard (/admin) backed by Blog, PageBuilder, Media, Menu, Newsletter, SEO, and RBAC modules.',
+        'Unified header navigation, body content sections, and the 3-tier solid bento footer (zero gradients, zero right arrows) inside .landing-content__shell.',
+        'Added centered animated .xv-hamburger mobile drawer navigation and adaptive dark-mode color-mix contrast overrides across Home and Journal views.',
+        'Upgraded Meet the XIVIG Contributors, platform pillars, testimonials, and leadership rosters to interactive .elite-section-card cards with live author filtering and xivig-shell-v1.2.0 cache parity.',
+      ],
+    },
+    'v1.1.4': {
+      current: false,
+      label: 'v1.1.4',
       title: 'XIVIG v1.1.4 — Brand & Landing Polish, Compact Rhythm & Theme Parity',
       pipeline: 'Vite 8 · Node 22 · Sharp',
       ciCommand: 'npm run ci + verify:reproducible',
