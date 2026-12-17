@@ -1,0 +1,1 @@
+var e=()=>{let e=document.querySelector(`.account-settings`);if(!e)return;let t=e.querySelectorAll(`.nav-link`),n=document.querySelector(`.page-header__title`);t.forEach(e=>{e.addEventListener(`shown.bs.tab`,e=>{n&&(n.innerText=`Account Settings - ${e.target.innerText}`)})})};export{e as initAccountSettings};

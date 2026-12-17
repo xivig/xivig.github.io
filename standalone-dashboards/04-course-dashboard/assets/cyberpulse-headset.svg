@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">CyberPulse Pro ANC Headset in matte carbon</title>
+  <desc id="desc">A premium over-ear wireless headset in dark graphite with soft violet details.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#F7F8FC"/><stop offset="1" stop-color="#E9EDF7"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#E8ECF6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="band" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#59647A"/><stop offset=".23" stop-color="#171E2C"/><stop offset=".72" stop-color="#343E51"/><stop offset="1" stop-color="#111724"/></linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#68748A"/><stop offset=".2" stop-color="#252D3C"/><stop offset=".7" stop-color="#151B27"/><stop offset="1" stop-color="#4A556A"/></linearGradient>
+    <linearGradient id="cushion" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#353F51"/><stop offset=".5" stop-color="#111722"/><stop offset="1" stop-color="#30394A"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop stop-color="#8792A7"/><stop offset=".5" stop-color="#D6DAE4"/><stop offset="1" stop-color="#727D91"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .24 0 0 0 .2 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="720" rx="30" fill="url(#background)"/>
+  <circle cx="480" cy="335" r="340" fill="url(#halo)"/>
+  <circle cx="480" cy="335" r="238" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"/>
+  <ellipse cx="480" cy="575" rx="245" ry="34" fill="#8E99AE" opacity=".17"/>
+  <g filter="url(#shadow)">
+    <path d="M278 397C263 221 336 133 480 133s217 88 202 264" fill="none" stroke="#0F1520" stroke-width="65" stroke-linecap="round"/>
+    <path d="M278 391C273 235 344 157 480 157s207 78 202 234" fill="none" stroke="url(#band)" stroke-width="48" stroke-linecap="round"/>
+    <path d="M310 316c17-93 72-139 170-139s153 46 170 139" fill="none" stroke="#738097" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    <path d="M295 352v54m370-54v54" stroke="url(#metal)" stroke-width="17" stroke-linecap="round"/>
+    <g transform="rotate(-9 300 430)">
+      <rect x="232" y="337" width="138" height="191" rx="58" fill="#111723"/>
+      <rect x="242" y="337" width="119" height="179" rx="52" fill="url(#cup)" stroke="#8791A4" stroke-opacity=".52" stroke-width="3"/>
+      <rect x="257" y="351" width="89" height="151" rx="42" fill="url(#cushion)" stroke="#101621" stroke-width="7"/>
+      <path d="M272 373c8-10 22-16 38-16" fill="none" stroke="#AAB3C4" stroke-opacity=".46" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="301" cy="426" r="9" fill="#A98BFF"/>
+      <circle cx="301" cy="426" r="4" fill="#E4DAFF"/>
+      <path d="M258 479c20 12 57 12 81-2" fill="none" stroke="#737F93" stroke-opacity=".54" stroke-width="3"/>
+    </g>
+    <g transform="rotate(9 660 430)">
+      <rect x="590" y="337" width="138" height="191" rx="58" fill="#111723"/>
+      <rect x="599" y="337" width="119" height="179" rx="52" fill="url(#cup)" stroke="#8791A4" stroke-opacity=".52" stroke-width="3"/>
+      <rect x="614" y="351" width="89" height="151" rx="42" fill="url(#cushion)" stroke="#101621" stroke-width="7"/>
+      <path d="M629 373c8-10 22-16 38-16" fill="none" stroke="#AAB3C4" stroke-opacity=".46" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="658" cy="426" r="9" fill="#A98BFF"/>
+      <circle cx="658" cy="426" r="4" fill="#E4DAFF"/>
+      <path d="M615 479c20 12 57 12 81-2" fill="none" stroke="#737F93" stroke-opacity=".54" stroke-width="3"/>
+      <rect x="720" y="394" width="7" height="30" rx="3.5" fill="#D7DCE6" opacity=".8"/>
+    </g>
+    <path d="M385 160c28-17 58-25 95-25s67 8 95 25" fill="none" stroke="#77839A" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#69758A" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="480" y="636" font-size="15" font-weight="700" letter-spacing="4">CYBERPULSE PRO</text>
+    <text x="480" y="660" font-size="11" letter-spacing="2">ACTIVE NOISE CANCELLING</text>
+  </g>
+</svg>

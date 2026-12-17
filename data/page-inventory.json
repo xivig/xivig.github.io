@@ -1,0 +1,1334 @@
+{
+  "version": "1.2.0",
+  "generatedAt": "2026-12-12T18:26:40.000Z",
+  "totalSourcePages": 145,
+  "compiledPagesMatched": 145,
+  "domains": [
+    "account",
+    "analytics",
+    "apps",
+    "auth",
+    "charts",
+    "content",
+    "dashboard",
+    "deployments",
+    "ecommerce",
+    "error",
+    "extras",
+    "forms",
+    "learning",
+    "projects",
+    "settings",
+    "showcase",
+    "tables",
+    "ui-elements",
+    "users"
+  ],
+  "pages": [
+    {
+      "route": "400.html",
+      "sourcePath": "src/pages/error/400.html",
+      "domain": "error",
+      "title": "400 Bad Request | XIVIG",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "403.html",
+      "sourcePath": "src/pages/error/403.html",
+      "domain": "error",
+      "title": "403 Access Denied | XIVIG",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "404.html",
+      "sourcePath": "src/pages/error/404.html",
+      "domain": "error",
+      "title": "404 Page Not Found | XIVIG",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "500.html",
+      "sourcePath": "src/pages/error/500.html",
+      "domain": "error",
+      "title": "500 Internal Server Error | XIVIG",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "503.html",
+      "sourcePath": "src/pages/error/503.html",
+      "domain": "error",
+      "title": "503 Service Unavailable | XIVIG",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "academy-course.html",
+      "sourcePath": "src/pages/learning/academy-course.html",
+      "domain": "learning",
+      "title": "Course overview — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "academy.html",
+      "sourcePath": "src/pages/learning/academy.html",
+      "domain": "learning",
+      "title": "XIVIG Academy — Practical courses for product teams",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "account-onboarding.html",
+      "sourcePath": "src/pages/auth/account-onboarding.html",
+      "domain": "auth",
+      "title": "Account Onboarding",
+      "layout": "admin-layout",
+      "parentCategory": "Auth",
+      "compiledInDist": true
+    },
+    {
+      "route": "account-settings.html",
+      "sourcePath": "src/pages/account/account-settings.html",
+      "domain": "account",
+      "title": "Account Settings",
+      "layout": "admin-layout",
+      "parentCategory": "Settings",
+      "compiledInDist": true
+    },
+    {
+      "route": "admin-settings.html",
+      "sourcePath": "src/pages/settings/admin-settings.html",
+      "domain": "settings",
+      "title": "Admin Settings",
+      "layout": "admin-layout",
+      "parentCategory": "System",
+      "compiledInDist": true
+    },
+    {
+      "route": "advanced-components.html",
+      "sourcePath": "src/pages/forms/advanced-components.html",
+      "domain": "forms",
+      "title": "Advanced Components",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "apexcharts.html",
+      "sourcePath": "src/pages/charts/apexcharts.html",
+      "domain": "charts",
+      "title": "Apexcharts",
+      "layout": "admin-layout",
+      "parentCategory": "Charts",
+      "compiledInDist": true
+    },
+    {
+      "route": "audience-analytics.html",
+      "sourcePath": "src/pages/analytics/audience-analytics.html",
+      "domain": "analytics",
+      "title": "Audience & Acquisition",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "basic-table.html",
+      "sourcePath": "src/pages/tables/basic-table.html",
+      "domain": "tables",
+      "title": "Basic Table",
+      "layout": "admin-layout",
+      "parentCategory": "Tables",
+      "compiledInDist": true
+    },
+    {
+      "route": "blank.html",
+      "sourcePath": "src/pages/extras/blank.html",
+      "domain": "extras",
+      "title": "Blank Page",
+      "layout": "admin-layout",
+      "parentCategory": "Pages",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-analytics.html",
+      "sourcePath": "src/pages/content/blog-analytics.html",
+      "domain": "content",
+      "title": "Editorial Analytics",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-authors.html",
+      "sourcePath": "src/pages/content/blog-authors.html",
+      "domain": "content",
+      "title": "Blog Authors",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-calendar.html",
+      "sourcePath": "src/pages/content/blog-calendar.html",
+      "domain": "content",
+      "title": "Editorial Calendar",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-campaigns.html",
+      "sourcePath": "src/pages/content/blog-campaigns.html",
+      "domain": "content",
+      "title": "Newsletter Campaigns",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-categories.html",
+      "sourcePath": "src/pages/content/blog-categories.html",
+      "domain": "content",
+      "title": "Blog Categories",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-comments.html",
+      "sourcePath": "src/pages/content/blog-comments.html",
+      "domain": "content",
+      "title": "Comment Moderation",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-dashboard.html",
+      "sourcePath": "src/pages/content/blog-dashboard.html",
+      "domain": "content",
+      "title": "Editorial Dashboard",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-detail.html",
+      "sourcePath": "src/pages/content/blog-detail.html",
+      "domain": "content",
+      "title": "XIVIG Journal — Article",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-list.html",
+      "sourcePath": "src/pages/content/blog-list.html",
+      "domain": "content",
+      "title": "Blog Posts",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-media.html",
+      "sourcePath": "src/pages/content/blog-media.html",
+      "domain": "content",
+      "title": "Media Library",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-settings.html",
+      "sourcePath": "src/pages/content/blog-settings.html",
+      "domain": "content",
+      "title": "Blog Settings",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-studio.html",
+      "sourcePath": "src/pages/content/blog-studio.html",
+      "domain": "content",
+      "title": "Blog Studio",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog-subscribers.html",
+      "sourcePath": "src/pages/content/blog-subscribers.html",
+      "domain": "content",
+      "title": "Newsletter Subscribers",
+      "layout": "admin-layout",
+      "parentCategory": "Content",
+      "compiledInDist": true
+    },
+    {
+      "route": "blog.html",
+      "sourcePath": "src/pages/content/blog.html",
+      "domain": "content",
+      "title": "XIVIG Journal — Ideas for better digital work",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "bootstrap-icon.html",
+      "sourcePath": "src/pages/ui-elements/bootstrap-icon.html",
+      "domain": "ui-elements",
+      "title": "Bootstrap Icons",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "build-history.html",
+      "sourcePath": "src/pages/deployments/build-history.html",
+      "domain": "deployments",
+      "title": "Build History",
+      "layout": "admin-layout",
+      "parentCategory": "Pipeline",
+      "compiledInDist": true
+    },
+    {
+      "route": "calendar.html",
+      "sourcePath": "src/pages/apps/calendar.html",
+      "domain": "apps",
+      "title": "Calendar",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "chartjs.html",
+      "sourcePath": "src/pages/charts/chartjs.html",
+      "domain": "charts",
+      "title": "ChartJS",
+      "layout": "admin-layout",
+      "parentCategory": "Charts",
+      "compiledInDist": true
+    },
+    {
+      "route": "chat.html",
+      "sourcePath": "src/pages/apps/chat.html",
+      "domain": "apps",
+      "title": "Chat",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "checkout.html",
+      "sourcePath": "src/pages/ecommerce/checkout.html",
+      "domain": "ecommerce",
+      "title": "Checkout",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "component-playground.html",
+      "sourcePath": "src/pages/ui-elements/component-playground.html",
+      "domain": "ui-elements",
+      "title": "Component Playground",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "compose.html",
+      "sourcePath": "src/pages/apps/compose.html",
+      "domain": "apps",
+      "title": "Compose",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "contact-directory.html",
+      "sourcePath": "src/pages/account/contact-directory.html",
+      "domain": "account",
+      "title": "Contact Directory",
+      "layout": "admin-layout",
+      "parentCategory": "Pages",
+      "compiledInDist": true
+    },
+    {
+      "route": "conversion-funnel.html",
+      "sourcePath": "src/pages/analytics/conversion-funnel.html",
+      "domain": "analytics",
+      "title": "Conversion Funnel",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-catalog.html",
+      "sourcePath": "src/pages/learning/course-catalog.html",
+      "domain": "learning",
+      "title": "Course Catalog",
+      "layout": "admin-layout",
+      "parentCategory": "Learning",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-dashboard.html",
+      "sourcePath": "src/pages/learning/course-dashboard.html",
+      "domain": "learning",
+      "title": "Course Admin Dashboard",
+      "layout": "admin-layout",
+      "parentCategory": "Learning",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-instructors.html",
+      "sourcePath": "src/pages/learning/course-instructors.html",
+      "domain": "learning",
+      "title": "Instructors & Faculty",
+      "layout": "admin-layout",
+      "parentCategory": "Learning",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-interface.html",
+      "sourcePath": "src/pages/learning/course-interface.html",
+      "domain": "learning",
+      "title": "Course Player — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-learner-dashboard.html",
+      "sourcePath": "src/pages/learning/course-learner-dashboard.html",
+      "domain": "learning",
+      "title": "My Learning — XIVIG Academy",
+      "layout": "learner-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-students.html",
+      "sourcePath": "src/pages/learning/course-students.html",
+      "domain": "learning",
+      "title": "Students & Certificates",
+      "layout": "admin-layout",
+      "parentCategory": "Learning",
+      "compiledInDist": true
+    },
+    {
+      "route": "course-studio.html",
+      "sourcePath": "src/pages/learning/course-studio.html",
+      "domain": "learning",
+      "title": "Course Studio & Analytics",
+      "layout": "admin-layout",
+      "parentCategory": "Learning",
+      "compiledInDist": true
+    },
+    {
+      "route": "create-order.html",
+      "sourcePath": "src/pages/ecommerce/create-order.html",
+      "domain": "ecommerce",
+      "title": "Create Order",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "dashboard-v2.html",
+      "sourcePath": "src/pages/dashboard/dashboard-v2.html",
+      "domain": "dashboard",
+      "title": "Dashboard v2",
+      "layout": "admin-layout",
+      "parentCategory": "Dashboard",
+      "compiledInDist": true
+    },
+    {
+      "route": "datatable.html",
+      "sourcePath": "src/pages/tables/datatable.html",
+      "domain": "tables",
+      "title": "Datatables",
+      "layout": "admin-layout",
+      "parentCategory": "Tables",
+      "compiledInDist": true
+    },
+    {
+      "route": "deployment-add.html",
+      "sourcePath": "src/pages/deployments/deployment-add.html",
+      "domain": "deployments",
+      "title": "Trigger Deployment",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "deployment-details.html",
+      "sourcePath": "src/pages/deployments/deployment-details.html",
+      "domain": "deployments",
+      "title": "Deployment Details",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "deployment-list.html",
+      "sourcePath": "src/pages/deployments/deployment-list.html",
+      "domain": "deployments",
+      "title": "Deployment List",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "design-system.html",
+      "sourcePath": "src/pages/ui-elements/design-system.html",
+      "domain": "ui-elements",
+      "title": "Design System",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "documentation.html",
+      "sourcePath": "src/pages/showcase/documentation.html",
+      "domain": "showcase",
+      "title": "Documentation",
+      "layout": "admin-layout",
+      "parentCategory": "General",
+      "compiledInDist": true
+    },
+    {
+      "route": "e-chart.html",
+      "sourcePath": "src/pages/charts/e-chart.html",
+      "domain": "charts",
+      "title": "E Charts",
+      "layout": "admin-layout",
+      "parentCategory": "Charts",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-add-product.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-add-product.html",
+      "domain": "ecommerce",
+      "title": "Add Product",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-cart.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-cart.html",
+      "domain": "ecommerce",
+      "title": "Shopping Cart",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-dashboard.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-dashboard.html",
+      "domain": "ecommerce",
+      "title": "Ecommerce Dashboard",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-edit-product.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-edit-product.html",
+      "domain": "ecommerce",
+      "title": "Edit Product",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-operations.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-operations.html",
+      "domain": "ecommerce",
+      "title": "Commerce Operations",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-order-details.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-order-details.html",
+      "domain": "ecommerce",
+      "title": "Order Details",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-orders.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-orders.html",
+      "domain": "ecommerce",
+      "title": "Order List",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-product-detail.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-product-detail.html",
+      "domain": "ecommerce",
+      "title": "Product Details",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-product-show.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-product-show.html",
+      "domain": "ecommerce",
+      "title": "Product Show",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "ecommerce-products.html",
+      "sourcePath": "src/pages/ecommerce/ecommerce-products.html",
+      "domain": "ecommerce",
+      "title": "Product List",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "edit-order.html",
+      "sourcePath": "src/pages/ecommerce/edit-order.html",
+      "domain": "ecommerce",
+      "title": "Edit Order",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "editable-table.html",
+      "sourcePath": "src/pages/tables/editable-table.html",
+      "domain": "tables",
+      "title": "Editable Tables",
+      "layout": "admin-layout",
+      "parentCategory": "Table",
+      "compiledInDist": true
+    },
+    {
+      "route": "environments.html",
+      "sourcePath": "src/pages/deployments/environments.html",
+      "domain": "deployments",
+      "title": "Environments & Secrets",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "faq.html",
+      "sourcePath": "src/pages/extras/faq.html",
+      "domain": "extras",
+      "title": "FAQ",
+      "layout": "admin-layout",
+      "parentCategory": "Extras",
+      "compiledInDist": true
+    },
+    {
+      "route": "file-manager.html",
+      "sourcePath": "src/pages/apps/file-manager.html",
+      "domain": "apps",
+      "title": "File Manager",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "font-awesome.html",
+      "sourcePath": "src/pages/ui-elements/font-awesome.html",
+      "domain": "ui-elements",
+      "title": "Font Awesome Icons",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "forgot-password.html",
+      "sourcePath": "src/pages/auth/forgot-password.html",
+      "domain": "auth",
+      "title": "Forgot Password | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-basic.html",
+      "sourcePath": "src/pages/forms/form-basic.html",
+      "domain": "forms",
+      "title": "Form Basic",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-builder.html",
+      "sourcePath": "src/pages/forms/form-builder.html",
+      "domain": "forms",
+      "title": "Form Builder",
+      "layout": "admin-layout",
+      "parentCategory": "Form",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-extras.html",
+      "sourcePath": "src/pages/forms/form-extras.html",
+      "domain": "forms",
+      "title": "Form Extras",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-grid.html",
+      "sourcePath": "src/pages/forms/form-grid.html",
+      "domain": "forms",
+      "title": "Form Grid",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-pickers.html",
+      "sourcePath": "src/pages/forms/form-pickers.html",
+      "domain": "forms",
+      "title": "Form Pickers",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "form-wizard.html",
+      "sourcePath": "src/pages/forms/form-wizard.html",
+      "domain": "forms",
+      "title": "Form Wizard",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "gallery.html",
+      "sourcePath": "src/pages/extras/gallery.html",
+      "domain": "extras",
+      "title": "Media Gallery",
+      "layout": "admin-layout",
+      "parentCategory": "Pages",
+      "compiledInDist": true
+    },
+    {
+      "route": "help-support.html",
+      "sourcePath": "src/pages/account/help-support.html",
+      "domain": "account",
+      "title": "Help & Support",
+      "layout": "admin-layout",
+      "parentCategory": "Pages",
+      "compiledInDist": true
+    },
+    {
+      "route": "highchart.html",
+      "sourcePath": "src/pages/charts/highchart.html",
+      "domain": "charts",
+      "title": "Highchart",
+      "layout": "admin-layout",
+      "parentCategory": "Charts",
+      "compiledInDist": true
+    },
+    {
+      "route": "image-cropper.html",
+      "sourcePath": "src/pages/forms/image-cropper.html",
+      "domain": "forms",
+      "title": "Image Cropper",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "image-dropzone.html",
+      "sourcePath": "src/pages/forms/image-dropzone.html",
+      "domain": "forms",
+      "title": "Image Dropzone",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "inbox.html",
+      "sourcePath": "src/pages/apps/inbox.html",
+      "domain": "apps",
+      "title": "Mail Inbox",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "index.html",
+      "sourcePath": "src/index.html",
+      "domain": "dashboard",
+      "title": "Dashboard v1",
+      "layout": "admin-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "invoice.html",
+      "sourcePath": "src/pages/extras/invoice.html",
+      "domain": "extras",
+      "title": "Invoice",
+      "layout": "admin-layout",
+      "parentCategory": "Extras",
+      "compiledInDist": true
+    },
+    {
+      "route": "jtvector-map.html",
+      "sourcePath": "src/pages/charts/jtvector-map.html",
+      "domain": "charts",
+      "title": "Vector Map",
+      "layout": "admin-layout",
+      "parentCategory": "Charts",
+      "compiledInDist": true
+    },
+    {
+      "route": "kanban.html",
+      "sourcePath": "src/pages/apps/kanban.html",
+      "domain": "apps",
+      "title": "Kanban",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "lockscreen.html",
+      "sourcePath": "src/pages/auth/lockscreen.html",
+      "domain": "auth",
+      "title": "Lockscreen | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "login.html",
+      "sourcePath": "src/pages/auth/login.html",
+      "domain": "auth",
+      "title": "Login | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "maintenance.html",
+      "sourcePath": "src/pages/account/maintenance.html",
+      "domain": "account",
+      "title": "Maintenance | Xivig Elite Architect",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "multi-step-account-onboarding.html",
+      "sourcePath": "src/pages/auth/multi-step-account-onboarding.html",
+      "domain": "auth",
+      "title": "Account Onboarding",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "notification.html",
+      "sourcePath": "src/pages/account/notification.html",
+      "domain": "account",
+      "title": "Notifications",
+      "layout": "admin-layout",
+      "parentCategory": "Account",
+      "compiledInDist": true
+    },
+    {
+      "route": "order-details.html",
+      "sourcePath": "src/pages/ecommerce/order-details.html",
+      "domain": "ecommerce",
+      "title": "Order Details",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "overview.html",
+      "sourcePath": "src/pages/analytics/overview.html",
+      "domain": "analytics",
+      "title": "Analytics Overview",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "payment-success.html",
+      "sourcePath": "src/pages/ecommerce/payment-success.html",
+      "domain": "ecommerce",
+      "title": "Payment Successful",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "pipeline-webhooks.html",
+      "sourcePath": "src/pages/deployments/pipeline-webhooks.html",
+      "domain": "deployments",
+      "title": "CI/CD Webhooks",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "pricing-table.html",
+      "sourcePath": "src/pages/extras/pricing-table.html",
+      "domain": "extras",
+      "title": "Pricing Table",
+      "layout": "admin-layout",
+      "parentCategory": "Extras",
+      "compiledInDist": true
+    },
+    {
+      "route": "profile.html",
+      "sourcePath": "src/pages/account/profile.html",
+      "domain": "account",
+      "title": "Profile",
+      "layout": "admin-layout",
+      "parentCategory": "Pages",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-add.html",
+      "sourcePath": "src/pages/projects/project-add.html",
+      "domain": "projects",
+      "title": "Add Project",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-details.html",
+      "sourcePath": "src/pages/projects/project-details.html",
+      "domain": "projects",
+      "title": "Project Details",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-edit.html",
+      "sourcePath": "src/pages/projects/project-edit.html",
+      "domain": "projects",
+      "title": "Edit Project",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-list.html",
+      "sourcePath": "src/pages/projects/project-list.html",
+      "domain": "projects",
+      "title": "Project List",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-reports.html",
+      "sourcePath": "src/pages/projects/project-reports.html",
+      "domain": "projects",
+      "title": "Project Budget & Reports",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "project-timeline.html",
+      "sourcePath": "src/pages/projects/project-timeline.html",
+      "domain": "projects",
+      "title": "Project Timeline",
+      "layout": "admin-layout",
+      "parentCategory": "Projects",
+      "compiledInDist": true
+    },
+    {
+      "route": "quill-editor.html",
+      "sourcePath": "src/pages/forms/quill-editor.html",
+      "domain": "forms",
+      "title": "Quill Editor",
+      "layout": "admin-layout",
+      "parentCategory": "Forms",
+      "compiledInDist": true
+    },
+    {
+      "route": "read.html",
+      "sourcePath": "src/pages/apps/read.html",
+      "domain": "apps",
+      "title": "Read Mail",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "realtime-monitor.html",
+      "sourcePath": "src/pages/analytics/realtime-monitor.html",
+      "domain": "analytics",
+      "title": "Realtime Edge Monitor",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "register.html",
+      "sourcePath": "src/pages/auth/register.html",
+      "domain": "auth",
+      "title": "Register | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "releases.html",
+      "sourcePath": "src/pages/deployments/releases.html",
+      "domain": "deployments",
+      "title": "Release History",
+      "layout": "admin-layout",
+      "parentCategory": "Deployments",
+      "compiledInDist": true
+    },
+    {
+      "route": "report-builder.html",
+      "sourcePath": "src/pages/analytics/report-builder.html",
+      "domain": "analytics",
+      "title": "Report Builder",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "reset-password.html",
+      "sourcePath": "src/pages/auth/reset-password.html",
+      "domain": "auth",
+      "title": "Reset Password | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "responsive-table.html",
+      "sourcePath": "src/pages/tables/responsive-table.html",
+      "domain": "tables",
+      "title": "Responsive Tables",
+      "layout": "admin-layout",
+      "parentCategory": "Table",
+      "compiledInDist": true
+    },
+    {
+      "route": "search.html",
+      "sourcePath": "src/pages/extras/search.html",
+      "domain": "extras",
+      "title": "Search Result",
+      "layout": "admin-layout",
+      "parentCategory": "Extras",
+      "compiledInDist": true
+    },
+    {
+      "route": "sitemap.html",
+      "sourcePath": "src/pages/extras/sitemap.html",
+      "domain": "extras",
+      "title": "Sitemap",
+      "layout": "admin-layout",
+      "parentCategory": "Extras",
+      "compiledInDist": true
+    },
+    {
+      "route": "store-settings.html",
+      "sourcePath": "src/pages/ecommerce/store-settings.html",
+      "domain": "ecommerce",
+      "title": "Store Settings",
+      "layout": "admin-layout",
+      "parentCategory": "Ecommerce",
+      "compiledInDist": true
+    },
+    {
+      "route": "summernote-editor.html",
+      "sourcePath": "src/pages/forms/summernote-editor.html",
+      "domain": "forms",
+      "title": "Redirecting to Quill Editor...",
+      "layout": "standalone",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "system-metrics.html",
+      "sourcePath": "src/pages/analytics/system-metrics.html",
+      "domain": "analytics",
+      "title": "System Metrics",
+      "layout": "admin-layout",
+      "parentCategory": "Analytics",
+      "compiledInDist": true
+    },
+    {
+      "route": "task-manager.html",
+      "sourcePath": "src/pages/apps/task-manager.html",
+      "domain": "apps",
+      "title": "Task Manager",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "two-factor-authentication.html",
+      "sourcePath": "src/pages/auth/two-factor-authentication.html",
+      "domain": "auth",
+      "title": "2FA Verification | Xivig UI",
+      "layout": "auth-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-badges-alerts.html",
+      "sourcePath": "src/pages/ui-elements/ui-badges-alerts.html",
+      "domain": "ui-elements",
+      "title": "Badges & Alerts",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-buttons.html",
+      "sourcePath": "src/pages/ui-elements/ui-buttons.html",
+      "domain": "ui-elements",
+      "title": "Buttons",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-cards-hover.html",
+      "sourcePath": "src/pages/ui-elements/ui-cards-hover.html",
+      "domain": "ui-elements",
+      "title": "Cards Hover",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-cards.html",
+      "sourcePath": "src/pages/ui-elements/ui-cards.html",
+      "domain": "ui-elements",
+      "title": "Elite Card UI",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-carousel.html",
+      "sourcePath": "src/pages/ui-elements/ui-carousel.html",
+      "domain": "ui-elements",
+      "title": "Carousel",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-list-group.html",
+      "sourcePath": "src/pages/ui-elements/ui-list-group.html",
+      "domain": "ui-elements",
+      "title": "List Group",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-modals.html",
+      "sourcePath": "src/pages/ui-elements/ui-modals.html",
+      "domain": "ui-elements",
+      "title": "Modals",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-notification.html",
+      "sourcePath": "src/pages/ui-elements/ui-notification.html",
+      "domain": "ui-elements",
+      "title": "Notifications",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-offcanvas.html",
+      "sourcePath": "src/pages/ui-elements/ui-offcanvas.html",
+      "domain": "ui-elements",
+      "title": "Offcanvas Panels",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-progressbar.html",
+      "sourcePath": "src/pages/ui-elements/ui-progressbar.html",
+      "domain": "ui-elements",
+      "title": "Progress Bar",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-range-slider.html",
+      "sourcePath": "src/pages/ui-elements/ui-range-slider.html",
+      "domain": "ui-elements",
+      "title": "Range Slider",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-sweet-alert.html",
+      "sourcePath": "src/pages/ui-elements/ui-sweet-alert.html",
+      "domain": "ui-elements",
+      "title": "Sweet Alert",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-tabs.html",
+      "sourcePath": "src/pages/ui-elements/ui-tabs.html",
+      "domain": "ui-elements",
+      "title": "Tabs",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-timeline.html",
+      "sourcePath": "src/pages/ui-elements/ui-timeline.html",
+      "domain": "ui-elements",
+      "title": "Timeline",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-toggle.html",
+      "sourcePath": "src/pages/ui-elements/ui-toggle.html",
+      "domain": "ui-elements",
+      "title": "Collapsible Toggle",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-tooltip-popover.html",
+      "sourcePath": "src/pages/ui-elements/ui-tooltip-popover.html",
+      "domain": "ui-elements",
+      "title": "Tooltip & Popover",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "ui-typography.html",
+      "sourcePath": "src/pages/ui-elements/ui-typography.html",
+      "domain": "ui-elements",
+      "title": "Typography",
+      "layout": "admin-layout",
+      "parentCategory": "UI Elements",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-activity.html",
+      "sourcePath": "src/pages/users/user-activity.html",
+      "domain": "users",
+      "title": "Security & Activity Logs",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-add.html",
+      "sourcePath": "src/pages/users/user-add.html",
+      "domain": "users",
+      "title": "Add User",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-details.html",
+      "sourcePath": "src/pages/users/user-details.html",
+      "domain": "users",
+      "title": "User Details",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-edit.html",
+      "sourcePath": "src/pages/users/user-edit.html",
+      "domain": "users",
+      "title": "Edit User",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-list.html",
+      "sourcePath": "src/pages/users/user-list.html",
+      "domain": "users",
+      "title": "User List",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "user-roles.html",
+      "sourcePath": "src/pages/users/user-roles.html",
+      "domain": "users",
+      "title": "Roles & Permissions",
+      "layout": "admin-layout",
+      "parentCategory": "Users",
+      "compiledInDist": true
+    },
+    {
+      "route": "video-player.html",
+      "sourcePath": "src/pages/apps/video-player.html",
+      "domain": "apps",
+      "title": "Video Player",
+      "layout": "admin-layout",
+      "parentCategory": "Apps",
+      "compiledInDist": true
+    },
+    {
+      "route": "xivig.html",
+      "sourcePath": "src/pages/showcase/xivig.html",
+      "domain": "showcase",
+      "title": "XIVIG v1.2.0 // Bootstrap 5.3 Admin UI Suite",
+      "layout": "home-layout",
+      "parentCategory": "Core",
+      "compiledInDist": true
+    }
+  ]
+}

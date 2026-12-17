@@ -1,0 +1,9 @@
+{
+  "name": "xivig-pipeline-dashboard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Pipeline & Deployments — Standalone XIVIG UI Package",
+  "scripts": {
+    "preview": "npx serve ."
+  }
+}

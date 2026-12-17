@@ -1,0 +1,197 @@
+{
+  "version": "1.2.0",
+  "generatedAt": "2026-12-12T18:26:40.000Z",
+  "totalModules": 7,
+  "totalCompiledViews": 568,
+  "modules": [
+    {
+      "id": "general",
+      "folder": "01-general-dashboard",
+      "name": "General Dashboard",
+      "brandTitle": "XIVIG General",
+      "tagline": "Executive overview, calendar, Kanban, tasks, inbox, chat, and file manager.",
+      "accent": "#4059E8",
+      "pagesCount": 68,
+      "quickLinks": [
+        {
+          "label": "Executive Dashboard",
+          "path": "index.html"
+        },
+        {
+          "label": "Workspace Metrics",
+          "path": "dashboard-v2.html"
+        },
+        {
+          "label": "Calendar",
+          "path": "calendar.html"
+        },
+        {
+          "label": "Kanban Board",
+          "path": "kanban.html"
+        }
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "folder": "02-ecommerce-dashboard",
+      "name": "E-Commerce Dashboard",
+      "brandTitle": "XIVIG Commerce",
+      "tagline": "Store analytics, catalog CRUD, order fulfillment, cart, checkout, customer directory, and invoices.",
+      "accent": "#0EA5E9",
+      "pagesCount": 80,
+      "quickLinks": [
+        {
+          "label": "Revenue & Analytics",
+          "path": "index.html"
+        },
+        {
+          "label": "Operations Hub",
+          "path": "ecommerce-operations.html"
+        },
+        {
+          "label": "Product List",
+          "path": "ecommerce-products.html"
+        },
+        {
+          "label": "Product Details",
+          "path": "ecommerce-product-detail.html"
+        }
+      ]
+    },
+    {
+      "id": "blog",
+      "folder": "03-blog-dashboard",
+      "name": "Blog CMS Dashboard",
+      "brandTitle": "XIVIG Blog CMS",
+      "tagline": "Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics.",
+      "accent": "#8B5CF6",
+      "pagesCount": 89,
+      "quickLinks": [
+        {
+          "label": "Editorial Dashboard",
+          "path": "blog-dashboard.html"
+        },
+        {
+          "label": "Editorial Feed",
+          "path": "blog-list.html"
+        },
+        {
+          "label": "Public Journal",
+          "path": "blog.html"
+        },
+        {
+          "label": "Readership Overview",
+          "path": "overview.html"
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "folder": "04-course-dashboard",
+      "name": "Course LMS Dashboard",
+      "brandTitle": "XIVIG Academy",
+      "tagline": "Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing.",
+      "accent": "#10B981",
+      "pagesCount": 86,
+      "quickLinks": [
+        {
+          "label": "Course Dashboard",
+          "path": "index.html"
+        },
+        {
+          "label": "Cohort Calendar",
+          "path": "calendar.html"
+        },
+        {
+          "label": "Course Catalog",
+          "path": "course-catalog.html"
+        },
+        {
+          "label": "Public Academy",
+          "path": "academy.html"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "folder": "05-projects-dashboard",
+      "name": "Projects Dashboard",
+      "brandTitle": "XIVIG Projects",
+      "tagline": "Project milestones, Kanban boards, sprint tasks, file deliverables, team chat, and client billing.",
+      "accent": "#F59E0B",
+      "pagesCount": 84,
+      "quickLinks": [
+        {
+          "label": "Portfolio List",
+          "path": "index.html"
+        },
+        {
+          "label": "Delivery Overview",
+          "path": "overview.html"
+        },
+        {
+          "label": "Project List",
+          "path": "project-list.html"
+        },
+        {
+          "label": "Project Details",
+          "path": "project-details.html"
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "folder": "06-pipeline-dashboard",
+      "name": "Pipeline & Deployments",
+      "brandTitle": "XIVIG Pipeline",
+      "tagline": "CI/CD deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry.",
+      "accent": "#EC4899",
+      "pagesCount": 86,
+      "quickLinks": [
+        {
+          "label": "Deployments Queue",
+          "path": "index.html"
+        },
+        {
+          "label": "Cluster Overview",
+          "path": "overview.html"
+        },
+        {
+          "label": "Executive Telemetry",
+          "path": "dashboard-v2.html"
+        },
+        {
+          "label": "Deployment List",
+          "path": "deployment-list.html"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "folder": "07-analytics-dashboard",
+      "name": "Analytics Dashboard",
+      "brandTitle": "XIVIG Analytics",
+      "tagline": "Segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports.",
+      "accent": "#06B6D4",
+      "pagesCount": 75,
+      "quickLinks": [
+        {
+          "label": "Analytics Hub v2",
+          "path": "index.html"
+        },
+        {
+          "label": "Traffic Overview",
+          "path": "overview.html"
+        },
+        {
+          "label": "Audience & Acquisition",
+          "path": "audience-analytics.html"
+        },
+        {
+          "label": "Conversion Funnel",
+          "path": "conversion-funnel.html"
+        }
+      ]
+    }
+  ]
+}

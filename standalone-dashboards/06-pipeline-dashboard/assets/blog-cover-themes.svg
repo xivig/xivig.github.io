@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="600" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6F8FC"/>
+      <stop offset="1" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="bgDark" x1="600" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1120"/>
+      <stop offset="1" stop-color="#101B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="675" fill="url(#bgLight)"/>
+  <rect x="600" width="600" height="675" fill="url(#bgDark)"/>
+  <circle cx="240" cy="180" r="140" fill="#4059E8" fill-opacity="0.08"/>
+  <circle cx="960" cy="490" r="160" fill="#818CF8" fill-opacity="0.14"/>
+  <!-- Porcelain Card -->
+  <rect x="76" y="136" width="448" height="403" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="112" y="176" width="144" height="28" rx="14" fill="#EEF2FF"/>
+  <rect x="128" y="186" width="112" height="8" rx="4" fill="#4059E8"/>
+  <rect x="112" y="228" width="320" height="20" rx="8" fill="#0F172A"/>
+  <rect x="112" y="264" width="260" height="12" rx="6" fill="#64748B"/>
+  <rect x="112" y="316" width="180" height="96" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="152" cy="356" r="18" fill="#4059E8"/>
+  <rect x="140" y="388" width="90" height="8" rx="4" fill="#334155"/>
+  <rect x="308" y="316" width="180" height="96" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="348" cy="356" r="18" fill="#10B981"/>
+  <rect x="336" y="388" width="90" height="8" rx="4" fill="#334155"/>
+  <rect x="112" y="444" width="376" height="52" rx="26" fill="#4059E8"/>
+  <rect x="220" y="465" width="160" height="10" rx="5" fill="#FFFFFF"/>
+  <!-- Obsidian Card -->
+  <rect x="676" y="136" width="448" height="403" rx="24" fill="#141A29" stroke="#2D3748" stroke-width="2"/>
+  <rect x="712" y="176" width="144" height="28" rx="14" fill="#4059E8" fill-opacity="0.25"/>
+  <rect x="728" y="186" width="112" height="8" rx="4" fill="#A5B4FC"/>
+  <rect x="712" y="228" width="320" height="20" rx="8" fill="#F8FAFC"/>
+  <rect x="712" y="264" width="260" height="12" rx="6" fill="#94A3B8"/>
+  <rect x="712" y="316" width="180" height="96" rx="16" fill="#0F172A" stroke="#334155"/>
+  <circle cx="752" cy="356" r="18" fill="#818CF8"/>
+  <rect x="740" y="388" width="90" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="908" y="316" width="180" height="96" rx="16" fill="#0F172A" stroke="#334155"/>
+  <circle cx="948" cy="356" r="18" fill="#34D399"/>
+  <rect x="936" y="388" width="90" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="712" y="444" width="376" height="52" rx="26" fill="#6366F1"/>
+  <rect x="820" y="465" width="160" height="10" rx="5" fill="#FFFFFF"/>
+  <!-- Center AA Badge -->
+  <circle cx="600" cy="338" r="46" fill="#4059E8" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="600" y="347" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800">AA</text>
+</svg>

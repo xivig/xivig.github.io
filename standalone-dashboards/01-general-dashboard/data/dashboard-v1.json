@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "dashboardId": "dashboard-v1",
+    "title": "Executive Overview",
+    "dataSource": "sample-json"
+  },
+  "kpis": {
+    "revenue": { "label": "Total Revenue", "baseValue": 184250, "prefix": "$", "trend": "+12.4%", "context": "net invoice volume" },
+    "users": { "label": "Active Users", "baseValue": 24551, "prefix": "", "trend": "+8.2%", "context": "verified accounts" },
+    "orders": { "label": "Total Orders", "baseValue": 3842, "prefix": "", "trend": "+6.7%", "context": "fulfilled orders" },
+    "projects": { "label": "Active Projects", "baseValue": 78, "prefix": "", "trend": "+4.1%", "context": "in delivery pipeline" }
+  },
+  "revenueOrdersSeries": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "revenueK": [128, 142, 135, 158, 174, 192, 184, 210, 198, 224, 241, 265],
+    "ordersCount": [240, 275, 260, 310, 345, 390, 368, 412, 395, 440, 468, 512]
+  },
+  "projectStats": {
+    "completed": 46,
+    "inProgress": 22,
+    "planned": 7,
+    "atRisk": 3,
+    "velocitySparkline": [42, 48, 45, 53, 61, 58, 66, 72, 69, 75, 78]
+  },
+  "systemHealth": {
+    "cpuLoad": 38,
+    "memoryUsage": 64,
+    "errorRate": 4,
+    "availability": 99,
+    "latencyMs": 18
+  },
+  "activityTimeline": [
+    { "id": "act-1", "title": "Q4 Revenue Milestone Reached", "detail": "Monthly recurring invoicing crossed $180k target.", "time": "14m ago", "category": "Revenue", "badge": "success", "icon": "bi-currency-dollar" },
+    { "id": "act-2", "title": "Enterprise Order #ORD-9421 Approved", "detail": "250 annual workspace seats provisioned.", "time": "48m ago", "category": "Orders", "badge": "primary", "icon": "bi-bag-check" },
+    { "id": "act-3", "title": "Design System v2.4 Sprint Closed", "detail": "18 accessibility and token tasks completed.", "time": "2h ago", "category": "Projects", "badge": "info", "icon": "bi-kanban" },
+    { "id": "act-4", "title": "Weekly Backup Verification", "detail": "Snapshot integrity verified in staging sandbox.", "time": "5h ago", "category": "System", "badge": "warning", "icon": "bi-shield-check" }
+  ],
+  "recentTransactions": [
+    { "id": "TXN-8841", "customer": "Apex Dynamics", "item": "Enterprise Plan (Annual)", "date": "2026-12-11", "amount": 12400, "status": "Paid" },
+    { "id": "TXN-8840", "customer": "Northstar Labs", "item": "Team Workspace x40", "date": "2026-12-10", "amount": 3840, "status": "Paid" },
+    { "id": "TXN-8839", "customer": "Vanguard Retail", "item": "Commerce Add-on", "date": "2026-12-09", "amount": 1490, "status": "Pending" },
+    { "id": "TXN-8838", "customer": "Meridian Health", "item": "Custom Integration Retainer", "date": "2026-12-08", "amount": 6500, "status": "Paid" },
+    { "id": "TXN-8837", "customer": "Cobalt Studio", "item": "Pro Plan Renewal", "date": "2026-12-07", "amount": 890, "status": "Refunded" }
+  ],
+  "notifications": [
+    { "id": "not-1", "title": "3 Invoices Awaiting Approval", "detail": "Review pending enterprise purchase orders.", "severity": "warning", "time": "10m ago" },
+    { "id": "not-2", "title": "Project Milestone Due Tomorrow", "detail": "Checkout Accessibility Audit is at 92% completion.", "severity": "info", "time": "1h ago" },
+    { "id": "not-3", "title": "Memory Utilization Above 60%", "detail": "Sample threshold alert on worker node pool.", "severity": "danger", "time": "3h ago" },
+    { "id": "not-4", "title": "New Team Member Joined", "detail": "Nina Roy accepted workspace invitation.", "severity": "success", "time": "6h ago" }
+  ]
+}

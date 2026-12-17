@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">CyberPulse Pro ANC Headset in porcelain silver</title>
+  <desc id="desc">A silver over-ear wireless headset with cool blue acoustic details.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F8FAFC"/><stop offset="1" stop-color="#E7EEF5"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9F0F7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".25" stop-color="#B8C1CE"/><stop offset=".52" stop-color="#F4F6F8"/><stop offset=".8" stop-color="#929EAD"/><stop offset="1" stop-color="#DCE1E8"/></linearGradient>
+    <linearGradient id="softCup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F9FB"/><stop offset=".32" stop-color="#AEB8C6"/><stop offset=".65" stop-color="#DDE3E9"/><stop offset="1" stop-color="#8794A4"/></linearGradient>
+    <linearGradient id="blueCushion" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#53657A"/><stop offset=".5" stop-color="#243145"/><stop offset="1" stop-color="#64758A"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feColorMatrix values="0 0 0 0 .13 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .17 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="720" rx="30" fill="url(#bg)"/>
+  <circle cx="480" cy="330" r="344" fill="url(#glow)"/>
+  <circle cx="480" cy="330" r="235" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <ellipse cx="480" cy="575" rx="242" ry="32" fill="#7E91A7" opacity=".16"/>
+  <g filter="url(#shadow)">
+    <path d="M278 397C263 221 336 133 480 133s217 88 202 264" fill="none" stroke="#738194" stroke-width="63" stroke-linecap="round"/>
+    <path d="M278 389C273 234 344 157 480 157s207 77 202 232" fill="none" stroke="url(#silver)" stroke-width="49" stroke-linecap="round"/>
+    <path d="M310 316c17-93 72-139 170-139s153 46 170 139" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+    <path d="M295 352v54m370-54v54" stroke="#77869A" stroke-width="18" stroke-linecap="round"/>
+    <g transform="rotate(-9 300 430)">
+      <rect x="232" y="337" width="138" height="191" rx="58" fill="#6F7D90"/>
+      <rect x="242" y="337" width="119" height="179" rx="52" fill="url(#softCup)" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="257" y="351" width="89" height="151" rx="42" fill="url(#blueCushion)" stroke="#778497" stroke-width="8"/>
+      <path d="M272 373c8-10 22-16 38-16" fill="none" stroke="#FFFFFF" stroke-opacity=".84" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="301" cy="426" r="9" fill="#66C9E8"/><circle cx="301" cy="426" r="4" fill="#E4FAFF"/>
+      <path d="M258 479c20 12 57 12 81-2" fill="none" stroke="#65758A" stroke-width="3"/>
+    </g>
+    <g transform="rotate(9 660 430)">
+      <rect x="590" y="337" width="138" height="191" rx="58" fill="#6F7D90"/>
+      <rect x="599" y="337" width="119" height="179" rx="52" fill="url(#softCup)" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="614" y="351" width="89" height="151" rx="42" fill="url(#blueCushion)" stroke="#778497" stroke-width="8"/>
+      <path d="M629 373c8-10 22-16 38-16" fill="none" stroke="#FFFFFF" stroke-opacity=".84" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="658" cy="426" r="9" fill="#66C9E8"/><circle cx="658" cy="426" r="4" fill="#E4FAFF"/>
+      <path d="M615 479c20 12 57 12 81-2" fill="none" stroke="#65758A" stroke-width="3"/>
+    </g>
+  </g>
+  <g fill="#637388" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="480" y="636" font-size="15" font-weight="700" letter-spacing="4">CYBERPULSE PRO</text>
+    <text x="480" y="660" font-size="11" letter-spacing="2">PORCELAIN SILVER</text>
+  </g>
+</svg>

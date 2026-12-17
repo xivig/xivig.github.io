@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xivig.github.io/sitemap.xml

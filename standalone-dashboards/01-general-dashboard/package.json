@@ -1,0 +1,9 @@
+{
+  "name": "xivig-general-dashboard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "General Dashboard — Standalone XIVIG UI Package",
+  "scripts": {
+    "preview": "npx serve ."
+  }
+}

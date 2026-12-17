@@ -1,0 +1,9 @@
+{
+  "name": "xivig-analytics-dashboard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Analytics Dashboard — Standalone XIVIG UI Package",
+  "scripts": {
+    "preview": "npx serve ."
+  }
+}

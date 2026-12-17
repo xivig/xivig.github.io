@@ -1,0 +1,31 @@
+{
+  "name": "Blog CMS Dashboard — XIVIG Standalone",
+  "short_name": "XIVIG Blog CMS",
+  "description": "Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F172A",
+  "theme_color": "#8B5CF6",
+  "categories": [
+    "business",
+    "productivity",
+    "developer"
+  ],
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./"
+}

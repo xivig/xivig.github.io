@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head> <script>window.XIVIG_ROOT = "./"; window.XIVIG_APP_ID = "standalone-ecommerce";</script> <meta charset="UTF-8"><title>Progress Bar</title><meta name="description" content="XIVIG — A modular enterprise admin UI platform for developers building real-world web applications."><link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#4059E8" /><link rel="manifest" href="./manifest.webmanifest" /> <script>
+        (function() {
+            var root = document.documentElement;
+            root.classList.add('xv-no-transitions');
+            setTimeout(function() { root.classList.remove('xv-no-transitions'); }, 1500);
+            try {
+                var appScope = window.XIVIG_APP_ID ? String(window.XIVIG_APP_ID).replace(/[^a-zA-Z0-9_-]/g, '') : '';
+                var k = function(base) { return appScope ? base + '__' + appScope : base; };
+    
+                const rawV3 = localStorage.getItem(k('xivig_studio_config_v3'));
+                const parsedV3 = rawV3 ? JSON.parse(rawV3) : null;
+                const rawV2 = !parsedV3 ? localStorage.getItem(k('xivig_studio_config_v2')) : null;
+                const parsedV2 = rawV2 ? JSON.parse(rawV2) : null;
+                const studio = (parsedV3 && parsedV3.settings) || parsedV2 || null;
+    
+                const savedTheme = (studio && studio.atmosphere) || localStorage.getItem(k('xivig-global-theme')) || 'light';
+                const effectiveTheme = savedTheme === 'auto'
+                    ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : savedTheme;
+                root.setAttribute('data-bs-theme', effectiveTheme);
+                root.style.colorScheme = effectiveTheme;
+    
+                const sidebarMode = (studio && studio.sidebarMode) || localStorage.getItem(k('xivig-sidebar-mode')) || 'auto';
+                const effectiveSidebar = sidebarMode === 'auto' ? effectiveTheme : sidebarMode;
+                root.setAttribute('data-sidebar', effectiveSidebar);
+    
+                const radius = (studio && studio.radius) || localStorage.getItem(k('xivig-radius-preset')) || 'balanced';
+                root.setAttribute('data-radius', radius);
+    
+                const surface = (studio && studio.surface) || localStorage.getItem(k('xivig-surface-contrast')) || 'subtle';
+                root.setAttribute('data-surface', surface);
+    
+                const font = (studio && studio.fontFamily) || 'inter';
+                root.setAttribute('data-font', font);
+    
+                const density = (studio && studio.density) || 'comfortable';
+                root.setAttribute('data-density', density);
+    
+                const rawSidebarLayout = (studio && studio.sidebarLayout) || 'expanded';
+                const sidebarLayout = rawSidebarLayout === 'collapsed' ? 'icon-only' : rawSidebarLayout === 'wide' ? 'expanded' : rawSidebarLayout;
+                root.setAttribute('data-sidebar-layout', sidebarLayout);
+    
+                const collapsedKey = k('xivig_sidebar_collapsed_v1');
+                if (window.innerWidth >= 1200 && sidebarLayout !== 'icon-only' && localStorage.getItem(collapsedKey) === 'true') {
+                    root.classList.add('sidebar--collapsed');
+                }
+    
+                const menuIcon = (studio && studio.menuIcon) || localStorage.getItem(k('xivig-menu-icon')) || 'menu-icon-1';
+                root.setAttribute('data-menu-icon', menuIcon);
+    
+                const sidebarPosition = (studio && studio.sidebarPosition) || 'fixed';
+                root.setAttribute('data-sidebar-position', sidebarPosition);
+    
+                const headerStyle = (studio && studio.headerStyle) || 'glass';
+                root.setAttribute('data-header', headerStyle);
+    
+                const headerPosition = (studio && studio.headerPosition) || 'fixed';
+                root.setAttribute('data-header-position', headerPosition);
+    
+                const direction = (studio && studio.direction) === 'rtl' ? 'rtl' : 'ltr';
+                root.setAttribute('dir', direction);
+    
+                const cardShadow = (studio && studio.cardShadow) || 'subtle';
+                root.setAttribute('data-card-shadow', cardShadow);
+    
+                const componentStyle = (studio && studio.componentStyle) || 'elevated';
+                root.setAttribute('data-component-style', componentStyle);
+    
+                const savedAccent = (studio && studio.accentColor) || localStorage.getItem(k('xivig-accent-color')) || '#4059E8';
+                if (savedAccent && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(savedAccent)) {
+                    var hex = savedAccent.slice(1);
+                    if (hex.length === 3) hex = hex.split('').map(function(x) { return x + x; }).join('');
+                    var num = parseInt(hex, 16);
+                    var rgb = ((num >> 16) & 255) + ', ' + ((num >> 8) & 255) + ', ' + (num & 255);
+                    root.style.setProperty('--xv-brand', savedAccent);
+                    root.style.setProperty('--xv-brand-rgb', rgb);
+                    root.style.setProperty('--elite-primary-rgb', rgb);
+                    root.style.setProperty('--elite-primary', savedAccent);
+                    root.style.setProperty('--xivig-primary', savedAccent);
+                    root.style.setProperty('--primary-accent', savedAccent);
+                    root.style.setProperty('--primary-hover', savedAccent);
+                    root.style.setProperty('--bs-primary', savedAccent);
+                }
+    
+                const savedScale = (studio && studio.typographyScale) || localStorage.getItem('xivig-typography-scale');
+                if (savedScale && savedScale !== '100' && ['92', '100', '108'].includes(String(savedScale))) {
+                    root.style.fontSize = savedScale + '%';
+                }
+            } catch (e) {}
+        })();
+    </script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous"></noscript><link rel="stylesheet" href="./assets/main.css?v=9adf9b35"></head><body class="d-flex flex-column min-vh-100"><a class="skip-link" href="#main-content">Skip to main content</a><header class="header"><div class="header__container"><div class="header__left"><button type="button" class="header__menu-toggle menu-icon" aria-label="Toggle Sidebar" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button><div class="header__search d-none d-md-block"><div class="header__search-wrapper"><i class="bi bi-search header__search-icon" aria-hidden="true"></i><input type="text" class="header__search-input" id="headerGlobalSearchInput" data-i18n="nav.searchPlaceholder" data-i18n-placeholder placeholder="Search pages &amp; actions..." aria-label="Search pages and commands" autocomplete="off"><kbd class="header__kbd d-none d-lg-inline-block">⌘K</kbd></div></div><button type="button" class="header__action-btn d-md-none" id="mobileSearchTrigger" aria-label="Search pages" title="Search pages (Ctrl+K)"><i class="bi bi-search" aria-hidden="true"></i></button></div><div class="header__right"><span class="badge rounded-pill bg-warning-subtle text-warning border border-warning border-opacity-25 px-2.5 py-1 extra-small fw-bold d-none align-items-center gap-1.5 flex-shrink-0 text-nowrap" data-unsaved-indicator hidden role="status" aria-live="polite" title="You have unsaved form changes on this page"><i class="bi bi-dot fs-6 lh-1" aria-hidden="true"></i><span>Unsaved Edits</span></span><div class="header__cluster-pill d-none d-xl-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill flex-shrink-0 text-nowrap" title="Static frontend template using sample demo data" style="background: rgba(64, 89, 232, 0.08); border: 1px solid rgba(64, 89, 232, 0.25);"><span class="pulse-beacon-emerald" aria-hidden="true"></span><span class="extra-small fw-bold text-primary" style="letter-spacing: 0.04em;">DEMO DATA</span></div><button type="button" class="header__action-btn header__theme-toggle flex-shrink-0" id="header-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><i class="bi bi-moon-stars theme-icon-dark" aria-hidden="true"></i><i class="bi bi-sun theme-icon-light d-none" aria-hidden="true"></i></button><div class="header__actions flex-shrink-0"><div class="dropdown header__dropdown d-flex align-items-center gap-2 flex-nowrap"><button type="button" class="header__action-btn" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar" aria-label="Open Layout Settings" title="Layout Settings"><i class="bi bi-gear" aria-hidden="true"></i></button><button type="button" class="header__action-btn header__action-btn--badge" data-bs-toggle="dropdown" aria-label="Notifications" aria-expanded="false"><i class="bi bi-bell" aria-hidden="true"></i><span id="header-notification-badge" class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle"> 4 <span class="visually-hidden">notifications</span></span></button><div class="dropdown-menu dropdown-menu-end header__dropdown-menu shadow"><div class="dropdown-header">Sample Notifications (Demo)</div><a class="dropdown-item header__dropdown-item" href="notification.html"><div class="header__dropdown-icon rounded-circle bg-success bg-opacity-15 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div><div class="header__dropdown-info"><span class="header__dropdown-title">Static Build Preview</span><small class="header__dropdown-text text-muted">Sample build notification</small></div></a><a class="dropdown-item header__dropdown-item" href="notification.html"><div class="header__dropdown-icon rounded-circle bg-primary bg-opacity-15 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="bi bi-cpu-fill" aria-hidden="true"></i></div><div class="header__dropdown-info"><span class="header__dropdown-title">Sample Capacity Alert</span><small class="header__dropdown-text text-muted">Demo node capacity entry</small></div></a><a class="dropdown-item header__dropdown-item" href="notification.html"><div class="header__dropdown-icon rounded-circle bg-info bg-opacity-15 text-info d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></div><div class="header__dropdown-info"><span class="header__dropdown-title">Review Checklist Ready</span><small class="header__dropdown-text text-muted">Sample compliance event</small></div></a><a class="dropdown-item header__dropdown-item" href="notification.html"><div class="header__dropdown-icon rounded-circle bg-warning bg-opacity-15 text-warning d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div><div class="header__dropdown-info"><span class="header__dropdown-title">Sample Throughput Spike</span><small class="header__dropdown-text text-muted">Simulated chart metric</small></div></a></div></div></div><div class="dropdown header__user"><button type="button" class="header__user-btn" data-bs-toggle="dropdown" aria-label="User account menu" aria-expanded="false"><img decoding="async" src="./assets/avatar-05.jpg" alt="Alex Carter" width="32" height="32" class="header__user-img"><span class="header__user-name d-none d-sm-inline">Alex Carter</span></button><ul class="dropdown-menu dropdown-menu-end header__dropdown-menu shadow"><li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> Profile </a></li><li><a class="dropdown-item" href="account-settings.html"><i class="bi bi-gear me-2"></i> Account Settings </a></li><li><a class="dropdown-item" href="help-support.html"><i class="bi bi-question-circle me-2"></i> Help & Support </a></li><li><button type="button" class="dropdown-item" id="headerShortcutsHelpBtn"><i class="bi bi-keyboard me-2"></i> Keyboard Shortcuts <kbd class="ms-auto header__kbd">?</kbd></button></li><li><hr class="dropdown-divider my-1"></li><li><div class="dropdown-header extra-small text-uppercase py-1">Demo Role (RBAC)</div><div class="px-3 py-1 d-flex gap-1" id="headerRoleSwitcher" role="group" aria-label="Switch demo permission role"><button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="admin">Admin</button><button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="editor">Editor</button><button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5 extra-small fw-semibold flex-fill demo-role-btn" data-demo-role="viewer">Viewer</button></div></li><li><hr class="dropdown-divider my-1"></li><li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li></ul></div><div class="header__showcase d-none d-md-block me-2"><a href="index.html" class="header__showcase-btn btn btn-sm rounded-pill px-3 py-1.5 extra-small fw-bold d-inline-flex align-items-center gap-2 text-white shadow-sm" title="Launch Brand Showcase"><i class="bi bi-stars"></i><span>Showcase</span><span class="badge bg-white text-primary rounded-pill px-1.5 py-0.5 fw-bold" style="font-size: 9px; letter-spacing: 0.5px;">PRO</span></a></div><div class="header__github"><a href="https://github.com/xivig/xivig.github.io" target="_blank" rel="noopener noreferrer" class="header__action-btn header__github-btn" title="Fork xivig.github.io on GitHub" aria-label="GitHub Repository"><i class="bi bi-github"></i></a></div></div></div></header><aside class="sidebar" id="sidebar" aria-label="Primary navigation"><div class="sidebar__brand"><a href="index.html" class="sidebar__brand-wrapper text-decoration-none"><img decoding="async" src="./assets/logo.png" alt="XIVIG" width="32" height="32" class="sidebar__logo" /><div class="sidebar__brand-info d-flex align-items-center gap-2"><span class="sidebar__title mb-0">XIVIG Commerce</span><span class="sidebar__version-tag">v1.2.0 DEMO</span></div></a><button type="button" class="sidebar__close d-xl-none" id="sidebar-close" aria-label="Close navigation"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><nav class="sidebar__nav custom-scroll"><div class="sidebar__quick-links d-none" id="sidebar-quick-links" aria-label="Pinned and recent pages"></div><div class="sidebar__section-header d-flex align-items-center justify-content-between"><span>WORKSPACE</span><div class="d-flex align-items-center gap-1"><span class="badge rounded-pill extra-small fw-semibold d-none" id="sidebarRoleBadge"></span><button type="button" class="btn btn-link p-0 text-muted text-decoration-none sidebar__collapse-all-btn" id="sidebarCollapseAllBtn" title="Expand / Collapse All Groups" aria-label="Toggle expand or collapse all navigation groups"><i class="bi bi-arrows-collapse" aria-hidden="true"></i></button></div></div><ul class="sidebar__menu" id="accordion-menu">
+
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-graph-up-arrow" aria-hidden="true"></span>
+                    <span class="sidebar__text">Commerce Overview</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="index.html" class="sidebar__sub-link">Revenue & Analytics</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-operations.html" class="sidebar__sub-link">Operations Hub</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-box-seam" aria-hidden="true"></span>
+                    <span class="sidebar__text">Catalog</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="ecommerce-products.html" class="sidebar__sub-link">Product List</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-product-detail.html" class="sidebar__sub-link">Product Details</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-add-product.html" class="sidebar__sub-link">Add Product</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-edit-product.html" class="sidebar__sub-link">Edit Product</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-product-show.html" class="sidebar__sub-link">Product Showcase</a></li>
+                    <li class="sidebar__sub-item"><a href="file-manager.html" class="sidebar__sub-link">Product Media Vault</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-receipt" aria-hidden="true"></span>
+                    <span class="sidebar__text">Orders & Checkout</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="ecommerce-orders.html" class="sidebar__sub-link">Order List</a></li>
+                    <li class="sidebar__sub-item"><a href="create-order.html" class="sidebar__sub-link">Create Order</a></li>
+                    <li class="sidebar__sub-item"><a href="edit-order.html" class="sidebar__sub-link">Edit Order</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-order-details.html" class="sidebar__sub-link">Order Details</a></li>
+                    <li class="sidebar__sub-item"><a href="ecommerce-cart.html" class="sidebar__sub-link">Shopping Cart</a></li>
+                    <li class="sidebar__sub-item"><a href="checkout.html" class="sidebar__sub-link">Checkout</a></li>
+                    <li class="sidebar__sub-item"><a href="payment-success.html" class="sidebar__sub-link">Payment Success</a></li>
+                    <li class="sidebar__sub-item"><a href="invoice.html" class="sidebar__sub-link">Invoice</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-sliders" aria-hidden="true"></span>
+                    <span class="sidebar__text">Store & Customers</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="contact-directory.html" class="sidebar__sub-link">Customer Directory</a></li>
+                    <li class="sidebar__sub-item"><a href="pricing-table.html" class="sidebar__sub-link">Pricing Plans</a></li>
+                    <li class="sidebar__sub-item"><a href="faq.html" class="sidebar__sub-link">Store FAQ</a></li>
+                    <li class="sidebar__sub-item"><a href="store-settings.html" class="sidebar__sub-link">Store Settings</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-textarea-resize" aria-hidden="true"></span>
+                    <span class="sidebar__text">Form</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="form-basic.html" class="sidebar__sub-link">Form Basic</a></li>
+                    <li class="sidebar__sub-item"><a href="quill-editor.html" class="sidebar__sub-link">Quill Editor</a></li>
+                    <li class="sidebar__sub-item"><a href="advanced-components.html" class="sidebar__sub-link">Advanced Components</a></li>
+                    <li class="sidebar__sub-item"><a href="form-pickers.html" class="sidebar__sub-link">Form Pickers</a></li>
+                    <li class="sidebar__sub-item"><a href="form-extras.html" class="sidebar__sub-link">Form Extras</a></li>
+                    <li class="sidebar__sub-item"><a href="form-grid.html" class="sidebar__sub-link">Form Grid</a></li>
+                    <li class="sidebar__sub-item"><a href="form-wizard.html" class="sidebar__sub-link">Form Wizard</a></li>
+                    <li class="sidebar__sub-item"><a href="image-cropper.html" class="sidebar__sub-link">Image Cropper</a></li>
+                    <li class="sidebar__sub-item"><a href="image-dropzone.html" class="sidebar__sub-link">Image Dropzone</a></li>
+                    <li class="sidebar__sub-item"><a href="form-builder.html" class="sidebar__sub-link">Form Builder</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-table" aria-hidden="true"></span>
+                    <span class="sidebar__text">Table</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="basic-table.html" class="sidebar__sub-link">Basic Table</a></li>
+                    <li class="sidebar__sub-item"><a href="datatable.html" class="sidebar__sub-link">Datatables</a></li>
+                    <li class="sidebar__sub-item"><a href="responsive-table.html" class="sidebar__sub-link">Responsive Tables</a></li>
+                    <li class="sidebar__sub-item"><a href="editable-table.html" class="sidebar__sub-link">Editable Tables</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-archive" aria-hidden="true"></span>
+                    <span class="sidebar__text">UI Elements</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="design-system.html" class="sidebar__sub-link">Design System</a></li>
+                    <li class="sidebar__sub-item"><a href="component-playground.html" class="sidebar__sub-link">Component Playground</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-buttons.html" class="sidebar__sub-link">Buttons</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-badges-alerts.html" class="sidebar__sub-link">Badges & Alerts</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-cards.html" class="sidebar__sub-link">Cards</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-cards-hover.html" class="sidebar__sub-link">Cards Hover</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-modals.html" class="sidebar__sub-link">Modals</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-tabs.html" class="sidebar__sub-link">Tabs</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-sweet-alert.html" class="sidebar__sub-link">Sweet Alert</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-notification.html" class="sidebar__sub-link">Notification</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-timeline.html" class="sidebar__sub-link">Timeline</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-progressbar.html" class="sidebar__sub-link">Progressbar</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-typography.html" class="sidebar__sub-link">Typography</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-list-group.html" class="sidebar__sub-link">List group</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-range-slider.html" class="sidebar__sub-link">Range slider</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-carousel.html" class="sidebar__sub-link">Carousel</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-toggle.html" class="sidebar__sub-link">Collapsible Toggle</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-tooltip-popover.html" class="sidebar__sub-link">Tooltip & Popover</a></li>
+                    <li class="sidebar__sub-item"><a href="ui-offcanvas.html" class="sidebar__sub-link">Offcanvas</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-command" aria-hidden="true"></span>
+                    <span class="sidebar__text">Icons</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="bootstrap-icon.html" class="sidebar__sub-link">Bootstrap Icons</a></li>
+                    <li class="sidebar__sub-item"><a href="font-awesome.html" class="sidebar__sub-link">FontAwesome Icons</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-file-earmark-text" aria-hidden="true"></span>
+                    <span class="sidebar__text">Extras</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="sitemap.html" class="sidebar__sub-link">Sitemap</a></li>
+                    <li class="sidebar__sub-item"><a href="blank.html" class="sidebar__sub-link">Blank Page</a></li>
+                    <li class="sidebar__sub-item"><a href="search.html" class="sidebar__sub-link">Search Result</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-bug" aria-hidden="true"></span>
+                    <span class="sidebar__text">Errors</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="400.html" class="sidebar__sub-link">400 Bad Request</a></li>
+                    <li class="sidebar__sub-item"><a href="403.html" class="sidebar__sub-link">403 Forbidden</a></li>
+                    <li class="sidebar__sub-item"><a href="404.html" class="sidebar__sub-link">404 Not Found</a></li>
+                    <li class="sidebar__sub-item"><a href="500.html" class="sidebar__sub-link">500 Internal Error</a></li>
+                    <li class="sidebar__sub-item"><a href="503.html" class="sidebar__sub-link">503 Service Unavailable</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item sidebar__item--has-dropdown">
+                <a href="#" class="sidebar__link" role="button" aria-expanded="false">
+                    <span class="sidebar__icon bi bi-file-earmark-plus" aria-hidden="true"></span>
+                    <span class="sidebar__text">Additional Pages</span>
+                </a>
+                <div class="sidebar__submenu-wrapper">
+                    <ul class="sidebar__submenu">
+                    <li class="sidebar__sub-item"><a href="maintenance.html" class="sidebar__sub-link">Maintenance</a></li>
+                    <li class="sidebar__sub-item"><a href="account-onboarding.html" class="sidebar__sub-link">Account Onboarding</a></li>
+                    <li class="sidebar__sub-item"><a href="help-support.html" class="sidebar__sub-link">Help & Support</a></li>
+                    <li class="sidebar__sub-item"><a href="profile.html" class="sidebar__sub-link">Profile</a></li>
+                    <li class="sidebar__sub-item"><a href="account-settings.html" class="sidebar__sub-link">Account Settings</a></li>
+                    <li class="sidebar__sub-item"><a href="login.html" class="sidebar__sub-link">Login</a></li>
+                    <li class="sidebar__sub-item"><a href="register.html" class="sidebar__sub-link">Register</a></li>
+                    <li class="sidebar__sub-item"><a href="forgot-password.html" class="sidebar__sub-link">Forgot Password</a></li>
+                    <li class="sidebar__sub-item"><a href="reset-password.html" class="sidebar__sub-link">Reset Password</a></li>
+                    <li class="sidebar__sub-item"><a href="two-factor-authentication.html" class="sidebar__sub-link">2FA Authentication</a></li>
+                    <li class="sidebar__sub-item"><a href="lockscreen.html" class="sidebar__sub-link">Lock Screen</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="sidebar__item" data-roles="admin">
+                <a href="admin-settings.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-gear" aria-hidden="true"></span>
+                    <span class="sidebar__text">Settings</span>
+                </a>
+            </li>
+            <li class="sidebar__item">
+                <a href="index.html" class="sidebar__link">
+                    <span class="sidebar__icon bi bi-file-earmark-medical" aria-hidden="true"></span>
+                    <span class="sidebar__text">Documentation</span>
+                </a>
+            </li>
+            <li class="sidebar__item mt-auto">
+                <a href="login.html" class="sidebar__link sidebar__link--logout text-danger">
+                    <span class="sidebar__icon bi bi-box-arrow-right" aria-hidden="true"></span>
+                    <span class="sidebar__text">Logout</span>
+                </a>
+            </li>
+        </ul></nav><div class="sidebar__footer p-3 m-3 rounded-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="d-flex align-items-center gap-2"><span class="pulse-beacon-emerald" aria-hidden="true"></span><span class="fw-bold sidebar__footer-title">PREVIEW MODE</span></div><span class="badge rounded-pill fw-bold sidebar__footer-badge">DEMO</span></div><div class="d-flex justify-content-between mb-2 sidebar__footer-meta"><span>Static UI Template</span><strong>Mock Data</strong></div><div class="progress mb-3 sidebar__footer-progress"><div class="progress-bar rounded-pill" role="progressbar" aria-label="Demo workspace indicator" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div></div><a href="index.html" class="btn btn-sm w-100 rounded-pill fw-semibold py-2 d-flex align-items-center justify-content-center gap-2 sidebar__footer-cta"><i class="bi bi-stars" aria-hidden="true"></i> Launch Showcase </a></div></aside><div class="settings-panel atelier-studio offcanvas offcanvas-end shadow" tabindex="-1" id="rightSidebar" aria-labelledby="xivigStudioLabel"><div class="atelier-header offcanvas-header"><div class="d-flex align-items-center gap-3"><a href="https://github.com/xivig/xivig.github.io" target="_blank" class="atelier-emblem text-decoration-none" title="Visit xivig.github.io on GitHub" aria-label="XIVIG GitHub Repository" rel="noopener noreferrer"><img decoding="async" src="./assets/logo.png" alt="XIVIG" width="26" height="26"></a><div><h2 class="atelier-title h5 mb-1" id="xivigStudioLabel" data-i18n="studio.title">Xivig Studio</h2><div class="d-flex align-items-center gap-2"><span class="atelier-live-pill"><span class="atelier-live-dot" aria-hidden="true"></span> Visual System</span><span class="atelier-subtitle mb-0">THEME CONFIGURATOR</span></div></div></div><button type="button" class="atelier-close-btn" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><div class="atelier-body offcanvas-body custom-scroll"><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-display me-1 text-primary" aria-hidden="true"></i> LIVE WORKSPACE PREVIEW </div><span class="atelier-active-label" id="studio-preview-summary">Light • Inter • Balanced</span></div><div class="studio-preview-card" id="studio-live-preview" aria-label="Live configuration preview"><div class="studio-preview-shell"><div class="studio-preview-shell__sidebar" id="studio-preview-sidebar"><div class="studio-preview-shell__brand-dot"></div><div class="studio-preview-shell__nav-item active"><span class="studio-preview-nav-label"></span></div><div class="studio-preview-shell__nav-item"><span class="studio-preview-nav-label"></span></div><div class="studio-preview-shell__nav-item"><span class="studio-preview-nav-label"></span></div></div><div class="studio-preview-shell__main"><div class="studio-preview-shell__header" id="studio-preview-header"><span class="extra-small fw-semibold text-muted" style="font-size: 0.62rem;">Search ⌘K</span><span class="badge rounded-pill" style="background: var(--elite-primary-soft); color: var(--xv-brand); font-size: 0.58rem;">LIVE</span></div><div class="studio-preview-shell__content" id="studio-preview-content"><div class="studio-preview-shell__card"><div><div class="fw-bold text-main" id="studio-preview-specimen" style="font-size: 0.82rem; line-height: 1.1;">Aa 0123</div><div class="text-muted" id="studio-preview-meta" style="font-size: 0.58rem;">Comfortable • Elevated</div></div><span class="studio-preview-btn">Action</span></div></div></div></div></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-grid-1x2 me-1 text-primary" aria-hidden="true"></i> LAYOUT PRESETS </div><span class="atelier-active-label" id="studio-preset-label">Porcelain Executive</span></div><div class="studio-preset-grid" role="group" aria-label="Layout Presets"><button type="button" class="studio-preset-btn active" data-layout-preset="porcelain-executive" aria-pressed="true"><span class="preset-name">Porcelain Exec</span><span class="preset-meta">Light • Balanced • Subtle</span></button><button type="button" class="studio-preset-btn" data-layout-preset="obsidian-focus" aria-pressed="false"><span class="preset-name">Obsidian Focus</span><span class="preset-meta">Dark • Jakarta • Elevated</span></button><button type="button" class="studio-preset-btn" data-layout-preset="compact-analyst" aria-pressed="false"><span class="preset-name">Compact Analyst</span><span class="preset-meta">Compact • Sharp • Bordered</span></button><button type="button" class="studio-preset-btn" data-layout-preset="editorial-spacious" aria-pressed="false"><span class="preset-name">Editorial Airy</span><span class="preset-meta">Spacious • Static • Soft</span></button></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-sun me-1 text-primary" aria-hidden="true"></i> THEME ATMOSPHERE </div><div class="d-flex align-items-center gap-2"><div class="atelier-active-label" id="atelier-atmosphere-label">Porcelain Couture</div><button type="button" class="studio-section-reset" data-reset-section="atmosphere" title="Reset theme mode" aria-label="Reset theme mode"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></div></div><div class="atelier-atmosphere-grid" role="group" aria-label="Theme Atmosphere"><div class="atelier-atmosphere-tile active" data-atmosphere="light" role="button" tabindex="0" aria-pressed="true"><div class="atelier-preview-mockup mockup-porcelain"><div class="mockup-header-bar"></div><div class="mockup-sidebar"></div><div class="mockup-body-lines"><span></span><span></span></div></div><div class="atelier-atmosphere-meta"><span class="atelier-atmosphere-name">Porcelain</span><span class="atelier-atmosphere-sub">Light Mode</span></div></div><div class="atelier-atmosphere-tile" data-atmosphere="dark" role="button" tabindex="0" aria-pressed="false"><div class="atelier-preview-mockup mockup-noir"><div class="mockup-header-bar"></div><div class="mockup-body-lines"><span></span><span></span></div></div><div class="atelier-atmosphere-meta"><span class="atelier-atmosphere-name">Noir</span><span class="atelier-atmosphere-sub">Dark Mode</span></div></div><div class="atelier-atmosphere-tile" data-atmosphere="auto" role="button" tabindex="0" aria-pressed="false"><div class="atelier-preview-mockup mockup-horizon"><div class="mockup-horizon-split"></div><div class="mockup-horizon-line"></div></div><div class="atelier-atmosphere-meta"><span class="atelier-atmosphere-name">Horizon</span><span class="atelier-atmosphere-sub">System Sync</span></div></div></div></div><div class="atelier-section mb-4"><h6 class="atelier-section-heading">Sidebar Surface</h6><div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Sidebar Surface Mode"><input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-auto-btn" value="auto" checked><label class="atelier-toggle-btn btn" for="sidebar-auto-btn">Match Theme</label><input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-light-btn" value="light"><label class="atelier-toggle-btn btn" for="sidebar-light-btn">Porcelain</label><input type="radio" class="btn-check" name="sidebar-style-toggle" id="sidebar-dark-btn" value="dark"><label class="atelier-toggle-btn btn" for="sidebar-dark-btn">Midnight</label></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-palette me-1 text-primary" aria-hidden="true"></i> SIGNATURE ACCENT HUE </div><div class="d-flex align-items-center gap-2"><div class="atelier-active-label" id="atelier-accent-label">Luminous Indigo</div><button type="button" class="studio-section-reset" data-reset-section="accent" title="Reset accent color" aria-label="Reset accent color"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></div></div><div class="atelier-swatches-row"><button type="button" class="atelier-swatch active" data-accent="#4059E8" data-name="Luminous Indigo" style="--swatch-color: #4059E8;" title="Luminous Indigo" aria-label="Luminous Indigo" aria-pressed="true"><i class="bi bi-check-lg" aria-hidden="true"></i></button><button type="button" class="atelier-swatch" data-accent="#0D9488" data-name="Emerald Teal" style="--swatch-color: #0D9488;" title="Emerald Teal" aria-label="Emerald Teal" aria-pressed="false"></button><button type="button" class="atelier-swatch" data-accent="#B45309" data-name="Amber Sovereign" style="--swatch-color: #B45309;" title="Amber Sovereign" aria-label="Amber Sovereign" aria-pressed="false"></button><button type="button" class="atelier-swatch" data-accent="#E11D48" data-name="Crimson Core" style="--swatch-color: #E11D48;" title="Crimson Core" aria-label="Crimson Core" aria-pressed="false"></button><button type="button" class="atelier-swatch" data-accent="#0284C7" data-name="Ocean Cyan" style="--swatch-color: #0284C7;" title="Ocean Cyan" aria-label="Ocean Cyan" aria-pressed="false"></button><button type="button" class="atelier-swatch" data-accent="#7C3AED" data-name="Amethyst Atelier" style="--swatch-color: #7C3AED;" title="Amethyst Atelier" aria-label="Amethyst Atelier" aria-pressed="false"></button><label class="atelier-swatch studio-custom-swatch" title="Custom Brand Color" aria-label="Custom Brand Accent Color"><input type="color" id="studio-custom-accent" value="#4059E8" aria-label="Pick custom accent hex color"></label></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-fonts me-1 text-primary" aria-hidden="true"></i> TYPEFACE &amp; SCALE </div><div class="d-flex align-items-center gap-2"><span class="atelier-active-label" id="studio-font-label">Inter</span><button type="button" class="studio-section-reset" data-reset-section="typography" title="Reset typography settings" aria-label="Reset typography settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></div></div><div class="studio-font-grid mb-3" role="group" aria-label="Interface Typeface"><button type="button" class="studio-font-card active" data-font-choice="inter" data-font-label="Inter" aria-pressed="true" style="font-family: 'Inter', sans-serif;"><span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span><span class="studio-font-name">Inter</span><span class="studio-font-desc">Balanced UI default</span></button><button type="button" class="studio-font-card" data-font-choice="jakarta" data-font-label="Plus Jakarta" aria-pressed="false" style="font-family: 'Plus Jakarta Sans', sans-serif;"><span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span><span class="studio-font-name">Jakarta Sans</span><span class="studio-font-desc">Crisp geometric display</span></button><button type="button" class="studio-font-card" data-font-choice="dmsans" data-font-label="DM Sans" aria-pressed="false" style="font-family: 'DM Sans', sans-serif;"><span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span><span class="studio-font-name">DM Sans</span><span class="studio-font-desc">Friendly modern grotesque</span></button><button type="button" class="studio-font-card" data-font-choice="ibmplex" data-font-label="IBM Plex Sans" aria-pressed="false" style="font-family: 'IBM Plex Sans', sans-serif;"><span class="studio-font-specimen">Aa <span class="specimen-num">0123</span></span><span class="studio-font-name">IBM Plex Sans</span><span class="studio-font-desc">Structured editorial</span></button></div><div class="atelier-type-segmented"><button type="button" class="atelier-type-btn" data-scale="92" aria-pressed="false"><span class="type-name">Compact</span><span class="type-pct">(92%)</span></button><button type="button" class="atelier-type-btn active" data-scale="100" aria-pressed="true"><span class="type-name">Default</span><span class="type-pct">(100%)</span></button><button type="button" class="atelier-type-btn" data-scale="108" aria-pressed="false"><span class="type-name">Generous</span><span class="type-pct">(108%)</span></button></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><h6 class="atelier-section-heading mb-0">Layout Density</h6><button type="button" class="studio-section-reset" data-reset-section="density" title="Reset layout density" aria-label="Reset layout density"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button></div><div class="atelier-toggle-group btn-group w-100 mb-3" role="group" aria-label="Interface Density"><input type="radio" class="btn-check" name="studio-density-toggle" id="density-compact-btn" value="compact"><label class="atelier-toggle-btn btn" for="density-compact-btn">Compact</label><input type="radio" class="btn-check" name="studio-density-toggle" id="density-comfortable-btn" value="comfortable" checked><label class="atelier-toggle-btn btn" for="density-comfortable-btn">Comfortable</label><input type="radio" class="btn-check" name="studio-density-toggle" id="density-spacious-btn" value="spacious"><label class="atelier-toggle-btn btn" for="density-spacious-btn">Spacious</label></div><div class="d-flex align-items-center justify-content-between mb-2"><h6 class="atelier-section-heading mb-0">Sidebar Customization</h6><button type="button" class="studio-section-reset" data-reset-section="sidebar" title="Reset sidebar settings" aria-label="Reset sidebar settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button></div><div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Sidebar Layout Mode"><input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-compact" value="compact"><label class="atelier-toggle-btn btn" for="sidebar-layout-compact">Compact</label><input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-expanded" value="expanded" checked><label class="atelier-toggle-btn btn" for="sidebar-layout-expanded">Expanded</label><input type="radio" class="btn-check" name="studio-sidebar-layout" id="sidebar-layout-icon-only" value="icon-only"><label class="atelier-toggle-btn btn" for="sidebar-layout-icon-only">Icon-Only</label></div><div class="atelier-toggle-group btn-group w-100 mb-3" role="group" aria-label="Sidebar Position"><input type="radio" class="btn-check" name="studio-sidebar-position" id="sidebar-pos-fixed" value="fixed" checked><label class="atelier-toggle-btn btn" for="sidebar-pos-fixed">Fixed Sidebar</label><input type="radio" class="btn-check" name="studio-sidebar-position" id="sidebar-pos-static" value="static"><label class="atelier-toggle-btn btn" for="sidebar-pos-static">Static Sidebar</label></div><div class="d-flex align-items-center justify-content-between mb-2"><h6 class="atelier-section-heading mb-0">Header &amp; Direction</h6><button type="button" class="studio-section-reset" data-reset-section="header" title="Reset header and RTL settings" aria-label="Reset header and RTL settings"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button></div><div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Header Bar Style"><input type="radio" class="btn-check" name="studio-header-toggle" id="header-glass-btn" value="glass" checked><label class="atelier-toggle-btn btn" for="header-glass-btn">Glass</label><input type="radio" class="btn-check" name="studio-header-toggle" id="header-solid-btn" value="solid"><label class="atelier-toggle-btn btn" for="header-solid-btn">Solid</label><input type="radio" class="btn-check" name="studio-header-toggle" id="header-compact-btn" value="compact"><label class="atelier-toggle-btn btn" for="header-compact-btn">Compact</label></div><div class="row g-2 mb-3"><div class="col-6"><div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Header Position"><input type="radio" class="btn-check" name="studio-header-position" id="header-pos-fixed" value="fixed" checked><label class="atelier-toggle-btn btn" for="header-pos-fixed">Fixed</label><input type="radio" class="btn-check" name="studio-header-position" id="header-pos-static" value="static"><label class="atelier-toggle-btn btn" for="header-pos-static">Static</label></div></div><div class="col-6"><div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Layout Direction"><input type="radio" class="btn-check" name="studio-direction-toggle" id="dir-ltr-btn" value="ltr" checked><label class="atelier-toggle-btn btn" for="dir-ltr-btn">LTR</label><input type="radio" class="btn-check" name="studio-direction-toggle" id="dir-rtl-btn" value="rtl"><label class="atelier-toggle-btn btn" for="dir-rtl-btn">RTL</label></div></div></div><div class="d-flex align-items-center justify-content-between mb-1"><label class="atelier-section-heading mb-0" for="studio-locale-select" data-i18n="studio.language">Language &amp; Localization</label></div><select class="form-select form-select-sm" id="studio-locale-select" aria-label="Select interface language"><option value="en">English (EN)</option><option value="es">Espa&ntilde;ol (ES)</option><option value="fr">Fran&ccedil;ais (FR)</option><option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (AR &bull; RTL)</option></select></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><h6 class="atelier-section-heading mb-0">Components &amp; Elevation</h6><button type="button" class="studio-section-reset" data-reset-section="components" title="Reset component styles" aria-label="Reset component styles"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button></div><div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Card Corner Radius"><input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-sharp-btn" value="sharp"><label class="atelier-toggle-btn btn" for="radius-sharp-btn">Sharp (8px)</label><input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-balanced-btn" value="balanced" checked><label class="atelier-toggle-btn btn" for="radius-balanced-btn">Balanced</label><input type="radio" class="btn-check" name="studio-radius-toggle" id="radius-soft-btn" value="soft"><label class="atelier-toggle-btn btn" for="radius-soft-btn">Soft (22px)</label></div><div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Card Shadow Configuration"><input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-none-btn" value="none"><label class="atelier-toggle-btn btn" for="shadow-none-btn">Flat Shadow</label><input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-subtle-btn" value="subtle" checked><label class="atelier-toggle-btn btn" for="shadow-subtle-btn">Subtle Shadow</label><input type="radio" class="btn-check" name="studio-shadow-toggle" id="shadow-elevated-btn" value="elevated"><label class="atelier-toggle-btn btn" for="shadow-elevated-btn">Elevated</label></div><div class="atelier-toggle-group btn-group w-100 mb-2" role="group" aria-label="Component Surface Style"><input type="radio" class="btn-check" name="studio-component-toggle" id="component-elevated-btn" value="elevated" checked><label class="atelier-toggle-btn btn" for="component-elevated-btn">Elevated</label><input type="radio" class="btn-check" name="studio-component-toggle" id="component-bordered-btn" value="bordered"><label class="atelier-toggle-btn btn" for="component-bordered-btn">Bordered</label><input type="radio" class="btn-check" name="studio-component-toggle" id="component-flat-btn" value="flat"><label class="atelier-toggle-btn btn" for="component-flat-btn">Flat Matte</label></div><div class="atelier-toggle-group btn-group w-100" role="group" aria-label="Surface Border Contrast"><input type="radio" class="btn-check" name="studio-surface-toggle" id="surface-subtle-btn" value="subtle" checked><label class="atelier-toggle-btn btn" for="surface-subtle-btn">Subtle Border</label><input type="radio" class="btn-check" name="studio-surface-toggle" id="surface-crisp-btn" value="crisp"><label class="atelier-toggle-btn btn" for="surface-crisp-btn">High Contrast</label></div></div><div class="atelier-section mb-4"><h6 class="atelier-section-heading">Menu Dropdown Icon</h6><div class="atelier-icon-grid"><input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-1" value="menu-icon-1" checked><label class="atelier-icon-tile btn" for="menu-icon-1" title="Chevron" aria-label="Chevron icon"><i class="bi bi-chevron-down" aria-hidden="true"></i></label><input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-2" value="menu-icon-2"><label class="atelier-icon-tile btn" for="menu-icon-2" title="Plus / Minus" aria-label="Plus icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></label><input type="radio" class="btn-check" name="menu-dropdown-icon" id="menu-icon-3" value="menu-icon-3"><label class="atelier-icon-tile btn" for="menu-icon-3" title="Double Chevron" aria-label="Right chevron icon"><i class="bi bi-chevron-double-right" aria-hidden="true"></i></label></div></div><div class="atelier-section mb-4"><div class="d-flex align-items-center justify-content-between mb-2"><div class="atelier-section-title"><i class="bi bi-sliders2 me-1 text-primary" aria-hidden="true"></i> PROFILE BACKUP (SCHEMA v3) </div><span class="badge bg-success-subtle text-success rounded-pill" style="font-size: 0.62rem;">Cross-Tab Sync</span></div><div class="d-flex gap-2"><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100 fw-semibold" id="studio-export-theme"><i class="bi bi-download me-1" aria-hidden="true"></i> Export JSON </button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100 fw-semibold" id="studio-import-trigger"><i class="bi bi-upload me-1" aria-hidden="true"></i> Import JSON </button><input type="file" id="studio-import-input" class="d-none" accept=".json"></div></div><div class="atelier-actions pt-2 pb-2"><button type="button" class="btn atelier-btn-restore w-100 mb-2" id="reset-settings"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Restore Porcelain Defaults </button><button type="button" class="btn atelier-btn-close w-100" data-bs-dismiss="offcanvas"> Done &amp; Close Studio </button></div></div></div><main class="main" id="main-content" tabindex="-1"><div class="main__container container-fluid"><div class="page-header rounded-4 overflow-hidden position-relative"><div class="page-header__inner d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"><div class="page-header__left"><nav class="page-header__nav mb-1" aria-label="breadcrumb"><ol class="breadcrumb mb-0" id="pageBreadcrumbList"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item"><span>UI Elements</span></li><li class="breadcrumb-item active" aria-current="page">Progress Bar</li></ol></nav><div class="d-flex align-items-center gap-2 flex-wrap"><h1 class="page-header__title mb-0" id="pageHeaderTitle">Progress Bar</h1><button type="button" class="btn btn-sm btn-outline-secondary rounded-circle page-header__fav-btn" id="pageFavoriteBtn" aria-label="Bookmark or pin current page" aria-pressed="false" title="Bookmark page (Alt+P)"><i class="bi bi-star" aria-hidden="true"></i></button></div></div><div class="page-header__right d-flex align-items-center gap-2.5 flex-wrap"><button type="button" class="btn btn-primary shadow-sm rounded-pill px-4 py-2 fw-bold" id="pagePrimaryActionBtn"> Primary Action </button></div></div></div><div class="ui-progressbar-module"><div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 mb-4 bg-body"><div class="d-flex align-items-center justify-content-between flex-wrap gap-3"><div><div class="d-flex align-items-center gap-2 mb-1"><h4 class="fw-bold mb-0 text-main fs-18">Progress Indicators & Telemetry Bars</h4><span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill extra-small fw-bold px-2.5 py-0.5">Atelier UI System</span></div><p class="text-muted small mb-0">Gradient tracks, striped animations, multi-segment capacity distributions, and dynamic execution bars</p></div><button type="button" class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm" onclick="const b = document.getElementById('simProgress'); let w = 0; const int = setInterval(() => { w += 5; b.style.width = w + '%'; document.getElementById('simProgressLabel').textContent = w + '%'; if(w>=100){ clearInterval(int); window.NotificationService ? window.NotificationService.success('Complete', 'Build simulated 100% successfully.') : alert('Build simulated!'); } }, 60);"><i class="bi bi-play-circle-fill me-1.5"></i> Simulate Deployment </button></div></div><div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 mb-4 bg-body"><div class="d-flex align-items-center justify-content-between mb-2"><div><span class="fw-bold text-main fs-14">Live Deployment Execution Simulation</span><span class="text-muted extra-small ms-2">Click "Simulate Deployment" to trigger live transition</span></div><span class="fw-bold text-primary font-monospace" id="simProgressLabel">45%</span></div><div class="progress" style="height: 10px; background: rgba(64, 89, 232, 0.12); border-radius: 999px;"><div class="progress-bar rounded-pill" id="simProgress" role="progressbar" style="width: 45%; background: linear-gradient(90deg, #4059E8, #20C5D7); transition: width 0.08s ease;"></div></div></div><div class="row g-4"><div class="col-lg-6"><div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 h-100 bg-body"><h5 class="fw-bold text-main mb-1 fs-16">Height Variations & Precision Sizes</h5><p class="text-muted extra-small mb-3">4px micro track, 8px standard, 16px labeled, 22px deep</p><div class="mb-3"><label class="form-label small fw-semibold text-muted d-flex justify-content-between"><span>Micro Track (4px)</span><span class="font-monospace text-primary">28%</span></label><div class="progress" style="height: 4px;"><div class="progress-bar bg-primary" style="width: 28%;"></div></div></div><div class="mb-3"><label class="form-label small fw-semibold text-muted d-flex justify-content-between"><span>Standard Track (8px)</span><span class="font-monospace text-success">64%</span></label><div class="progress" style="height: 8px;"><div class="progress-bar bg-success" style="width: 64%;"></div></div></div><div class="mb-3"><label class="form-label small fw-semibold text-muted">Labeled Track (16px)</label><div class="progress" style="height: 16px; border-radius: 999px;"><div class="progress-bar bg-info fw-bold extra-small" style="width: 75%;">75% Throughput</div></div></div><div class="mb-0"><label class="form-label small fw-semibold text-muted">Large Segmented Track (22px)</label><div class="progress" style="height: 22px; border-radius: 999px;"><div class="progress-bar bg-primary fw-bold small" style="width: 90%;">90% Completed</div></div></div></div></div><div class="col-lg-6"><div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 h-100 bg-body"><h5 class="fw-bold text-main mb-1 fs-16">Animated & Striped Stripes</h5><p class="text-muted extra-small mb-3">Visual motion indicating background network operations</p><div class="mb-3"><label class="form-label small fw-semibold text-muted">Primary Active Strip (.progress-bar-animated)</label><div class="progress" style="height: 10px; border-radius: 999px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 60%;"></div></div></div><div class="mb-3"><label class="form-label small fw-semibold text-muted">Success Active Strip</label><div class="progress" style="height: 10px; border-radius: 999px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 85%;"></div></div></div><div class="mb-3"><label class="form-label small fw-semibold text-muted">Warning Static Strip</label><div class="progress" style="height: 10px; border-radius: 999px;"><div class="progress-bar progress-bar-striped bg-warning" style="width: 48%;"></div></div></div><div class="mb-0"><label class="form-label small fw-semibold text-muted">Danger High-Alert Strip</label><div class="progress" style="height: 10px; border-radius: 999px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-danger" style="width: 92%;"></div></div></div></div></div><div class="col-12"><div class="card border border-secondary border-opacity-15 shadow-2xs rounded-4 p-4 bg-body"><div class="d-flex align-items-center justify-content-between mb-2"><h5 class="fw-bold text-main mb-0 fs-16">Multi-Segment Distribution Bar</h5><span class="text-muted extra-small">Total Quota: 1.0 TB</span></div><p class="text-muted extra-small mb-3">Stacked progress container showcasing storage category breakdown</p><div class="progress mb-3" style="height: 14px; border-radius: 999px; overflow: hidden;"><div class="progress-bar bg-primary" role="progressbar" style="width: 38%;" title="Application Data: 380 GB"></div><div class="progress-bar bg-success" role="progressbar" style="width: 24%;" title="Media & Video: 240 GB"></div><div class="progress-bar bg-warning" role="progressbar" style="width: 18%;" title="Cache & Logs: 180 GB"></div><div class="progress-bar bg-danger" role="progressbar" style="width: 8%;" title="Backups: 80 GB"></div></div><div class="d-flex flex-wrap gap-4 text-muted extra-small"><div class="d-flex align-items-center gap-1.5"><span class="d-inline-block rounded-circle bg-primary" style="width: 8px; height: 8px;"></span><span>App Data: <strong>38% (380 GB)</strong></span></div><div class="d-flex align-items-center gap-1.5"><span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span><span>Media Vault: <strong>24% (240 GB)</strong></span></div><div class="d-flex align-items-center gap-1.5"><span class="d-inline-block rounded-circle bg-warning" style="width: 8px; height: 8px;"></span><span>Logs & Traces: <strong>18% (180 GB)</strong></span></div><div class="d-flex align-items-center gap-1.5"><span class="d-inline-block rounded-circle bg-danger" style="width: 8px; height: 8px;"></span><span>Snapshots: <strong>8% (80 GB)</strong></span></div><div class="d-flex align-items-center gap-1.5 ms-auto"><span class="d-inline-block rounded-circle bg-secondary opacity-50" style="width: 8px; height: 8px;"></span><span>Free Space: <strong>12% (120 GB)</strong></span></div></div></div></div></div></div></div></main><footer class="footer"><div class="footer__container"><div class="footer__box"><p class="footer__text"> &copy; 2026 <span class="footer__brand">XIVIG</span>. Enterprise Admin Dashboard &amp; UI Framework <span class="footer__template-info">(<a href="https://github.com/xivig/xivig.github.io/releases/tag/v1.2.0" target="_blank" class="footer__link" rel="noopener noreferrer">v1.2.0 Release Notes</a> &mdash; Sample Data).</span><br class="footer__break"><span class="footer__attribution"> Designed with <i class="bi bi-heart-fill footer__icon"></i> by </span><a href="https://www.xivig.com" target="_blank" class="footer__link" rel="noopener noreferrer">Xivig</a> &bull; <a href="https://github.com/xivig/xivig.github.io" target="_blank" class="footer__link ms-1" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub</a></p></div></div></footer><nav class="mobile-bottom-nav d-md-none" aria-label="Mobile quick navigation"><a href="index.html" class="mobile-bottom-nav__item"><i class="bi bi-house" aria-hidden="true"></i><span>Home</span></a><a href="index.html" class="mobile-bottom-nav__item"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Stats</span></a><a href="index.html" class="mobile-bottom-nav__item"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Chat</span></a><a href="profile.html" class="mobile-bottom-nav__item"><i class="bi bi-person" aria-hidden="true"></i><span>Profile</span></a><button type="button" class="mobile-bottom-nav__item border-0 bg-transparent" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-controls="sidebar"><i class="bi bi-list" aria-hidden="true"></i><span>Menu</span></button></nav> <script>
+    (function() {
+        const titleEl = document.getElementById('pageHeaderTitle');
+        const actionBtn = document.getElementById('pagePrimaryActionBtn');
+        if (!titleEl || !actionBtn) return;
+
+        const title = titleEl.textContent.trim();
+        const blueprintActions = {
+            'Dashboard': 'View analytics',
+            'Dashboard v1': 'View analytics',
+            'Dashboard v2': 'Create report',
+            'Product List': 'Add product',
+            'Product Listing': 'Add product',
+            'Add Product': 'Save product',
+            'Product Show': 'Edit product',
+            'Product Details': 'Edit product',
+            'Order List': 'Create order',
+            'Order Tracking': 'Create order',
+            'Create Order': 'Place order',
+            'Shopping Cart': 'Proceed to checkout',
+            'Store Settings': 'Save changes',
+            'Blog List': 'Write article',
+            'Blog Details': 'Edit article',
+            'Blog Detail': 'Edit article',
+            'Course Dashboard': 'Continue learning',
+            'Course Interface': 'Mark complete',
+            'Calendar': 'Create event',
+            'Chat': 'New message',
+            'Chat 3': 'New message',
+            'Video Player': 'Play video',
+            'Kanban': 'Add task',
+            'Kanban Board': 'Add task',
+            'Task': 'Create task',
+            'Task Manager': 'Create task',
+            'File Manager': 'Upload files',
+            'Mailbox': 'Compose',
+            'Mailbox 12': 'Compose',
+            'Inbox': 'Compose',
+            'Project List': 'Add project',
+            'Add Project': 'Create project',
+            'User List': 'Add user',
+            'Contact List': 'Add user',
+            'Contact Directory': 'Add user',
+            'Add User': 'Invite user',
+            'Profile': 'Edit profile',
+            'User Profile': 'Edit profile',
+            'Account Settings': 'Save settings',
+            'Deployments': 'Deploy now',
+            'Build History': 'Run build',
+            'Releases': 'Create release',
+            'Overview': 'Export report',
+            'System Metrics': 'Configure alert',
+            'Form Basic': 'Submit form',
+            'HTML Editor': 'Save content',
+            'Advanced Components': 'Save example',
+            'Form Pickers': 'Apply selection',
+            'Form Extras': 'Save form',
+            'Form Grid': 'Submit layout',
+            'Form Wizard': 'Continue',
+            'Image Cropper': 'Apply crop',
+            'Image Dropzone': 'Upload files',
+            'Basic Table': 'Add record',
+            'Datatables': 'Export data',
+            'Buttons': 'Copy component',
+            'Cards': 'Explore variants',
+            'Cards Hover': 'Preview card',
+            'Modals': 'Open modal',
+            'Tabs': 'Switch tab',
+            'Sweet Alert': 'Show alert',
+            'Notification': 'Trigger notification',
+            'Timeline': 'View activity',
+            'Progressbar': 'Run progress demo',
+            'Typography': 'Copy text style',
+            'List group': 'Select item',
+            'Range slider': 'Apply range',
+            'Carousel': 'Next slide',
+            'Collapsible Toggle': 'Expand section',
+            'Offcanvas': 'Open panel',
+            'Bootstrap Icons': 'Copy icon name',
+            'FontAwesome Icons': 'Copy class name',
+            'Apexcharts': 'Change period',
+            'Chart.js': 'Switch chart type',
+            'E-Charts': 'Open options',
+            'Highcharts': 'Drill into series',
+            'Vector Map': 'Select region',
+            'Invoice': 'Download invoice',
+            'FAQ': 'Search help',
+            'Gallery': 'Upload media',
+            'Pricing Table': 'Choose plan',
+            'Sitemap': 'Expand all',
+            'Blank Page': 'Create content',
+            'Search Result': 'Open result',
+            'Admin Settings': 'Save preferences',
+            'Settings': 'Save preferences',
+            'Documentation': 'Search docs',
+            'Online Docs': 'Open documentation',
+            'Help & Support': 'Create ticket',
+            'Account Onboarding': 'Complete setup'
+        };
+
+        if (blueprintActions[title]) {
+            actionBtn.textContent = blueprintActions[title];
+        }
+    })();
+    </script> <script>(function(){var list=window.location.protocol==="file:"?["./data/static-data.js","./assets/main.classic.js"]:["./assets/preload-helper.js","./assets/rolldown-runtime.js","./assets/vendor-core.js","./assets/api-client.js","./assets/sweet-alert.js","./assets/static-data.js","./assets/security.js","./assets/cms-assets.js","./assets/navigation-state.js","./assets/main.js"];var target=document.body||document.head;for(var i=0;i<list.length;i++){var s=document.createElement("script");if(window.location.protocol!=="file:"){s.type="module";s.crossOrigin="";}s.src=list[i];s.async=false;s.defer=true;target.appendChild(s);}})();</script>
+</body></html>

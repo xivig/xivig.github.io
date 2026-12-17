@@ -1,0 +1,95 @@
+# Pipeline & Deployments (XIVIG Pipeline)
+
+CI/CD deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry.
+
+## Usage
+- Double-click `index.html` locally (`file://`), or serve with any static web server (`npm run preview`).
+- Deploy this directory directly to GitHub Pages, Vercel, or Netlify (`.nojekyll` included).
+
+## Included Views (86)
+- `index.html`
+- `deployment-list.html`
+- `deployment-details.html`
+- `deployment-add.html`
+- `build-history.html`
+- `releases.html`
+- `environments.html`
+- `pipeline-webhooks.html`
+- `system-metrics.html`
+- `overview.html`
+- `dashboard-v2.html`
+- `apexcharts.html`
+- `e-chart.html`
+- `jtvector-map.html`
+- `file-manager.html`
+- `kanban.html`
+- `task-manager.html`
+- `calendar.html`
+- `user-list.html`
+- `user-details.html`
+- `user-add.html`
+- `user-edit.html`
+- `user-roles.html`
+- `user-activity.html`
+- `chat.html`
+- `pricing-table.html`
+- `invoice.html`
+- `faq.html`
+- `notification.html`
+- `multi-step-account-onboarding.html`
+- `form-basic.html`
+- `quill-editor.html`
+- `advanced-components.html`
+- `form-pickers.html`
+- `form-extras.html`
+- `form-grid.html`
+- `form-wizard.html`
+- `image-cropper.html`
+- `image-dropzone.html`
+- `form-builder.html`
+- `basic-table.html`
+- `datatable.html`
+- `responsive-table.html`
+- `editable-table.html`
+- `ui-buttons.html`
+- `design-system.html`
+- `component-playground.html`
+- `ui-badges-alerts.html`
+- `ui-cards.html`
+- `ui-cards-hover.html`
+- `ui-modals.html`
+- `ui-tabs.html`
+- `ui-sweet-alert.html`
+- `ui-notification.html`
+- `ui-timeline.html`
+- `ui-progressbar.html`
+- `ui-typography.html`
+- `ui-list-group.html`
+- `ui-range-slider.html`
+- `ui-carousel.html`
+- `ui-toggle.html`
+- `ui-tooltip-popover.html`
+- `ui-offcanvas.html`
+- `bootstrap-icon.html`
+- `font-awesome.html`
+- `sitemap.html`
+- `blank.html`
+- `search.html`
+- `404.html`
+- `400.html`
+- `403.html`
+- `500.html`
+- `503.html`
+- `maintenance.html`
+- `account-onboarding.html`
+- `help-support.html`
+- `profile.html`
+- `account-settings.html`
+- `login.html`
+- `register.html`
+- `forgot-password.html`
+- `reset-password.html`
+- `two-factor-authentication.html`
+- `lockscreen.html`
+- `admin-settings.html`
+- `documentation.html`

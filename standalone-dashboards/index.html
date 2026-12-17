@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XIVIG Standalone Dashboards — Elite Suite Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('xivig-launcher-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F6F8FC;
+      --bg-mesh: radial-gradient(ellipse 80% 55% at 15% -5%, rgba(64, 89, 232, 0.12), transparent 65%), radial-gradient(ellipse 60% 45% at 88% 4%, rgba(14, 165, 233, 0.10), transparent 60%);
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --topbar: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --brand: #4059E8;
+      --brand-hover: #334AD4;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0A0D14;
+      --bg-mesh: radial-gradient(ellipse 75% 50% at 20% -8%, rgba(99, 102, 241, 0.22), transparent 65%), radial-gradient(ellipse 55% 45% at 85% 5%, rgba(6, 182, 212, 0.14), transparent 60%);
+      --surface: #111827;
+      --surface-muted: #1E293B;
+      --topbar: rgba(17, 24, 39, 0.82);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --brand: #6366F1;
+      --brand-hover: #4F46E5;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      background: var(--bg-mesh), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--topbar);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, #4059E8, #6366F1);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(64, 89, 232, 0.32);
+    }
+    .brand-ver {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(64, 89, 232, 0.12);
+      color: var(--brand);
+    }
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+    .search-box {
+      position: relative;
+      flex: 0 1 310px;
+      min-width: 200px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 36px 7px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: 600 13px/1 'Inter', sans-serif;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-copy { max-width: 640px; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: rgba(64, 89, 232, 0.12);
+      color: var(--brand);
+    }
+    h1 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 12px 0 8px;
+    }
+    .lead {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 14.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(132px, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi-tile {
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .kpi-val {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kpi-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font: 600 13px/1 'Inter', sans-serif;
+      cursor: pointer;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+    .count-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .module-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--module-accent, var(--brand));
+    }
+    .module-card[hidden] { display: none; }
+    .module-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--module-accent, var(--brand));
+    }
+    .module-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .module-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .module-num {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-md);
+      background: color-mix(in srgb, var(--module-accent, #4059E8) 14%, transparent);
+      color: var(--module-accent, var(--brand));
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .module-brand {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .module-head h2 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .module-badge {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .module-desc {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .module-routes {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .routes-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .routes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .route-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .route-chip:hover {
+      border-color: var(--module-accent, var(--brand));
+      color: var(--brand);
+    }
+    .module-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .module-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .launch-btn:hover { background: var(--brand-hover); }
+    .arch-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .arch-item {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .arch-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .kpi-grid { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .module-card { transition: none; }
+      .module-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="./01-general-dashboard/index.html">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <span>XIVIG Standalone Suite</span>
+        <span class="brand-ver">v1.2.0</span>
+      </a>
+      <div class="topbar-tools">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="launcherSearch" class="search-input" placeholder="Filter 7 standalone modules..." aria-label="Filter standalone modules">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <button type="button" id="launcherThemeBtn" class="theme-btn" aria-label="Toggle Light and Dark theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="Standalone Suite Summary">
+      <div class="hero-copy">
+        <span class="kicker">7 PORTABLE APPLICATIONS &bull; HTTP + FILE:// READY</span>
+        <h1>XIVIG Standalone Dashboards</h1>
+        <p class="lead">Self-contained enterprise packages sliced cleanly from <code>dist/</code> with isolated storage namespaces, scoped sidebars, classic offline fallback scripts, PWA manifests, and zero broken links.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-val">7</span>
+          <span class="kpi-lbl">Standalone Modules</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">568</span>
+          <span class="kpi-lbl">Compiled Views</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">HTTP + file://</span>
+          <span class="kpi-lbl">Dual Runtime</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-val">0 Broken</span>
+          <span class="kpi-lbl">Link Gate Verified</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter dashboards by category">
+        <button type="button" class="filter-pill active" data-cat="all" aria-pressed="true">All (7)</button>
+        <button type="button" class="filter-pill" data-cat="ops" aria-pressed="false">Operations &amp; Projects</button>
+        <button type="button" class="filter-pill" data-cat="commerce" aria-pressed="false">Commerce, Blog &amp; LMS</button>
+        <button type="button" class="filter-pill" data-cat="engineering" aria-pressed="false">Pipeline &amp; Analytics</button>
+      </div>
+      <span class="count-note" id="launcherVisibleCount">Showing 7 of 7 modules</span>
+    </div>
+
+    <section class="grid" id="launcherGrid" aria-label="Standalone Dashboard Packages">
+      
+        <article class="module-card" data-category="ops" data-search="general dashboard xivig general executive overview, calendar, kanban, tasks, inbox, chat, and file manager. 01-general-dashboard" style="--module-accent: #4059E8;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">01</span>
+              <div>
+                <span class="module-brand">XIVIG General</span>
+                <h2>General Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">68 views</span>
+          </div>
+          <p class="module-desc">Executive overview, calendar, Kanban, tasks, inbox, chat, and file manager.</p>
+          <div class="module-routes" aria-label="Quick entry routes for General Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./01-general-dashboard/index.html">Executive Dashboard</a><a class="route-chip" href="./01-general-dashboard/dashboard-v2.html">Workspace Metrics</a><a class="route-chip" href="./01-general-dashboard/calendar.html">Calendar</a><a class="route-chip" href="./01-general-dashboard/kanban.html">Kanban Board</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./01-general-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./01-general-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="commerce" data-search="e-commerce dashboard xivig commerce store analytics, catalog crud, order fulfillment, cart, checkout, customer directory, and invoices. 02-ecommerce-dashboard" style="--module-accent: #0EA5E9;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">02</span>
+              <div>
+                <span class="module-brand">XIVIG Commerce</span>
+                <h2>E-Commerce Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">80 views</span>
+          </div>
+          <p class="module-desc">Store analytics, catalog CRUD, order fulfillment, cart, checkout, customer directory, and invoices.</p>
+          <div class="module-routes" aria-label="Quick entry routes for E-Commerce Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./02-ecommerce-dashboard/index.html">Revenue & Analytics</a><a class="route-chip" href="./02-ecommerce-dashboard/ecommerce-operations.html">Operations Hub</a><a class="route-chip" href="./02-ecommerce-dashboard/ecommerce-products.html">Product List</a><a class="route-chip" href="./02-ecommerce-dashboard/ecommerce-product-detail.html">Product Details</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./02-ecommerce-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./02-ecommerce-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="commerce" data-search="blog cms dashboard xivig blog cms editorial cms, rich-text studio, quill editor, media vault, authors directory, newsletter, and analytics. 03-blog-dashboard" style="--module-accent: #8B5CF6;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">03</span>
+              <div>
+                <span class="module-brand">XIVIG Blog CMS</span>
+                <h2>Blog CMS Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">89 views</span>
+          </div>
+          <p class="module-desc">Editorial CMS, rich-text studio, Quill editor, media vault, authors directory, newsletter, and analytics.</p>
+          <div class="module-routes" aria-label="Quick entry routes for Blog CMS Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./03-blog-dashboard/blog-dashboard.html">Editorial Dashboard</a><a class="route-chip" href="./03-blog-dashboard/blog-list.html">Editorial Feed</a><a class="route-chip" href="./03-blog-dashboard/blog.html">Public Journal</a><a class="route-chip" href="./03-blog-dashboard/overview.html">Readership Overview</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./03-blog-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./03-blog-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="commerce" data-search="course lms dashboard xivig academy learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing. 04-course-dashboard" style="--module-accent: #10B981;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">04</span>
+              <div>
+                <span class="module-brand">XIVIG Academy</span>
+                <h2>Course LMS Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">86 views</span>
+          </div>
+          <p class="module-desc">Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing.</p>
+          <div class="module-routes" aria-label="Quick entry routes for Course LMS Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./04-course-dashboard/index.html">Course Dashboard</a><a class="route-chip" href="./04-course-dashboard/calendar.html">Cohort Calendar</a><a class="route-chip" href="./04-course-dashboard/course-catalog.html">Course Catalog</a><a class="route-chip" href="./04-course-dashboard/academy.html">Public Academy</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./04-course-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./04-course-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="ops" data-search="projects dashboard xivig projects project milestones, kanban boards, sprint tasks, file deliverables, team chat, and client billing. 05-projects-dashboard" style="--module-accent: #F59E0B;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">05</span>
+              <div>
+                <span class="module-brand">XIVIG Projects</span>
+                <h2>Projects Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">84 views</span>
+          </div>
+          <p class="module-desc">Project milestones, Kanban boards, sprint tasks, file deliverables, team chat, and client billing.</p>
+          <div class="module-routes" aria-label="Quick entry routes for Projects Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./05-projects-dashboard/index.html">Portfolio List</a><a class="route-chip" href="./05-projects-dashboard/overview.html">Delivery Overview</a><a class="route-chip" href="./05-projects-dashboard/project-list.html">Project List</a><a class="route-chip" href="./05-projects-dashboard/project-details.html">Project Details</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./05-projects-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./05-projects-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="engineering" data-search="pipeline & deployments xivig pipeline ci/cd deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry. 06-pipeline-dashboard" style="--module-accent: #EC4899;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">06</span>
+              <div>
+                <span class="module-brand">XIVIG Pipeline</span>
+                <h2>Pipeline & Deployments</h2>
+              </div>
+            </div>
+            <span class="module-badge">86 views</span>
+          </div>
+          <p class="module-desc">CI/CD deployment runs, live build logs, release history, rollbacks, artifacts, and system telemetry.</p>
+          <div class="module-routes" aria-label="Quick entry routes for Pipeline & Deployments">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./06-pipeline-dashboard/index.html">Deployments Queue</a><a class="route-chip" href="./06-pipeline-dashboard/overview.html">Cluster Overview</a><a class="route-chip" href="./06-pipeline-dashboard/dashboard-v2.html">Executive Telemetry</a><a class="route-chip" href="./06-pipeline-dashboard/deployment-list.html">Deployment List</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./06-pipeline-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./06-pipeline-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="module-card" data-category="engineering" data-search="analytics dashboard xivig analytics segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports. 07-analytics-dashboard" style="--module-accent: #06B6D4;">
+          <div class="module-accent-bar" aria-hidden="true"></div>
+          <div class="module-head">
+            <div class="module-id-wrap">
+              <span class="module-num">07</span>
+              <div>
+                <span class="module-brand">XIVIG Analytics</span>
+                <h2>Analytics Dashboard</h2>
+              </div>
+            </div>
+            <span class="module-badge">75 views</span>
+          </div>
+          <p class="module-desc">Segmentation analytics, product funnel telemetry, system metrics, 5 visualization engines, and exported reports.</p>
+          <div class="module-routes" aria-label="Quick entry routes for Analytics Dashboard">
+            <span class="routes-label">KEY ENTRY POINTS</span>
+            <div class="routes-list"><a class="route-chip" href="./07-analytics-dashboard/index.html">Analytics Hub v2</a><a class="route-chip" href="./07-analytics-dashboard/overview.html">Traffic Overview</a><a class="route-chip" href="./07-analytics-dashboard/audience-analytics.html">Audience & Acquisition</a><a class="route-chip" href="./07-analytics-dashboard/conversion-funnel.html">Conversion Funnel</a></div>
+          </div>
+          <div class="module-foot">
+            <div class="module-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <code>./07-analytics-dashboard/</code>
+            </div>
+            <a class="launch-btn" href="./07-analytics-dashboard/index.html">
+              <span>Launch App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+    </section>
+
+    <section class="arch-strip" aria-label="Deployment Highlights">
+      <div class="arch-item">
+        <strong>Isolated Storage Scopes</strong>
+        Each app injects a unique <code>XIVIG_APP_ID</code> so favorites, recent history, and custom sidebars stay separate.
+      </div>
+      <div class="arch-item">
+        <strong>Deploy Anywhere Static</strong>
+        Every folder ships its own <code>package.json</code>, <code>README.md</code>, <code>.nojekyll</code>, and static JSON payloads.
+      </div>
+      <div class="arch-item">
+        <strong>Common UI &amp; Form Suite Included</strong>
+        All packages include the 25-component Design System, Component Playground, Form Builder, and Error/Auth views.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('launcherThemeBtn');
+      var searchInput = document.getElementById('launcherSearch');
+      var countEl = document.getElementById('launcherVisibleCount');
+      var cards = Array.from(document.querySelectorAll('.module-card'));
+      var pills = Array.from(document.querySelectorAll('.filter-pill'));
+      var activeCat = 'all';
+
+      function syncThemeLabel() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (themeBtn) themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      syncThemeLabel();
+
+      themeBtn && themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('xivig-launcher-theme', next); } catch (e) {}
+        syncThemeLabel();
+      });
+
+      function applyFilters() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var catOk = activeCat === 'all' || card.getAttribute('data-category') === activeCat;
+          var qOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var visible = catOk && qOk;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' modules';
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-cat') || 'all';
+          pills.forEach(function (p) {
+            var on = p === pill;
+            p.classList.toggle('active', on);
+            p.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput && searchInput.addEventListener('input', applyFilters);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement !== searchInput && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) {
+          e.preventDefault();
+          searchInput && searchInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

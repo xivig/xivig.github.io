@@ -1,0 +1,95 @@
+# Course LMS Dashboard (XIVIG Academy)
+
+Learning management hub, course player, curriculum studio, cohorts calendar, assignments, and billing.
+
+## Usage
+- Double-click `index.html` locally (`file://`), or serve with any static web server (`npm run preview`).
+- Deploy this directory directly to GitHub Pages, Vercel, or Netlify (`.nojekyll` included).
+
+## Included Views (86)
+- `index.html`
+- `course-dashboard.html`
+- `course-catalog.html`
+- `course-interface.html`
+- `course-studio.html`
+- `course-students.html`
+- `course-instructors.html`
+- `academy.html`
+- `academy-course.html`
+- `video-player.html`
+- `quill-editor.html`
+- `file-manager.html`
+- `calendar.html`
+- `task-manager.html`
+- `kanban.html`
+- `user-list.html`
+- `user-details.html`
+- `user-add.html`
+- `user-edit.html`
+- `contact-directory.html`
+- `chat.html`
+- `inbox.html`
+- `compose.html`
+- `read.html`
+- `pricing-table.html`
+- `checkout.html`
+- `payment-success.html`
+- `invoice.html`
+- `faq.html`
+- `notification.html`
+- `multi-step-account-onboarding.html`
+- `form-basic.html`
+- `advanced-components.html`
+- `form-pickers.html`
+- `form-extras.html`
+- `form-grid.html`
+- `form-wizard.html`
+- `image-cropper.html`
+- `image-dropzone.html`
+- `form-builder.html`
+- `basic-table.html`
+- `datatable.html`
+- `responsive-table.html`
+- `editable-table.html`
+- `ui-buttons.html`
+- `design-system.html`
+- `component-playground.html`
+- `ui-badges-alerts.html`
+- `ui-cards.html`
+- `ui-cards-hover.html`
+- `ui-modals.html`
+- `ui-tabs.html`
+- `ui-sweet-alert.html`
+- `ui-notification.html`
+- `ui-timeline.html`
+- `ui-progressbar.html`
+- `ui-typography.html`
+- `ui-list-group.html`
+- `ui-range-slider.html`
+- `ui-carousel.html`
+- `ui-toggle.html`
+- `ui-tooltip-popover.html`
+- `ui-offcanvas.html`
+- `bootstrap-icon.html`
+- `font-awesome.html`
+- `sitemap.html`
+- `blank.html`
+- `search.html`
+- `404.html`
+- `400.html`
+- `403.html`
+- `500.html`
+- `503.html`
+- `maintenance.html`
+- `account-onboarding.html`
+- `help-support.html`
+- `profile.html`
+- `account-settings.html`
+- `login.html`
+- `register.html`
+- `forgot-password.html`
+- `reset-password.html`
+- `two-factor-authentication.html`
+- `lockscreen.html`
+- `admin-settings.html`
+- `documentation.html`
