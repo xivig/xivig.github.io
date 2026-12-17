@@ -52,14 +52,17 @@ export function initPublicBlogPage() {
     if (!root) return;
     let query = '';
     let category = 'all';
+    let authorId = 'all';
     let currentPage = 1;
     const render = () => {
         const state = loadCmsState();
         const authors = new Map((state.authors || []).map((author) => [author.id, author]));
         const posts = (state.posts || []).filter((post) => post.status === 'published').sort((a, b) => Number(b.publishedAt || 0) - Number(a.publishedAt || 0));
         const categories = Array.from(new Set(posts.map((post) => post.category).filter(Boolean)));
+        const activeAuthor = authorId !== 'all' ? authors.get(authorId) : null;
         const filtered = posts.filter((post) => {
             if (category !== 'all' && post.category !== category) return false;
+            if (authorId !== 'all' && post.authorId !== authorId) return false;
             if (!query) return true;
             return [post.title, post.excerpt, post.category, ...(post.tags || [])].join(' ').toLowerCase().includes(query.toLowerCase());
         });
@@ -177,6 +180,7 @@ export function initPublicBlogPage() {
 
                         <div class="journal-filters" role="group" aria-label="Filter articles by topic">
                             ${['all', ...categories].map((item) => `<button type="button" data-blog-topic="${escapeHtml(item)}" class="${category === item ? 'is-active' : ''}">${item === 'all' ? 'All topics' : escapeHtml(item)}</button>`).join('')}
+                            ${activeAuthor ? `<button type="button" id="clearAuthorFilter" class="is-active"><i class="bi bi-person-check me-1" aria-hidden="true"></i>${escapeHtml(activeAuthor.name)} <i class="bi bi-x ms-1" aria-hidden="true"></i></button>` : ''}
                         </div>
 
                         <div id="publicBlogResults" class="row g-4">
@@ -191,29 +195,58 @@ export function initPublicBlogPage() {
                 </div>
             </section>
 
-            <section class="py-100">
+            <section id="contributors" class="py-100">
                 <div class="container">
-                    <div class="text-center mb-5">
-                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 small fw-bold text-uppercase tracking-widest mb-3">Editorial Staff</span>
-                        <h2 class="display-6 fw-black text-dark mb-2">Meet the XIVIG Contributors</h2>
-                        <p class="text-secondary mx-auto mb-0" style="max-width: 580px;">Architects, writers, and systems engineers documenting how XIVIG is designed, tested, and shipped.</p>
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                        <div>
+                            <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 small fw-bold text-uppercase tracking-widest mb-2">Editorial Staff</span>
+                            <h2 class="display-6 fw-black text-dark mb-1">Meet the XIVIG Contributors</h2>
+                            <p class="text-secondary mb-0" style="max-width: 600px;">Click any contributor card to filter the journal archive by their published guides and tutorials.</p>
+                        </div>
+                        ${activeAuthor ? `<button type="button" id="resetContributorFilter" class="btn btn-outline-primary rounded-pill px-4 fw-bold"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Show All Contributors</button>` : ''}
                     </div>
                     <div class="row g-4">
-                        ${(state.authors || []).map((author) => `
-                        <div class="col-md-4">
-                            <article class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                        ${(state.authors || []).map((author) => {
+                            const authorPosts = posts.filter((post) => post.authorId === author.id);
+                            const totalMinutes = authorPosts.reduce((sum, post) => sum + (Number(post.readMinutes) || 4), 0);
+                            const topicCount = new Set(authorPosts.map((post) => post.category).filter(Boolean)).size;
+                            const isSelected = authorId === author.id;
+                            return `
+                        <div class="col-md-6 col-lg-4">
+                            <article class="elite-section-card elite-author-card ${isSelected ? 'is-active' : ''}" data-blog-author-card="${escapeHtml(author.id)}" role="button" tabindex="0" aria-pressed="${isSelected ? 'true' : 'false'}" aria-label="Filter articles by ${escapeHtml(author.name)}">
                                 <div>
+                                    <div class="elite-section-card__top">
+                                        <span class="badge rounded-pill ${isSelected ? 'bg-primary text-white' : 'bg-primary bg-opacity-10 text-primary'} extra-small fw-bold px-2.5 py-1">
+                                            ${isSelected ? 'ACTIVE FILTER' : escapeHtml(author.role || 'Contributor')}
+                                        </span>
+                                        <span class="elite-section-card__meta-pill">
+                                            <i class="bi bi-journal-text text-primary" aria-hidden="true"></i>
+                                            <span>${authorPosts.length} ${authorPosts.length === 1 ? 'Article' : 'Articles'}</span>
+                                        </span>
+                                    </div>
                                     <div class="d-flex align-items-center gap-3 mb-3">
-                                        <img src="${escapeHtml(imageUrl(author.avatar))}" alt="${escapeHtml(author.name)}" class="rounded-circle border border-2 border-primary border-opacity-25" width="56" height="56" style="object-fit: cover;">
-                                        <div>
-                                            <h3 class="h6 fw-black text-dark mb-0">${escapeHtml(author.name)}</h3>
+                                        <div class="elite-author-card__avatar-wrap">
+                                            <img src="${escapeHtml(imageUrl(author.avatar))}" alt="${escapeHtml(author.name)}" class="elite-author-card__avatar" width="58" height="58">
+                                            <span class="elite-author-card__status-dot" title="Active Contributor"></span>
+                                        </div>
+                                        <div class="min-width-0">
+                                            <h3 class="h6 fw-black text-dark mb-0 text-truncate">${escapeHtml(author.name)}</h3>
                                             <span class="extra-small fw-bold text-primary">${escapeHtml(author.role || 'Contributor')}</span>
                                         </div>
                                     </div>
-                                    <p class="small text-secondary mb-0">${escapeHtml(author.bio || 'Engineering and design systems contributor at XIVIG.')}</p>
+                                    <p class="small text-secondary mb-0" style="line-height: 1.65;">${escapeHtml(author.bio || 'Engineering and design systems contributor at XIVIG.')}</p>
+                                    <div class="elite-author-card__stats">
+                                        <span class="elite-section-card__meta-pill"><i class="bi bi-clock text-info" aria-hidden="true"></i> ${totalMinutes} min read</span>
+                                        <span class="elite-section-card__meta-pill"><i class="bi bi-tags text-success" aria-hidden="true"></i> ${topicCount || 1} Topic${topicCount === 1 ? '' : 's'}</span>
+                                    </div>
+                                </div>
+                                <div class="elite-section-card__footer">
+                                    <span class="extra-small fw-semibold text-secondary">${isSelected ? 'Showing contributor archive' : 'Explore authored guides'}</span>
+                                    <span class="elite-section-card__action">${isSelected ? 'Clear Filter' : 'Filter Posts'}</span>
                                 </div>
                             </article>
-                        </div>`).join('')}
+                        </div>`;
+                        }).join('')}
                     </div>
                 </div>
             </section>`;
@@ -221,7 +254,25 @@ export function initPublicBlogPage() {
         const search = root.querySelector('#publicBlogSearch');
         search?.addEventListener('input', (event) => { query = event.target.value; currentPage = 1; render(); const next = root.querySelector('#publicBlogSearch'); next?.focus(); next?.setSelectionRange(query.length, query.length); });
         root.querySelectorAll('[data-blog-topic]').forEach((button) => button.addEventListener('click', () => { category = button.dataset.blogTopic; currentPage = 1; render(); }));
-        root.querySelector('#clearBlogFilters')?.addEventListener('click', () => { category = 'all'; query = ''; render(); });
+        root.querySelector('#clearAuthorFilter')?.addEventListener('click', () => { authorId = 'all'; currentPage = 1; render(); });
+        root.querySelector('#resetContributorFilter')?.addEventListener('click', () => { authorId = 'all'; currentPage = 1; render(); });
+        root.querySelectorAll('[data-blog-author-card]').forEach((card) => {
+            const toggleAuthor = () => {
+                const picked = card.dataset.blogAuthorCard || 'all';
+                authorId = authorId === picked ? 'all' : picked;
+                currentPage = 1;
+                render();
+                document.getElementById('journal-archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            card.addEventListener('click', toggleAuthor);
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleAuthor();
+                }
+            });
+        });
+        root.querySelector('#clearBlogFilters')?.addEventListener('click', () => { category = 'all'; authorId = 'all'; query = ''; render(); });
         root.querySelector('#blogPagePrevious')?.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); render(); root.querySelector('.journal-listing')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
         root.querySelector('#blogPageNext')?.addEventListener('click', () => { currentPage = Math.min(pageCount, currentPage + 1); render(); root.querySelector('.journal-listing')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     };

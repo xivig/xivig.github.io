@@ -9,6 +9,21 @@ laravel-generated/
 standalone-dashboards/
 src/public/assets/
 src/public/laravel-asset-manifest.json
+laravel-blog-cms/vendor/
+laravel-blog-cms/node_modules/
+laravel-blog-cms/.env
+laravel-blog-cms/.env.*
+!laravel-blog-cms/.env.example
+!laravel-blog-cms/.env.production.example
+laravel-blog-cms/database/*.sqlite*
+laravel-blog-cms/public/build/
+laravel-blog-cms/public/hot
+laravel-blog-cms/public/storage
+laravel-blog-cms/storage/logs/*.log
+laravel-blog-cms/storage/framework/views/*.php
+laravel-blog-cms/storage/app/backups/*
+laravel-blog-cms/storage/app/public/uploads/*
+laravel-blog-cms/.phpunit.result.cache
 
 # Workspace & Editor artifacts
 xivig-gulp-vite-bs5-admin-panel.code-workspace

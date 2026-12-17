@@ -646,10 +646,13 @@
 }
 
 html[data-bs-theme="dark"] {
-    .journal-home-section,
     .public-journal-main {
         background-color: var(--landing-bg, #080b0e);
         background-image: radial-gradient(ellipse at 12% 0%, rgba(64, 89, 232, .12), transparent 34rem);
+    }
+
+    .journal-home-section {
+        background-color: transparent;
     }
 
     .journal-hero h1,
@@ -698,6 +701,18 @@ html[data-bs-theme="dark"] {
     .journal-comment-form,
     .journal-tags {
         border-color: #30384a;
+    }
+
+    .journal-card__footer,
+    .journal-meta,
+    .journal-count,
+    .journal-card__body > p {
+        color: #a4b1c6;
+    }
+
+    .journal-card__footer a {
+        background: rgba(129, 140, 248, .18);
+        color: #a5b4fc;
     }
 
     .journal-prose,
