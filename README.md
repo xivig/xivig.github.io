@@ -68,6 +68,7 @@
 | **XIVIG Academy (`academy.html`)** | [https://xivig.github.io/academy.html](https://xivig.github.io/academy.html) | `src/pages/learning/academy.html` → `dist/academy.html` |
 | **XIVIG Journal (`blog.html`)** | [https://xivig.github.io/blog.html](https://xivig.github.io/blog.html) | `src/pages/content/blog.html` → `dist/blog.html` |
 | **Documentation Portal** | [https://xivig.github.io/documentation/](https://xivig.github.io/documentation/) | `docs/` → `dist/documentation/` |
+| **Laravel Blog CMS (`laravel-blog-cms/`)** | `http://127.0.0.1:8000/` & `/admin` | Full Laravel 13 Blog CMS (front + back) |
 | **Component Playground** | [https://xivig.github.io/component-playground.html](https://xivig.github.io/component-playground.html) | `src/pages/ui-elements/component-playground.html` |
 | **Standalone Dashboards Hub (7 Apps)** | [https://xivig.github.io/standalone-dashboards/](https://xivig.github.io/standalone-dashboards/) | `standalone-dashboards/` → `dist/standalone-dashboards/` |
 
@@ -136,6 +137,7 @@ xivig.github.io/
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
 │   ├── guides/                 # Rendered README.md & all architecture guides
 │   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
+├── laravel-blog-cms/           # Full-stack Laravel 13 Blog CMS implementing XIVIG front (/) & admin (/admin)
 ├── laravel-generated/          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
 ├── home/                       # Standalone portable 8-page Brand Website exported from src/home/
 ├── starters/                   # 3 runnable Vite 8 starter projects (minimal-admin, rest-api-admin, brand-landing)

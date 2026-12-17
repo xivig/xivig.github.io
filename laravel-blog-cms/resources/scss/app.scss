@@ -1,0 +1,9 @@
+// Theme variables
+@import "variables";
+
+// Bootstrap Core SCSS
+@import "bootstrap/scss/bootstrap";
+
+// Custom layouts
+@import "admin";
+@import "frontend";
