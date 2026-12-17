@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">CyberPulse Pro headset controls and ear cushions</title>
+  <desc id="desc">Close product view showing the padded ear cup, tactile controls, and USB-C port.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F7F8FC"/><stop offset="1" stop-color="#E8ECF5"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E5EAF5" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#748097"/><stop offset=".2" stop-color="#222B3A"/><stop offset=".68" stop-color="#101722"/><stop offset="1" stop-color="#59667C"/></linearGradient>
+    <linearGradient id="earpad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#434D60"/><stop offset=".5" stop-color="#111722"/><stop offset="1" stop-color="#353F52"/></linearGradient>
+    <linearGradient id="headband" x1="0" x2="1"><stop stop-color="#222B39"/><stop offset=".48" stop-color="#566176"/><stop offset="1" stop-color="#151C29"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="17"/><feOffset dy="18"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .24 0 0 0 .2 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="720" rx="30" fill="url(#bg)"/>
+  <circle cx="500" cy="330" r="360" fill="url(#halo)"/>
+  <circle cx="500" cy="330" r="246" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <ellipse cx="486" cy="574" rx="260" ry="34" fill="#8390A6" opacity=".16"/>
+  <g filter="url(#shadow)" transform="rotate(-12 480 360)">
+    <path d="M252 414C230 205 335 111 492 111c145 0 228 78 224 252" fill="none" stroke="#101722" stroke-width="66" stroke-linecap="round"/>
+    <path d="M255 404C242 222 341 139 490 139c128 0 204 71 207 223" fill="none" stroke="url(#headband)" stroke-width="47" stroke-linecap="round"/>
+    <path d="M296 318c31-86 91-127 194-127 87 0 143 31 172 95" fill="none" stroke="#8994A8" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M264 357v62" stroke="#ADB6C6" stroke-width="18" stroke-linecap="round"/>
+    <rect x="224" y="322" width="190" height="222" rx="68" fill="#101722"/>
+    <rect x="236" y="318" width="166" height="215" rx="62" fill="url(#shell)" stroke="#8E99AB" stroke-opacity=".5" stroke-width="4"/>
+    <rect x="260" y="340" width="119" height="174" rx="54" fill="url(#earpad)" stroke="#0C111A" stroke-width="9"/>
+    <path d="M276 367c20-17 43-22 69-17" fill="none" stroke="#AEB7C6" stroke-opacity=".48" stroke-width="5" stroke-linecap="round"/>
+    <path d="M375 376h28m-27 18h31m-30 18h23" stroke="#D5DBE6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="391" cy="432" r="9" fill="#A98BFF"/><circle cx="391" cy="432" r="4" fill="#EFE9FF"/>
+    <rect x="360" y="469" width="30" height="9" rx="4.5" fill="#A8B2C3"/>
+    <path d="M280 491c22 13 54 15 79 2" fill="none" stroke="#758196" stroke-opacity=".7" stroke-width="3"/>
+    <path d="M625 343v49" stroke="#ADB6C6" stroke-width="18" stroke-linecap="round"/>
+    <g transform="rotate(11 650 442)">
+      <rect x="594" y="362" width="120" height="173" rx="48" fill="#101722"/>
+      <rect x="603" y="362" width="102" height="161" rx="43" fill="url(#shell)" stroke="#8994A7" stroke-opacity=".5" stroke-width="3"/>
+      <rect x="617" y="376" width="74" height="133" rx="35" fill="url(#earpad)"/>
+    </g>
+  </g>
+  <g fill="#69758A" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="480" y="636" font-size="15" font-weight="700" letter-spacing="4">TACTILE CONTROL</text>
+    <text x="480" y="660" font-size="11" letter-spacing="2">USB-C · ANC · COMFORT FIT</text>
+  </g>
+</svg>

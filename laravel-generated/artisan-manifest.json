@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "generatedAt": "2026-12-17T09:07:10.000Z",
+  "sourceDistDir": "dist",
+  "viewsCount": 144,
+  "layouts": [
+    "layouts.admin",
+    "layouts.auth",
+    "layouts.home"
+  ],
+  "partials": [
+    "partials.header",
+    "partials.sidebar",
+    "partials.right-sidebar",
+    "partials.footer"
+  ],
+  "routesFile": "routes/web.php",
+  "apiRoutesFile": "routes/api.php",
+  "controller": "app/Http/Controllers/XivigPageController.php",
+  "apiController": "app/Http/Controllers/Api/XivigApiController.php"
+}

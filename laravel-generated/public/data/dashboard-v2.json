@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "dashboardId": "dashboard-v2",
+    "title": "Advanced Analytics",
+    "dataSource": "sample-json"
+  },
+  "summaryGauges": [
+    { "id": "gaugeLtv", "label": "Customer LTV Index", "value": 74, "meta": "$1,420 Avg Value", "color": "#4059E8" },
+    { "id": "gaugeConversion", "label": "Organic Conversion", "value": 62, "meta": "6.2% Funnel Rate", "color": "#12B981" },
+    { "id": "gaugeRegional", "label": "Global Reach Score", "value": 81, "meta": "8 Primary Markets", "color": "#20C5D7" },
+    { "id": "gaugeModel", "label": "Model Accuracy", "value": 89, "meta": "89% Eval F1", "color": "#8B5CF6" }
+  ],
+  "customerSegmentation": [
+    { "segment": "Enterprise Loyal", "frequency": 22, "avgOrderValue": 840, "size": 24 },
+    { "segment": "Growth Teams", "frequency": 15, "avgOrderValue": 520, "size": 20 },
+    { "segment": "Self-Serve Pro", "frequency": 10, "avgOrderValue": 310, "size": 16 },
+    { "segment": "Trial & Starter", "frequency": 5, "avgOrderValue": 140, "size": 12 }
+  ],
+  "trafficSources": {
+    "labels": ["Organic Search", "Direct", "Referral", "Social & Community", "Paid Campaigns"],
+    "values": [38, 24, 18, 12, 8],
+    "trendLabels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "pageViews": [18200, 21400, 20900, 24600, 27800, 31200, 29800, 33500, 35100, 38400, 41200, 44800],
+    "uniqueVisitors": [9400, 11200, 10800, 13100, 14900, 16800, 16200, 18400, 19200, 21100, 22900, 25100]
+  },
+  "regionalDistribution": {
+    "countries": ["USA", "Germany", "UK", "Japan", "Canada", "France", "Australia", "India"],
+    "usersK": [2300, 1450, 1180, 1120, 860, 740, 620, 1690]
+  },
+  "programmingLanguages": {
+    "labels": ["TypeScript", "Python", "JavaScript", "Go", "Rust", "Java", "C#", "Swift"],
+    "adoptionPct": [88, 84, 81, 56, 44, 62, 49, 32]
+  },
+  "deviceAnalytics": {
+    "labels": ["Desktop", "Mobile", "Tablet", "API / Headless"],
+    "shares": [48, 34, 11, 7]
+  },
+  "modelComparisons": {
+    "axes": ["Speed", "Accuracy", "Reliability", "Efficiency", "Cost", "Throughput"],
+    "models": [
+      { "name": "Model Alpha (v3)", "scores": [88, 92, 86, 84, 72, 90], "color": "#4059E8" },
+      { "name": "Model Beta (Lite)", "scores": [94, 79, 82, 93, 95, 96], "color": "#12B981" },
+      { "name": "Baseline v1", "scores": [68, 71, 74, 65, 78, 66], "color": "#F5A524" }
+    ]
+  }
+}

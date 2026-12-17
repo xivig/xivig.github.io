@@ -1,0 +1,72 @@
+{
+  "builder": "xivig-architect-v3",
+  "version": "1.2.0",
+  "nodeVersion": "v26.13.1",
+  "builtAt": "2026-12-17T09:07:10.000Z",
+  "htmlViewsCount": 154,
+  "bundleChunksCount": 111,
+  "totalRawKb": 13383.45,
+  "totalGzipKb": 3742.77,
+  "topChunks": [
+    {
+      "file": "main.classic.js",
+      "rawKb": 1462.07,
+      "gzipKb": 383.34
+    },
+    {
+      "file": "classic-dashboard-v2.classic.js",
+      "rawKb": 761.1,
+      "gzipKb": 221.53
+    },
+    {
+      "file": "home.classic.js",
+      "rawKb": 723.15,
+      "gzipKb": 215.32
+    },
+    {
+      "file": "classic-dashboard.classic.js",
+      "rawKb": 563,
+      "gzipKb": 154.5
+    },
+    {
+      "file": "classic-report-builder.classic.js",
+      "rawKb": 551.43,
+      "gzipKb": 150.21
+    },
+    {
+      "file": "main.css",
+      "rawKb": 549.49,
+      "gzipKb": 82.32
+    },
+    {
+      "file": "classic-echarts.classic.js",
+      "rawKb": 546.36,
+      "gzipKb": 183.49
+    },
+    {
+      "file": "vendor-echarts.js",
+      "rawKb": 541.65,
+      "gzipKb": 181.88
+    },
+    {
+      "file": "classic-lms.classic.js",
+      "rawKb": 506.99,
+      "gzipKb": 152.14
+    },
+    {
+      "file": "classic-apexcharts.classic.js",
+      "rawKb": 502.23,
+      "gzipKb": 133.97
+    },
+    {
+      "file": "classic-analytics.classic.js",
+      "rawKb": 501.97,
+      "gzipKb": 134.06
+    },
+    {
+      "file": "classic-system-metrics.classic.js",
+      "rawKb": 501.13,
+      "gzipKb": 133.75
+    }
+  ]
+}

@@ -19,7 +19,7 @@
 
 ## ✨ What's New in v1.2.0 — Laravel 13 Blog CMS, Single-Shell Layout & Interactive Cards
 
-- **Full-Stack Laravel 13 Blog CMS (`laravel-blog-cms/`)**: Modular publishing frontend (`/`) and Admin Dashboard (`/admin`) with Blog/PageBuilder/Media/Menu/Newsletter/Monetization/SEO/RBAC modules styled with native XIVIG tokens.
+- **Full-Stack Laravel Scaffold (`laravel-generated/`)**: Generated complete Blade layouts, partials, categorized views, `XivigPageController`, `routes/web.php`, `routes/api.php`, and public assets cleanly from `dist/`.
 - **Single-Shell Bento Layout & 3-Tier Solid Footer**: Unified `#mainNav`, `<main>`, and `<footer class="landing-footer">` inside `.landing-content__shell` with solid-token bento tiers, centered animated mobile drawer (`.xv-hamburger`), and dark-mode WCAG AA contrast overrides.
 - **Interactive Contributors & Elite Section Cards**: Upgraded *Meet the XIVIG Contributors*, platform pillars, testimonials, and leadership rosters with live author filtering, reading-time telemetry badges, and PWA cache parity (`xivig-shell-v1.2.0`).
 
@@ -74,7 +74,7 @@
 | **XIVIG Academy (`academy.html`)** | [https://xivig.github.io/academy.html](https://xivig.github.io/academy.html) | `src/pages/learning/academy.html` → `dist/academy.html` |
 | **XIVIG Journal (`blog.html`)** | [https://xivig.github.io/blog.html](https://xivig.github.io/blog.html) | `src/pages/content/blog.html` → `dist/blog.html` |
 | **Documentation Portal** | [https://xivig.github.io/documentation/](https://xivig.github.io/documentation/) | `docs/` → `dist/documentation/` |
-| **Laravel Blog CMS (`laravel-blog-cms/`)** | `http://127.0.0.1:8000/` & `/admin` | Full Laravel 13 Blog CMS (front + back) |
+| **Laravel Generated Scaffold** | `laravel-generated/` | Complete Blade views, routes, controller & assets generated from `dist/` |
 | **Component Playground** | [https://xivig.github.io/component-playground.html](https://xivig.github.io/component-playground.html) | `src/pages/ui-elements/component-playground.html` |
 | **Standalone Dashboards Hub (7 Apps)** | [https://xivig.github.io/standalone-dashboards/](https://xivig.github.io/standalone-dashboards/) | `standalone-dashboards/` → `dist/standalone-dashboards/` |
 
@@ -143,8 +143,7 @@ xivig.github.io/
 │   ├── index.html              # Interactive documentation portal & live Markdown reader
 │   ├── guides/                 # Rendered README.md & all architecture guides
 │   └── .nojekyll / sitemap.xml / robots.txt / guides-data.js / guides-index.json
-├── laravel-blog-cms/           # Full-stack Laravel 13 Blog CMS implementing XIVIG front (/) & admin (/admin)
-├── laravel-generated/          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
+          # Complete Laravel Blade/Controller/Routes scaffold (generated from `dist/`)
 ├── home/                       # Standalone portable 8-page Brand Website exported from src/home/
 ├── starters/                   # 3 runnable Vite 8 starter projects (minimal-admin, rest-api-admin, brand-landing)
 ├── CHANGELOG.md                # Keep a Changelog version history (v1.0.0–v1.2.0)
@@ -203,7 +202,7 @@ Generated output includes:
 - `laravel-generated/routes/web.php` (named routes `xivig.*`, 301 legacy redirect, `.html` compatibility bridge, and 404 fallback)
 - `laravel-generated/public/` (`assets/`, `images/`, and Laravel-routed JSON data feeds under `data/`)
 
-*(Note: `laravel-generated/` is generated on demand and ignored in `.gitignore` so the committed repository keeps strictly `src/` and `docs/` at top level.)*
+*(Note: Regenerate `laravel-generated/` cleanly after UI edits via `npm run laravel:generate` or `npm run build:all`.)*
 
 ---
 
