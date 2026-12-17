@@ -777,120 +777,155 @@
         <div class="container">
             <div class="landing-footer__newsletter-box">
                 <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                            <span class="landing-footer__eyebrow">
-                                <i class="bi bi-envelope-paper-fill" aria-hidden="true"></i>
-                                <span>Weekly Architect Digest</span>
-                            </span>
-                            <span class="text-secondary extra-small fw-semibold">&bull; Zero Spam</span>
-                        </div>
-                        <h3 class="h4 fw-black text-dark mb-1">Stay Ahead of Modern Web Architecture.</h3>
-                        <p class="text-secondary mb-0 small" style="max-width: 560px; line-height: 1.6;">
+                    <div class="col-xl-4 col-lg-5">
+                        <a class="d-inline-flex align-items-center gap-2 mb-2 text-decoration-none" href="{{ url('/') }}">
+                            <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="28" height="28" style="object-fit: contain;">
+                            <span class="fw-black tracking-wider text-dark fs-5 mb-0">XIVIG<span class="text-primary">.</span></span>
+                            <span class="landing-footer__badge landing-footer__badge--primary">CMS</span>
+                        </a>
+                        <h3 class="h4 fw-black text-dark mb-1">Stay Ahead of <span class="text-primary">Modern</span> Web Architecture.</h3>
+                        <p class="text-secondary mb-0 small" style="line-height: 1.55;">
                             Subscribe to get notified about our latest published tutorials, Laravel CMS updates, and Glassmorphic component drops.
                         </p>
                     </div>
-                    <div class="col-lg-5">
+                    <div class="col-xl-5 col-lg-7">
                         <form id="laravelNewsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST">
                             @csrf
                             <div class="landing-footer__input-group">
+                                <span class="landing-footer__input-icon" aria-hidden="true">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
                                 <label class="visually-hidden" for="newsletterEmailInput">Email address</label>
-                                <input type="email" class="form-control landing-footer__input" id="newsletterEmailInput" name="email" value="{{ old('email') }}" placeholder="name@company.com" maxlength="255" required autocomplete="email">
+                                <input type="email" class="form-control landing-footer__input" id="newsletterEmailInput" name="email" value="{{ old('email') }}" placeholder="Enter your email address" maxlength="255" required autocomplete="email">
                                 <button class="btn landing-footer__submit-btn d-inline-flex align-items-center justify-content-center gap-2" type="submit">
+                                    <i class="bi bi-send-fill" aria-hidden="true"></i>
                                     <span>Subscribe</span>
-                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </form>
                         <div class="landing-footer__trust-row">
                             <span><i class="bi bi-shield-check text-success" aria-hidden="true"></i> 100% Privacy</span>
-                            <span><i class="bi bi-check2 text-primary" aria-hidden="true"></i> Instant Unsubscribe</span>
-                            <span><i class="bi bi-people text-info" aria-hidden="true"></i> Enterprise Laravel CMS</span>
+                            <span><i class="bi bi-lightning-charge-fill text-warning" aria-hidden="true"></i> Instant Unsubscribe</span>
+                            <span><i class="bi bi-people text-primary" aria-hidden="true"></i> Enterprise Laravel CMS</span>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 d-none d-xl-block">
+                        <div class="landing-footer__mini-window" aria-hidden="true">
+                            <div class="landing-footer__mini-window-bar">
+                                <span></span><span></span><span></span>
+                                <span class="ms-auto text-secondary fw-semibold" style="font-size: 0.65rem;">laravel.cms.tokens</span>
+                            </div>
+                            <div class="landing-footer__mini-window-code">
+                                <div><span class="text-primary">--xv-surface:</span> #ffffff;</div>
+                                <div><span class="text-success">--xv-engine:</span> Laravel 13;</div>
+                                <div><span class="text-info">--xv-stack:</span> Vite 8 + BS5;</div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="row g-4 g-lg-5">
-                <div class="col-lg-4 col-md-12 mb-2 mb-lg-0">
-                    <a class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{ url('/') }}">
-                        <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="36" height="36" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.38));">
-                        <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
-                        <span class="landing-footer__badge landing-footer__badge--primary ms-1">CMS</span>
-                    </a>
-                    <p class="landing-footer__desc mb-3" style="max-width: 340px;">
-                        A production-ready Enterprise Laravel Blog CMS combining XIVIG Bootstrap 5.3 glassmorphic design tokens with modular publishing architecture.
-                    </p>
-                    <div class="landing-footer__status-pill">
-                        <span class="pulse-beacon-emerald" aria-hidden="true"></span>
-                        <span>Laravel 13 &bull; Live CMS</span>
-                    </div>
-                    @if($footerSocialLinks->isNotEmpty())
-                        <div class="d-flex align-items-center flex-wrap gap-2.5 mb-3" aria-label="Social Links">
-                            @foreach($footerSocialLinks as $social)
-                                <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}">
-                                    <i class="bi {{ $social['icon'] }}" aria-hidden="true"></i>
+            <div class="landing-footer__main-box">
+                <div class="row g-4 g-lg-5 align-items-start">
+                    <div class="col-lg-4 col-md-12 landing-footer__brand-col">
+                        <a class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{ url('/') }}">
+                            <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="36" height="36" style="object-fit: contain;">
+                            <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
+                            <span class="landing-footer__badge landing-footer__badge--primary ms-1">CMS</span>
+                        </a>
+                        <p class="landing-footer__desc mb-3" style="max-width: 340px;">
+                            A production-ready Enterprise Laravel Blog CMS combining XIVIG Bootstrap 5.3 glassmorphic design tokens with modular publishing architecture.
+                        </p>
+                        <div class="d-flex flex-wrap align-items-center gap-2.5 mb-3">
+                            @auth
+                                <a href="{{ route('admin.dashboard') }}" class="landing-footer__cta-primary">
+                                    <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                                    <span>Open Dashboard</span>
                                 </a>
-                            @endforeach
+                            @else
+                                <a href="{{ route('login') }}" class="landing-footer__cta-primary">
+                                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                                    <span>Admin Sign In</span>
+                                </a>
+                            @endauth
+                            <a href="{{ route('frontend.blog.index') }}" class="landing-footer__cta-secondary">
+                                <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+                                <span>Blog Archive</span>
+                            </a>
                         </div>
-                    @endif
-                    <div class="d-flex flex-wrap gap-1.5">
-                        <span class="landing-footer__spec-pill">Laravel 13</span>
-                        <span class="landing-footer__spec-pill">Vite 8</span>
-                        <span class="landing-footer__spec-pill">Sass 7-1</span>
-                        <span class="landing-footer__spec-pill">WCAG 2.2 AA</span>
+                        @if($footerSocialLinks->isNotEmpty())
+                            <div class="d-flex align-items-center flex-wrap gap-2" aria-label="Social Links">
+                                @foreach($footerSocialLinks as $social)
+                                    <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}">
+                                        <i class="bi {{ $social['icon'] }}" aria-hidden="true"></i>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
-                </div>
 
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h6 class="landing-footer__heading">Platform</h6>
-                    <ul class="landing-footer__list">
-                        @auth
-                            <li><a href="{{ route('admin.dashboard') }}" class="landing-footer__link">Admin Dashboard</a></li>
-                        @else
-                            <li><a href="{{ route('login') }}" class="landing-footer__link">Log In</a></li>
-                            <li><a href="{{ route('register') }}" class="landing-footer__link">Register</a></li>
-                        @endauth
-                        <li><a href="{{ route('frontend.features') }}" class="landing-footer__link">Platform Pillars</a></li>
-                        <li><a href="{{ route('frontend.showcase') }}" class="landing-footer__link"><span>7 Standalone Apps</span><span class="landing-footer__badge landing-footer__badge--primary">SUITE</span></a></li>
-                        <li><a href="{{ route('frontend.docs') }}" class="landing-footer__link">Developer Docs</a></li>
-                        <li><a href="{{ route('frontend.learning_paths') }}" class="landing-footer__link"><span>Learning Tracks</span><span class="landing-footer__badge landing-footer__badge--primary">NEW</span></a></li>
-                    </ul>
-                </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="landing-footer__heading">
+                            <i class="bi bi-layers-fill text-primary" aria-hidden="true"></i>
+                            <span>Platform</span>
+                        </h6>
+                        <ul class="landing-footer__list">
+                            @auth
+                                <li><a href="{{ route('admin.dashboard') }}" class="landing-footer__link">Admin Dashboard</a></li>
+                            @else
+                                <li><a href="{{ route('login') }}" class="landing-footer__link">Log In</a></li>
+                                <li><a href="{{ route('register') }}" class="landing-footer__link">Register</a></li>
+                            @endauth
+                            <li><a href="{{ route('frontend.features') }}" class="landing-footer__link">Platform Pillars</a></li>
+                            <li><a href="{{ route('frontend.showcase') }}" class="landing-footer__link"><span>7 Standalone Apps</span><span class="landing-footer__badge landing-footer__badge--primary">SUITE</span></a></li>
+                            <li><a href="{{ route('frontend.docs') }}" class="landing-footer__link">Developer Docs</a></li>
+                            <li><a href="{{ route('frontend.learning_paths') }}" class="landing-footer__link"><span>Learning Tracks</span><span class="landing-footer__badge landing-footer__badge--primary">NEW</span></a></li>
+                        </ul>
+                    </div>
 
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h6 class="landing-footer__heading">Content</h6>
-                    <ul class="landing-footer__list">
-                        <li><a href="{{ route('frontend.blog.index') }}" class="landing-footer__link"><span>Blog Archive</span><span class="landing-footer__badge landing-footer__badge--warning">LIVE</span></a></li>
-                        @foreach($categories->take(5) as $cat)
-                            <li><a href="{{ route('frontend.blog.index', ['category' => $cat->slug]) }}" class="landing-footer__link">{{ $cat->name }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="landing-footer__heading">
+                            <i class="bi bi-journal-text text-info" aria-hidden="true"></i>
+                            <span>Content</span>
+                        </h6>
+                        <ul class="landing-footer__list">
+                            <li><a href="{{ route('frontend.blog.index') }}" class="landing-footer__link"><span>Blog Archive</span><span class="landing-footer__badge landing-footer__badge--warning">LIVE</span></a></li>
+                            @foreach($categories->take(5) as $cat)
+                                <li><a href="{{ route('frontend.blog.index', ['category' => $cat->slug]) }}" class="landing-footer__link">{{ $cat->name }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
 
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h6 class="landing-footer__heading">Pages</h6>
-                    <ul class="landing-footer__list">
-                        @forelse($menuItems as $item)
-                            <li><a href="{{ $item->computed_url }}" class="landing-footer__link">{{ $item->title }}</a></li>
-                        @empty
-                            <li><a href="{{ url('/') }}" class="landing-footer__link">Home</a></li>
-                        @endforelse
-                        <li><a href="{{ url('/') }}#stats" class="landing-footer__link"><span>Telemetry</span><span class="landing-footer__badge landing-footer__badge--success">v1.1.4</span></a></li>
-                    </ul>
-                </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="landing-footer__heading">
+                            <i class="bi bi-gear-fill text-primary" aria-hidden="true"></i>
+                            <span>Pages</span>
+                        </h6>
+                        <ul class="landing-footer__list">
+                            @forelse($menuItems as $item)
+                                <li><a href="{{ $item->computed_url }}" class="landing-footer__link">{{ $item->title }}</a></li>
+                            @empty
+                                <li><a href="{{ url('/') }}" class="landing-footer__link">Home</a></li>
+                            @endforelse
+                            <li><a href="{{ url('/') }}#stats" class="landing-footer__link"><span>Telemetry</span><span class="landing-footer__badge landing-footer__badge--success">v1.1.4</span></a></li>
+                        </ul>
+                    </div>
 
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h6 class="landing-footer__heading">Support</h6>
-                    <ul class="landing-footer__list">
-                        <li><a href="{{ url('/') }}#testimonials" class="landing-footer__link">Reviews</a></li>
-                        <li><a href="{{ url('/') }}#contact-cta" class="landing-footer__link">Get Started</a></li>
-                        <li><a href="#contactModal" data-bs-toggle="modal" data-bs-target="#contactModal" class="landing-footer__link">Contact Support</a></li>
-                    </ul>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="landing-footer__heading">
+                            <i class="bi bi-life-preserver text-warning" aria-hidden="true"></i>
+                            <span>Support</span>
+                        </h6>
+                        <ul class="landing-footer__list">
+                            <li><a href="{{ url('/') }}#testimonials" class="landing-footer__link">Reviews</a></li>
+                            <li><a href="{{ url('/') }}#contact-cta" class="landing-footer__link">Get Started</a></li>
+                            <li><a href="#contactModal" data-bs-toggle="modal" data-bs-target="#contactModal" class="landing-footer__link">Contact Support</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <div class="landing-footer__bottom d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 text-center text-lg-start">
+            <div class="landing-footer__bottom-bar d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 text-center text-lg-start">
                 <div>
                     @if(!empty($footerCopyrightHtml))
                         {!! \Modules\Menu\Controllers\MenuController::sanitizeCopyrightHtml($footerCopyrightHtml) !!}
@@ -902,13 +937,22 @@
                     @if($footerMenuItems->count() > 0)
                         @foreach($footerMenuItems as $fItem)
                             <a href="{{ $fItem->computed_url }}" target="{{ $fItem->target ?? '_self' }}" class="text-secondary text-decoration-none extra-small">{{ $fItem->title }}</a>
-                            <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
+                            <span class="text-secondary opacity-30" aria-hidden="true">|</span>
                         @endforeach
                     @else
                         <a href="{{ route('frontend.blog.index') }}" class="text-secondary text-decoration-none extra-small">Blog</a>
-                        <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
+                        <span class="text-secondary opacity-30" aria-hidden="true">|</span>
                         <a href="#contactModal" data-bs-toggle="modal" data-bs-target="#contactModal" class="text-secondary text-decoration-none extra-small">Support</a>
-                        <span class="text-secondary opacity-30" aria-hidden="true">&bull;</span>
+                        <span class="text-secondary opacity-30" aria-hidden="true">|</span>
+                    @endif
+                    @if($footerSocialLinks->isNotEmpty())
+                        <div class="d-inline-flex align-items-center gap-1.5 ms-1" aria-label="Footer Social Links">
+                            @foreach($footerSocialLinks as $social)
+                                <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="landing-footer__social-mini" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}">
+                                    <i class="bi {{ $social['icon'] }}" aria-hidden="true"></i>
+                                </a>
+                            @endforeach
+                        </div>
                     @endif
                     <a href="#main-content" class="footer-back-to-top btn btn-sm rounded-pill px-3 py-1 extra-small fw-bold d-inline-flex align-items-center gap-1 text-decoration-none ms-1">
                         <i class="bi bi-arrow-up" aria-hidden="true"></i><span>Top</span>
