@@ -34,25 +34,21 @@
     }
 
     // Mobile Navigation (Home)
-    .navbar {
+    .navbar:not(.glass-nav--merged) {
         padding: 10px 0;
-        
+
         .container {
             @include mobile-container;
         }
+    }
 
-        &-brand img {
-            height: 30px;
-        }
+    .navbar-brand img {
+        height: 30px;
     }
 
     // Centering logic for mobile
     .text-md-start {
         text-align: center !important;
-    }
-
-    .d-flex.gap-3 {
-        justify-content: center;
     }
 
     // Pricing Tables

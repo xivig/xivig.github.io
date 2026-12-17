@@ -431,17 +431,23 @@
 <body class="@yield('body_class', 'home-layout home-brand-page')" data-home-site="true" data-home-base="" data-portal-base="/">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <nav id="mainNav" class="navbar navbar-expand-lg glass-nav glass-nav--shell sticky-top" aria-label="Primary Brand Navigation">
+    <div class="landing-page-wrap">
         <div class="container">
-            <div class="landing-header__shell">
+            <div class="landing-content__shell">
+    <nav id="mainNav" class="navbar navbar-expand-lg glass-nav glass-nav--merged sticky-top" aria-label="Primary Brand Navigation">
+        <div class="container-fluid px-0">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url('/') }}">
                 <img decoding="async" src="{{ asset('assets/logo.png') }}" alt="XIVIG" width="34" height="34" style="object-fit: contain; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.45));">
                 <span class="fw-black tracking-wider text-dark fs-4 mb-0">XIVIG<span class="text-primary">.</span></span>
                 <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-2 py-0.5 extra-small fw-bold ms-1">PRO</span>
             </a>
 
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler xv-hamburger-btn border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="xv-hamburger" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
             </button>
 
             @php
@@ -709,7 +715,7 @@
                             </ul>
                         </li>
                     @endif
-                    <li class="nav-item ms-lg-2 ms-xl-3 d-flex align-items-center gap-2 pt-2 pt-lg-0">
+                    <li class="nav-item ms-lg-2 ms-xl-3 home-mobile-actions d-flex align-items-center gap-2 pt-2 pt-lg-0">
                         <button type="button" id="themeToggleLanding" class="theme-toggle-eye shadow-sm border-0" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
                             <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                                 <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
@@ -737,53 +743,44 @@
                     </li>
                 </ul>
             </div>
-            </div>
         </div>
     </nav>
 
-    @if (session('success') || session('error') || ($errors->any() && !request()->is('contact', 'contact-us')))
-        <div class="container mt-3">
-            @if (session('success'))
-                <div class="xv-flash-banner xv-flash-banner--success mb-2 shadow-sm" role="alert">
-                    <div><i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}</div>
-                    <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
-                </div>
-            @endif
-            @if (session('error'))
-                <div class="xv-flash-banner xv-flash-banner--danger mb-2 shadow-sm" role="alert">
-                    <div><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}</div>
-                    <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
-                </div>
-            @endif
-            @if ($errors->any() && !request()->is('contact', 'contact-us'))
-                <div class="xv-flash-banner xv-flash-banner--danger mb-2 shadow-sm" role="alert">
-                    <div>
-                        <div class="fw-bold mb-1"><i class="bi bi-exclamation-circle-fill me-2"></i>Please check the form and try again:</div>
-                        <ul class="mb-0 ps-3 small">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
+    <main id="main-content" class="landing-body__inner" tabindex="-1">
+        @if (session('success') || session('error') || ($errors->any() && !request()->is('contact', 'contact-us')))
+            <div class="px-3 px-md-4 pt-3">
+                @if (session('success'))
+                    <div class="xv-flash-banner xv-flash-banner--success mb-2 shadow-sm" role="alert">
+                        <div><i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}</div>
+                        <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
                     </div>
-                    <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
-                </div>
-            @endif
-        </div>
-    @endif
-
-    <main id="main-content" tabindex="-1">
-        <div class="landing-body-wrap">
-            <div class="container">
-                <div class="landing-body__shell">
-                    @yield('content')
-                </div>
+                @endif
+                @if (session('error'))
+                    <div class="xv-flash-banner xv-flash-banner--danger mb-2 shadow-sm" role="alert">
+                        <div><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}</div>
+                        <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
+                    </div>
+                @endif
+                @if ($errors->any() && !request()->is('contact', 'contact-us'))
+                    <div class="xv-flash-banner xv-flash-banner--danger mb-2 shadow-sm" role="alert">
+                        <div>
+                            <div class="fw-bold mb-1"><i class="bi bi-exclamation-circle-fill me-2"></i>Please check the form and try again:</div>
+                            <ul class="mb-0 ps-3 small">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <button type="button" class="btn-close" onclick="this.closest('[role=alert]').remove()" aria-label="Close"></button>
+                    </div>
+                @endif
             </div>
-        </div>
+        @endif
+
+        @yield('content')
     </main>
 
     <footer class="landing-footer">
-        <div class="container">
-            <div class="landing-footer__shell">
             <div class="landing-footer__newsletter-box">
                 <div class="row align-items-center g-4">
                     <div class="col-xl-4 col-lg-5">
@@ -968,9 +965,10 @@
                     </a>
                 </div>
             </div>
+    </footer>
             </div>
         </div>
-    </footer>
+    </div>
 
     <!-- Contact Modal -->
     <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">

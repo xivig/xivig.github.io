@@ -10,25 +10,28 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     {{#unless hideHeader}}
-    {{> home-header isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase navHome=navHome navFeatures=navFeatures navAbout=navAbout navAcademy=navAcademy navBlog=navBlog navPricing=navPricing navContact=navContact navDocs=navDocs }}
-    {{/unless}}
+    <div class="landing-page-wrap">
+        <div class="container">
+            <div class="landing-content__shell">
+                {{> home-header isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase navHome=navHome navFeatures=navFeatures navAbout=navAbout navAcademy=navAcademy navBlog=navBlog navPricing=navPricing navContact=navContact navDocs=navDocs }}
 
-    <main id="main-content" tabindex="-1">
-        {{#unless hideHeader}}
-        <div class="landing-body-wrap">
-            <div class="container">
-                <div class="landing-body__shell">
+                <main id="main-content" class="landing-body__inner" tabindex="-1">
                     {{> @partial-block }}
-                </div>
+                </main>
+
+                {{#unless hideFooter}}
+                {{> home-footer isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase }}
+                {{/unless}}
             </div>
         </div>
-        {{else}}
+    </div>
+    {{else}}
+    <main id="main-content" tabindex="-1">
         {{> @partial-block }}
-        {{/unless}}
     </main>
-
     {{#unless hideFooter}}
     {{> home-footer isHomeSite=isHomeSite homeBase=homeBase portalBase=portalBase }}
+    {{/unless}}
     {{/unless}}
 
     {{> home-scripts }}
